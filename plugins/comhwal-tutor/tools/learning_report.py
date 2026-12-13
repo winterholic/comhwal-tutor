@@ -1,14 +1,19 @@
 """Evidence summaries, deliberately separate from official readiness."""
-from collections import Counter
+from collections import Counter,defaultdict
 
 def build_report(state,topics,day):
     rows=[]
-    attempts=state["attempts"]
-    guides=state.get("guides",{})
+    attempts=defaultdict(list)
+    guides=defaultdict(list)
+    for a in state["attempts"]:
+        attempts[a["topic"]].append(a)
+    for g in state.get("guides",{}).values():
+        if "outcome" in g:
+            guides[g["topic"]].append(g)
     for t in topics:
         tid=t["id"]
-        a=[x for x in attempts if x["topic"]==tid]
-        g=[x for x in guides.values() if x["topic"]==tid and "outcome" in x]
+        a=attempts[tid]
+        g=guides[tid]
         auto=[x for x in a if x["evidence"] in ("original-quiz-key","limited-workbook-structure")]
         portable=[x for x in a if x["evidence"]=="portable-common-sql"]
         p=state["progress"].get(tid,{})

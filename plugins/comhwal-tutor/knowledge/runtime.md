@@ -18,3 +18,6 @@ Automatic Excel results inspect structure, not formula recalculation; portable S
 Portable graders reject unsupported external workbook relationships and active content. Common SQL checks five synthetic datasets, including key/threshold boundary cases. Neither proves general semantic equivalence; unsupported alternatives remain unverified.
 
 Edition-filtered content: AI basics and ethics cards are provisional 2027–2029 supplements based on secondary reporting, not officially verified criteria. Use only eligible lesson/quiz results and do not assert full scope. Independent assessment bank does not yet test these added concepts.
+
+## Context budget
+MCP status returns bounded recent history (3 each), aggregate guide counts and all completed guide topics, not full records; CLI status --compact uses the same view. Use next_activity without repeating status if pending already known. MCP mock_finish/practical_finish return summaries; assessment_review(assessment_id, offset=0, limit=5) retrieves completed review items in pages (max 10), never during a live assessment. Review only needed mistakes, not every page. CLI finish retains full results; CLI assessment-review --id ID --offset N --limit N is available. No stored data removed. Token savings not measured by actual Claude calls.

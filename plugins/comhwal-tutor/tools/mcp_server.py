@@ -5,6 +5,7 @@ from pathlib import Path
 from mcp.server import MCPServer
 from tutor import Tutor
 from office_probe import probe
+from context_view import finish_summary,progress_view
 
 def create_server(workspace):
     path=Path(workspace).expanduser()
@@ -28,12 +29,14 @@ def create_server(workspace):
     @mcp.tool()
     def initialize(grade:int,phase:str,exam_date:str) -> dict:
         """Initialize the dedicated learner workspace after asking grade, phase, and date."""
-        return call(t.init,grade,phase,exam_date)
+        with lock:
+            t.init(grade,phase,exam_date)
+            return t.status(compact=True)
 
     @mcp.tool()
     def status() -> dict:
         """Read learner progress and resume pending activity without answer keys."""
-        return call(t.status)
+        return call(t.status,True)
 
     @mcp.tool()
     def next_activity() -> dict:
@@ -58,7 +61,9 @@ def create_server(workspace):
     @mcp.tool()
     def submit_quiz(task_id:str,answer:int,hints:int) -> dict:
         """Grade the learner's answer to the pending quiz."""
-        return call(t.submit_quiz,task_id,answer,hints)
+        result=call(t.submit_quiz,task_id,answer,hints)
+        result["progress"]=progress_view(result["progress"])
+        return result
 
     @mcp.tool()
     def demo(topic:str) -> dict:
@@ -73,7 +78,10 @@ def create_server(workspace):
     @mcp.tool()
     def submit_excel(task_id:str,hints:int) -> dict:
         """Inspect only the pending workbook; structure only, never execute formulas."""
-        return call(t.submit_excel,task_id,hints)
+        result=call(t.submit_excel,task_id,hints)
+        if "progress" in result:
+            result["progress"]=progress_view(result["progress"])
+        return result
 
     @mcp.tool()
     def access_practice() -> dict:
@@ -98,7 +106,7 @@ def create_server(workspace):
     @mcp.tool()
     def mock_finish(task_id:str) -> dict:
         """Finalize diagnostic, including unanswered questions, with feedback."""
-        return call(t.mock_finish,task_id)
+        return finish_summary(call(t.mock_finish,task_id))
 
     @mcp.tool()
     def practical_start() -> dict:
@@ -113,7 +121,7 @@ def create_server(workspace):
     @mcp.tool()
     def practical_finish(task_id:str) -> dict:
         """Finalize Excel diagnostic and reveal per-task results, including unsubmitted tasks."""
-        return call(t.practical_finish,task_id)
+        return finish_summary(call(t.practical_finish,task_id))
 
     @mcp.tool()
     def configure_study(minutes:int,weekdays:list[int]) -> dict:
@@ -144,6 +152,11 @@ def create_server(workspace):
     def learning_report() -> dict:
         """Summarize distinct evidence types and recent assessments; not official readiness."""
         return call(t.learning_report)
+
+    @mcp.tool()
+    def assessment_review(assessment_id:str,offset:int=0,limit:int=5) -> dict:
+        """Read a page (1–10 items) of a completed assessment; forbidden during live assessment."""
+        return call(t.assessment_review,assessment_id,offset,limit)
 
     @mcp.tool()
     def abandon(task_id:str) -> dict:

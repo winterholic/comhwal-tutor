@@ -20,6 +20,7 @@ from learning_report import build_report
 from workspace_lock import WorkspaceLock, locked
 import state_backup as sb
 from concept_progress import summarize, focus
+import context_view as cv
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -96,24 +97,32 @@ class Tutor:
         return self.status()
 
     @locked
-    def status(self):
+    def status(self,compact=False):
         s = self.read()
         topics = eligible(s)
         progress = s["progress"]
         pending = s["pending"]
         quiz_topics={q["topic"] for q in edition_items(load_json(ROOT/"knowledge/quiz.json"),s)}
-        return dict(profile=s["profile"], curriculum_status="provisional",
-                    topics=[dict(t, progress=progress.get(t["id"], {})) for t in topics],
+        result=dict(profile=s["profile"], curriculum_status="provisional",
+                    topics=[dict(t, progress=cv.progress_view(progress.get(t["id"], {})) if compact else progress.get(t["id"], {})) for t in topics],
                     due=[t["id"] for t in topics if progress.get(t["id"], {}).get("due", "9999") <= today().isoformat()],
                     pending=self.public_task(pending) if pending else None,
                     available_practice=[t["id"] for t in topics if t["id"] in xp.TOPICS],
                     available_quiz=[t["id"] for t in topics if t["id"] in quiz_topics],
                     mastery_scope="sample-rubrics-only",
                     available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
-                    mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
-                    practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
-                    guided_reports=[dict(id=k,topic=g["topic"],outcome=g.get("outcome"),day=g.get("day")) for k,g in s.get("guides",{}).items()],
                     attempts=len(s["attempts"]))
+        if compact:
+            result.update(cv.recent_history(s))
+        else:
+            result.update(mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
+                          practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
+                          guided_reports=[dict(id=k,topic=g["topic"],outcome=g.get("outcome"),day=g.get("day")) for k,g in s.get("guides",{}).items()])
+        return result
+
+    @locked
+    def assessment_review(self,assessment_id,offset=0,limit=5):
+        return cv.review_page(self.read(),assessment_id,offset,limit)
 
     @locked
     def configure_study(self,minutes,weekdays):
@@ -127,7 +136,7 @@ class Tutor:
 
     @locked
     def study_plan(self):
-        status=self.status()
+        status=self.status(compact=True)
         return make_plan(status,today().isoformat(),status["profile"].get("study_preferences"))
 
     @locked
@@ -255,7 +264,7 @@ class Tutor:
 
     @locked
     def next_activity(self):
-        result=recommend(self.status(),today().isoformat())
+        result=recommend(self.status(compact=True),today().isoformat())
         if result["action"]=="quiz":
             result["suggested_concept"]=focus(self.concept_status(),result["topic"])
         return result
@@ -500,7 +509,11 @@ def main():
     init.add_argument("--grade", type=int, choices=[1,2], required=True)
     init.add_argument("--phase", choices=["theory","practical","both"], required=True)
     init.add_argument("--exam-date", required=True)
-    sub.add_parser("status")
+    sub.add_parser("status").add_argument("--compact",action="store_true")
+    ar=sub.add_parser("assessment-review")
+    ar.add_argument("--id",required=True)
+    ar.add_argument("--offset",type=int,default=0)
+    ar.add_argument("--limit",type=int,default=5)
     sub.add_parser("backup-state")
     sub.add_parser("list-backups")
     rs=sub.add_parser("restore-state")
@@ -559,8 +572,10 @@ def main():
             out=t.list_backups()
         elif a.command == "restore-state":
             out=t.restore_state(a.id,a.confirm)
+        elif a.command == "assessment-review":
+            out=t.assessment_review(a.id,a.offset,a.limit)
         elif a.command == "status":
-            out = t.status()
+            out = t.status(compact=a.compact)
         elif a.command == "study-plan":
             out=t.study_plan()
         elif a.command == "configure-study":

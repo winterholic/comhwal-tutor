@@ -43,3 +43,5 @@ No public release or claimed production readiness before gates pass.
 - [x] Portable grading audit: formula cell type, literal normalization, type-aware original data comparison, archive external relationship rejection, combined chart guard, five SQL fixture checks and strict quiz choice types; adversarial tests authored.
 
 - [x] 12d4508 CI passed Windows and Linux. Provisional scope gap register, 8 additional concept cards and 24 original theory questions, edition filter applied to lessons, quizzes and shared-bank mock. Official PDF downloads unavailable; full mapping remains open.
+
+- [x] b0f88b3 CI passed Windows and Linux. Bounded model-facing status and assessment summaries, paged post-assessment review (27th MCP tool), full local history retained, single-pass report grouping and synthetic long-history regression. Actual token measurement remains pending.
