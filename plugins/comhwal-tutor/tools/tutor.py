@@ -12,6 +12,7 @@ import excel_practice as xp
 from learning_plan import recommend
 import access_lab as al
 import mock_exam as me
+from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -98,7 +99,24 @@ class Tutor:
                     attempts=len(s["attempts"]))
 
     def next_activity(self):
-        return recommend(self.status(),today().isoformat())
+        result=recommend(self.status(),today().isoformat())
+        if result["action"]=="quiz":
+            result["suggested_concept"]=focus(self.concept_status(),result["topic"])
+        return result
+
+    def concept_status(self):
+        s=self.read()
+        return summarize(s,load_json(ROOT/"knowledge/quiz.json"),load_json(ROOT/"knowledge/concepts.json"),
+                         {t["id"] for t in eligible(s)})
+
+    def lesson(self,concept):
+        allowed={r["id"] for r in self.concept_status()}
+        if concept not in allowed:
+            raise ValueError("Concept outside selected grade/phase")
+        s=self.read()
+        if s["pending"] and s["pending"]["kind"]=="mock":
+            raise ValueError("Finish diagnostic before loading teaching material")
+        return next(c for c in load_json(ROOT/"knowledge/concepts.json") if c["id"]==concept)
 
     def public_task(self, task):
         if task["kind"]=="mock":
@@ -112,12 +130,14 @@ class Tutor:
         if state["pending"]:
             raise ValueError("Submit or abandon current task before issuing another")
 
-    def quiz(self, topic):
+    def quiz(self, topic, concept=None):
         s = self.read()
         self.check_topic(s, topic)
         bank = [q for q in load_json(ROOT / "knowledge" / "quiz.json") if q["topic"] == topic]
+        if concept is not None:
+            bank=[q for q in bank if q.get("concept")==concept]
         if not bank:
-            raise ValueError("No verified sample for topic")
+            raise ValueError("No verified sample for topic/concept")
         last = {a["item"]: i for i, a in enumerate(s["attempts"])}
         q = min(bank, key=lambda q: last.get(q["id"], -1))
         task = dict(q, item=q["id"], id=uuid.uuid4().hex, kind="quiz")
@@ -241,13 +261,13 @@ class Tutor:
         save_json(self.state_path,s)
         return dict(result,official_score=False,mastery_updated=False)
 
-    def mock_start(self):
+    def mock_start(self, mode="mini"):
         s=self.read()
         if s["profile"]["phase"]=="practical":
             raise ValueError("Theory diagnostic outside selected phase")
         if s["pending"]:
             raise ValueError("Submit or abandon current task before starting diagnostic")
-        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge/quiz.json"),uuid.uuid4().hex,me.now())
+        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge/quiz.json"),uuid.uuid4().hex,me.now(),mode=mode)
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -291,14 +311,19 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended"),default="mini")
+    sub.add_parser("concepts")
+    sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")
     ma.add_argument("--id",required=True)
     ma.add_argument("--number",required=True,type=int)
     ma.add_argument("--answer",required=True,type=int)
     sub.add_parser("mock-finish").add_argument("--id",required=True)
     for name in ("quiz", "practice", "demo"):
-        sub.add_parser(name).add_argument("--topic", required=True)
+        cmd=sub.add_parser(name)
+        cmd.add_argument("--topic", required=True)
+        if name=="quiz":
+            cmd.add_argument("--concept")
     for name in ("submit-quiz", "submit-excel"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--id", required=True)
@@ -320,13 +345,17 @@ def main():
         elif a.command == "submit-access-sql":
             out=t.submit_access_sql(a.id,a.sql,a.hints)
         elif a.command == "mock-start":
-            out=t.mock_start()
+            out=t.mock_start(a.mode)
         elif a.command == "mock-answer":
             out=t.mock_answer(a.id,a.number,a.answer)
         elif a.command == "mock-finish":
             out=t.mock_finish(a.id)
+        elif a.command == "concepts":
+            out=t.concept_status()
+        elif a.command == "lesson":
+            out=t.lesson(a.concept)
         elif a.command == "quiz":
-            out = t.quiz(a.topic)
+            out = t.quiz(a.topic,a.concept)
         elif a.command == "practice":
             out = t.practice(a.topic)
         elif a.command == "demo":

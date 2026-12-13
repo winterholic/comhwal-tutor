@@ -10,7 +10,8 @@
       "인터넷 주소를 변환"
     ],
     "answer": 2,
-    "explanation": "RAM은 실행 중인 데이터의 임시 저장 공간이며 일반적으로 휘발성이다."
+    "explanation": "RAM은 실행 중인 데이터의 임시 저장 공간이며 일반적으로 휘발성이다.",
+    "concept": "computer.hardware"
   },
   {
     "id": "computer-02",
@@ -23,7 +24,8 @@
       "다른 사람에게 전달"
     ],
     "answer": 3,
-    "explanation": "독립적으로 발신자를 확인하고 의심 파일은 실행하지 않는다."
+    "explanation": "독립적으로 발신자를 확인하고 의심 파일은 실행하지 않는다.",
+    "concept": "computer.security"
   },
   {
     "id": "excel-01",
@@ -36,7 +38,8 @@
       "$A$1"
     ],
     "answer": 4,
-    "explanation": "열과 행 앞에 각각 $를 붙이면 절대 참조가 된다."
+    "explanation": "열과 행 앞에 각각 $를 붙이면 절대 참조가 된다.",
+    "concept": "excel.reference"
   },
   {
     "id": "excel-02",
@@ -49,7 +52,8 @@
       "MAX"
     ],
     "answer": 1,
-    "explanation": "COUNTIF는 지정 조건을 만족하는 셀의 수를 반환한다."
+    "explanation": "COUNTIF는 지정 조건을 만족하는 셀의 수를 반환한다.",
+    "concept": "excel.function"
   },
   {
     "id": "db-01",
@@ -62,7 +66,8 @@
       "중복 레코드 허용"
     ],
     "answer": 1,
-    "explanation": "기본 키는 테이블의 레코드를 고유하게 식별한다."
+    "explanation": "기본 키는 테이블의 레코드를 고유하게 식별한다.",
+    "concept": "access.keys"
   },
   {
     "id": "db-02",
@@ -75,7 +80,8 @@
       "DROP"
     ],
     "answer": 2,
-    "explanation": "JOIN은 관련된 값을 기준으로 테이블의 행을 결합한다."
+    "explanation": "JOIN은 관련된 값을 기준으로 테이블의 행을 결합한다.",
+    "concept": "access.sql"
   },
   {
     "id": "computer-03",
@@ -88,7 +94,8 @@
       "전원 공급"
     ],
     "answer": 1,
-    "explanation": "운영체제는 CPU, 메모리, 장치와 프로세스를 관리한다."
+    "explanation": "운영체제는 CPU, 메모리, 장치와 프로세스를 관리한다.",
+    "concept": "computer.os"
   },
   {
     "id": "computer-04",
@@ -101,7 +108,8 @@
       "압축 불가"
     ],
     "answer": 2,
-    "explanation": "손실 압축은 일부 정보를 제거해 크기를 줄인다."
+    "explanation": "손실 압축은 일부 정보를 제거해 크기를 줄인다.",
+    "concept": "computer.data"
   },
   {
     "id": "computer-05",
@@ -114,7 +122,8 @@
       "모든 파일 삭제"
     ],
     "answer": 1,
-    "explanation": "독립된 복사본은 원본 손실 시 복구에 이용된다."
+    "explanation": "독립된 복사본은 원본 손실 시 복구에 이용된다.",
+    "concept": "computer.security"
   },
   {
     "id": "computer-06",
@@ -127,7 +136,8 @@
       "128비트"
     ],
     "answer": 3,
-    "explanation": "IPv4는 32비트 주소를 사용한다."
+    "explanation": "IPv4는 32비트 주소를 사용한다.",
+    "concept": "computer.network"
   },
   {
     "id": "computer-07",
@@ -140,7 +150,8 @@
       "같은 질문 반복"
     ],
     "answer": 2,
-    "explanation": "서로 다른 인증 요소를 결합한다."
+    "explanation": "서로 다른 인증 요소를 결합한다.",
+    "concept": "computer.security"
   },
   {
     "id": "computer-08",
@@ -153,7 +164,8 @@
       "둘 다 RAM"
     ],
     "answer": 3,
-    "explanation": "일반 SSD는 플래시 기반으로 움직이는 저장 부품이 없다."
+    "explanation": "일반 SSD는 플래시 기반으로 움직이는 저장 부품이 없다.",
+    "concept": "computer.hardware"
   },
   {
     "id": "excel-03",
@@ -166,7 +178,8 @@
       "MAX"
     ],
     "answer": 2,
-    "explanation": "COUNT는 숫자값을 세고 COUNTA는 비어 있지 않은 값을 센다."
+    "explanation": "COUNT는 숫자값을 세고 COUNTA는 비어 있지 않은 값을 센다.",
+    "concept": "excel.function"
   },
   {
     "id": "excel-04",
@@ -179,7 +192,8 @@
       "재시험"
     ],
     "answer": 4,
-    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다."
+    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다.",
+    "concept": "excel.function"
   },
   {
     "id": "excel-05",
@@ -192,7 +206,8 @@
       "#N/A"
     ],
     "answer": 1,
-    "explanation": "분모가 0일 때 #DIV/0! 오류가 발생한다."
+    "explanation": "분모가 0일 때 #DIV/0! 오류가 발생한다.",
+    "concept": "excel.errors"
   },
   {
     "id": "excel-06",
@@ -205,7 +220,8 @@
       "숨기기는 파일 삭제"
     ],
     "answer": 2,
-    "explanation": "숨기기는 표시 상태만 변경한다."
+    "explanation": "숨기기는 표시 상태만 변경한다.",
+    "concept": "excel.data"
   },
   {
     "id": "excel-07",
@@ -218,7 +234,8 @@
       "시트 이름 변경"
     ],
     "answer": 2,
-    "explanation": "값이나 규칙에 따라 서식을 적용한다."
+    "explanation": "값이나 규칙에 따라 서식을 적용한다.",
+    "concept": "excel.presentation"
   },
   {
     "id": "excel-08",
@@ -231,7 +248,8 @@
       "프린터"
     ],
     "answer": 3,
-    "explanation": "원본 범위와 새로고침 상태를 확인한다."
+    "explanation": "원본 범위와 새로고침 상태를 확인한다.",
+    "concept": "excel.data"
   },
   {
     "id": "db-03",
@@ -244,7 +262,8 @@
       "글꼴 지정"
     ],
     "answer": 1,
-    "explanation": "외래 키는 관련 테이블의 키를 참조한다."
+    "explanation": "외래 키는 관련 테이블의 키를 참조한다.",
+    "concept": "access.keys"
   },
   {
     "id": "db-04",
@@ -257,7 +276,8 @@
       "열 이름만 지정"
     ],
     "answer": 1,
-    "explanation": "WHERE는 집계 이전 행 조건을 제한한다."
+    "explanation": "WHERE는 집계 이전 행 조건을 제한한다.",
+    "concept": "access.sql"
   },
   {
     "id": "db-05",
@@ -270,7 +290,8 @@
       "INSERT"
     ],
     "answer": 3,
-    "explanation": "HAVING은 그룹별 집계 결과에 조건을 적용한다."
+    "explanation": "HAVING은 그룹별 집계 결과에 조건을 적용한다.",
+    "concept": "access.sql"
   },
   {
     "id": "db-06",
@@ -283,7 +304,8 @@
       "관계"
     ],
     "answer": 2,
-    "explanation": "보고서는 인쇄 및 출력 중심의 객체다."
+    "explanation": "보고서는 인쇄 및 출력 중심의 객체다.",
+    "concept": "access.objects"
   },
   {
     "id": "db-07",
@@ -296,7 +318,8 @@
       "항상 False"
     ],
     "answer": 3,
-    "explanation": "NULL은 알려지지 않았거나 없는 값을 나타낸다."
+    "explanation": "NULL은 알려지지 않았거나 없는 값을 나타낸다.",
+    "concept": "access.types"
   },
   {
     "id": "db-08",
@@ -309,6 +332,511 @@
       "키 제약 제거"
     ],
     "answer": 1,
-    "explanation": "인덱스는 검색에 도움을 줄 수 있지만 유지 비용이 든다."
+    "explanation": "인덱스는 검색에 도움을 줄 수 있지만 유지 비용이 든다.",
+    "concept": "access.types"
+  },
+  {
+    "id": "computer-09",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "CPU의 주된 역할은?",
+    "choices": [
+      "명령 실행과 연산",
+      "영구 백업",
+      "인쇄물 보관",
+      "네트워크 주소 할당"
+    ],
+    "answer": 1,
+    "explanation": "CPU는 프로그램 명령을 실행하고 연산한다."
+  },
+  {
+    "id": "computer-10",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "다음 중 일반적으로 전원이 꺼져도 저장 내용을 유지하는 것은?",
+    "choices": [
+      "RAM",
+      "CPU 레지스터",
+      "SSD",
+      "CPU 캐시"
+    ],
+    "answer": 3,
+    "explanation": "SSD는 비휘발성 저장장치다."
+  },
+  {
+    "id": "computer-11",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "확장자를 .txt에서 .jpg로 변경하면?",
+    "choices": [
+      "반드시 이미지로 변환",
+      "내용 형식은 그대로일 수 있다",
+      "파일이 암호화",
+      "자동 압축"
+    ],
+    "answer": 2,
+    "explanation": "이름 변경만으로 파일 내부 형식이 바뀌지는 않는다."
+  },
+  {
+    "id": "computer-12",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "실행 중인 프로그램의 인스턴스를 일반적으로 무엇이라 하는가?",
+    "choices": [
+      "프로세스",
+      "확장자",
+      "폴더",
+      "픽셀"
+    ],
+    "answer": 1,
+    "explanation": "프로세스는 실행 중인 프로그램의 인스턴스다."
+  },
+  {
+    "id": "computer-13",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "DNS의 주된 역할은?",
+    "choices": [
+      "파일 삭제",
+      "화면 출력",
+      "도메인 이름을 IP 주소 등으로 해석",
+      "문서 압축"
+    ],
+    "answer": 3,
+    "explanation": "DNS는 도메인 이름의 관련 레코드를 조회한다."
+  },
+  {
+    "id": "computer-14",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "HTTPS는 일반 HTTP에 어떤 보호를 추가하는가?",
+    "choices": [
+      "TLS 기반 전송 보호",
+      "파일 자동 백업",
+      "RAM 증설",
+      "모든 사이트 신뢰 보장"
+    ],
+    "answer": 1,
+    "explanation": "TLS는 전송 중 기밀성과 무결성 등을 제공하며 사이트 내용의 안전을 보장하지 않는다."
+  },
+  {
+    "id": "computer-15",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "IPv6 주소의 길이는?",
+    "choices": [
+      "32비트",
+      "64비트",
+      "128비트",
+      "256비트"
+    ],
+    "answer": 3,
+    "explanation": "IPv6는 128비트 주소를 사용한다."
+  },
+  {
+    "id": "computer-16",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "최소 권한 원칙의 의미는?",
+    "choices": [
+      "모두 관리자 권한 제공",
+      "필요한 권한만 부여",
+      "모든 계정 삭제",
+      "비밀번호 공유"
+    ],
+    "answer": 2,
+    "explanation": "업무에 필요한 범위로 접근 권한을 제한한다."
+  },
+  {
+    "id": "computer-17",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "복구용 백업을 점검하는 가장 직접적인 방법은?",
+    "choices": [
+      "파일명 변경",
+      "화면 밝기 조절",
+      "복원 테스트",
+      "백업 폴더 숨김"
+    ],
+    "answer": 3,
+    "explanation": "복원 테스트는 백업으로 실제 복구가 가능한지 확인한다."
+  },
+  {
+    "id": "computer-18",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "1바이트는 몇 비트인가?",
+    "choices": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "answer": 3,
+    "explanation": "1바이트는 8비트다."
+  },
+  {
+    "id": "computer-19",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "무손실 압축의 특징은?",
+    "choices": [
+      "압축 해제 시 원본 복원 가능",
+      "항상 손실 압축보다 작음",
+      "텍스트에 사용 불가",
+      "암호화와 동일"
+    ],
+    "answer": 1,
+    "explanation": "무손실 압축은 원본 정보를 그대로 복원한다."
+  },
+  {
+    "id": "computer-20",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "2진수 1010의 10진수 값은?",
+    "choices": [
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "8+2=10이다."
+  },
+  {
+    "id": "excel-09",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "B2의 =A2를 B3에 복사하면?",
+    "choices": [
+      "=A2",
+      "=A3",
+      "=B2",
+      "=$A$2"
+    ],
+    "answer": 2,
+    "explanation": "상대 참조가 한 행 아래로 이동한다."
+  },
+  {
+    "id": "excel-10",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "C3의 =$A3을 D4에 복사하면?",
+    "choices": [
+      "=$B4",
+      "=$A3",
+      "=$A4",
+      "=B4"
+    ],
+    "answer": 3,
+    "explanation": "열 A는 고정되고 행은 한 칸 증가한다."
+  },
+  {
+    "id": "excel-11",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=AVERAGE(2,4,6)의 결과는?",
+    "choices": [
+      "2",
+      "4",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "세 값의 합 12를 개수 3으로 나눈다."
+  },
+  {
+    "id": "excel-12",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=MAX(3,9,5)의 결과는?",
+    "choices": [
+      "3",
+      "5",
+      "9",
+      "17"
+    ],
+    "answer": 3,
+    "explanation": "MAX는 최댓값을 반환한다."
+  },
+  {
+    "id": "excel-13",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=AND(TRUE,FALSE)의 결과는?",
+    "choices": [
+      "TRUE",
+      "FALSE",
+      "0으로 나누기 오류",
+      "빈 셀"
+    ],
+    "answer": 2,
+    "explanation": "AND는 모든 조건이 참일 때만 TRUE다."
+  },
+  {
+    "id": "excel-14",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "A1:A3에 숫자 5, 텍스트 가, 빈 셀이 있다. =COUNTA(A1:A3)의 결과는?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "COUNTA는 비어 있지 않은 두 셀을 센다."
+  },
+  {
+    "id": "excel-15",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "참조했던 셀이 삭제되어 참조가 무효가 되면 나타날 수 있는 오류는?",
+    "choices": [
+      "#REF!",
+      "#DIV/0!",
+      "#NAME?",
+      "#N/A"
+    ],
+    "answer": 1,
+    "explanation": "#REF!는 유효하지 않은 셀 참조 오류다."
+  },
+  {
+    "id": "excel-16",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "=IFERROR(1/0,0)의 결과는?",
+    "choices": [
+      "1",
+      "0",
+      "#DIV/0!",
+      "FALSE"
+    ],
+    "answer": 2,
+    "explanation": "첫 인수가 오류이면 두 번째 인수를 반환한다."
+  },
+  {
+    "id": "excel-17",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "0.25를 백분율 형식으로 표시하면?",
+    "choices": [
+      "0.25%",
+      "2.5%",
+      "25%",
+      "250%"
+    ],
+    "answer": 3,
+    "explanation": "백분율 표시는 값을 100배한 숫자에 %를 붙인다."
+  },
+  {
+    "id": "excel-18",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "월별 매출 추세를 표현하기에 일반적으로 적절한 차트는?",
+    "choices": [
+      "꺾은선형",
+      "원형만 가능",
+      "레이더만 가능",
+      "차트 불가"
+    ],
+    "answer": 1,
+    "explanation": "꺾은선형은 시간에 따른 변화를 나타내기 좋다."
+  },
+  {
+    "id": "excel-19",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "자동 필터로 일부 행을 숨기면 원본 행은?",
+    "choices": [
+      "삭제된다",
+      "남아 있다",
+      "암호화된다",
+      "수식으로 변환된다"
+    ],
+    "answer": 2,
+    "explanation": "필터는 표시를 제한할 뿐 원본 행을 삭제하지 않는다."
+  },
+  {
+    "id": "excel-20",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "상품명과 가격이 같은 행에 있을 때 가격 기준 정렬에서 주의할 점은?",
+    "choices": [
+      "가격 열만 이동",
+      "상품명을 삭제",
+      "전체 관련 범위를 함께 정렬",
+      "가격을 텍스트로 변경"
+    ],
+    "answer": 3,
+    "explanation": "행 관계를 유지하기 위해 관련 열을 함께 정렬한다."
+  },
+  {
+    "id": "db-09",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "기본 키의 값으로 허용되지 않는 것은?",
+    "choices": [
+      "고유한 정수",
+      "고유한 문자열",
+      "중복 값",
+      "고유한 코드"
+    ],
+    "answer": 3,
+    "explanation": "기본 키는 중복을 허용하지 않는다."
+  },
+  {
+    "id": "db-10",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "고객 1명에 여러 주문이 연결될 때 주문 테이블에 저장할 참조 필드는?",
+    "choices": [
+      "고객 ID 외래 키",
+      "보고서 제목",
+      "글꼴",
+      "화면 크기"
+    ],
+    "answer": 1,
+    "explanation": "주문은 고객 ID를 외래 키로 참조할 수 있다."
+  },
+  {
+    "id": "db-11",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "참조 무결성의 목적은?",
+    "choices": [
+      "존재하지 않는 부모 키 참조 제한",
+      "모든 필드 정렬",
+      "화면 밝기 조절",
+      "모든 중복 데이터 삭제"
+    ],
+    "answer": 1,
+    "explanation": "참조 무결성은 관계에 맞지 않는 참조를 제한한다."
+  },
+  {
+    "id": "db-12",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "조회 결과를 지정한 열 기준으로 정렬하는 절은?",
+    "choices": [
+      "WHERE",
+      "ORDER BY",
+      "GROUP BY",
+      "HAVING"
+    ],
+    "answer": 2,
+    "explanation": "ORDER BY는 결과 행의 순서를 정한다."
+  },
+  {
+    "id": "db-13",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "SELECT COUNT(*) FROM T에서 T에 5행이 있다면 결과는?",
+    "choices": [
+      "0",
+      "1",
+      "5",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "COUNT(*)는 행을 센다."
+  },
+  {
+    "id": "db-14",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "왼쪽 테이블의 모든 행을 포함하는 조인은?",
+    "choices": [
+      "LEFT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN만",
+      "GROUP BY"
+    ],
+    "answer": 1,
+    "explanation": "LEFT JOIN은 일치하지 않는 왼쪽 행도 포함한다."
+  },
+  {
+    "id": "db-15",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "레코드를 입력하고 수정하는 사용자 화면에 적절한 객체는?",
+    "choices": [
+      "폼",
+      "관계",
+      "인덱스",
+      "보고서만"
+    ],
+    "answer": 1,
+    "explanation": "폼은 입력과 데이터 표시를 위한 인터페이스에 주로 사용한다."
+  },
+  {
+    "id": "db-16",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "필터링된 결과를 저장한 조회 정의에 적절한 객체는?",
+    "choices": [
+      "쿼리",
+      "보고서 제목",
+      "글꼴",
+      "파일 확장자"
+    ],
+    "answer": 1,
+    "explanation": "선택 쿼리는 조회할 데이터와 조건을 정의한다."
+  },
+  {
+    "id": "db-17",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "데이터가 실제로 저장되는 기본 객체는?",
+    "choices": [
+      "보고서",
+      "폼",
+      "테이블",
+      "쿼리 디자인 화면"
+    ],
+    "answer": 3,
+    "explanation": "테이블은 레코드와 필드를 저장한다."
+  },
+  {
+    "id": "db-18",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "앞자리 0을 보존해야 하는 우편번호에 적합한 일반적 필드 타입은?",
+    "choices": [
+      "짧은 텍스트",
+      "자동 번호",
+      "날짜/시간",
+      "통화"
+    ],
+    "answer": 1,
+    "explanation": "우편번호는 계산 대상이 아닌 식별 문자열로 보존하는 것이 적합하다."
+  },
+  {
+    "id": "db-19",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "SQL에서 NULL을 검사하는 일반적인 조건은?",
+    "choices": [
+      "=NULL",
+      "IS NULL",
+      "=0",
+      "LIKE 0"
+    ],
+    "answer": 2,
+    "explanation": "NULL 여부는 IS NULL로 검사한다."
+  },
+  {
+    "id": "db-20",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "필드의 필수 입력 속성을 설정하는 목적은?",
+    "choices": [
+      "NULL 입력 제한",
+      "모든 값 자동 삭제",
+      "보고서 인쇄",
+      "레코드 순서 강제"
+    ],
+    "answer": 1,
+    "explanation": "필수 속성은 해당 필드에 값이 없도록 두는 것을 제한한다."
   }
 ]

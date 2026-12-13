@@ -7,3 +7,5 @@ Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Read the referenced knowledge files relati
 Read pedagogy/runtime and status. Pick due topics first, re-explain the specific misunderstanding, provide a distinct exercise, grade evidence and update state only through supported submit commands. Explain next action and stop after one prompt.
 
 Use `next` to select review or independent practice; do not mislabel a rest recommendation as full exam readiness. Manual topics require qualitative support until graders exist.
+
+For theory consult concept-level evidence via `concepts`; focus on observed errors rather than assuming whole-subject weakness. Unanswered exam items can reflect time pressure, not misunderstanding. Load one lesson card and use targeted quiz.

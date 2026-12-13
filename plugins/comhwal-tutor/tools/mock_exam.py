@@ -10,21 +10,24 @@ SECONDS_PER_ITEM=60
 def now():
     return datetime.now(timezone.utc)
 
-def create(grade, bank, ident, started):
+def create(grade, bank, ident, started, mode="mini"):
+    if mode not in ("mini","extended"):
+        raise ValueError("Unsupported diagnostic mode")
+    per_subject=PER_SUBJECT if mode=="mini" else 20
     rng=random.Random(int(ident,16))
     items=[]
     for topic in SUBJECTS[grade]:
         candidates=[q for q in bank if q["topic"]==topic]
-        if len({q["id"] for q in candidates})<PER_SUBJECT:
+        if len({q["id"] for q in candidates})<per_subject:
             raise ValueError("Insufficient distinct questions")
-        for q in rng.sample(candidates,PER_SUBJECT):
+        for q in rng.sample(candidates,per_subject):
             # Freeze selected items so later bank updates cannot alter a running exam.
             order=list(range(len(q["choices"])))
             rng.shuffle(order)
-            items.append(dict(item=q["id"],topic=topic,question=q["question"],
+            items.append(dict(item=q["id"],topic=topic,concept=q.get("concept"),question=q["question"],
                               choices=[q["choices"][i] for i in order],
                               answer=order.index(q["answer"]-1)+1,explanation=q["explanation"]))
-    return dict(id=ident,kind="mock",topic="mock.theory",grade=grade,items=items,answers={},
+    return dict(id=ident,kind="mock",topic="mock.theory",grade=grade,mode=mode,items=items,answers={},
                 started=started.isoformat(),
                 deadline=(started+timedelta(seconds=len(items)*SECONDS_PER_ITEM)).isoformat())
 
@@ -35,7 +38,7 @@ def public(task, at):
     expired=at>=datetime.fromisoformat(task["deadline"])
     unanswered=[i for i in range(len(task["items"])) if str(i) not in task["answers"]]
     out=dict(id=task["id"],kind="mock",topic=task["topic"],grade=task["grade"],
-             total=len(task["items"]),answered=len(task["answers"]),remaining_seconds=remaining(task,at),
+             mode=task.get("mode","mini"),total=len(task["items"]),answered=len(task["answers"]),remaining_seconds=remaining(task,at),
              deadline=task["deadline"],expired=expired,complete=not unanswered,
              official_score=False)
     if unanswered and not expired:
@@ -59,10 +62,12 @@ def answer(task, number, choice, at):
 def finish(task, at):
     breakdown={}
     missed=[]
+    concept_evidence=[]
     for i,q in enumerate(task["items"]):
         b=breakdown.setdefault(q["topic"],dict(correct=0,total=0,unanswered=0))
         b["total"]+=1
         given=task["answers"].get(str(i))
+        concept_evidence.append(dict(concept=q.get("concept"),passed=given==q["answer"],unanswered=given is None))
         if given==q["answer"]:
             b["correct"]+=1
         else:
@@ -74,9 +79,9 @@ def finish(task, at):
         b["percent"]=round(100*b["correct"]/b["total"],2)
     total=len(task["items"])
     correct=sum(b["correct"] for b in breakdown.values())
-    return dict(id=task["id"],grade=task["grade"],kind="mini-theory-diagnostic",
+    return dict(id=task["id"],grade=task["grade"],kind=task.get("mode","mini")+"-theory-diagnostic",
                 correct=correct,total=total,percent=round(100*correct/total,2),
-                subjects=breakdown,missed=missed,answered=len(task["answers"]),
+                subjects=breakdown,missed=missed,concept_evidence=concept_evidence,answered=len(task["answers"]),
                 expired=at>=datetime.fromisoformat(task["deadline"]),
                 finished=at.isoformat(),official_score=False,
-                note="자체 제작 미니 진단. 공식 모의고사 점수·합격 판정 아님.")
+                note="자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님.")

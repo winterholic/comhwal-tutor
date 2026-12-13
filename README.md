@@ -1,7 +1,7 @@
 # comhwal-tutor
 Claude Code 기반 컴퓨터활용능력 1·2급 적응형 개인 과외 플러그인. 한국어, Windows Office 우선, 학생은 질문에 답하고 직접 실습한다.
 
-**현재 상태: 0.1.0 개발용 프로토타입.** 필기 원본 문제 24개, 로컬 학습 기록, 교육 Skills, Excel 8개 주제의 구조 기반 실습 16종 및 별도 시연 파일, 읽기 전용 환경 점검 제공. 공식 전 범위 매핑, 실제 Office/Access 및 Computer Use 연동, 실기 종합 채점은 미완료. 합격을 보장하지 않는다.
+**현재 상태: 0.1.0 개발용 프로토타입.** 필기 원본 문제 60개, 로컬 학습 기록, 교육 Skills, Excel 8개 주제의 구조 기반 실습 16종 및 별도 시연 파일, 읽기 전용 환경 점검 제공. 공식 전 범위 매핑, 실제 Office/Access 및 Computer Use 연동, 실기 종합 채점은 미완료. 합격을 보장하지 않는다.
 
 ## 개발 환경에서 시작
 Python 3.10 이상, Claude Code 설치 및 로그인 필요. 실습은 Microsoft Excel이 있는 Windows 권장.
@@ -35,3 +35,5 @@ Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실�
 학습 추천: `next` 명령은 대기 중인 실습, 복습 예정일, 선수 학습, 신규 학습, 자동 채점 미지원 주제를 고려합니다. 샘플 숙련도를 시험 합격 가능성과 동일시하지 않습니다.
 
 추가 오프라인 기능: `mock-start` / `mock-answer` / `mock-finish` (급수별 미니 필기 진단, 공식 점수 아님). `access-practice` / `submit-access-sql` (1급 CSV 가져오기 + 공통 SQL 결과 검사, 실제 ACCDB 검사 아님).
+
+필기 개념 카드 14개, 개념별 오답 관찰 및 선택 훈련: `concepts`, `lesson --concept ID`, `quiz --topic TOPIC --concept ID`. `mock-start --mode extended`는 학습 문제은행을 공유하는 40/60문제 진단이며 독립 모의고사는 아닙니다.
