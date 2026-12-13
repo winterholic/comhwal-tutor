@@ -136,12 +136,12 @@ def create_server(workspace):
 
     @mcp.tool()
     def access_guide(topic:StrictStr) -> dict:
-        """Generate CSV and one guided Access table, form or report exercise; ungraded."""
+        """Generate CSV and a guided Access table, form, report or native query exercise; ungraded."""
         return call(t.access_guide,topic)
 
     @mcp.tool()
     def excel_guide(topic:StrictStr) -> dict:
-        """Generate an ungraded pivot, macro-recording or VBA reading exercise without active content."""
+        """Generate an ungraded pivot, goal seek, scenario, macro-recording or VBA reading exercise without active content."""
         return call(t.excel_guide,topic)
 
     @mcp.tool()

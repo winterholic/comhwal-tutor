@@ -153,8 +153,11 @@ class Tutor:
         ident=uuid.uuid4().hex
         path=self.inside("access-guides/"+ident)
         # Reuse synthetic CSV generator; remove unrelated query exercise instructions.
-        al.build(path,1,int(ident,16))
-        (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
+        if topic in al.GUIDED_QUERY_TOPICS:
+            al.build_guided_query(path,card)
+        else:
+            al.build(path,1,int(ident,16))
+            (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
         self.register_guide(s,ident,topic,card)
         return dict(card,guide_id=ident,path=str(path),native_access_verified=False,graded=False,
                     note="수동 실습 가이드. 학생 파일은 자동 검사하지 않으며 숙련도에 반영하지 않음.")

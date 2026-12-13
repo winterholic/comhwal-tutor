@@ -220,6 +220,48 @@
         2
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.goal-seek",
+      "title": "목표값 찾기: 목표 매출",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.scenario",
+      "title": "시나리오 관리자: 수량과 단가 비교",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.parameter-query",
+      "title": "매개변수 조회 쿼리",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.crosstab-query",
+      "title": "크로스탭 쿼리: 반별 점수 분포",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.action-query",
+      "title": "실행 쿼리: 복사 테이블 갱신",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
     }
   ]
 }

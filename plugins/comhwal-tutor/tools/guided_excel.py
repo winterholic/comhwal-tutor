@@ -3,7 +3,7 @@ import random
 from pathlib import Path
 from openpyxl import Workbook
 
-TOPICS=("excel.pivot","excel.macro","excel.vba")
+TOPICS=("excel.pivot","excel.macro","excel.vba","excel.goal-seek","excel.scenario")
 
 def build(path,topic,seed,card):
     if topic not in TOPICS or card["id"]!=topic:
@@ -17,9 +17,26 @@ def build(path,topic,seed,card):
     try:
         ws=wb.active
         ws.title="실습"
-        ws.append(["지역","상품","매출"])
-        for i in range(8):
-            ws.append(["서울" if i%2==0 else "수원",f"상품{i+1}",rng.randint(5,20)*10])
+        if topic=="excel.goal-seek":
+            unit=rng.randint(5,20)*100
+            quantity=rng.randint(8,15)
+            target_quantity=quantity+rng.randint(3,10)
+            for row in (("항목","값"),("단가",unit),("수량",quantity),
+                        ("매출","=B2*B3"),("목표 매출",unit*target_quantity)):
+                ws.append(row)
+        elif topic=="excel.scenario":
+            quantity=rng.randint(10,20)
+            unit=rng.randint(5,20)*100
+            for row in (("항목","값"),("수량",quantity),("단가",unit),("매출","=B2*B3")):
+                ws.append(row)
+            for r,row in enumerate((("시나리오","수량","단가"),("기준",quantity,unit),
+                       ("보수",quantity-3,unit-100),("낙관",quantity+5,unit+200)),1):
+                for c,value in enumerate(row,4):
+                    ws.cell(r,c,value)
+        else:
+            ws.append(["지역","상품","매출"])
+            for i in range(8):
+                ws.append(["서울" if i%2==0 else "수원",f"상품{i+1}",rng.randint(5,20)*10])
         wb.save(path)
     finally:
         wb.close()

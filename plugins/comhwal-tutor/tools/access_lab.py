@@ -18,6 +18,28 @@ def fixture(seed):
     scores=[(i,rng.randint(40,99)) for i in range(1,8)]
     return {"Students":students,"Scores":scores}
 
+GUIDED_QUERY_TOPICS=("access.parameter-query","access.crosstab-query","access.action-query")
+
+
+def build_guided_query(path, card):
+    """Original fixed boundary fixture for native-only guided practice."""
+    if card["id"] not in GUIDED_QUERY_TOPICS:
+        raise ValueError("Unknown guided query")
+    path=Path(path)
+    path.mkdir(parents=True,exist_ok=False)
+    data={
+        "Students":[(i,f"학생{i}",group) for i,group in enumerate(("A","A","A","B","B","C","C","C"),1)],
+        "Scores":[(1,59),(2,70),(3,75),(4,90),(5,50),(6,85),(7,95)]
+    }
+    for table,headers in (("Students",("StudentID","StudentName","ClassCode")),
+                          ("Scores",("StudentID","Score"))):
+        with (path/(table+".csv")).open("w",encoding="utf-8-sig",newline="") as handle:
+            writer=csv.writer(handle)
+            writer.writerow(headers)
+            writer.writerows(data[table])
+    (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
+
+
 def build(path,variant,seed):
     if variant not in VARIANTS:
         raise ValueError("Unknown SQL task")
