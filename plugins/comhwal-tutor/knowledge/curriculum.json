@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "provisional",
+  "editions": [
+    {
+      "id": "2024-2026",
+      "from": "2024-01-01",
+      "to": "2026-12-31"
+    },
+    {
+      "id": "2027-2029",
+      "from": "2027-01-01",
+      "to": "2029-12-31"
+    }
+  ],
+  "topics": [
+    {
+      "id": "computer.general",
+      "title": "컴퓨터 일반",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "theory"
+    },
+    {
+      "id": "excel.theory",
+      "title": "스프레드시트 일반",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "theory"
+    },
+    {
+      "id": "access.theory",
+      "title": "데이터베이스 일반",
+      "grades": [
+        1
+      ],
+      "phase": "theory"
+    },
+    {
+      "id": "excel.references",
+      "title": "셀 참조 및 기본 계산",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.functions",
+      "title": "함수와 조건 계산",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.format",
+      "title": "서식 및 조건부 서식",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.analysis",
+      "title": "정렬·필터·데이터 분석",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.chart",
+      "title": "차트",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.macro",
+      "title": "매크로",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.advanced",
+      "title": "고급 함수·복합 수식",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.vba",
+      "title": "VBA 및 고급 자동화",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.table",
+      "title": "테이블과 관계",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.query",
+      "title": "쿼리",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.form",
+      "title": "폼",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.report",
+      "title": "보고서",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+name: start
+description: Start or resume Korean computer literacy tutoring, choose grade 1 or 2 and theory/practical automatically.
+---
+# start
+Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Read the referenced knowledge files relative to this path. Use the absolute path as a quoted argument, not as a shell environment variable.
+Read knowledge/pedagogy.md and knowledge/runtime.md from the plugin root. Ask for a dedicated local workspace, then check status. If absent, ask grade, phase and exam date one at a time; initialize with the runtime CLI. Do not request real name. If exam date outside supported editions, do not guess. Check Office availability before practical work; continue theory without it. Select first lesson from curriculum or due review; start teaching immediately. Never give the learner a menu of CLI commands.

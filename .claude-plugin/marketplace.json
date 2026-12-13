@@ -1,0 +1,13 @@
+{
+  "name": "winterholic-education",
+  "owner": {
+    "name": "winterholic"
+  },
+  "plugins": [
+    {
+      "name": "comhwal-tutor",
+      "source": "./plugins/comhwal-tutor",
+      "description": "컴활 1·2급 적응형 개인 과외 (개발용)"
+    }
+  ]
+}

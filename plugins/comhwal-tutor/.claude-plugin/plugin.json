@@ -1,0 +1,10 @@
+{
+  "name": "comhwal-tutor",
+  "version": "0.1.0",
+  "description": "컴활 1·2급 한국어 적응형 교육 및 실습",
+  "author": {
+    "name": "winterholic"
+  },
+  "repository": "https://github.com/winterholic/comhwal-tutor",
+  "license": "MIT"
+}

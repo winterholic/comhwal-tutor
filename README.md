@@ -1,0 +1,26 @@
+# comhwal-tutor
+Claude Code 기반 컴퓨터활용능력 1·2급 적응형 개인 과외 플러그인. 한국어, Windows Office 우선, 학생은 질문에 답하고 직접 실습한다.
+
+**현재 상태: 0.1.0 개발용 프로토타입.** 필기 샘플 채점, 로컬 학습 기록, 교육 Skills, 제한된 Excel 실습 생성/검사 제공. 공식 전 범위 매핑, 실제 Office/Access 및 Computer Use 연동, 실기 종합 채점은 미완료. 합격을 보장하지 않는다.
+
+## 개발 환경에서 시작
+Python 3.10 이상, Claude Code 설치 및 로그인 필요. 실습은 Microsoft Excel이 있는 Windows 권장.
+```sh
+git clone https://github.com/winterholic/comhwal-tutor.git
+cd comhwal-tutor
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+claude --plugin-dir ./plugins/comhwal-tutor
+```
+Claude Code에서 `/comhwal-tutor:start` 실행. 마켓플레이스 설치(개발 중, 실제 설치 검증 전): `/plugin marketplace add winterholic/comhwal-tutor`, `/plugin install comhwal-tutor@winterholic-education`.
+
+학습 폴더는 학생이 선택하며 플러그인 캐시와 분리한다. 개인 파일을 대상으로 조작하지 않는다. 실습은 복제된 파일에서 수행한다. Python CLI는 프로젝트 외부에서도 명시적 작업 폴더를 지정해 실행할 수 있다.
+
+## 설계
+- [제품/아키텍처](docs/architecture.md)
+- [작업 계획 및 검증 상태](docs/roadmap.md)
+- [출처 및 오픈소스 후보](docs/sources.md)
+- [교육 정책](plugins/comhwal-tutor/knowledge/pedagogy.md)
+- [커리큘럼](plugins/comhwal-tutor/knowledge/curriculum.json)
+
+MIT. 공식 기출문제나 유료 교육 콘텐츠를 복제하지 않는다. 예제는 자체 제작한다.

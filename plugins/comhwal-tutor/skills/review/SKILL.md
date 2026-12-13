@@ -1,0 +1,7 @@
+---
+name: review
+description: Review due and weak topics through retrieval and independent variations.
+---
+# review
+Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Read the referenced knowledge files relative to this path. Use the absolute path as a quoted argument, not as a shell environment variable.
+Read pedagogy/runtime and status. Pick due topics first, re-explain the specific misunderstanding, provide a distinct exercise, grade evidence and update state only through supported submit commands. Explain next action and stop after one prompt.
