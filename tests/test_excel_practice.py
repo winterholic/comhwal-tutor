@@ -19,7 +19,7 @@ class ExcelPracticeTest(unittest.TestCase):
 
     def test_all_templates_solved_and_blank(self):
         for topic in xp.TOPICS:
-            for variant in (1,2):
+            for variant in xp.variants(topic):
                 with self.subTest(topic=topic,variant=variant):
                     solved=self.root/"solved.xlsx"
                     blank=self.root/"blank.xlsx"

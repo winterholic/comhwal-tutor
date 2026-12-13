@@ -52,10 +52,20 @@ def build(path,variant,seed):
     return dict(question=question,variant=variant,seed=seed,
                 note="Access 가져오기용 CSV; ACCDB 생성 및 실제 Access 검증은 별도.")
 
+def challenge_fixtures():
+    # Different keys, names, missing positions and threshold ties deliberately
+    # distinguish joins and predicates from accidental output agreement.
+    return [
+        {"Students":[(11,"가","C"),(19,"나","A"),(25,"다","B"),(31,"라","A"),(42,"마","C"),(56,"바","B")],
+         "Scores":[(11,70),(25,59),(31,60),(42,70),(56,90)]},
+        {"Students":[(2,"하","B"),(7,"늘","B"),(15,"별","A"),(21,"달","A"),(40,"해","C"),(61,"빛","C")],
+         "Scores":[(2,69),(7,71),(15,60),(21,80),(40,59)]}
+    ]
+
 def expected(data,variant):
     students={row[0]:row for row in data["Students"]}
     if variant==1:
-        return [(i,students[i][1],v) for i,v in data["Scores"] if v>=70]
+        return [(i,students[i][1],v) for i,v in sorted(data["Scores"]) if v>=70]
     if variant==3:
         scores=dict(data["Scores"])
         return [(i,row[1],scores.get(i)) for i,row in sorted(students.items())]
@@ -116,9 +126,9 @@ def grade(sql,task):
         raise ValueError("SQL must be 1–2000 characters")
     if not sql.lstrip().split(None,1)[0].upper()=="SELECT":
         return {"passed":None,"evidence":"unsupported-sql","note":"SELECT 공통 SQL만 지원; Access 문법은 별도 확인."}
-    # Check the visible data plus two hidden, deterministic variations.
-    checks=[evaluate_one(sql,fixture(task["seed"]+offset),task["variant"])
-            for offset in (0,101,503)]
+    # Visible data, seeded variations and fixed boundary/key challenges.
+    datasets=[fixture(task["seed"]+offset) for offset in (0,101,503)]+challenge_fixtures()
+    checks=[evaluate_one(sql,data,task["variant"]) for data in datasets]
     if None in checks:
         return {"passed":None,"evidence":"unsupported-sql","note":"지원하지 않는 문법 또는 안전 제한; 실제 Access에서 확인 필요."}
     return {"passed":all(checks),"evidence":"portable-common-sql",

@@ -14,3 +14,5 @@ MCP names below are canonical. CLI uses hyphenated equivalents except initialize
 ## Boundaries
 No native Office or Computer Use integration verified. Office registration does not prove execution. Never enable macros, external links or alter Trust Center. No arbitrary file scanning; only generated/approved workspace files. No raw .tutor/state.json, backup, or answer-key inspection. Backup and restore are user-operated CLI maintenance only. Do not run developer smoke scripts during lessons.
 Automatic Excel results inspect structure, not formula recalculation; portable SQL is not native Access. Review intervals 1/3/7/14/30 days are heuristics. Sample mastery, self-report, elapsed time, and diagnostic scores are not official readiness. The curriculum is provisional; do not invent edition-specific official scope.
+
+Portable graders reject unsupported external workbook relationships and active content. Common SQL checks five synthetic datasets, including key/threshold boundary cases. Neither proves general semantic equivalence; unsupported alternatives remain unverified.

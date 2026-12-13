@@ -323,7 +323,7 @@ class Tutor:
     def submit_quiz(self, task_id, answer, hints):
         s = self.read()
         task = self.pending(s, task_id, "quiz")
-        if not 1 <= answer <= len(task["choices"]):
+        if type(answer) is not int or not 1 <= answer <= len(task["choices"]):
             raise ValueError("Answer out of range")
         return self.record(s, task, answer == task["answer"], hints, "original-quiz-key", task["explanation"])
 

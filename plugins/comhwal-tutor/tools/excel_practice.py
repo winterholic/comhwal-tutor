@@ -2,6 +2,8 @@
 import random
 from pathlib import Path
 from zipfile import ZipFile
+from xml.etree import ElementTree as ET
+from math import isfinite
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort")
@@ -208,14 +210,48 @@ def safe_zip(path):
         entries = z.infolist()
         if len(entries)>2048 or sum(i.file_size for i in entries)>MAX_EXPANDED:
             raise ValueError("Workbook archive exceeds limits")
+        seen=set()
         for i in entries:
             name=i.filename.lower()
-            if ("vbaproject" in name or name.startswith(("xl/externallinks/","xl/embeddings/","xl/activex/"))):
+            if name in seen or i.flag_bits & 1:
+                raise ValueError("Duplicate or encrypted workbook archive entry")
+            seen.add(name)
+            if ("vbaproject" in name or name.startswith(("xl/externallinks/","xl/embeddings/","xl/activex/",
+                     "xl/querytables/","xl/macrosheets/","xl/dialogsheets/","xl/connections"))):
                 raise ValueError("Unsupported active or external workbook content")
+            if name.endswith(".rels"):
+                # Parse relationship XML, never follow targets.
+                try:
+                    raw=z.read(i)
+                    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+                        raise ValueError("Unsupported relationship declaration")
+                    rels=ET.fromstring(raw)
+                except ET.ParseError as exc:
+                    raise ValueError("Malformed workbook relationships") from exc
+                if any(r.get("TargetMode","").lower()=="external" for r in rels):
+                    raise ValueError("External workbook relationship")
+
 
 def normalize_formula(s):
-    # Only case and outer whitespace, never strip spaces inside string literals.
-    return s.strip().upper()
+    # Fold case outside quoted strings only; preserve literal output and
+    # whitespace (Excel spaces can denote reference intersection).
+    result=[]
+    quoted=False
+    for ch in s.strip():
+        if ch=='"':
+            quoted=not quoted
+            result.append(ch)
+        else:
+            result.append(ch if quoted else ch.upper())
+    return "".join(result)
+
+def same_value(actual,expected):
+    # bool == 1 in Python, but a Boolean is not the original numeric cell.
+    if type(actual) is bool or type(expected) is bool:
+        return type(actual) is type(expected) and actual==expected
+    if isinstance(actual,(int,float)) and isinstance(expected,(int,float)):
+        return isfinite(actual) and isfinite(expected) and actual==expected
+    return type(actual) is type(expected) and actual==expected
 
 def local_ref(ref):
     if not isinstance(ref,str) or "!" not in ref:
@@ -231,6 +267,8 @@ def chart_matches(ws,c):
     if len(charts)!=1:
         return False
     chart=charts[0]
+    if len(getattr(chart,"_charts",[chart]))!=1:
+        return False
     if c["chart"]=="bar":
         if not isinstance(chart,BarChart) or chart.type!="col" or chart.grouping!="clustered":
             return False
@@ -276,13 +314,13 @@ def inspect(path, task):
     try:
         safe_zip(path)
         wb=load_workbook(path,read_only=False,data_only=False,keep_links=False)
-    except (BadZipFile,InvalidFileException,KeyError,TypeError,IndexError) as exc:
+    except (BadZipFile,InvalidFileException,KeyError,TypeError,IndexError,ET.ParseError) as exc:
         raise ValueError("Unreadable or unsupported workbook") from exc
     try:
         if "실습" not in wb.sheetnames:
             raise ValueError("Practice sheet missing")
         ws=wb["실습"]
-        if any(ws[cell].value != val for cell,val in task["inputs"].items()):
+        if any(not same_value(ws[cell].value,val) for cell,val in task["inputs"].items()):
             raise ValueError("Original input cells changed; restore before grading")
         results=[]
         for check in task["checks"]:
@@ -290,9 +328,11 @@ def inspect(path, task):
             cell=check.get("cell")
             if kind=="formula":
                 actual=ws[cell].value
-                if isinstance(actual,str) and actual.startswith("="):
+                if ws[cell].data_type=="f" and isinstance(actual,str) and actual.startswith("="):
                     matched=normalize_formula(actual) in {normalize_formula(a) for a in check["accepted"]}
                     status="pass" if matched else "unverified"
+                elif ws[cell].data_type=="f":
+                    status="unverified"
                 else:
                     status="fail"
             elif kind=="style":
@@ -305,7 +345,7 @@ def inspect(path, task):
                 status="pass" if conditional_matches(ws,check) else "fail"
             elif kind=="sort":
                 rows=[[c.value for c in row] for row in ws[check["ref"]]]
-                status="pass" if rows==check["rows"] else "fail"
+                status="pass" if len(rows)==len(check["rows"]) and all(len(a)==len(b) and all(same_value(x,y) for x,y in zip(a,b)) for a,b in zip(rows,check["rows"])) else "fail"
             elif kind=="chart":
                 status="pass" if chart_matches(ws,check) else "fail"
             else:

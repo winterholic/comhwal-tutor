@@ -6,7 +6,7 @@ Status: initial prototype; release blocked.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
 - [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; b085c0a CI passed both Windows and Linux.
-- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; 8f7a380 Linux 40 tests passed; Windows failed only due to temporary path alias comparison (short vs long path). Canonical comparison corrected; bb56507 CI passed Windows and Linux; c2f1b7b CI passed Windows and Linux; e3d4218 CI passed Windows and Linux; 69fa721 CI passed Windows and Linux; 7c6af7e CI queued.
+- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; 8f7a380 Linux 40 tests passed; Windows failed only due to temporary path alias comparison (short vs long path). Canonical comparison corrected; bb56507 CI passed Windows and Linux; c2f1b7b CI passed Windows and Linux; e3d4218 CI passed Windows and Linux; 69fa721 CI passed Windows and Linux; 7c6af7e and 6b33009 CI passed Windows and Linux.
 - [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
 - [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
@@ -39,3 +39,5 @@ No public release or claimed production readiness before gates pass.
 - [x] Guided exercise IDs, validated one-time learner reports with checklist indices; separate evidence summaries and full offline learning journey regression tests authored. Current CI pending.
 
 - [x] OS advisory per-operation workspace lock, explicit CLI state-only snapshots/checksum/restore with previous bytes preserved, cross-process and corruption regression tests authored. No MCP restore or full artifact backup.
+
+- [x] Portable grading audit: formula cell type, literal normalization, type-aware original data comparison, archive external relationship rejection, combined chart guard, five SQL fixture checks and strict quiz choice types; adversarial tests authored.
