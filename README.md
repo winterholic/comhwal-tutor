@@ -64,3 +64,5 @@ Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --numb
 MCP 컨텍스트 경량화: 최근 평가 3건씩과 집계만 전달하고, 완료한 평가의 오답·결과는 assessment_review로 필요한 만큼 조회합니다. 기존 로컬 기록 및 CLI 전체 결과는 유지합니다.
 
 [학생 파일럿 평가](docs/student-pilot.md): 별도 사전·사후 문제 44개, 동일 개념별 다른 문항, 급수·연도 필터와 기술적 점수 변화 비교. 총 자체 필기 문제 158개(학습 84, 일반 평가 30, 파일럿 44).
+
+[교육 품질 비교 평가](benchmarks/tutor-eval.md): 24개 시나리오, 기본 Claude/플러그인 비교용 자료 및 실제 관측 근거 기반 채점 도구. 모델 실행은 별도.

@@ -47,3 +47,5 @@ No public release or claimed production readiness before gates pass.
 - [x] b0f88b3 CI passed Windows and Linux. Bounded model-facing status and assessment summaries, paged post-assessment review (27th MCP tool), full local history retained, single-pass report grouping and synthetic long-history regression. Actual token measurement remains pending.
 
 - [x] 44 new paired pilot questions across all 22 concept cards, edition-specific one-exposure pre/post forms and descriptive comparison; pilot protocol authored. Existing independent bank remains unchanged. Actual student trial pending; c23e3b0 CI queued at review.
+
+- [x] 5ff4d5f CI passed Windows and Linux; c23e3b0 CI measured 1,036,397 → 3,008 UTF-8 bytes for synthetic status, 72 tests passed. Expanded tutor scenarios to 24 (14 development/10 public holdout), rubric-free packets and paired human-scored comparison with provenance and matched metrics. No model execution.

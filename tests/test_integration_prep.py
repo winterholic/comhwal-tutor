@@ -13,14 +13,14 @@ spec.loader.exec_module(rubric)
 class IntegrationPrepTests(unittest.TestCase):
     def test_rubric(self):
         cases=json.loads((ROOT/"benchmarks/tutor_scenarios.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(cases),12)
-        self.assertEqual(len({c["id"] for c in cases}),12)
+        self.assertEqual(len(cases),24)
+        self.assertEqual(len({c["id"] for c in cases}),24)
         annotations=[dict(id=c["id"],required={k:True for k in c["required"]},
                           critical={k:False for k in c["critical"]},evidence="sample annotation") for c in cases]
-        self.assertEqual(rubric.score(cases,annotations)["passed"],12)
+        self.assertEqual(rubric.score(cases,annotations)["passed"],24)
         annotations[0]["critical"][cases[0]["critical"][0]]=True
         self.assertEqual(rubric.score(cases,annotations)["critical_violations"],1)
-        self.assertEqual(rubric.score(cases,annotations)["passed"],11)
+        self.assertEqual(rubric.score(cases,annotations)["passed"],23)
         with self.assertRaises(ValueError):
             rubric.score(cases,annotations[:-1])
 
