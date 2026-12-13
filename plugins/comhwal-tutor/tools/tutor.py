@@ -287,9 +287,11 @@ class Tutor:
 
     @locked
     def next_activity(self):
-        result=recommend(self.status(compact=True),today().isoformat())
-        if result["action"]=="quiz":
-            result["suggested_concept"]=focus(self.concept_status(),result["topic"])
+        status=self.status(compact=True)
+        rows=self.concept_status() if not status["pending"] and status["available_quiz"] else []
+        result=recommend(status,today().isoformat(),rows)
+        if result["action"]=="quiz" and "suggested_concept" not in result:
+            result["suggested_concept"]=focus(rows,result["topic"])
         return result
 
     @locked

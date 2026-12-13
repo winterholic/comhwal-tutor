@@ -51,3 +51,5 @@ No public release or claimed production readiness before gates pass.
 - [x] 5ff4d5f CI passed Windows and Linux; c23e3b0 CI measured 1,036,397 → 3,008 UTF-8 bytes for synthetic status, 72 tests passed. Expanded tutor scenarios to 24 (14 development/10 public holdout), rubric-free packets and paired human-scored comparison with provenance and matched metrics. No model execution.
 
 - [x] df1a128 CI passed Windows/Linux. Pre-Claude audit: guided/portable progression and resume, concept focus recovery, dependency inventory/pip check and synthetic storage profile authored; external release gates remain open. See docs/pre-claude-audit.md.
+
+- [x] Separate ordinary concept exposure from topic mastery and diagnostic participation; prevent premature rest and add regression coverage.

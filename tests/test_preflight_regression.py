@@ -71,3 +71,25 @@ class PreflightRegressionTests(unittest.TestCase):
         self.assertIsNone(focus(summarize(state,bank,cards,{"t"}),"t"))
         state["attempts"].append(attempt("a",True,1))
         self.assertEqual(focus(summarize(state,bank,cards,{"t"}),"t"),"c")
+
+    def test_subject_sample_mastery_does_not_skip_concepts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Tutor(tmp)
+            t.init(2,"theory","2027-01-01")
+            s=t.read()
+            for topic in t.status()["available_quiz"]:
+                s["progress"][topic]={"mastered":True,"due":"2029-01-01"}
+            s["mock_history"]=[{"id":"baseline","kind":"pilot-pre-theory-diagnostic",
+                                "concept_evidence":[{"concept":r["id"],"passed":True,"unanswered":False}
+                                                    for r in t.concept_status()]}]
+            save_json(t.state_path,s)
+            before=t.state_path.read_bytes()
+            r=t.next_activity()
+            self.assertEqual(r["action"],"quiz")
+            self.assertEqual(r["reason"],"unpracticed-concept")
+            self.assertIn(r["suggested_concept"],{c["id"] for c in t.concept_status()})
+            self.assertEqual(before,t.state_path.read_bytes())
+            q=t.quiz(r["topic"],r["suggested_concept"])
+            t.submit_quiz(q["id"],1,0)
+            next_r=t.next_activity()
+            self.assertNotEqual(next_r.get("suggested_concept"),r["suggested_concept"])

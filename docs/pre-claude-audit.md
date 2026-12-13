@@ -13,3 +13,5 @@ Prior main df1a128 passed Windows/Linux portable CI. This audit is deliberately 
 3. On Korean Windows with licensed Office, run Check/Setup, synthetic native Office smoke, validate Excel-created workbook serialization, and manually verify Access forms/reports. Do not open arbitrary student files in native Office; isolated safe native grading still unimplemented.
 4. Validate actual Claude Code plugin discovery, permissions, MCP calls and interruption recovery on a dedicated synthetic workspace. Then run paired scenario trial with consent. No model calls in this audit.
 5. Student pilot and measured model cost/latency. No causal or official exam performance claims.
+
+Additional finding: two successful sample questions could mark a subject mastered before most concepts were practiced. The next-activity selector now checks ordinary concept exposure separately, including after a diagnostic; no premature rest while unpracticed eligible concepts remain. A regression test verifies this without changing mastery flags or records.

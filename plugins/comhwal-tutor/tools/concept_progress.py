@@ -43,16 +43,16 @@ def summarize(state, bank, concepts, allowed_topics):
         # This is a teaching focus heuristic, not mastery.
         needs_review=(not all(recent)) if recent else (recent_mock.get(cid) is False)
         result.append(dict(id=cid,topic=c["topic"],title=c["title"],**b,
-                           needs_review=needs_review,recent_distinct_independent=sum(recent),
+                           needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
 
 def focus(rows,topic):
     eligible=[r for r in rows if r["topic"]==topic]
-    unseen=[r for r in eligible if r["correct"]+r["incorrect"]==0]
+    unseen=[r for r in eligible if r.get("ordinary_distinct_seen",r["correct"]+r["incorrect"])==0]
     if unseen:
-        return unseen[0]["id"]
+        return max(unseen,key=lambda r:bool(r.get("needs_review")))["id"]
     weak=[r for r in eligible if r.get("needs_review",r["incorrect"]+r["hinted"]>r["correct"])]
     if weak:
         return max(weak,key=lambda r:(r["incorrect"]+r["hinted"]-r["correct"],r["incorrect"],r["id"]))["id"]

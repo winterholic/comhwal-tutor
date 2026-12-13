@@ -13,7 +13,7 @@ PREREQUISITES = {
     "access.report": ("access.query",),
 }
 
-def recommend(status, day):
+def recommend(status, day, concept_rows=()):
     topics=status["topics"]
     progress={t["id"]:t.get("progress",{}) for t in topics}
     supported=set(status["available_practice"])|set(status["available_quiz"])
@@ -52,6 +52,12 @@ def recommend(status, day):
             if guide:
                 result.update(action="resume-guide",guide_id=guide["id"])
         return result
+    # Topic-level sample mastery cannot stand in for coverage of individual concepts.
+    unpracticed=[r for r in concept_rows if r["topic"] in status["available_quiz"] and unlocked(r["topic"])
+                and r.get("ordinary_distinct_seen",0)==0]
+    if unpracticed:
+        row=max(unpracticed,key=lambda r:bool(r.get("needs_review")))
+        return dict(auto(row["topic"],"unpracticed-concept"),suggested_concept=row["id"])
     weak=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")
