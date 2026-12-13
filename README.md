@@ -40,3 +40,5 @@ Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실�
 
 ## Windows 개발용 실행 준비
 [설치·실행 안내](docs/windows-setup.md) — 전용 Python 환경, 테스트 및 고정 작업 폴더를 사용하는 로컬 MCP 실행기. Claude 로그인 및 실제 Office 설치는 별도. [교육 품질 다중 턴 평가](benchmarks/tutor-eval.md)도 모델 실행 전 준비했습니다.
+
+네이티브 Office 개발 검증: [Windows synthetic smoke](docs/native-office-gate.md). Excel 재계산·피벗 및 Access DAO 실험을 합성 자료로 수행하는 별도 스크립트이며 학생 답안 검사는 아닙니다.
