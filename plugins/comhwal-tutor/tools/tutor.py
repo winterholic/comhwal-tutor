@@ -111,6 +111,8 @@ class Tutor:
                     available_quiz=[t["id"] for t in topics if t["id"] in quiz_topics],
                     mastery_scope="sample-rubrics-only",
                     available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
+                    portable_independent_topics=sorted({a["topic"] for a in s["attempts"] if a["evidence"]=="portable-common-sql" and a["passed"] and a["hints"]==0}),
+                    unreported_guides=cv.unreported_guides(s),
                     attempts=len(s["attempts"]))
         if compact:
             result.update(cv.recent_history(s))
@@ -172,8 +174,29 @@ class Tutor:
 
     def register_guide(self,state,ident,topic,card):
         state.setdefault("guides",{})[ident]=dict(topic=topic,check_count=len(card["checks"]),
-                                                   issued=today().isoformat())
+                                                   issued=today().isoformat(),card=card)
         save_json(self.state_path,state)
+
+    @locked
+    def resume_guide(self,guide_id):
+        s=self.read()
+        if not isinstance(guide_id,str) or not sb.ID.fullmatch(guide_id):
+            raise ValueError("Invalid guide ID")
+        g=s.get("guides",{}).get(guide_id)
+        if not g or "outcome" in g:
+            raise ValueError("Unknown or already reported guide")
+        topic=g["topic"]
+        self.check_topic(s,topic)
+        access=topic.startswith("access.")
+        source="access-guides.json" if access else "excel-guides.json"
+        card=g.get("card") or next((c for c in load_json(ROOT/"knowledge"/source) if c["id"]==topic),None)
+        if card is None or card["id"]!=topic or len(card["checks"])!=g["check_count"]:
+            raise ValueError("Guide version unavailable; generate a new guide")
+        path=self.inside(("access-guides/" if access else "excel-guides/")+guide_id+("" if access else ".xlsx"))
+        if not (path.is_dir() if access else path.is_file()):
+            raise ValueError("Guide artifact missing; generate a new guide")
+        return dict(card,guide_id=guide_id,path=str(path),graded=False,
+                    native_office_verified=False,note="기존 수동 실습 재개. 자동 검증 및 숙련도 갱신 없음.")
 
     @locked
     def report_guide(self,guide_id,outcome,confirmed_checks):
@@ -540,6 +563,7 @@ def main():
     cfg.add_argument("--weekdays",required=True,nargs="+",type=int)
     sub.add_parser("access-guide").add_argument("--topic",required=True)
     sub.add_parser("excel-guide").add_argument("--topic",required=True)
+    sub.add_parser("resume-guide").add_argument("--id",required=True)
     gr=sub.add_parser("report-guide")
     gr.add_argument("--id",required=True)
     gr.add_argument("--outcome",choices=("completed","needs-help","not-completed"),required=True)
@@ -598,6 +622,8 @@ def main():
             out=t.report_guide(a.id,a.outcome,a.checks)
         elif a.command == "learning-report":
             out=t.learning_report()
+        elif a.command == "resume-guide":
+            out=t.resume_guide(a.id)
         elif a.command == "excel-guide":
             out=t.excel_guide(a.topic)
         elif a.command == "access-guide":

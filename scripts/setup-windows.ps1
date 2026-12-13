@@ -20,6 +20,8 @@ if (-not (Test-Path (Join-Path $venv 'Scripts\python.exe'))) {
 $venvPython = Join-Path $venv 'Scripts\python.exe'
 & $venvPython -m pip install -r (Join-Path $repo 'requirements.txt') -r (Join-Path $repo 'requirements-mcp.txt')
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+& $venvPython -m pip check
+if ($LASTEXITCODE -ne 0) { throw 'Dependency consistency check failed.' }
 & $venvPython -m unittest discover -s (Join-Path $repo 'tests') -v
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed; setup not marked ready.' }
 & $venvPython (Join-Path $repo 'plugins\comhwal-tutor\tools\office_probe.py')

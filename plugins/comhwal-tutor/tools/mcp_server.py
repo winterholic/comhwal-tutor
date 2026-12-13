@@ -144,6 +144,11 @@ def create_server(workspace):
         return call(t.excel_guide,topic)
 
     @mcp.tool()
+    def resume_guide(guide_id:str) -> dict:
+        """Read existing unreported guided exercise and path; no new file or grade."""
+        return call(t.resume_guide,guide_id)
+
+    @mcp.tool()
     def report_guide(guide_id:str,outcome:str,confirmed_checks:list[int]) -> dict:
         """Record learner-confirmed guided practice only; indices are 1-based, no grading."""
         return call(t.report_guide,guide_id,outcome,confirmed_checks)

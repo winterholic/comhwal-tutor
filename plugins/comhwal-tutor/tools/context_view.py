@@ -13,6 +13,14 @@ def progress_view(progress):
         out["streak_count"]=len(progress["streak_items"])
     return out
 
+def unreported_guides(state):
+    # At most one latest unreported guide per topic; no unbounded ID lists.
+    recent={}
+    for ident,g in state.get("guides",{}).items():
+        if "outcome" not in g:
+            recent[g["topic"]]=dict(id=ident,topic=g["topic"],issued=g.get("issued"))
+    return list(recent.values())
+
 def recent_history(state):
     theory=state.get("mock_history",[])
     practical=state.get("practical_history",[])

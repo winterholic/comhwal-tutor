@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SERVER=ROOT/"plugins/comhwal-tutor/tools/mcp_server.py"
 EXPECTED={"environment","initialize","status","next_activity","concepts","lesson","quiz",
           "submit_quiz","demo","practice","submit_excel","access_practice","submit_access_sql",
-          "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish","configure_study","study_plan","access_guide","excel_guide","report_guide","learning_report","assessment_review"}
+          "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish","configure_study","study_plan","access_guide","excel_guide","report_guide","learning_report","assessment_review","resume_guide"}
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"),"optional MCP SDK not installed")
 class MCPTransportTests(unittest.IsolatedAsyncioTestCase):

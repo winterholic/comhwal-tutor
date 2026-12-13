@@ -1,0 +1,15 @@
+# Pre-Claude audit (2026-12-14 KST)
+Prior main df1a128 passed Windows/Linux portable CI. This audit is deliberately not a release authorization.
+
+## Code findings addressed
+- Manual prerequisites used automatic mastery only, making Access query/form/report and VBA progression unreachable by normal guided evidence. Separate guided exposure and independent portable SQL success from automatic mastery; let them advance guided activities only. Prefer uncovered ready guided tasks before same-day weak repetition; no automatic mastery from these signals. Rest still explicitly not official completion.
+- Old errors could indefinitely dominate concept recommendation. Prefer unseen concepts and use the latest two distinct ordinary quiz results (unhinted success), falling back to latest answered mock only when ordinary evidence is absent. Historical counts remain. This is a heuristic, not calibrated mastery.
+- Generated guides were not resumable via the compact state. Keep latest unreported guide per topic, freeze new cards, add read-only resume_guide with workspace and pending-task guards. Legacy guides use current card only when checklist length matches.
+- Architecture text corrected to acknowledge OS advisory per-operation locks. Added offline dependency inventory (installed metadata, direct pins), pip check, and 100/1,000/10,000-attempt synthetic storage profiling in CI. Not a dependency lock or license approval.
+
+## Release gates (not passed by portable CI)
+1. Confirm actual official 2024–26/2027–29 PDF rows, grade/phase eligibility and scoring; no full exam claim until mapped.
+2. Review transitive dependency versions, artifact hashes, source and actual license texts; installed metadata alone is insufficient.
+3. On Korean Windows with licensed Office, run Check/Setup, synthetic native Office smoke, validate Excel-created workbook serialization, and manually verify Access forms/reports. Do not open arbitrary student files in native Office; isolated safe native grading still unimplemented.
+4. Validate actual Claude Code plugin discovery, permissions, MCP calls and interruption recovery on a dedicated synthetic workspace. Then run paired scenario trial with consent. No model calls in this audit.
+5. Student pilot and measured model cost/latency. No causal or official exam performance claims.

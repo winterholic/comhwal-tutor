@@ -12,6 +12,6 @@ Diagnose → explain → ask retrieval question → demo on separate file if nee
 ## Boundaries
 No answers in student artifacts; demo files separate. Never modify a student's submission to make it correct. Ask permission before screen access and restrict to approved Office file/window. Do not click through login, security prompts, downloads or unrelated personal data. If UI unavailable, guide student with text; if grading unavailable, mark unverified. Never claim full exam score from partial rubrics.
 ## State and privacy
-One workspace per learner; explicit path, local only. Atomic replacement prevents partial JSON writes; single active session per workspace in MVP (no multiwriter guarantee). No personal info required. Tutor should avoid reading answer keys during teaching except after submission; no automatic uploads.
+One workspace per learner; explicit path, local only. Atomic replacement prevents partial JSON writes; OS advisory per-operation lock for local filesystems; simultaneous lessons remain unsupported. No personal info required. Tutor should avoid reading answer keys during teaching except after submission; no automatic uploads.
 ## Evidence
 Runtime validation requires actual Windows Excel and Access and Claude Code. A portable workbook structural check does not recalculate formulas or verify Office behavior. Any benchmark must distinguish exact structural match from live semantic evaluation and human learning outcomes.
