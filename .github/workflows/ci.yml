@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip --isolated install --only-binary=:all: --no-deps -r requirements-lock-py311.txt
+      - run: |
+          python -m pip --isolated install --only-binary=:all: --no-deps -r requirements-lock-py311.txt
       - run: python -m pip check
       - run: python scripts/runtime_guard.py verify
       - run: python scripts/runtime_guard.py licenses
