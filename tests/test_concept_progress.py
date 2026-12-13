@@ -13,9 +13,9 @@ class ConceptTests(unittest.TestCase):
         bank=load_json(ROOT/"plugins/comhwal-tutor/knowledge/quiz.json")
         cs=load_json(ROOT/"plugins/comhwal-tutor/knowledge/concepts.json")
         by_id={c["id"]:c for c in cs}
-        self.assertEqual(len(bank),60)
-        self.assertEqual(len({q["id"] for q in bank}),60)
-        self.assertEqual(len(by_id),14)
+        self.assertEqual(len(bank),84)
+        self.assertEqual(len({q["id"] for q in bank}),84)
+        self.assertEqual(len(by_id),22)
         for q in bank:
             self.assertEqual(by_id[q["concept"]]["topic"],q["topic"])
             self.assertEqual(len(set(q["choices"])),4)

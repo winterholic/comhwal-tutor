@@ -41,3 +41,5 @@ No public release or claimed production readiness before gates pass.
 - [x] OS advisory per-operation workspace lock, explicit CLI state-only snapshots/checksum/restore with previous bytes preserved, cross-process and corruption regression tests authored. No MCP restore or full artifact backup.
 
 - [x] Portable grading audit: formula cell type, literal normalization, type-aware original data comparison, archive external relationship rejection, combined chart guard, five SQL fixture checks and strict quiz choice types; adversarial tests authored.
+
+- [x] 12d4508 CI passed Windows and Linux. Provisional scope gap register, 8 additional concept cards and 24 original theory questions, edition filter applied to lessons, quizzes and shared-bank mock. Official PDF downloads unavailable; full mapping remains open.

@@ -838,5 +838,359 @@
     ],
     "answer": 1,
     "explanation": "필수 속성은 해당 필드에 값이 없도록 두는 것을 제한한다."
+  },
+  {
+    "id": "scope-01",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "실행 중인 앱의 CPU 및 메모리 사용량을 확인할 때 적절한 도구는?",
+    "choices": [
+      "작업 관리자",
+      "문자표",
+      "그림판",
+      "휴지통"
+    ],
+    "answer": 1,
+    "explanation": "작업 관리자는 프로세스와 자원 사용량을 보여준다."
+  },
+  {
+    "id": "scope-02",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "Windows에서 연결된 장치의 드라이버 상태를 확인하는 데 적절한 도구는?",
+    "choices": [
+      "계산기",
+      "메모장",
+      "파일 압축 도구",
+      "장치 관리자"
+    ],
+    "answer": 4,
+    "explanation": "장치 관리자는 하드웨어 및 드라이버 상태를 관리한다."
+  },
+  {
+    "id": "scope-03",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "운영체제 보안 업데이트의 주된 목적 중 하나는?",
+    "choices": [
+      "CPU 코어 추가",
+      "모든 비밀번호 공개",
+      "알려진 취약점 수정",
+      "모든 파일 삭제"
+    ],
+    "answer": 3,
+    "explanation": "보안 업데이트는 발견된 취약점 등을 수정한다."
+  },
+  {
+    "id": "scope-04",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "기계학습에서 학습 데이터의 역할은?",
+    "choices": [
+      "화면 밝기 조절",
+      "패턴을 학습하는 자료",
+      "모든 미래 결과 보장",
+      "컴퓨터 전원 공급"
+    ],
+    "answer": 2,
+    "explanation": "모델은 데이터를 이용해 패턴을 학습한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-05",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "생성형 AI가 작성한 사실 설명을 업무에 쓰기 전에 적절한 행동은?",
+    "choices": [
+      "신뢰할 수 있는 자료로 확인",
+      "검증 없이 그대로 배포",
+      "모든 출처 제거",
+      "정확도가 항상 100%라고 가정"
+    ],
+    "answer": 1,
+    "explanation": "생성 결과에는 오류가 있을 수 있어 검증해야 한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-06",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "스팸 메일과 정상 메일을 구분하는 모델의 대표적인 작업 유형은?",
+    "choices": [
+      "파일 압축",
+      "디스크 포맷",
+      "화면 인쇄",
+      "분류"
+    ],
+    "answer": 4,
+    "explanation": "범주 중 하나를 예측하는 작업은 분류다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-07",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "고객 개인정보가 포함된 문서를 외부 AI에 입력하기 전 먼저 확인할 것은?",
+    "choices": [
+      "문서 글꼴",
+      "마우스 감도",
+      "처리 권한과 개인정보 보호 정책",
+      "모니터 크기"
+    ],
+    "answer": 3,
+    "explanation": "외부 처리의 적법성, 권한, 정보 최소화 등을 확인한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-08",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "AI 결과에 특정 집단에 대한 편향이 의심되면 적절한 대응은?",
+    "choices": [
+      "사용자가 책임지지 않아도 된다고 판단",
+      "출력과 데이터의 편향 가능성을 검토",
+      "무조건 사실로 간주",
+      "검토 기록 삭제"
+    ],
+    "answer": 2,
+    "explanation": "편향 가능성을 확인하고 적절하게 검토해야 한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-09",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "AI가 생성한 자료의 저작권과 사용 조건에 대한 적절한 태도는?",
+    "choices": [
+      "관련 권리와 이용 조건을 검토",
+      "모든 결과는 무조건 자유 이용",
+      "출처 확인은 금지",
+      "AI가 모든 법적 책임을 부담"
+    ],
+    "answer": 1,
+    "explanation": "생성 자료라도 관련 권리 및 이용 조건 확인이 필요하다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "scope-10",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "VLOOKUP의 정확 일치 검색을 지정하는 마지막 인수는?",
+    "choices": [
+      "TRUE만",
+      "SUM",
+      "-1만",
+      "FALSE"
+    ],
+    "answer": 4,
+    "explanation": "FALSE 또는 0은 정확 일치를 지정한다."
+  },
+  {
+    "id": "scope-11",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "=MATCH(20,A1:A3,0)에서 A1:A3 값이 10,20,30이면 결과는?",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "MATCH는 범위에서 일치한 값의 상대 위치를 반환한다."
+  },
+  {
+    "id": "scope-12",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "VLOOKUP에서 열 인덱스 3은 무엇을 의미하는가?",
+    "choices": [
+      "세 번째 시트",
+      "지정 범위의 세 번째 열",
+      "시트 C열로 항상 고정",
+      "세 번째 행"
+    ],
+    "answer": 2,
+    "explanation": "열 인덱스는 지정된 표 범위의 첫 열부터 센다."
+  },
+  {
+    "id": "scope-13",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "=LEFT(\"ABC123\",3)의 결과는?",
+    "choices": [
+      "ABC",
+      "123",
+      "C12",
+      "ABC123"
+    ],
+    "answer": 1,
+    "explanation": "LEFT는 왼쪽부터 지정한 문자 수만큼 반환한다."
+  },
+  {
+    "id": "scope-14",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "=LEN(\"AB12\")의 결과는?",
+    "choices": [
+      "2",
+      "12",
+      "0",
+      "4"
+    ],
+    "answer": 4,
+    "explanation": "LEN은 문자열의 문자 수를 반환한다."
+  },
+  {
+    "id": "scope-15",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "연·월·일을 숫자로 받아 Excel 날짜를 만드는 함수는?",
+    "choices": [
+      "COUNT",
+      "MAX",
+      "DATE",
+      "LEFT"
+    ],
+    "answer": 3,
+    "explanation": "DATE 함수는 연, 월, 일에 해당하는 날짜 값을 만든다."
+  },
+  {
+    "id": "scope-16",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "셀에 1부터 10까지의 정수만 입력하도록 제한하려면?",
+    "choices": [
+      "글꼴 변경",
+      "데이터 유효성 검사",
+      "차트 삽입",
+      "페이지 나누기"
+    ],
+    "answer": 2,
+    "explanation": "데이터 유효성 검사에서 정수 범위를 지정할 수 있다."
+  },
+  {
+    "id": "scope-17",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "수식 결과가 100이 되도록 하나의 입력 셀 값을 찾는 기능은?",
+    "choices": [
+      "목표값 찾기",
+      "자동 필터",
+      "틀 고정",
+      "행 삭제"
+    ],
+    "answer": 1,
+    "explanation": "목표값 찾기는 하나의 변경 셀을 조정한다."
+  },
+  {
+    "id": "scope-18",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "여러 조건에 따라 입력 후보를 목록으로 제공하는 데 사용할 수 있는 기능은?",
+    "choices": [
+      "인쇄 영역",
+      "시트 배경",
+      "수식 표시",
+      "데이터 유효성 검사 목록"
+    ],
+    "answer": 4,
+    "explanation": "유효성 검사 목록을 이용해 입력 후보를 제공할 수 있다."
+  },
+  {
+    "id": "scope-19",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "고객 이름을 모든 주문 행에 반복 저장하면 생길 수 있는 문제는?",
+    "choices": [
+      "자동 암호화",
+      "모든 행이 고유 키가 됨",
+      "갱신 시 불일치",
+      "항상 저장 용량 감소"
+    ],
+    "answer": 3,
+    "explanation": "같은 사실이 여러 곳에 있으면 일부만 갱신되어 불일치할 수 있다."
+  },
+  {
+    "id": "scope-20",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "고객과 주문을 분리한 뒤 관계를 연결할 때 일반적으로 필요한 것은?",
+    "choices": [
+      "인쇄 방향",
+      "고객 식별 키",
+      "보고서 글꼴",
+      "화면 해상도"
+    ],
+    "answer": 2,
+    "explanation": "주문에서 고객 식별 키를 참조할 수 있다."
+  },
+  {
+    "id": "scope-21",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "정규화의 일반적인 목적은?",
+    "choices": [
+      "중복 및 데이터 이상 감소",
+      "모든 테이블 제거",
+      "필드 이름만 변경",
+      "모든 데이터를 하나의 문자열로 합침"
+    ],
+    "answer": 1,
+    "explanation": "정규화는 종속성에 따라 구조를 개선한다."
+  },
+  {
+    "id": "scope-22",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "새 레코드에서 특정 필드에 처음 제안될 값을 지정하는 속성은?",
+    "choices": [
+      "인덱스만",
+      "폼 제목",
+      "페이지 크기",
+      "기본값"
+    ],
+    "answer": 4,
+    "explanation": "기본값은 새 레코드에서 초기값을 제공한다."
+  },
+  {
+    "id": "scope-23",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "점수 필드가 0 이상 100 이하인지 제한하려면 적절한 속성은?",
+    "choices": [
+      "보고서 여백",
+      "정렬 순서",
+      "유효성 검사 규칙",
+      "캡션만"
+    ],
+    "answer": 3,
+    "explanation": "유효성 검사 규칙은 허용할 입력값 조건을 지정한다."
+  },
+  {
+    "id": "scope-24",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "폼의 텍스트 상자가 StudentName 필드를 표시하도록 연결하는 속성은?",
+    "choices": [
+      "글꼴 색",
+      "컨트롤 원본",
+      "레이블 캡션만",
+      "페이지 번호"
+    ],
+    "answer": 2,
+    "explanation": "컨트롤 원본은 연결된 필드 또는 식을 지정한다."
   }
 ]

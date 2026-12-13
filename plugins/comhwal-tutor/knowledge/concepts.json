@@ -110,5 +110,83 @@
     "principle": "필드 타입은 가능한 값과 연산을 제한한다. NULL은 값 없음 또는 미확인을 뜻한다. 인덱스는 조회를 돕지만 유지 비용이 있다.",
     "check": "우편번호처럼 선행 0을 보존할 값의 타입을 선택한다.",
     "misconception": "NULL과 숫자 0, 빈 문자열을 동일하게 취급하기."
+  },
+  {
+    "id": "computer.windows",
+    "topic": "computer.general",
+    "title": "Windows 설정과 관리",
+    "principle": "설정은 장치·네트워크·계정·업데이트 등의 동작을 관리한다. 작업 관리자는 실행 중인 작업과 자원 사용을 확인한다.",
+    "check": "네트워크 연결 문제와 실행 중인 앱의 메모리 문제를 구분한다.",
+    "misconception": "작업 관리자와 장치 관리자를 같은 도구로 이해하기.",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.ai",
+    "topic": "computer.general",
+    "title": "AI 기초와 기계학습",
+    "principle": "기계학습은 데이터의 패턴을 이용해 예측이나 분류를 수행한다. 생성형 AI는 그럴듯한 결과를 생성할 수 있지만 사실을 보장하지 않는다.",
+    "check": "학습 데이터와 새로운 입력, 출력 검증의 역할을 설명한다.",
+    "misconception": "AI 결과가 항상 사실이라고 생각하기.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_status": "provisional-secondary-source"
+  },
+  {
+    "id": "computer.ai-ethics",
+    "topic": "computer.general",
+    "title": "AI 활용 윤리와 정보 보호",
+    "principle": "AI 활용에서는 개인정보, 편향, 저작권, 결과 검증과 인간의 책임을 고려해야 한다.",
+    "check": "개인정보가 있는 자료를 AI에 입력하기 전에 무엇을 확인할지 설명한다.",
+    "misconception": "AI가 생성했으므로 사용 책임이 사라진다고 생각하기.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_status": "provisional-secondary-source"
+  },
+  {
+    "id": "excel.lookup",
+    "topic": "excel.theory",
+    "title": "조회 함수와 정확 일치",
+    "principle": "VLOOKUP은 범위 첫 열을 검색하고 지정 열을 반환한다. INDEX와 MATCH를 조합하면 위치 검색과 값 반환을 분리할 수 있다.",
+    "check": "정확 일치 조회와 근사 일치 조회의 차이를 설명한다.",
+    "misconception": "VLOOKUP의 열 번호가 시트 전체 열 번호라고 생각하기.",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.text-date",
+    "topic": "excel.theory",
+    "title": "문자열과 날짜 함수",
+    "principle": "LEFT, RIGHT, MID는 문자열 일부를 반환한다. DATE는 연·월·일로 날짜를 만들며 날짜는 수치 연산이 가능하다.",
+    "check": "코드 앞자리 추출과 날짜 생성의 결과를 예상한다.",
+    "misconception": "문자열로 표시한 날짜는 언제나 날짜 값과 동일하다고 생각하기.",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.validation",
+    "topic": "excel.theory",
+    "title": "입력 제한과 분석 기능",
+    "principle": "데이터 유효성 검사는 입력값에 조건을 설정하고, 목표값 찾기는 하나의 입력값을 바꾸어 수식의 목표값을 탐색한다.",
+    "check": "정수 입력 제한과 목표 이익 계산에 맞는 기능을 선택한다.",
+    "misconception": "유효성 검사와 조건부 서식이 같은 기능이라고 생각하기.",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.normalization",
+    "topic": "access.theory",
+    "title": "정규화와 데이터 중복",
+    "principle": "정규화는 데이터 종속성을 고려해 테이블을 분리하고 중복 및 갱신 이상을 줄이는 설계 방법이다.",
+    "check": "고객 이름이 주문마다 반복될 때 고객과 주문 테이블 분리를 설명한다.",
+    "misconception": "정규화가 단순히 모든 열을 별도 테이블로 만드는 것이라고 생각하기.",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.properties",
+    "topic": "access.theory",
+    "title": "입력 속성과 폼·보고서 컨트롤",
+    "principle": "필드의 기본값, 유효성 검사 규칙, 필수 입력 속성은 서로 다른 입력 동작을 제어한다. 컨트롤 원본은 폼이나 보고서에서 표시할 값을 지정한다.",
+    "check": "기본값과 필수 입력, 유효성 검사 규칙을 구분한다.",
+    "misconception": "레이블의 표시 문구가 레코드 원본을 바꾼다고 생각하기.",
+    "scope_status": "supplementary-unverified"
   }
 ]

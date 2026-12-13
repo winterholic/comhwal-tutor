@@ -58,3 +58,5 @@ Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --numb
 학생용 Windows 진입점: [시작 안내](docs/student-start.md). Check → Setup → Start로 분리하며 Start 전에는 Claude를 호출하지 않습니다.
 
 [자동 채점기 감사](docs/grading-audit.md): 수식·원본 값·외부 연결·SQL 경계 데이터 반례 검사 강화.
+
+교육 범위 보강: 자체 학습 문제 84개, 개념 카드 22종, 별도 평가 문제 30개. 2027년 AI 기초·윤리 항목은 공식 첨부파일 확인 전 잠정 보강으로 분리했습니다.

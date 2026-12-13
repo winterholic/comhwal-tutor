@@ -16,3 +16,5 @@ No native Office or Computer Use integration verified. Office registration does 
 Automatic Excel results inspect structure, not formula recalculation; portable SQL is not native Access. Review intervals 1/3/7/14/30 days are heuristics. Sample mastery, self-report, elapsed time, and diagnostic scores are not official readiness. The curriculum is provisional; do not invent edition-specific official scope.
 
 Portable graders reject unsupported external workbook relationships and active content. Common SQL checks five synthetic datasets, including key/threshold boundary cases. Neither proves general semantic equivalence; unsupported alternatives remain unverified.
+
+Edition-filtered content: AI basics and ethics cards are provisional 2027–2029 supplements based on secondary reporting, not officially verified criteria. Use only eligible lesson/quiz results and do not assert full scope. Independent assessment bank does not yet test these added concepts.

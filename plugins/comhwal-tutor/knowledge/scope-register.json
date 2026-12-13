@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "official_mapping_complete": false,
+  "reviewed_on": "2026-12-13",
+  "sources": [
+    {
+      "url": "https://license.korcham.net/customer/materialview.do?flag=0103&num=320236",
+      "status": "official-announcement-confirmed-attachments-unavailable"
+    },
+    {
+      "url": "https://license.korcham.net/customer/popupView.do?num=19983",
+      "status": "official-effective-dates-confirmed"
+    },
+    {
+      "url": "https://passcal.kr/computer",
+      "status": "secondary-summary-unverified-against-official-attachments"
+    }
+  ],
+  "candidate_areas": [
+    {
+      "concept": "computer.windows",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "computer.ai",
+      "status": "provisional-secondary-source",
+      "editions": [
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "computer.ai-ethics",
+      "status": "provisional-secondary-source",
+      "editions": [
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "excel.lookup",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "excel.text-date",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "excel.validation",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "access.normalization",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    },
+    {
+      "concept": "access.properties",
+      "status": "supplementary-unverified",
+      "editions": [
+        "2024-2026",
+        "2027-2029"
+      ],
+      "coverage": "original-theory-card-and-three-questions",
+      "official_pdf_page": null
+    }
+  ],
+  "remaining": [
+    "Obtain official PDFs and comparison attachments",
+    "Verify exact rows, grade/edition eligibility and function lists",
+    "Map full practical criteria to rubrics",
+    "Independent source review"
+  ]
+}

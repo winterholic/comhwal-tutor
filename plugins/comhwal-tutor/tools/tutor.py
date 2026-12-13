@@ -53,6 +53,10 @@ def edition_for(exam_date):
             return edition["id"]
     raise ValueError("Unsupported exam edition; verify official criteria first")
 
+def edition_items(items,state):
+    edition=state['profile']['edition']
+    return [item for item in items if edition in item.get('editions',[edition])]
+
 def eligible(state):
     profile = state["profile"]
     return [t for t in curriculum()["topics"] if profile["grade"] in t["grades"]
@@ -97,7 +101,7 @@ class Tutor:
         topics = eligible(s)
         progress = s["progress"]
         pending = s["pending"]
-        quiz_topics={q["topic"] for q in load_json(ROOT/"knowledge/quiz.json")}
+        quiz_topics={q["topic"] for q in edition_items(load_json(ROOT/"knowledge/quiz.json"),s)}
         return dict(profile=s["profile"], curriculum_status="provisional",
                     topics=[dict(t, progress=progress.get(t["id"], {})) for t in topics],
                     due=[t["id"] for t in topics if progress.get(t["id"], {}).get("due", "9999") <= today().isoformat()],
@@ -259,7 +263,7 @@ class Tutor:
     @locked
     def concept_status(self):
         s=self.read()
-        return summarize(s,load_json(ROOT/"knowledge/quiz.json"),load_json(ROOT/"knowledge/concepts.json"),
+        return summarize(s,edition_items(load_json(ROOT/"knowledge/quiz.json"),s),edition_items(load_json(ROOT/"knowledge/concepts.json"),s),
                          {t["id"] for t in eligible(s)})
 
     @locked
@@ -290,7 +294,7 @@ class Tutor:
     def quiz(self, topic, concept=None):
         s = self.read()
         self.check_topic(s, topic)
-        bank = [q for q in load_json(ROOT / "knowledge" / "quiz.json") if q["topic"] == topic]
+        bank = [q for q in edition_items(load_json(ROOT / "knowledge" / "quiz.json"),s) if q["topic"] == topic]
         if concept is not None:
             bank=[q for q in bank if q.get("concept")==concept]
         if not bank:
@@ -426,7 +430,7 @@ class Tutor:
         if s["pending"]:
             raise ValueError("Submit or abandon current task before starting diagnostic")
         bank_file="assessment.json" if mode=="independent" else "quiz.json"
-        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge"/bank_file),uuid.uuid4().hex,me.now(),mode=mode)
+        task=me.create(s["profile"]["grade"],edition_items(load_json(ROOT/"knowledge"/bank_file),s),uuid.uuid4().hex,me.now(),mode=mode)
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
