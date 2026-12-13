@@ -11,16 +11,24 @@ def now():
     return datetime.now(timezone.utc)
 
 def create(grade, bank, ident, started, mode="mini"):
-    if mode not in ("mini","extended","independent"):
+    if mode not in ("mini","extended","independent","pilot-pre","pilot-post"):
         raise ValueError("Unsupported diagnostic mode")
-    per_subject={"mini":PER_SUBJECT,"extended":20,"independent":10}[mode]
+    pilot=mode in ("pilot-pre","pilot-post")
+    per_subject=None if pilot else {"mini":PER_SUBJECT,"extended":20,"independent":10}[mode]
     rng=random.Random(int(ident,16))
     items=[]
     for topic in SUBJECTS[grade]:
         candidates=[q for q in bank if q["topic"]==topic]
-        if len({q["id"] for q in candidates})<per_subject:
+        if pilot:
+            candidates=[q for q in candidates if q.get("form")==mode]
+            count=len(candidates)
+            if not count or len({q["concept"] for q in candidates})!=count:
+                raise ValueError("Invalid pilot form coverage")
+        else:
+            count=per_subject
+        if len({q["id"] for q in candidates})<count:
             raise ValueError("Insufficient distinct questions")
-        for q in rng.sample(candidates,per_subject):
+        for q in rng.sample(candidates,count):
             # Freeze selected items so later bank updates cannot alter a running exam.
             order=list(range(len(q["choices"])))
             rng.shuffle(order)
@@ -84,4 +92,4 @@ def finish(task, at):
                 subjects=breakdown,missed=missed,concept_evidence=concept_evidence,answered=len(task["answers"]),
                 expired=at>=datetime.fromisoformat(task["deadline"]),
                 finished=at.isoformat(),official_score=False,
-                note=("분리된 자체 평가 문제은행. 반복 응시 시 독립성 제한. 공식 점수·합격 판정 아님." if task.get("mode")=="independent" else "자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님."))
+                note=("학습 전후 비교용 공개 자체 제작 진단. 난이도 동등성 미검증; 공식 점수 아님." if task.get("mode") in ("pilot-pre","pilot-post") else "분리된 자체 평가 문제은행. 반복 응시 시 독립성 제한. 공식 점수·합격 판정 아님." if task.get("mode")=="independent" else "자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님."))

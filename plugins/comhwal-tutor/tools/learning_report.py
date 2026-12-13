@@ -1,5 +1,6 @@
 """Evidence summaries, deliberately separate from official readiness."""
 from collections import Counter,defaultdict
+from pilot_comparison import compare
 
 def build_report(state,topics,day):
     rows=[]
@@ -33,5 +34,6 @@ def build_report(state,topics,day):
                 topic_count=len(rows),pending=state["pending"] is not None,
                 theory_assessments=[{k:m[k] for k in ("id","kind","correct","total","finished") if k in m} for m in state.get("mock_history",[])[-5:]],
                 practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished") if k in m} for m in state.get("practical_history",[])[-5:]],
+                pilot_comparison=compare(state),
                 official_readiness=False,native_office_verified=False,
                 note="자동 샘플 검사, 공통 SQL 검사, 학생 자기보고를 별도 집계. 공식 합격 가능성 또는 실제 Office 숙련도를 뜻하지 않음.")

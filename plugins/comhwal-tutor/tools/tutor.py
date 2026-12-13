@@ -438,8 +438,20 @@ class Tutor:
             raise ValueError("Theory diagnostic outside selected phase")
         if s["pending"]:
             raise ValueError("Submit or abandon current task before starting diagnostic")
-        bank_file="assessment.json" if mode=="independent" else "quiz.json"
+        if mode in ("pilot-pre","pilot-post"):
+            started=s.get("pilot_started",{})
+            if mode in started:
+                raise ValueError("Pilot form already exposed; do not repeat")
+            if mode=="pilot-post" and not any(m["id"]==started.get("pilot-pre") for m in s.get("mock_history",[])):
+                raise ValueError("Complete the baseline form first")
+            bank_file="pilot-assessment.json"
+        else:
+            bank_file="assessment.json" if mode=="independent" else "quiz.json"
         task=me.create(s["profile"]["grade"],edition_items(load_json(ROOT/"knowledge"/bank_file),s),uuid.uuid4().hex,me.now(),mode=mode)
+        if mode in ("pilot-pre","pilot-post"):
+            s.setdefault("pilot_started",{})[mode]=task["id"]
+            task["attempts_at_start"]=len(s["attempts"])
+            task["edition"]=s["profile"]["edition"]
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -457,6 +469,8 @@ class Tutor:
         s=self.read()
         task=self.pending(s,task_id,"mock")
         result=me.finish(task,me.now())
+        if task.get("mode") in ("pilot-pre","pilot-post"):
+            result.update(edition=task["edition"],attempts_at_start=task["attempts_at_start"],form_version=1)
         s.setdefault("mock_history",[]).append(result)
         s["pending"]=None
         save_json(self.state_path,s)
@@ -541,7 +555,7 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent"),default="mini")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post"),default="mini")
     sub.add_parser("concepts")
     sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")

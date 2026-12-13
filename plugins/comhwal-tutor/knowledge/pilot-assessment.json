@@ -1,0 +1,674 @@
+[
+  {
+    "id": "pilot-pre-01",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "전원을 끄면 실행 중인 RAM 데이터는 일반적으로?",
+    "choices": [
+      "유지되지 않는다",
+      "SSD로 반드시 자동 저장된다",
+      "영구적으로 유지된다",
+      "파일 이름만 바뀐다"
+    ],
+    "answer": 1,
+    "explanation": "대부분의 RAM은 휘발성이다."
+  },
+  {
+    "id": "pilot-post-01",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "정전 후에도 보관한 사진을 읽으려면 필요한 저장장치는?",
+    "choices": [
+      "CPU 캐시",
+      "비휘발성 저장장치",
+      "CPU 레지스터",
+      "일반 RAM"
+    ],
+    "answer": 2,
+    "explanation": "SSD 등은 전원 없이 데이터를 보존한다."
+  },
+  {
+    "id": "pilot-pre-02",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "두 프로그램이 동시에 실행될 때 메모리 할당을 관리하는 주체는?",
+    "choices": [
+      "파일 확장자",
+      "모니터",
+      "압축 형식",
+      "운영체제"
+    ],
+    "answer": 4,
+    "explanation": "운영체제가 메모리 자원을 관리한다."
+  },
+  {
+    "id": "pilot-post-02",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "문서 확장자를 .jpg로 바꾸면 일반적으로?",
+    "choices": [
+      "이미지 형식으로 자동 변환되지 않는다",
+      "항상 이미지가 된다",
+      "파일이 압축된다",
+      "운영체제가 삭제된다"
+    ],
+    "answer": 1,
+    "explanation": "이름 변경은 내부 형식 변환이 아니다."
+  },
+  {
+    "id": "pilot-pre-03",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "HTTPS가 일반 HTTP와 구별되는 주요 특징은?",
+    "choices": [
+      "IP 주소 불필요",
+      "인터넷 없이 실행",
+      "TLS를 통한 전송 보호",
+      "파일 압축 의무"
+    ],
+    "answer": 3,
+    "explanation": "HTTPS는 TLS로 통신을 보호한다."
+  },
+  {
+    "id": "pilot-post-03",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "DNS 조회에 실패하면 직접 영향을 받는 것은?",
+    "choices": [
+      "RAM 용량 확인",
+      "화면 해상도 변경",
+      "문서 인쇄",
+      "도메인 이름으로 목적지 주소 찾기"
+    ],
+    "answer": 4,
+    "explanation": "DNS는 이름과 관련 주소 레코드를 해석한다."
+  },
+  {
+    "id": "pilot-pre-04",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "수상한 결제 요청 메일을 받았을 때 먼저 할 일은?",
+    "choices": [
+      "모든 사람에게 전달",
+      "별도 신뢰 경로로 진위 확인",
+      "첨부 파일 즉시 실행",
+      "비밀번호 회신"
+    ],
+    "answer": 2,
+    "explanation": "독립된 연락 경로로 확인하는 것이 적절하다."
+  },
+  {
+    "id": "pilot-post-04",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "노출된 비밀번호의 재사용 위험을 줄이는 방법은?",
+    "choices": [
+      "암호를 메일로 공유",
+      "브라우저 이름 변경",
+      "사이트별 다른 비밀번호와 다중 인증",
+      "동일 암호를 모든 사이트에 사용"
+    ],
+    "answer": 3,
+    "explanation": "서로 다른 비밀번호와 다중 인증으로 위험을 줄일 수 있다."
+  },
+  {
+    "id": "pilot-pre-05",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "32비트는 몇 바이트인가?",
+    "choices": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "8비트가 1바이트다."
+  },
+  {
+    "id": "pilot-post-05",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "압축 후 원본과 완전히 같은 데이터를 복원해야 할 때 알맞은 방식은?",
+    "choices": [
+      "파일 이름 변경",
+      "무손실 압축",
+      "손실 압축만",
+      "해상도 축소"
+    ],
+    "answer": 2,
+    "explanation": "무손실 압축은 원본을 복원할 수 있다."
+  },
+  {
+    "id": "pilot-pre-06",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "Windows에서 응답하지 않는 앱을 확인하는 데 적절한 도구는?",
+    "choices": [
+      "글꼴 설정",
+      "클립보드 기록",
+      "화면 보호기",
+      "작업 관리자"
+    ],
+    "answer": 4,
+    "explanation": "작업 관리자에서 프로세스 상태를 확인한다."
+  },
+  {
+    "id": "pilot-post-06",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "장치에 드라이버 오류 표시가 있는지 확인할 도구는?",
+    "choices": [
+      "장치 관리자",
+      "휴지통",
+      "계산기",
+      "문자표"
+    ],
+    "answer": 1,
+    "explanation": "장치 관리자는 장치 상태를 표시한다."
+  },
+  {
+    "id": "pilot-pre-07",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "이미지에서 고양이 여부를 예측하는 모델은 어떤 작업을 하는가?",
+    "choices": [
+      "텍스트 압축",
+      "주소 변환",
+      "분류",
+      "파일 삭제"
+    ],
+    "answer": 3,
+    "explanation": "대상의 범주를 예측하는 문제다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "pilot-post-07",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "AI 답변에 존재하지 않는 문헌이 포함될 수 있는 이유는?",
+    "choices": [
+      "모든 AI는 검색만 하기 때문",
+      "문헌은 모두 비공개이기 때문",
+      "데이터는 항상 정확하기 때문",
+      "생성 결과가 사실 확인을 보장하지 않기 때문"
+    ],
+    "answer": 4,
+    "explanation": "생성 결과는 별도 확인이 필요하다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "pilot-pre-08",
+    "form": "pilot-pre",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "AI 요약에 민감한 고객 정보가 포함되어 있다면 공유 전에 해야 할 일은?",
+    "choices": [
+      "검토 생략",
+      "권한과 정보 최소화 여부 확인",
+      "그대로 공개",
+      "이름만 바꾸고 무조건 공개"
+    ],
+    "answer": 2,
+    "explanation": "처리 권한과 민감정보 노출을 확인한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "pilot-post-08",
+    "form": "pilot-post",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "AI가 만든 채용 추천의 편향이 의심될 때 적절한 조치는?",
+    "choices": [
+      "불리한 사례만 삭제",
+      "AI에 책임을 전부 넘김",
+      "결과와 평가 기준을 검토하고 인간이 판단",
+      "모델 출력을 무조건 승인"
+    ],
+    "answer": 3,
+    "explanation": "편향 검토와 인간의 책임이 필요하다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "pilot-pre-09",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "C3의 =A$1을 D4로 복사하면?",
+    "choices": [
+      "=B$1",
+      "=A$2",
+      "=$B2",
+      "=B2"
+    ],
+    "answer": 1,
+    "explanation": "행 1은 고정되고 열이 이동한다."
+  },
+  {
+    "id": "pilot-post-09",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "E5의 =$C3을 G7로 복사하면?",
+    "choices": [
+      "=$C3",
+      "=$C5",
+      "=$E5",
+      "=C3"
+    ],
+    "answer": 2,
+    "explanation": "열 C는 고정, 행은 두 칸 이동한다."
+  },
+  {
+    "id": "pilot-pre-10",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=IF(4>5,10,20)의 결과는?",
+    "choices": [
+      "10",
+      "5",
+      "4",
+      "20"
+    ],
+    "answer": 4,
+    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다."
+  },
+  {
+    "id": "pilot-post-10",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=AVERAGE(2,4,9)의 결과는?",
+    "choices": [
+      "5",
+      "15",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "합계 15를 개수 3으로 나눈다."
+  },
+  {
+    "id": "pilot-pre-11",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "삭제한 셀 참조가 유효하지 않게 되면 대표적으로 어떤 오류가 발생하는가?",
+    "choices": [
+      "#DIV/0!",
+      "#NAME?",
+      "#REF!",
+      "#N/A"
+    ],
+    "answer": 3,
+    "explanation": "잘못된 셀 참조는 #REF! 오류를 일으킨다."
+  },
+  {
+    "id": "pilot-post-11",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "=5/0에서 발생하는 대표 오류는?",
+    "choices": [
+      "#REF!",
+      "#N/A",
+      "#NAME?",
+      "#DIV/0!"
+    ],
+    "answer": 4,
+    "explanation": "0으로 나눌 수 없다."
+  },
+  {
+    "id": "pilot-pre-12",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "값 0.375에 백분율 소수 한 자리 표시를 적용한 결과는?",
+    "choices": [
+      "375%",
+      "37.5%",
+      "0.375%",
+      "3.75%"
+    ],
+    "answer": 2,
+    "explanation": "백분율은 100배로 표시한다."
+  },
+  {
+    "id": "pilot-post-12",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "월별 매출 추세를 시간 순서대로 비교하기에 일반적으로 적절한 차트는?",
+    "choices": [
+      "텍스트 상자",
+      "도넛형만",
+      "꺾은선형",
+      "단일 값 원형"
+    ],
+    "answer": 3,
+    "explanation": "꺾은선형은 시간에 따른 변화를 비교하기 좋다."
+  },
+  {
+    "id": "pilot-pre-13",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "매출이 높은 순으로 행을 배열하려면?",
+    "choices": [
+      "내림차순 정렬",
+      "오름차순 정렬",
+      "행 삭제",
+      "글꼴 변경"
+    ],
+    "answer": 1,
+    "explanation": "큰 값을 먼저 배열하는 것이 내림차순이다."
+  },
+  {
+    "id": "pilot-post-13",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "원본에 새 행을 추가한 뒤 피벗 테이블 값이 그대로라면 먼저 확인할 것은?",
+    "choices": [
+      "문서 이름 변경",
+      "원본 범위와 새로고침",
+      "글꼴만 변경",
+      "데이터 삭제"
+    ],
+    "answer": 2,
+    "explanation": "피벗은 원본 범위와 갱신 상태를 확인해야 한다."
+  },
+  {
+    "id": "pilot-pre-14",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "표 범위 B2:D5에서 VLOOKUP의 열 번호 2는 어느 열을 반환하는가?",
+    "choices": [
+      "B열",
+      "D열",
+      "A열",
+      "C열"
+    ],
+    "answer": 4,
+    "explanation": "표 범위의 첫 열 B부터 센다."
+  },
+  {
+    "id": "pilot-post-14",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "A1:A3 값이 3,8,12일 때 =MATCH(12,A1:A3,0)의 결과는?",
+    "choices": [
+      "3",
+      "12",
+      "1",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "MATCH는 일치 값의 상대 위치를 반환한다."
+  },
+  {
+    "id": "pilot-pre-15",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "=RIGHT(\"KOR2027\",4)의 결과는?",
+    "choices": [
+      "KOR",
+      "27",
+      "2027",
+      "KOR2"
+    ],
+    "answer": 3,
+    "explanation": "오른쪽에서 네 문자를 반환한다."
+  },
+  {
+    "id": "pilot-post-15",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "=MID(\"ABCDEF\",2,3)의 결과는?",
+    "choices": [
+      "ABC",
+      "CDE",
+      "DEF",
+      "BCD"
+    ],
+    "answer": 4,
+    "explanation": "두 번째 문자부터 세 문자를 반환한다."
+  },
+  {
+    "id": "pilot-pre-16",
+    "form": "pilot-pre",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "신청 상태를 승인·보류 중 하나로 입력하도록 설정하려면?",
+    "choices": [
+      "셀 병합",
+      "데이터 유효성 검사 목록",
+      "인쇄 영역",
+      "차트 범례"
+    ],
+    "answer": 2,
+    "explanation": "목록 제한으로 입력 후보를 지정할 수 있다."
+  },
+  {
+    "id": "pilot-post-16",
+    "form": "pilot-post",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "판매 수량을 바꿔 이익 수식 결과가 50만원이 되도록 찾으려면?",
+    "choices": [
+      "조건부 서식",
+      "틀 고정",
+      "목표값 찾기",
+      "자동 필터"
+    ],
+    "answer": 3,
+    "explanation": "목표값 찾기는 한 입력 셀을 조정한다."
+  },
+  {
+    "id": "pilot-pre-17",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "직원 테이블에서 각 직원을 유일하게 식별하는 필드의 역할은?",
+    "choices": [
+      "기본 키",
+      "보고서 제목",
+      "글꼴 속성",
+      "정렬 옵션"
+    ],
+    "answer": 1,
+    "explanation": "기본 키는 행을 고유하게 식별한다."
+  },
+  {
+    "id": "pilot-post-17",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "존재하지 않는 부서 번호를 직원의 외래 키로 넣지 못하게 하는 제약은?",
+    "choices": [
+      "폼 색상",
+      "참조 무결성",
+      "조건부 서식",
+      "페이지 번호"
+    ],
+    "answer": 2,
+    "explanation": "유효한 부모 키를 참조하도록 제한한다."
+  },
+  {
+    "id": "pilot-pre-18",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "부서별 인원수가 5명 이상인 그룹만 반환하려면 집계 조건에 쓰는 절은?",
+    "choices": [
+      "ORDER BY",
+      "INSERT",
+      "SELECT만",
+      "HAVING"
+    ],
+    "answer": 4,
+    "explanation": "HAVING은 그룹 집계 조건을 지정한다."
+  },
+  {
+    "id": "pilot-post-18",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "모든 고객을 표시하되 주문이 없는 고객도 포함하려면 고객 기준 어떤 조인이 적절한가?",
+    "choices": [
+      "LEFT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN",
+      "DELETE"
+    ],
+    "answer": 1,
+    "explanation": "왼쪽 테이블의 행을 유지한다."
+  },
+  {
+    "id": "pilot-pre-19",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "입력 화면에서 레코드를 탐색하며 편집하는 대표 객체는?",
+    "choices": [
+      "관계 창",
+      "인쇄 여백",
+      "폼",
+      "인덱스"
+    ],
+    "answer": 3,
+    "explanation": "폼은 입력 및 편집 화면에 주로 사용한다."
+  },
+  {
+    "id": "pilot-post-19",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "부서별 합계를 인쇄 형식으로 배치하기 위한 객체는?",
+    "choices": [
+      "기본 키",
+      "필드 형식",
+      "관계 창",
+      "보고서"
+    ],
+    "answer": 4,
+    "explanation": "보고서는 데이터 출력 표현에 쓰인다."
+  },
+  {
+    "id": "pilot-pre-20",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "우편번호의 앞자리 0을 보존하는 데 일반적으로 적절한 필드 형식은?",
+    "choices": [
+      "날짜/시간",
+      "짧은 텍스트",
+      "정수",
+      "통화"
+    ],
+    "answer": 2,
+    "explanation": "계산 대상이 아닌 코드의 선행 0을 보존한다."
+  },
+  {
+    "id": "pilot-post-20",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "SQL에서 NULL을 검사하는 적절한 조건은?",
+    "choices": [
+      "= ''",
+      "= NULL",
+      "IS NULL",
+      "= 0"
+    ],
+    "answer": 3,
+    "explanation": "NULL 비교에는 IS NULL을 사용한다."
+  },
+  {
+    "id": "pilot-pre-21",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "주문마다 같은 고객 전화번호를 저장하면 전화번호 변경 시 생기는 문제는?",
+    "choices": [
+      "일부 주문만 갱신될 수 있다",
+      "항상 저장 공간이 줄어든다",
+      "외래 키가 자동 삭제된다",
+      "중복이 불가능해진다"
+    ],
+    "answer": 1,
+    "explanation": "같은 정보의 반복 저장은 갱신 이상을 일으킬 수 있다."
+  },
+  {
+    "id": "pilot-post-21",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "상품 정보를 주문 상세와 분리했을 때 상품명을 조회하려면?",
+    "choices": [
+      "테이블 이름만 같게 설정",
+      "상품 키로 연결해 조회",
+      "모든 주문을 삭제",
+      "폼의 글꼴 변경"
+    ],
+    "answer": 2,
+    "explanation": "키를 통해 관련 정보를 연결한다."
+  },
+  {
+    "id": "pilot-pre-22",
+    "form": "pilot-pre",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "새 학생의 기본 반 코드를 자동 제안하는 필드 속성은?",
+    "choices": [
+      "인쇄 방향",
+      "보고서 바닥글",
+      "필드 캡션만",
+      "기본값"
+    ],
+    "answer": 4,
+    "explanation": "기본값은 새 레코드에 초기값을 제공한다."
+  },
+  {
+    "id": "pilot-post-22",
+    "form": "pilot-post",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "폼의 입력란이 Score 필드에 연결되도록 설정하는 속성은?",
+    "choices": [
+      "컨트롤 원본",
+      "레이블 색",
+      "페이지 번호",
+      "폼 너비"
+    ],
+    "answer": 1,
+    "explanation": "컨트롤 원본이 필드와 연결한다."
+  }
+]
