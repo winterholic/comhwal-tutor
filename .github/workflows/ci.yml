@@ -14,11 +14,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Download and seal platform wheelhouse
+        shell: pwsh
+        run: |
+          python -m pip --isolated download --only-binary=:all: --no-deps -r requirements-lock-py311.txt --dest wheelhouse
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel download failed' }
+          $hash = python scripts/wheelhouse.py seal --directory wheelhouse
+          if ($LASTEXITCODE -ne 0) { throw 'Wheelhouse seal failed' }
+          "WHEELHOUSE_SHA256=$hash" >> $env:GITHUB_ENV
+          python scripts/wheelhouse.py verify --directory wheelhouse --manifest-sha256 $hash
+          if ($LASTEXITCODE -ne 0) { throw 'Wheelhouse verification failed' }
+          Write-Host "Wheelhouse manifest SHA256: $hash"
       - run: |
-          python -m pip --isolated install --only-binary=:all: --no-deps -r requirements-lock-py311.txt
+          python -m pip --isolated install --no-index --find-links wheelhouse --require-hashes --only-binary=:all: --no-deps -r wheelhouse/requirements-hashed.txt
       - run: python -m pip check
       - run: python scripts/runtime_guard.py verify
       - run: python scripts/runtime_guard.py licenses
+      - run: python scripts/license_review.py --output license-evidence
       - run: python scripts/dependency_inventory.py
       - run: python -m unittest discover -s tests -v
       - run: python benchmarks/storage_profile.py
@@ -33,3 +45,22 @@ jobs:
           }
           ./scripts/student-windows.ps1 -Action Check -Workspace (Join-Path $env:RUNNER_TEMP 'comhwal-check')
           if (Test-Path (Join-Path $env:RUNNER_TEMP 'comhwal-check')) { throw 'Check created a learner directory' }
+      - name: Test Windows offline student setup (no Claude or Office launch)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'isolated-student-runtime'
+          $workspace = Join-Path $env:RUNNER_TEMP 'synthetic learner space'
+          ./scripts/student-windows.ps1 -Action Setup -Workspace $workspace -Wheelhouse (Join-Path $PWD 'wheelhouse') -ManifestSha256 $env:WHEELHOUSE_SHA256
+          $check = ./scripts/student-windows.ps1 -Action Check -Workspace $workspace | ConvertFrom-Json
+          if (-not $check.setup_verified -or $check.native_office_verified) { throw 'Setup readiness mismatch' }
+          if (Test-Path (Join-Path $workspace '.tutor/state.json')) { throw 'Setup created learner state' }
+      - name: Retain wheel manifest and license review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-evidence-${{ matrix.os }}
+          path: |
+            wheelhouse/manifest.json
+            wheelhouse/requirements-hashed.txt
+            license-evidence/
+          retention-days: 14

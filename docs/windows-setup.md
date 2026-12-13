@@ -16,3 +16,5 @@ See [local data safety](data-safety.md) for state snapshots and full workspace b
 For the simplified student entry point see [student-start.md](student-start.md). Check is read-only, Setup does not invoke Claude, Start is explicit.
 
 See [dependency lock](dependency-lock.md). Start requires a current successful Setup marker and exact dependency versions.
+
+Optional hash-checked offline Setup: see [offline installation](offline-install.md). CI exercises the Setup and Check scripts without launching Claude or Office.

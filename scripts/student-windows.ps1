@@ -1,9 +1,12 @@
 [CmdletBinding()]
 param(
     [string]$Workspace = (Join-Path $HOME 'comhwal-learning'),
-    [ValidateSet('Check','Setup','Start')][string]$Action = 'Check'
+    [ValidateSet('Check','Setup','Start')][string]$Action = 'Check',
+    [string]$Wheelhouse,
+    [string]$ManifestSha256
 )
 $ErrorActionPreference = 'Stop'
+if ($Action -ne 'Setup' -and ($Wheelhouse -or $ManifestSha256)) { throw 'Wheelhouse options are for Setup only.' }
 if ($env:OS -ne 'Windows_NT') { throw 'Windows only.' }
 $Workspace = [IO.Path]::GetFullPath($Workspace)
 if ($Workspace -eq [IO.Path]::GetPathRoot($Workspace) -or $Workspace -eq $HOME) {
@@ -37,7 +40,7 @@ if ($Action -eq 'Check') {
     return
 }
 if ($Action -eq 'Setup') {
-    & (Join-Path $PSScriptRoot 'setup-windows.ps1') -Workspace $Workspace
+    & (Join-Path $PSScriptRoot 'setup-windows.ps1') -Workspace $Workspace -Wheelhouse $Wheelhouse -ManifestSha256 $ManifestSha256
     return
 }
 if ($null -eq $claude) { throw 'Claude Code is not installed. Install and sign in first.' }

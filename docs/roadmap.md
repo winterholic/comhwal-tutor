@@ -64,3 +64,5 @@ No public release or claimed production readiness before gates pass.
 - [x] 9d504db pinned-runtime CI passed Windows/Linux. Added 44 original applied/reasoning study items across 22 concepts, explicit/auto tier routing, recommendation and regression tests. 202 total items; existing diagnostic banks unchanged. Difficulty not calibrated. Current CI pending.
 
 - [x] 03abfb6 adaptive difficulty CI passed Windows/Linux. Four Excel integrated workbooks and three integrated Access SQL tasks, three new curriculum topics, prerequisite routing and regression tests. Current CI pending; native Office and official scope not verified.
+
+- [x] ed82b7b integrated practical CI passed both platforms (104 tests each). Added wheelhouse sealing/verification, offline hash-checked install, retained license evidence and Windows Setup/Check CI smoke. New CI pending; provenance, vulnerability and license review remain open.

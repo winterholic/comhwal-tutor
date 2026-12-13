@@ -12,3 +12,5 @@
 스크립트 실행이 조직 정책으로 막히면 관리자에게 문의한다. 보안 정책 해제, 관리자 권한 실행, 자동 Office 설치, 로그인 정보 수집은 하지 않는다. 실제 한국어 Windows에서 설치/실행 및 Office 연동 검증은 아직 필요하다. 개발자 상세 안내: [windows-setup.md](windows-setup.md).
 
 Setup은 고정 버전 가상환경을 사용하며 테스트 완료 표시를 남긴다. 코드·패키지가 달라지면 Start가 중단되므로 Setup을 다시 실행한다. 기존 학습 파일은 유지한다.
+
+개발자가 검토한 오프라인 wheel 묶음이 있다면 Setup에 -Wheelhouse 및 -ManifestSha256을 함께 지정할 수 있다. [오프라인 설치 안내](offline-install.md).
