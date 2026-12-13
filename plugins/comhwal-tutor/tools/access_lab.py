@@ -85,7 +85,13 @@ def expected(data,variant):
     raise ValueError("Unknown SQL task")
 
 def evaluate_one(sql,data,variant):
-    conn=sqlite3.connect(":memory:")
+    conn=sqlite3.connect(":memory:",cached_statements=0)
+    # Bound returned values, SQL parser depth and intermediate allocation limits.
+    conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 64*1024)
+    conn.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, MAX_SQL*4)
+    conn.setlimit(sqlite3.SQLITE_LIMIT_COLUMN, 32)
+    conn.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 16)
+    conn.setlimit(sqlite3.SQLITE_LIMIT_EXPR_DEPTH, 50)
     try:
         conn.executescript("CREATE TABLE Students(StudentID INTEGER PRIMARY KEY, StudentName TEXT, ClassCode TEXT);"
                            "CREATE TABLE Scores(StudentID INTEGER PRIMARY KEY, Score INTEGER);")
@@ -104,6 +110,9 @@ def evaluate_one(sql,data,variant):
             if action==sqlite3.SQLITE_FUNCTION and (b or "").lower() in {"sum","count","avg","min","max"}:
                 return sqlite3.SQLITE_OK
             return sqlite3.SQLITE_DENY
+        # Exercise the query under two physical scan orders. Explicit ORDER BY
+        # must not be replaced by reliance on incidental SQLite row order.
+        conn.execute("PRAGMA reverse_unordered_selects=OFF")
         conn.set_authorizer(auth)
         budget=[100]
         def progress():
@@ -111,11 +120,20 @@ def evaluate_one(sql,data,variant):
             return int(budget[0]<=0)
         conn.set_progress_handler(progress,100)
         try:
-            cur=conn.execute(sql)
-            rows=cur.fetchmany(100)
-            if len(rows)>=100 or read_tables!={"students","scores"}:
-                return None
-            return rows==expected(data,variant)
+            target=expected(data,variant)
+            for reverse in (False,True):
+                conn.set_authorizer(None)
+                conn.execute("PRAGMA reverse_unordered_selects="+("ON" if reverse else "OFF"))
+                read_tables.clear()
+                budget[0]=100
+                conn.set_authorizer(auth)
+                cur=conn.execute(sql)
+                rows=cur.fetchmany(100)
+                if len(rows)>=100 or read_tables!={"students","scores"}:
+                    return None
+                if rows!=target:
+                    return False
+            return True
         except sqlite3.Error:
             return None
     finally:

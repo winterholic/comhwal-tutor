@@ -90,7 +90,7 @@ class Tutor:
     def init(self, grade, phase, exam_date):
         if self.state_path.exists():
             raise ValueError("Workspace already initialized; use status")
-        if grade not in (1, 2) or phase not in ("theory", "practical", "both"):
+        if type(grade) is not int or grade not in (1, 2) or phase not in ("theory", "practical", "both") or not isinstance(exam_date,str):
             raise ValueError("Invalid grade or phase")
         profile = dict(grade=grade, phase=phase, exam_date=exam_date,
                        edition=edition_for(exam_date))

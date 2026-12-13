@@ -56,3 +56,5 @@ No public release or claimed production readiness before gates pass.
 
 - [x] Prior pre-Claude audit commits f26d99d and 45df8bc passed Windows/Linux; 82 tests per platform. 10,000-attempt synthetic profile: status 14.15/15.18 ms, recommendation 33.48/32.83 ms, report 13.4/14.22 ms, save 63.49/101.3 ms (Linux/Windows median of three). Keep JSON at this scale; no real-world latency claim.
 - [x] Review 158 bank entries, clarify five ambiguous explanations/questions, match 22 pilot subskills (form v2), ordinary quiz option shuffle, cross-bank regression checks. New CI pending; independent semantic validation remains open.
+
+- [x] e6d7798 Windows/Linux CI passed. Second grading and MCP boundary audit: immutable workbook snapshot, XML resource limits, SQL resource/scan-order checks, strict scalar inputs, real stdio exam isolation tests authored. Current CI pending.

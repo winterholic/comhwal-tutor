@@ -51,5 +51,52 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 await invoke(c,"abandon",task_id=exercise["id"])
                 self.assertIsNone((await invoke(c,"status"))["pending"])
 
+    async def test_input_types_and_live_assessment_boundary(self):
+        from mcp import Client,StdioServerParameters,stdio_client
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace=Path(tmp).resolve()
+            params=StdioServerParameters(command=sys.executable,args=[str(SERVER),"--workspace",str(workspace)])
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
+                async def invoke(name,**args):
+                    r=await c.call_tool(name,args)
+                    self.assertFalse(r.is_error,name)
+                    return r.structured_content if isinstance(r.structured_content,dict) else json.loads(r.content[0].text)
+                async def rejected(name,**args):
+                    r=await c.call_tool(name,args)
+                    self.assertTrue(r.is_error,name)
+                await rejected("initialize",grade=True,phase="both",exam_date="2027-01-01")
+                await invoke("initialize",grade=1,phase="both",exam_date="2027-01-01")
+                q=await invoke("quiz",topic="computer.general")
+                state=workspace/".tutor/state.json"
+                before=state.read_bytes()
+                for value in (True,"2",2.5):
+                    await rejected("submit_quiz",task_id=q["id"],answer=value,hints=0)
+                await rejected("submit_quiz",task_id=q["id"],answer=2,hints=True)
+                self.assertEqual(state.read_bytes(),before)
+                await invoke("abandon",task_id=q["id"])
+                old=await invoke("mock_start",mode="mini")
+                await invoke("mock_finish",task_id=old["id"])
+                current=await invoke("mock_start",mode="mini")
+                before=state.read_bytes()
+                for name,args in [
+                    ("lesson",{"concept":"computer.hardware"}),
+                    ("quiz",{"topic":"computer.general"}),
+                    ("demo",{"topic":"excel.references"}),
+                    ("practice",{"topic":"excel.references"}),
+                    ("access_practice",{}),
+                    ("access_guide",{"topic":"access.form"}),
+                    ("excel_guide",{"topic":"excel.pivot"}),
+                    ("configure_study",{"minutes":60,"weekdays":[1,3]}),
+                    ("assessment_review",{"assessment_id":old["id"]}),
+                    ("mock_answer",{"task_id":current["id"],"number":1,"answer":True}),
+                    ("practical_start",{}),
+                ]:
+                    await rejected(name,**args)
+                visible=await invoke("status")
+                self.assertEqual(visible["pending"]["id"],current["id"])
+                self.assertNotIn("answer",visible["pending"]["current"])
+                self.assertNotIn("explanation",visible["pending"]["current"])
+                self.assertEqual(state.read_bytes(),before)
+
 if __name__=="__main__":
     unittest.main()

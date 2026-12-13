@@ -29,3 +29,5 @@ Guided progression: next_activity action access-practice routes to access_practi
 A topic-level sample mastery flag does not establish concept coverage. next_activity continues recommending eligible concepts without ordinary quiz exposure, even after diagnostics or sampled topic mastery. This is coverage tracking, not proof of competence.
 
 Ordinary quiz choices are shuffled when issued; use the learner's actual visible choice number, never an original bank index. Restart preserves issued choice order. Pilot form v2 aligns paired subskills; old version-1 baselines cannot start a version-2 post form. Similar difficulty is not empirically verified.
+
+Portable workbook inspection uses a bounded immutable byte snapshot; unsupported XML or oversized worksheets are technical errors, not student mistakes. MCP integer arguments are strict (no string or Boolean coercion). SQL uses bounded SQLite and tests two scan orders per fixture. Never claim native Office execution or arbitrary-file security.

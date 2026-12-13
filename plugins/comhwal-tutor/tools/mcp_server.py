@@ -3,6 +3,7 @@ import argparse
 import threading
 from pathlib import Path
 from mcp.server import MCPServer
+from pydantic import StrictInt, StrictStr
 from tutor import Tutor
 from office_probe import probe
 from context_view import finish_summary,progress_view
@@ -27,7 +28,7 @@ def create_server(workspace):
         return probe()
 
     @mcp.tool()
-    def initialize(grade:int,phase:str,exam_date:str) -> dict:
+    def initialize(grade:StrictInt,phase:StrictStr,exam_date:StrictStr) -> dict:
         """Initialize the dedicated learner workspace after asking grade, phase, and date."""
         with lock:
             t.init(grade,phase,exam_date)
@@ -49,34 +50,34 @@ def create_server(workspace):
         return call(t.concept_status)
 
     @mcp.tool()
-    def lesson(concept:str) -> dict:
+    def lesson(concept:StrictStr) -> dict:
         """Load one eligible theory card outside a pending exam."""
         return call(t.lesson,concept)
 
     @mcp.tool()
-    def quiz(topic:str,concept:str|None=None) -> dict:
+    def quiz(topic:StrictStr,concept:StrictStr|None=None) -> dict:
         """Issue one original question without the answer key."""
         return call(t.quiz,topic,concept)
 
     @mcp.tool()
-    def submit_quiz(task_id:str,answer:int,hints:int) -> dict:
+    def submit_quiz(task_id:StrictStr,answer:StrictInt,hints:StrictInt) -> dict:
         """Grade the learner's answer to the pending quiz."""
         result=call(t.submit_quiz,task_id,answer,hints)
         result["progress"]=progress_view(result["progress"])
         return result
 
     @mcp.tool()
-    def demo(topic:str) -> dict:
+    def demo(topic:StrictStr) -> dict:
         """Generate a separate solved demonstration before issuing practice."""
         return call(t.demo,topic)
 
     @mcp.tool()
-    def practice(topic:str) -> dict:
+    def practice(topic:StrictStr) -> dict:
         """Generate an unsolved workbook inside the learner workspace."""
         return call(t.practice,topic)
 
     @mcp.tool()
-    def submit_excel(task_id:str,hints:int) -> dict:
+    def submit_excel(task_id:StrictStr,hints:StrictInt) -> dict:
         """Inspect only the pending workbook; structure only, never execute formulas."""
         result=call(t.submit_excel,task_id,hints)
         if "progress" in result:
@@ -89,22 +90,22 @@ def create_server(workspace):
         return call(t.access_practice)
 
     @mcp.tool()
-    def submit_access_sql(task_id:str,sql:str,hints:int) -> dict:
+    def submit_access_sql(task_id:StrictStr,sql:StrictStr,hints:StrictInt) -> dict:
         """Evaluate restricted SELECT using isolated synthetic fixtures, never native Access."""
         return call(t.submit_access_sql,task_id,sql,hints)
 
     @mcp.tool()
-    def mock_start(mode:str="mini") -> dict:
+    def mock_start(mode:StrictStr="mini") -> dict:
         """Start mini, extended, independent, pilot-pre or pilot-post theory diagnostic."""
         return call(t.mock_start,mode)
 
     @mcp.tool()
-    def mock_answer(task_id:str,number:int,answer:int) -> dict:
+    def mock_answer(task_id:StrictStr,number:StrictInt,answer:StrictInt) -> dict:
         """Submit only the current diagnostic question without correctness feedback."""
         return call(t.mock_answer,task_id,number,answer)
 
     @mcp.tool()
-    def mock_finish(task_id:str) -> dict:
+    def mock_finish(task_id:StrictStr) -> dict:
         """Finalize diagnostic, including unanswered questions, with feedback."""
         return finish_summary(call(t.mock_finish,task_id))
 
@@ -114,17 +115,17 @@ def create_server(workspace):
         return call(t.practical_start)
 
     @mcp.tool()
-    def practical_submit(task_id:str,number:int) -> dict:
+    def practical_submit(task_id:StrictStr,number:StrictInt) -> dict:
         """Freeze structural result for one numbered task before expiry without feedback."""
         return call(t.practical_submit,task_id,number)
 
     @mcp.tool()
-    def practical_finish(task_id:str) -> dict:
+    def practical_finish(task_id:StrictStr) -> dict:
         """Finalize Excel diagnostic and reveal per-task results, including unsubmitted tasks."""
         return finish_summary(call(t.practical_finish,task_id))
 
     @mcp.tool()
-    def configure_study(minutes:int,weekdays:list[int]) -> dict:
+    def configure_study(minutes:StrictInt,weekdays:list[StrictInt]) -> dict:
         """Set confirmed daily minutes and ISO weekdays 1–7. No active task."""
         return call(t.configure_study,minutes,weekdays)
 
@@ -134,22 +135,22 @@ def create_server(workspace):
         return call(t.study_plan)
 
     @mcp.tool()
-    def access_guide(topic:str) -> dict:
+    def access_guide(topic:StrictStr) -> dict:
         """Generate CSV and one guided Access table, form or report exercise; ungraded."""
         return call(t.access_guide,topic)
 
     @mcp.tool()
-    def excel_guide(topic:str) -> dict:
+    def excel_guide(topic:StrictStr) -> dict:
         """Generate an ungraded pivot, macro-recording or VBA reading exercise without active content."""
         return call(t.excel_guide,topic)
 
     @mcp.tool()
-    def resume_guide(guide_id:str) -> dict:
+    def resume_guide(guide_id:StrictStr) -> dict:
         """Read existing unreported guided exercise and path; no new file or grade."""
         return call(t.resume_guide,guide_id)
 
     @mcp.tool()
-    def report_guide(guide_id:str,outcome:str,confirmed_checks:list[int]) -> dict:
+    def report_guide(guide_id:StrictStr,outcome:StrictStr,confirmed_checks:list[StrictInt]) -> dict:
         """Record learner-confirmed guided practice only; indices are 1-based, no grading."""
         return call(t.report_guide,guide_id,outcome,confirmed_checks)
 
@@ -159,12 +160,12 @@ def create_server(workspace):
         return call(t.learning_report)
 
     @mcp.tool()
-    def assessment_review(assessment_id:str,offset:int=0,limit:int=5) -> dict:
+    def assessment_review(assessment_id:StrictStr,offset:StrictInt=0,limit:StrictInt=5) -> dict:
         """Read a page (1–10 items) of a completed assessment; forbidden during live assessment."""
         return call(t.assessment_review,assessment_id,offset,limit)
 
     @mcp.tool()
-    def abandon(task_id:str) -> dict:
+    def abandon(task_id:StrictStr) -> dict:
         """Cancel pending activity without score, only at learner request."""
         return call(t.abandon,task_id)
     return mcp

@@ -2,6 +2,8 @@
 import random
 from pathlib import Path
 from zipfile import ZipFile
+from io import BytesIO
+from xml.parsers import expat
 from xml.etree import ElementTree as ET
 from math import isfinite
 
@@ -203,34 +205,99 @@ def build(topic, variant, seed, path, solved=False):
         wb.close()
     return dict(question=question,checks=checks,inputs=inputs)
 
-def safe_zip(path):
-    if not path.is_file() or path.stat().st_size > MAX_BYTES:
+MAX_XML_NODES = 300_000
+MAX_XML_DEPTH = 64
+MAX_WORKSHEET_ROW = 2000
+MAX_WORKSHEET_COL = 128
+MAX_MERGED_CELLS = 20_000
+
+def validate_xml(raw,name,remaining):
+    """Bound parsing and worksheet allocation before openpyxl loads any XML."""
+    from openpyxl.utils.cell import range_boundaries
+    parser=expat.ParserCreate(namespace_separator="}")
+    depth=0
+    nodes=0
+    merged=0
+    worksheet=name.startswith("xl/worksheets/") and "/_rels/" not in name and name.endswith(".xml")
+    def reject(*args):
+        raise ValueError("Unsupported XML declaration or external entity")
+    def bounds(ref):
+        try:
+            a,b,c,d=range_boundaries(ref)
+            if None in (a,b,c,d) or not (1<=a<=c<=MAX_WORKSHEET_COL and 1<=b<=d<=MAX_WORKSHEET_ROW):
+                raise ValueError("Worksheet coordinate exceeds portable limits")
+            return (c-a+1)*(d-b+1)
+        except (TypeError,ValueError) as exc:
+            raise ValueError("Invalid or oversized worksheet coordinate") from exc
+    def start(tag,attrs):
+        nonlocal depth,nodes,merged
+        depth+=1
+        nodes+=1
+        if depth>MAX_XML_DEPTH or nodes>remaining:
+            raise ValueError("Workbook XML complexity exceeds limits")
+        local=tag.rsplit("}",1)[-1]
+        if local=="Relationship" and attrs.get("TargetMode","").lower()=="external":
+            raise ValueError("External workbook relationship")
+        if worksheet:
+            if local=="c" and "r" in attrs:
+                bounds(attrs["r"])
+            elif local=="row" and "r" in attrs:
+                if not 1<=int(attrs["r"])<=MAX_WORKSHEET_ROW:
+                    raise ValueError("Worksheet row exceeds portable limits")
+            elif local=="col":
+                if not 1<=int(attrs.get("min","1"))<=int(attrs.get("max","1"))<=MAX_WORKSHEET_COL:
+                    raise ValueError("Worksheet column exceeds portable limits")
+            elif local=="mergeCell":
+                merged+=bounds(attrs.get("ref",""))
+                if merged>MAX_MERGED_CELLS:
+                    raise ValueError("Merged cell allocation exceeds portable limits")
+    def end(tag):
+        nonlocal depth
+        depth-=1
+    parser.StartElementHandler=start
+    parser.EndElementHandler=end
+    parser.StartDoctypeDeclHandler=reject
+    parser.EntityDeclHandler=reject
+    parser.ExternalEntityRefHandler=reject
+    try:
+        parser.Parse(raw,True)
+    except expat.ExpatError as exc:
+        raise ValueError("Malformed workbook XML") from exc
+    return nodes
+
+def snapshot_bytes(path):
+    path=Path(path)
+    if not path.is_file():
         raise ValueError("Workbook missing or too large")
-    with ZipFile(path) as z:
-        entries = z.infolist()
+    with path.open("rb") as f:
+        data=f.read(MAX_BYTES+1)
+    if len(data)>MAX_BYTES:
+        raise ValueError("Workbook missing or too large")
+    return data
+
+def safe_zip(path):
+    data=snapshot_bytes(path)
+    validate_archive(data)
+
+def validate_archive(data):
+    with ZipFile(BytesIO(data)) as z:
+        entries=z.infolist()
         if len(entries)>2048 or sum(i.file_size for i in entries)>MAX_EXPANDED:
             raise ValueError("Workbook archive exceeds limits")
         seen=set()
+        nodes=0
         for i in entries:
             name=i.filename.lower()
             if name in seen or i.flag_bits & 1:
                 raise ValueError("Duplicate or encrypted workbook archive entry")
             seen.add(name)
+            if name.startswith("/") or "\\" in name or ".." in name.split("/"):
+                raise ValueError("Unsupported workbook archive path")
             if ("vbaproject" in name or name.startswith(("xl/externallinks/","xl/embeddings/","xl/activex/",
                      "xl/querytables/","xl/macrosheets/","xl/dialogsheets/","xl/connections"))):
                 raise ValueError("Unsupported active or external workbook content")
-            if name.endswith(".rels"):
-                # Parse relationship XML, never follow targets.
-                try:
-                    raw=z.read(i)
-                    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
-                        raise ValueError("Unsupported relationship declaration")
-                    rels=ET.fromstring(raw)
-                except ET.ParseError as exc:
-                    raise ValueError("Malformed workbook relationships") from exc
-                if any(r.get("TargetMode","").lower()=="external" for r in rels):
-                    raise ValueError("External workbook relationship")
-
+            if name.endswith((".xml",".rels")):
+                nodes+=validate_xml(z.read(i),name,MAX_XML_NODES-nodes)
 
 def normalize_formula(s):
     # Fold case outside quoted strings only; preserve literal output and
@@ -277,7 +344,7 @@ def chart_matches(ws,c):
     if len(chart.series)!=1:
         return False
     series=chart.series[0]
-    val=getattr(getattr(series.val,"numRef",None),"f",None)
+    val=getattr(getattr(getattr(series,"val",None),"numRef",None),"f",None)
     cat=getattr(series,"cat",None)
     cat_ref=getattr(getattr(cat,"strRef",None),"f",None) or getattr(getattr(cat,"numRef",None),"f",None)
     return local_ref(val)==c["values"] and local_ref(cat_ref)==c["categories"]
@@ -312,9 +379,10 @@ def inspect(path, task):
     from openpyxl.utils.exceptions import InvalidFileException
     path=Path(path)
     try:
-        safe_zip(path)
-        wb=load_workbook(path,read_only=False,data_only=False,keep_links=False)
-    except (BadZipFile,InvalidFileException,KeyError,TypeError,IndexError,ET.ParseError) as exc:
+        data=snapshot_bytes(path)
+        validate_archive(data)
+        wb=load_workbook(BytesIO(data),read_only=False,data_only=False,keep_links=False)
+    except (BadZipFile,InvalidFileException,KeyError,TypeError,IndexError,AttributeError,OverflowError,ET.ParseError,NotImplementedError,RuntimeError) as exc:
         raise ValueError("Unreadable or unsupported workbook") from exc
     try:
         if "실습" not in wb.sheetnames:
