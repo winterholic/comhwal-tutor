@@ -2,12 +2,13 @@
 import argparse
 import json
 import os
-import random
 import sys
 import tempfile
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import excel_practice as xp
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -85,6 +86,7 @@ class Tutor:
                     topics=[dict(t, progress=progress.get(t["id"], {})) for t in topics],
                     due=[t["id"] for t in topics if progress.get(t["id"], {}).get("due", "9999") <= today().isoformat()],
                     pending=self.public_task(pending) if pending else None,
+                    available_practice=[t["id"] for t in topics if t["id"] in xp.TOPICS],
                     attempts=len(s["attempts"]))
 
     def public_task(self, task):
@@ -141,70 +143,60 @@ class Tutor:
         return self.record(s, task, answer == task["answer"], hints, "original-quiz-key", task["explanation"])
 
     def practice(self, topic):
-        from openpyxl import Workbook
         s = self.read()
         self.check_topic(s, topic)
-        if topic != "excel.references":
+        if topic not in xp.TOPICS:
             raise ValueError("No supported structural workbook rubric for this topic")
-        # Two different reference structures. Repeating a variant cannot increase mastery.
-        last = {a["item"]: i for i, a in enumerate(s["attempts"])}
-        variant = min((1, 2), key=lambda n: last.get(f"ref-{n}", -1))
+        last = {a["item"]: i for i,a in enumerate(s["attempts"])}
+        def item(n):
+            # Preserve item identity across the first prototype.
+            return f"ref-{n}" if topic=="excel.references" else xp.item_id(topic,n)
+        variant = min((1,2),key=lambda n:last.get(item(n),-1))
         task_id = uuid.uuid4().hex
-        path = self.inside("exercises/" + task_id + ".xlsx")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        wb = Workbook()
-        ws = wb.active
-        ws.title = "실습"
-        rng = random.Random(int(task_id, 16))
-        ws.append(["상품", "수량", "단가", "합계"])
-        for idx in range(3):
-            ws.append(["상품" + str(idx+1), rng.randint(1, 9), rng.randint(10, 100)*100, None])
-        if variant == 1:
-            question = "D2:D4에 각 행의 수량 × 단가를 셀 참조 수식으로 계산하세요."
-            formulas = {f"D{i}": f"=B{i}*C{i}" for i in range(2,5)}
-        else:
-            ws["F1"] = "할인율"
-            ws["F2"] = 0.1
-            question = "D2:D4에 수량 × 단가 × (1-할인율)을 계산하세요. F2는 절대 참조로 고정하세요."
-            formulas = {f"D{i}": f"=B{i}*C{i}*(1-$F$2)" for i in range(2,5)}
-        inputs = {cell.coordinate:cell.value for row in ws.iter_rows() for cell in row if cell.value is not None}
-        wb.save(path)
-        wb.close()
-        task = dict(id=task_id, item=f"ref-{variant}", topic=topic, kind="excel", path=str(path),
-                    question=question, formulas=formulas, inputs=inputs, variant=variant)
-        s["pending"] = task
-        save_json(self.state_path, s)
+        path = self.inside("exercises/"+task_id+".xlsx")
+        if path.exists():
+            raise ValueError("Exercise path already exists")
+        payload = xp.build(topic,variant,int(task_id,16),path)
+        task = dict(id=task_id,item=item(variant),topic=topic,kind="excel",
+                    path=str(path),variant=variant,**payload)
+        s["pending"]=task
+        save_json(self.state_path,s)
         return self.public_task(task)
 
+    def demo(self, topic):
+        s=self.read()
+        self.check_topic(s,topic)
+        if topic not in xp.TOPICS:
+            raise ValueError("No supported demonstration")
+        ident=uuid.uuid4().hex
+        path=self.inside("demos/"+ident+".xlsx")
+        if path.exists():
+            raise ValueError("Demo path already exists")
+        payload=xp.build(topic,1,int(ident,16),path,solved=True)
+        return dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
+                    graded=False,note="시연용 예시. 학생 제출 파일 아님.")
+
     def submit_excel(self, task_id, hints):
-        from openpyxl import load_workbook
-        s = self.read()
-        task = self.pending(s, task_id, "excel")
-        path = self.inside("exercises/" + task_id + ".xlsx")
-        if not path.is_file():
-            raise ValueError("Workbook missing")
-        wb = load_workbook(path, read_only=True, data_only=False)
-        try:
-            if "실습" not in wb.sheetnames:
-                raise ValueError("Practice sheet missing")
-            ws = wb["실습"]
-            if any(ws[cell].value != val for cell, val in task["inputs"].items()):
-                raise ValueError("Original input cells changed; restore before grading")
-            results = {}
-            for cell, expected in task["formulas"].items():
-                row = cell[1:]
-                variants = {expected.upper()}
-                if task["variant"] == 1:
-                    variants.add(f"=C{row}*B{row}")
-                else:
-                    variants.add(f"=C{row}*B{row}*(1-$F$2)")
-                actual = ws[cell].value
-                results[cell] = isinstance(actual, str) and actual.upper().replace(" ", "") in variants
-        finally:
-            wb.close()
-        # A structural mismatch is not proof that an alternative formula is mathematically wrong.
-        return self.record(s, task, all(results.values()), hints, "limited-formula-structure",
-                           {"cells": results, "note": "지원 수식 패턴만 검사; 다른 정답 가능, 재계산/공식 점수 미검증"})
+        if type(hints) is not int or hints < 0:
+            raise ValueError("Hints must be nonnegative")
+        s=self.read()
+        task=self.pending(s,task_id,"excel")
+        path=self.inside("exercises/"+task_id+".xlsx")
+        # Accept pending tasks generated by 0.1.0 without rewriting state.
+        if "checks" not in task:
+            checks=[]
+            for cell,expected in task["formulas"].items():
+                row=cell[1:]
+                alternate=f"=C{row}*B{row}" if task["variant"]==1 else f"=C{row}*B{row}*(1-$F$2)"
+                checks.append(dict(kind="formula",cell=cell,accepted=[expected,alternate]))
+            task=dict(task,checks=checks)
+        results=xp.inspect(path,task)
+        feedback={"checks":results,"note":"파일 구조만 검사; 재계산 및 공식 점수 미검증"}
+        if any(r["status"]=="unverified" for r in results):
+            return dict(passed=None,evidence="unverified-alternative-formula",feedback=feedback,
+                        pending=True,official_score=False)
+        return self.record(s,task,all(r["status"]=="pass" for r in results),hints,
+                           "limited-workbook-structure",feedback)
 
     def abandon(self, task_id):
         s = self.read()
@@ -223,7 +215,7 @@ def main():
     init.add_argument("--phase", choices=["theory","practical","both"], required=True)
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
-    for name in ("quiz", "practice"):
+    for name in ("quiz", "practice", "demo"):
         sub.add_parser(name).add_argument("--topic", required=True)
     for name in ("submit-quiz", "submit-excel"):
         cmd = sub.add_parser(name)
@@ -243,6 +235,8 @@ def main():
             out = t.quiz(a.topic)
         elif a.command == "practice":
             out = t.practice(a.topic)
+        elif a.command == "demo":
+            out = t.demo(a.topic)
         elif a.command == "submit-quiz":
             out = t.submit_quiz(a.id, a.answer, a.hints)
         elif a.command == "submit-excel":

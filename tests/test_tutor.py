@@ -32,37 +32,41 @@ class TutorTest(unittest.TestCase):
         q = other.quiz("access.theory")
         self.assertTrue(other.submit_quiz(q["id"], 1, 0)["passed"])
 
+    def answer_for(self, q):
+        bank=json.loads((ROOT/"plugins/comhwal-tutor/knowledge/quiz.json").read_text(encoding="utf-8"))
+        return next(x["answer"] for x in bank if x["question"]==q["question"])
+
     def test_quiz_persistence_and_mastery(self):
-        q = self.t.quiz("computer.general")
-        self.assertNotIn("answer", q)
+        q=self.t.quiz("computer.general")
+        self.assertNotIn("answer",q)
         with self.assertRaises(ValueError):
             self.t.quiz("computer.general")
         with self.assertRaises(ValueError):
-            self.t.submit_quiz("bad-id", 2, 0)
-        fresh = Tutor(self.tmp.name)
-        self.assertEqual(fresh.status()["pending"]["id"], q["id"])
-        self.assertFalse(fresh.submit_quiz(q["id"], 2, 0)["progress"]["mastered"])
-        q = fresh.quiz("computer.general")
-        self.assertTrue(fresh.submit_quiz(q["id"], 3, 0)["progress"]["mastered"])
-        q = fresh.quiz("computer.general")
-        r = fresh.submit_quiz(q["id"], 2, 0)
-        self.assertEqual(len(r["progress"]["streak_items"]), 2)
-        q = fresh.quiz("computer.general")
-        self.assertFalse(fresh.submit_quiz(q["id"], 1, 0)["progress"]["mastered"])
+            self.t.submit_quiz("bad-id",2,0)
+        fresh=Tutor(self.tmp.name)
+        self.assertEqual(fresh.status()["pending"]["id"],q["id"])
+        self.assertFalse(fresh.submit_quiz(q["id"],self.answer_for(q),0)["progress"]["mastered"])
+        q=fresh.quiz("computer.general")
+        self.assertTrue(fresh.submit_quiz(q["id"],self.answer_for(q),0)["progress"]["mastered"])
+        q=fresh.quiz("computer.general")
+        wrong=self.answer_for(q)%len(q["choices"])+1
+        self.assertFalse(fresh.submit_quiz(q["id"],wrong,0)["progress"]["mastered"])
 
     def test_hinted_and_duplicate(self):
-        q = self.t.quiz("computer.general")
-        self.t.submit_quiz(q["id"], 2, 1)
-        q = self.t.quiz("computer.general")
-        self.t.submit_quiz(q["id"], 3, 1)
-        q = self.t.quiz("computer.general")
-        self.t.submit_quiz(q["id"], 2, 0)
-        q = self.t.quiz("computer.general")
-        self.assertFalse(self.t.submit_quiz(q["id"], 2, 0)["progress"]["mastered"])
-        q = self.t.quiz("computer.general")
-        self.t.submit_quiz(q["id"], 2, 0)
-        q = self.t.quiz("computer.general")
-        self.assertTrue(self.t.submit_quiz(q["id"], 3, 0)["progress"]["mastered"])
+        bank=json.loads((ROOT/"plugins/comhwal-tutor/knowledge/quiz.json").read_text(encoding="utf-8"))
+        count=sum(q["topic"]=="computer.general" for q in bank)
+        for _ in range(count):
+            q=self.t.quiz("computer.general")
+            self.assertFalse(self.t.submit_quiz(q["id"],self.answer_for(q),1)["progress"]["mastered"])
+        q=self.t.quiz("computer.general")
+        self.assertFalse(self.t.submit_quiz(q["id"],self.answer_for(q),0)["progress"]["mastered"])
+        q=self.t.quiz("computer.general")
+        self.assertTrue(self.t.submit_quiz(q["id"],self.answer_for(q),0)["progress"]["mastered"])
+        # Distinct item IDs remain bounded even when the bank rotates.
+        for _ in range(count+2):
+            q=self.t.quiz("computer.general")
+            r=self.t.submit_quiz(q["id"],self.answer_for(q),0)
+        self.assertEqual(len(r["progress"]["streak_items"]),count)
 
     def test_excel_structure(self):
         from openpyxl import load_workbook
@@ -107,10 +111,10 @@ class TutorTest(unittest.TestCase):
 
     def test_manifest_and_skills(self):
         plugin = ROOT / "plugins/comhwal-tutor"
-        manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_text())
+        manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "comhwal-tutor")
         self.assertEqual(len(list((plugin / "skills").glob("*/SKILL.md"))), 6)
-        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
         self.assertTrue((ROOT / market["plugins"][0]["source"]).is_dir())
 
 if __name__ == "__main__":

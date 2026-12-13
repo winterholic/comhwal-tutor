@@ -76,5 +76,239 @@
     ],
     "answer": 2,
     "explanation": "JOIN은 관련된 값을 기준으로 테이블의 행을 결합한다."
+  },
+  {
+    "id": "computer-03",
+    "topic": "computer.general",
+    "question": "운영체제의 주요 역할은?",
+    "choices": [
+      "하드웨어 자원과 프로그램 실행 관리",
+      "모든 파일 압축",
+      "모니터 제조",
+      "전원 공급"
+    ],
+    "answer": 1,
+    "explanation": "운영체제는 CPU, 메모리, 장치와 프로세스를 관리한다."
+  },
+  {
+    "id": "computer-04",
+    "topic": "computer.general",
+    "question": "손실 압축의 특징은?",
+    "choices": [
+      "원본과 반드시 동일",
+      "일부 정보 제거 가능",
+      "암호화 필수",
+      "압축 불가"
+    ],
+    "answer": 2,
+    "explanation": "손실 압축은 일부 정보를 제거해 크기를 줄인다."
+  },
+  {
+    "id": "computer-05",
+    "topic": "computer.general",
+    "question": "백업의 목적은?",
+    "choices": [
+      "장애 후 데이터 복구",
+      "파일 감염 확대",
+      "네트워크 비활성화",
+      "모든 파일 삭제"
+    ],
+    "answer": 1,
+    "explanation": "독립된 복사본은 원본 손실 시 복구에 이용된다."
+  },
+  {
+    "id": "computer-06",
+    "topic": "computer.general",
+    "question": "IPv4 주소의 길이는?",
+    "choices": [
+      "8비트",
+      "16비트",
+      "32비트",
+      "128비트"
+    ],
+    "answer": 3,
+    "explanation": "IPv4는 32비트 주소를 사용한다."
+  },
+  {
+    "id": "computer-07",
+    "topic": "computer.general",
+    "question": "다중 인증의 예는?",
+    "choices": [
+      "같은 비밀번호 두 번",
+      "비밀번호와 인증 앱 코드",
+      "사용자 이름만",
+      "같은 질문 반복"
+    ],
+    "answer": 2,
+    "explanation": "서로 다른 인증 요소를 결합한다."
+  },
+  {
+    "id": "computer-08",
+    "topic": "computer.general",
+    "question": "SSD와 HDD의 일반적인 차이는?",
+    "choices": [
+      "SSD는 회전 디스크 사용",
+      "HDD는 플래시만 사용",
+      "SSD는 기계적 회전 부품 없이 저장",
+      "둘 다 RAM"
+    ],
+    "answer": 3,
+    "explanation": "일반 SSD는 플래시 기반으로 움직이는 저장 부품이 없다."
+  },
+  {
+    "id": "excel-03",
+    "topic": "excel.theory",
+    "question": "빈 셀을 포함한 범위에서 숫자 셀만 세는 함수는?",
+    "choices": [
+      "COUNTA",
+      "COUNT",
+      "SUM",
+      "MAX"
+    ],
+    "answer": 2,
+    "explanation": "COUNT는 숫자값을 세고 COUNTA는 비어 있지 않은 값을 센다."
+  },
+  {
+    "id": "excel-04",
+    "topic": "excel.theory",
+    "question": "=IF(8>=10,\"합격\",\"재시험\")의 결과는?",
+    "choices": [
+      "합격",
+      "8",
+      "10",
+      "재시험"
+    ],
+    "answer": 4,
+    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다."
+  },
+  {
+    "id": "excel-05",
+    "topic": "excel.theory",
+    "question": "수식에 0으로 나누는 계산이 있으면 일반적으로 어떤 오류인가?",
+    "choices": [
+      "#DIV/0!",
+      "#REF!",
+      "#NAME?",
+      "#N/A"
+    ],
+    "answer": 1,
+    "explanation": "분모가 0일 때 #DIV/0! 오류가 발생한다."
+  },
+  {
+    "id": "excel-06",
+    "topic": "excel.theory",
+    "question": "행 숨기기와 행 삭제의 차이는?",
+    "choices": [
+      "동일하다",
+      "숨기기는 데이터를 유지한다",
+      "삭제는 데이터를 유지한다",
+      "숨기기는 파일 삭제"
+    ],
+    "answer": 2,
+    "explanation": "숨기기는 표시 상태만 변경한다."
+  },
+  {
+    "id": "excel-07",
+    "topic": "excel.theory",
+    "question": "조건부 서식의 목적은?",
+    "choices": [
+      "파일 암호화",
+      "조건에 맞는 셀의 표시 형식 자동 적용",
+      "수식 삭제",
+      "시트 이름 변경"
+    ],
+    "answer": 2,
+    "explanation": "값이나 규칙에 따라 서식을 적용한다."
+  },
+  {
+    "id": "excel-08",
+    "topic": "excel.theory",
+    "question": "피벗 테이블에 새 원본 데이터가 반영되지 않을 때 먼저 확인할 것은?",
+    "choices": [
+      "화면 밝기",
+      "글꼴 설치",
+      "원본 범위 및 새로고침",
+      "프린터"
+    ],
+    "answer": 3,
+    "explanation": "원본 범위와 새로고침 상태를 확인한다."
+  },
+  {
+    "id": "db-03",
+    "topic": "access.theory",
+    "question": "외래 키는 주로 어떤 역할을 하는가?",
+    "choices": [
+      "테이블 간 참조 관계 표현",
+      "파일 암호화",
+      "페이지 인쇄",
+      "글꼴 지정"
+    ],
+    "answer": 1,
+    "explanation": "외래 키는 관련 테이블의 키를 참조한다."
+  },
+  {
+    "id": "db-04",
+    "topic": "access.theory",
+    "question": "SELECT 문의 WHERE 절은?",
+    "choices": [
+      "행 조건 필터링",
+      "테이블 삭제",
+      "보고서 생성",
+      "열 이름만 지정"
+    ],
+    "answer": 1,
+    "explanation": "WHERE는 집계 이전 행 조건을 제한한다."
+  },
+  {
+    "id": "db-05",
+    "topic": "access.theory",
+    "question": "GROUP BY와 함께 집계 결과를 필터링하는 절은?",
+    "choices": [
+      "ORDER BY",
+      "WHERE",
+      "HAVING",
+      "INSERT"
+    ],
+    "answer": 3,
+    "explanation": "HAVING은 그룹별 집계 결과에 조건을 적용한다."
+  },
+  {
+    "id": "db-06",
+    "topic": "access.theory",
+    "question": "Access에서 인쇄용 데이터 표현에 적합한 객체는?",
+    "choices": [
+      "매크로",
+      "보고서",
+      "모듈",
+      "관계"
+    ],
+    "answer": 2,
+    "explanation": "보고서는 인쇄 및 출력 중심의 객체다."
+  },
+  {
+    "id": "db-07",
+    "topic": "access.theory",
+    "question": "NULL의 의미에 가장 가까운 것은?",
+    "choices": [
+      "숫자 0",
+      "빈 문자열과 항상 동일",
+      "값이 없거나 알려지지 않음",
+      "항상 False"
+    ],
+    "answer": 3,
+    "explanation": "NULL은 알려지지 않았거나 없는 값을 나타낸다."
+  },
+  {
+    "id": "db-08",
+    "topic": "access.theory",
+    "question": "데이터베이스 인덱스의 일반적인 효과는?",
+    "choices": [
+      "검색 개선 가능, 저장 및 갱신 비용 증가 가능",
+      "모든 데이터 삭제",
+      "항상 모든 작업 빨라짐",
+      "키 제약 제거"
+    ],
+    "answer": 1,
+    "explanation": "인덱스는 검색에 도움을 줄 수 있지만 유지 비용이 든다."
   }
 ]

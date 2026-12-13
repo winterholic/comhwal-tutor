@@ -5,15 +5,18 @@ Status: initial prototype; release blocked.
 - [x] Portable workspace state, evidence-driven streak and review scheduling.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
-- [ ] Execute tests and validate actual Claude plugin install (record command, output and commit).
+- [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; new CI result pending.
+- [ ] Validate actual Claude plugin install and execute new portable CI.
 - [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
 - [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
 - [ ] Execute actual Claude runs and extend to multi-turn pedagogy, edition accuracy and Office operations.
 - [x] Six upstream candidates reviewed at pinned repository revisions (selected docs/source, metadata license); see upstream-review.md.
 - [ ] Validate release artifacts, transitive licenses, safety and actual Windows runtime before integration.
-- [ ] Windows Office capability probe, safe workspace and independent demo/inspection, formula recalculation and semantic rubric.
-- [ ] Excel practice expand to functions, formatting, chart, analysis, pivot, macros; Access sample DB creation, queries, forms/reports and validation.
+- [x] Read-only Office registration probe; separate solved demo and learner workbook; bounded archive inspection.
+- [ ] Native Office capability execution, recalculation and semantic rubric.
+- [x] Original Excel structural exercises: references, functions, formatting, autofilter, chart, advanced lookup (12 variants); 24 original theory questions.
+- [ ] Excel pivot, conditional formatting, macros and richer semantic evaluation; Access sample DB creation, queries, forms/reports and validation.
 - [ ] Full mock exam timing, independent subject scores and verified rubrics; no fake scores.
 - [ ] Windows beginner installer and permission onboarding; plugin update preserves data.
 - [ ] Student pilot: baseline and held-out posttest, time-to-mastery, independent performance, usage, feedback; record limitations.
