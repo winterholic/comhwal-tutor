@@ -19,7 +19,8 @@ $lockId = (Get-FileHash -LiteralPath $lockPath -Algorithm SHA256).Hash.Substring
 $venv = Join-Path $runtime ("venv-py311-"+$lockId)
 $python = Join-Path $venv 'Scripts\python.exe'
 $claude = Get-Command claude -ErrorAction SilentlyContinue
-$systemPython = Get-Command python -CommandType Application -ErrorAction SilentlyContinue
+. (Join-Path $PSScriptRoot 'find-python.ps1')
+$systemPython = Find-ComhwalPython
 if ($Action -eq 'Check') {
     $report = [ordered]@{
         workspace = $Workspace

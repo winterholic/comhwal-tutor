@@ -13,12 +13,12 @@ if ($workspacePath -eq [IO.Path]::GetPathRoot($workspacePath) -or $workspacePath
     throw 'Choose a dedicated learner directory, not your home or drive root.'
 }
 $runtime = Join-Path $env:LOCALAPPDATA 'comhwal-tutor\runtime'
-$python = Get-Command python -CommandType Application -ErrorAction Stop
-& $python.Source -c "import sys,struct,platform; assert sys.version_info[:2] == (3,11) and struct.calcsize('P') == 8 and platform.machine().lower() in ('amd64','x86_64'), 'Python 3.11 x64 required'"
-if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.11 x64 first.' }
+. (Join-Path $PSScriptRoot 'find-python.ps1')
+$python = Find-ComhwalPython
+if (-not $python) { throw 'Install Python 3.11 x64 and add it to PATH first.' }
 if ($Wheelhouse) {
     $Wheelhouse = [IO.Path]::GetFullPath($Wheelhouse)
-    & $python.Source (Join-Path $repo 'scripts\wheelhouse.py') verify --directory $Wheelhouse --manifest-sha256 $ManifestSha256
+    & $python (Join-Path $repo 'scripts\wheelhouse.py') verify --directory $Wheelhouse --manifest-sha256 $ManifestSha256
     if ($LASTEXITCODE -ne 0) { throw 'Wheelhouse verification failed.' }
 }
 New-Item -ItemType Directory -Force -Path $workspacePath,$runtime | Out-Null
@@ -27,7 +27,7 @@ $lockId = (Get-FileHash -LiteralPath $lockPath -Algorithm SHA256).Hash.Substring
 $venvName = "venv-py311-"+$lockId
 $venv = Join-Path $runtime $venvName
 if (-not (Test-Path (Join-Path $venv 'Scripts\python.exe'))) {
-    & $python.Source -m venv $venv
+    & $python -m venv $venv
     if ($LASTEXITCODE -ne 0) { throw 'Virtual environment setup failed.' }
 }
 $venvPython = Join-Path $venv 'Scripts\python.exe'

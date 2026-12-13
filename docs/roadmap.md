@@ -66,3 +66,5 @@ No public release or claimed production readiness before gates pass.
 - [x] 03abfb6 adaptive difficulty CI passed Windows/Linux. Four Excel integrated workbooks and three integrated Access SQL tasks, three new curriculum topics, prerequisite routing and regression tests. Current CI pending; native Office and official scope not verified.
 
 - [x] ed82b7b integrated practical CI passed both platforms (104 tests each). Added wheelhouse sealing/verification, offline hash-checked install, retained license evidence and Windows Setup/Check CI smoke. New CI pending; provenance, vulnerability and license review remain open.
+
+- [x] 88883f3 portable unit tests passed on Windows (108); Linux job passed, Windows setup failed because multiple PATH Python executables were treated as one command. Shared Python 3.11 x64 resolver now filters candidates individually, skips Store aliases, and is used by Check/Setup; CI asserts a single executable and exercises offline setup. New CI pending.
