@@ -1,0 +1,161 @@
+"""Bounded structural equivalence for the tutor's original Excel rubrics.
+
+No formula calculation, names, external references, arrays, union/intersection,
+or algebraic simplification. Preserve literal text, anchors, operand order and
+function choice except explicit, narrow function-specific equivalences.
+"""
+import re
+
+MAX_LENGTH = 2048
+MAX_TOKENS = 256
+MAX_DEPTH = 32
+MAX_EXPANDED_REFS = 64
+
+REF = r"\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}"
+TOKEN = re.compile(
+    rf'(?P<string>"(?:[^"\r\n]|"")*")|'
+    rf'(?P<range>{REF}:{REF})(?![A-Za-z0-9_.$])|'
+    rf'(?P<ref>{REF})(?![A-Za-z0-9_.$])|'
+    r'(?P<number>[0-9]{1,15}(?:\.[0-9]{1,15})?)(?![A-Za-z0-9_.])|'
+    r'(?P<name>[A-Za-z_][A-Za-z0-9_.]*)|'
+    r'(?P<op><=|>=|<>|[=<>+*/&(),-])|(?P<space> +)',
+    re.ASCII,
+)
+REF_PARTS = re.compile(r"(\$?)([A-Z]{1,3})(\$?)([1-9][0-9]{0,6})", re.ASCII)
+FUNCTIONS = {
+    "SUM": None, "AVERAGE": None, "MAX": None, "COUNTIF": (2,),
+    "SUMIF": (2,3), "IF": (3,), "VLOOKUP": (4,), "INDEX": (2,),
+    "MATCH": (3,), "LEFT": (2,), "DATE": (3,), "IFERROR": (2,),
+    "COUNTIFS": (4,), "SUMIFS": (5,), "RANK.EQ": (3,), "_XLFN.RANK.EQ": (3,),
+}
+PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
+              "&":2,"+":3,"-":3,"*":4,"/":4}
+
+
+def tokenize(formula):
+    if not isinstance(formula,str) or len(formula)>MAX_LENGTH or not formula.startswith("="):
+        raise ValueError("unsupported formula")
+    tokens=[]
+    pos=1
+    while pos<len(formula):
+        match=TOKEN.match(formula,pos)
+        if match is None:
+            raise ValueError("unsupported token")
+        kind=match.lastgroup
+        value=match.group()
+        if kind!="space":
+            tokens.append((kind,value if kind=="string" else value.upper(),pos,match.end()))
+            if len(tokens)>MAX_TOKENS:
+                raise ValueError("formula token limit")
+        pos=match.end()
+    return tokens
+
+
+def expand_refs(args):
+    """Preserve order, multiplicity and anchor style, only vertical ranges."""
+    result=[]
+    for arg in args:
+        if arg[0]=="ref":
+            result.append(arg)
+        elif arg[0]=="range":
+            start,end=arg[1].split(":")
+            a,b=REF_PARTS.fullmatch(start),REF_PARTS.fullmatch(end)
+            if not a or not b or a.groups()[:3]!=b.groups()[:3]:
+                return None
+            first,last=int(a[4]),int(b[4])
+            if last<first or last-first+1>MAX_EXPANDED_REFS-len(result):
+                return None
+            prefix="".join(a.groups()[:3])
+            result.extend(("ref",prefix+str(row)) for row in range(first,last+1))
+        else:
+            return None
+        if len(result)>MAX_EXPANDED_REFS:
+            return None
+    return tuple(result)
+
+
+def call_signature(name,args):
+    if name in ("SUM","AVERAGE","MAX"):
+        refs=expand_refs(args)
+        if refs is not None:
+            args=refs
+    elif name=="VLOOKUP" and args[3]==("bool","FALSE"):
+        args=(*args[:3],("number","0"))
+    elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
+        args=args[:2]
+    elif name=="_XLFN.RANK.EQ":
+        name="RANK.EQ"
+    return ("call",name,args)
+
+
+class Parser:
+    def __init__(self,tokens):
+        self.tokens=tokens
+        self.i=0
+
+    def peek(self):
+        return self.tokens[self.i][1] if self.i<len(self.tokens) else None
+
+    def take(self):
+        if self.i>=len(self.tokens):
+            raise ValueError("unexpected end")
+        token=self.tokens[self.i]
+        self.i+=1
+        return token
+
+    def expect(self,value):
+        if self.peek()!=value:
+            raise ValueError("unexpected token")
+        self.take()
+
+    def expression(self,minimum=1,depth=0):
+        if depth>MAX_DEPTH:
+            raise ValueError("formula depth limit")
+        left=self.atom(depth)
+        while self.peek() in PRECEDENCE and PRECEDENCE[self.peek()]>=minimum:
+            op=self.take()[1]
+            right=self.expression(PRECEDENCE[op]+1,depth+1)
+            left=("binary",op,left,right)
+        return left
+
+    def atom(self,depth):
+        kind,value,_,end=self.take()
+        if kind in ("ref","range","number","string"):
+            return (kind,value)
+        if kind=="op" and value=="(":
+            node=self.expression(depth=depth+1)
+            self.expect(")")
+            return node
+        if kind=="name":
+            if value in ("TRUE","FALSE"):
+                return ("bool",value)
+            if value not in FUNCTIONS or self.peek()!="(" or self.tokens[self.i][2]!=end:
+                raise ValueError("unsupported function or name")
+            self.take()
+            args=[self.expression(depth=depth+1)]
+            while self.peek()==",":
+                self.take()
+                args.append(self.expression(depth=depth+1))
+            self.expect(")")
+            allowed=FUNCTIONS[value]
+            if allowed is not None and len(args) not in allowed:
+                raise ValueError("unsupported arity")
+            return call_signature(value,tuple(args))
+        raise ValueError("unsupported operand")
+
+
+def signature(formula):
+    try:
+        parser=Parser(tokenize(formula))
+        result=parser.expression()
+        if parser.i!=len(parser.tokens):
+            # Adjacent references can represent Excel's intersection operator.
+            raise ValueError("trailing tokens")
+        return result
+    except (ValueError,RecursionError):
+        return None
+
+
+def equivalent(actual,accepted):
+    key=signature(actual)
+    return key is not None and any(key==signature(candidate) for candidate in accepted)

@@ -48,7 +48,7 @@ class ExcelPracticeTest(unittest.TestCase):
         t.init(2,"practical","2027-02-01")
         q=t.practice("excel.functions")
         wb=load_workbook(q["path"])
-        wb.active["B8"]="=SUM(B2,B3,B4,B5,B6)"
+        wb.active["B8"]="=SUM(B2:B5)+B6"
         wb.save(q["path"])
         wb.close()
         result=t.submit_excel(q["id"],0)

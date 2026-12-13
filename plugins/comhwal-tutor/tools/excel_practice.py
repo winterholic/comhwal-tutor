@@ -6,6 +6,7 @@ from io import BytesIO
 from xml.parsers import expat
 from xml.etree import ElementTree as ET
 from math import isfinite
+from formula_signature import equivalent as structurally_equivalent
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
@@ -590,7 +591,9 @@ def inspect(path, task):
             if kind=="formula":
                 actual=ws[cell].value
                 if ws[cell].data_type=="f" and isinstance(actual,str) and actual.startswith("="):
-                    matched=normalize_formula(actual) in {normalize_formula(a) for a in check["accepted"]}
+                    accepted=check["accepted"]
+                    matched=(normalize_formula(actual) in {normalize_formula(a) for a in accepted}
+                             or structurally_equivalent(actual,accepted))
                     status="pass" if matched else "unverified"
                 elif ws[cell].data_type=="f":
                     status="unverified"
