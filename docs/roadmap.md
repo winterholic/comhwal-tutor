@@ -34,3 +34,5 @@ Status: initial prototype; release blocked.
 - [ ] Actual Windows setup and Claude MCP round trip, native Office adapters, beginner installer/permission UX, dependency lock and update verification.
 - [ ] Student pilot: baseline and held-out posttest, time-to-mastery, independent performance, usage, feedback; record limitations.
 No public release or claimed production readiness before gates pass.
+
+- [x] Guided exercise IDs, validated one-time learner reports with checklist indices; separate evidence summaries and full offline learning journey regression tests authored. Current CI pending.

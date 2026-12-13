@@ -50,3 +50,5 @@ Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --numb
 장기 학습 계획: `configure-study --minutes 45 --weekdays 1 3 5` / `study-plan`. Access SQL 6종 및 테이블·폼·보고서 수동 실습 가이드 3종 제공(실제 ACCDB 채점 아님).
 
 피벗·매크로·VBA 수동 실습 3종: `excel-guide --topic excel.pivot` 등. 매크로 실행이나 보안 설정 변경은 하지 않습니다. 복습 일정은 1/3/7/14/30일 간격으로 조정되며 공식 숙련도를 뜻하지 않습니다.
+
+수동 실습 자기보고: `report-guide --id ID --outcome needs-help --checks 1`. `learning-report`는 자동 채점, 공통 SQL, 자기보고, 최근 평가를 분리 집계합니다. 실제 Office 숙련도나 합격 가능성을 의미하지 않습니다.

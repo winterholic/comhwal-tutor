@@ -12,3 +12,5 @@ For theory consult concept-level evidence via `concepts`; focus on observed erro
 
 Use study_plan to adapt the pace to the exam deadline and confirmed study budget. Do not report completion from scheduled minutes. Recompute after verified activities.
 Review uses 1/3/7/14/30-day spacing based on successful due-day sample evidence; early repetition does not extend the deadline. Explain this as a heuristic, not a scientifically calibrated memory prediction. Hints or mistakes shorten the interval.
+
+Use learning_report for concise progress updates, distinguish automatic sample evidence, portable SQL and self-reported guided work. Avoid percentage readiness or counting planned minutes as actual learning.

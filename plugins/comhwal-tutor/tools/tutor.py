@@ -16,6 +16,7 @@ import practical_exam as pe
 from calendar_plan import settings,make_plan
 import guided_excel as ge
 from review_schedule import update as update_review
+from learning_report import build_report
 from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,7 @@ class Tutor:
                     available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
                     mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
                     practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
+                    guided_reports=[dict(id=k,topic=g["topic"],outcome=g.get("outcome"),day=g.get("day")) for k,g in s.get("guides",{}).items()],
                     attempts=len(s["attempts"]))
 
     def configure_study(self,minutes,weekdays):
@@ -128,7 +130,8 @@ class Tutor:
         # Reuse synthetic CSV generator; remove unrelated query exercise instructions.
         al.build(path,1,int(ident,16))
         (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
-        return dict(card,path=str(path),native_access_verified=False,graded=False,
+        self.register_guide(s,ident,topic,card)
+        return dict(card,guide_id=ident,path=str(path),native_access_verified=False,graded=False,
                     note="수동 실습 가이드. 학생 파일은 자동 검사하지 않으며 숙련도에 반영하지 않음.")
 
     def excel_guide(self,topic):
@@ -140,7 +143,39 @@ class Tutor:
             raise ValueError("No guided Excel task for topic")
         ident=uuid.uuid4().hex
         path=self.inside("excel-guides/"+ident+".xlsx")
-        return ge.build(path,topic,int(ident,16),card)
+        result=ge.build(path,topic,int(ident,16),card)
+        self.register_guide(s,ident,topic,card)
+        return dict(result,guide_id=ident)
+
+    def register_guide(self,state,ident,topic,card):
+        state.setdefault("guides",{})[ident]=dict(topic=topic,check_count=len(card["checks"]),
+                                                   issued=today().isoformat())
+        save_json(self.state_path,state)
+
+    def report_guide(self,guide_id,outcome,confirmed_checks):
+        s=self.read()
+        if s["pending"]:
+            raise ValueError("Finish pending activity before recording guided practice")
+        g=s.get("guides",{}).get(guide_id)
+        if not g or "outcome" in g:
+            raise ValueError("Unknown or already reported guide")
+        if outcome not in ("completed","needs-help","not-completed"):
+            raise ValueError("Unknown guide outcome")
+        if not isinstance(confirmed_checks,list) or any(type(n) is not int or not 1<=n<=g["check_count"] for n in confirmed_checks):
+            raise ValueError("Invalid checklist index")
+        if len(set(confirmed_checks))!=len(confirmed_checks):
+            raise ValueError("Duplicate checklist index")
+        if outcome=="completed" and len(confirmed_checks)!=g["check_count"]:
+            raise ValueError("Completed requires all checklist items confirmed by learner")
+        g.update(outcome=outcome,confirmed_checks=sorted(confirmed_checks),day=today().isoformat())
+        save_json(self.state_path,s)
+        return dict(guide_id=guide_id,topic=g["topic"],outcome=outcome,
+                    confirmed_checks=g["confirmed_checks"],evidence="learner-self-report",
+                    graded=False,mastery_updated=False,native_office_verified=False)
+
+    def learning_report(self):
+        s=self.read()
+        return build_report(s,eligible(s),today().isoformat())
 
     def next_activity(self):
         result=recommend(self.status(),today().isoformat())
@@ -380,6 +415,11 @@ def main():
     cfg.add_argument("--weekdays",required=True,nargs="+",type=int)
     sub.add_parser("access-guide").add_argument("--topic",required=True)
     sub.add_parser("excel-guide").add_argument("--topic",required=True)
+    gr=sub.add_parser("report-guide")
+    gr.add_argument("--id",required=True)
+    gr.add_argument("--outcome",choices=("completed","needs-help","not-completed"),required=True)
+    gr.add_argument("--checks",nargs="*",type=int,default=[])
+    sub.add_parser("learning-report")
     sub.add_parser("practical-start")
     ps=sub.add_parser("practical-submit")
     ps.add_argument("--id",required=True)
@@ -421,6 +461,10 @@ def main():
             out=t.study_plan()
         elif a.command == "configure-study":
             out=t.configure_study(a.minutes,a.weekdays)
+        elif a.command == "report-guide":
+            out=t.report_guide(a.id,a.outcome,a.checks)
+        elif a.command == "learning-report":
+            out=t.learning_report()
         elif a.command == "excel-guide":
             out=t.excel_guide(a.topic)
         elif a.command == "access-guide":

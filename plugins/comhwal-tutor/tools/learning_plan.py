@@ -42,7 +42,10 @@ def recommend(status, day):
         t=min(weak,key=lambda t:(progress[t].get("due",""),t))
         return {"action":kind(t),"topic":t,"reason":"independent-practice","manual_topics":unsupported}
     if unsupported:
+        completed={r["topic"] for r in status.get("guided_reports",[]) if r["outcome"]=="completed"}
         ready=[t for t in unsupported if unlocked(t)]
+        # Prefer new/uncompleted manual work; self-report never unlocks mastery gates.
+        ready.sort(key=lambda t:t in completed)
         # Manual practice cannot be declared mastered by this engine; surface
         # blocked topics explicitly instead of fabricating completion.
         return {"action":"manual","topic":(ready or unsupported)[0],

@@ -1,0 +1,32 @@
+"""Evidence summaries, deliberately separate from official readiness."""
+from collections import Counter
+
+def build_report(state,topics,day):
+    rows=[]
+    attempts=state["attempts"]
+    guides=state.get("guides",{})
+    for t in topics:
+        tid=t["id"]
+        a=[x for x in attempts if x["topic"]==tid]
+        g=[x for x in guides.values() if x["topic"]==tid and "outcome" in x]
+        auto=[x for x in a if x["evidence"] in ("original-quiz-key","limited-workbook-structure")]
+        portable=[x for x in a if x["evidence"]=="portable-common-sql"]
+        p=state["progress"].get(tid,{})
+        rows.append(dict(topic=tid,title=t["title"],phase=t["phase"],
+                         auto_attempts=len(auto),auto_correct=sum(x["passed"] for x in auto),
+                         independent_correct=sum(x["passed"] and x["hints"]==0 for x in auto),
+                         portable_attempts=len(portable),portable_correct=sum(x["passed"] for x in portable),
+                         guided_reports=len(g),guided_completed=sum(x["outcome"]=="completed" for x in g),
+                         guided_needs_help=sum(x["outcome"]=="needs-help" for x in g),
+                         sample_mastered=p.get("mastered",False),due=p.get("due")))
+    totals=Counter()
+    for row in rows:
+        for k in ("auto_attempts","auto_correct","independent_correct","portable_attempts","portable_correct","guided_reports","guided_completed","guided_needs_help"):
+            totals[k]+=row[k]
+    return dict(as_of=day,profile=state["profile"],topics=rows,totals=dict(totals),
+                sample_mastered_topics=sum(r["sample_mastered"] for r in rows),
+                topic_count=len(rows),pending=state["pending"] is not None,
+                theory_assessments=[{k:m[k] for k in ("id","kind","correct","total","finished") if k in m} for m in state.get("mock_history",[])[-5:]],
+                practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished") if k in m} for m in state.get("practical_history",[])[-5:]],
+                official_readiness=False,native_office_verified=False,
+                note="자동 샘플 검사, 공통 SQL 검사, 학생 자기보고를 별도 집계. 공식 합격 가능성 또는 실제 Office 숙련도를 뜻하지 않음.")
