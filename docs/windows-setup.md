@@ -10,3 +10,5 @@ Local MCP uses official Python SDK v2 (https://py.sdk.modelcontextprotocol.io/v2
 Validation gates: actual setup/launch in Korean Windows, MCP list/call round trip, plugin validation, Office version/license, native Excel and Access sample inspection, permission UX. Portable test registration alone is not an end-to-end test.
 
 For developer-only synthetic native Office validation, see [native Office gate](native-office-gate.md). It is not invoked automatically by setup or Claude.
+
+See [local data safety](data-safety.md) for state snapshots and full workspace backup. Operations are locked; still avoid simultaneous lessons in one workspace.

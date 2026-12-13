@@ -17,6 +17,8 @@ from calendar_plan import settings,make_plan
 import guided_excel as ge
 from review_schedule import update as update_review
 from learning_report import build_report
+from workspace_lock import WorkspaceLock, locked
+import state_backup as sb
 from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,7 @@ class Tutor:
         self.workspace = Path(workspace).expanduser().resolve()
         self.private = self.inside(".tutor")
         self.state_path = self.inside(".tutor/state.json")
+        self.lock=WorkspaceLock(self.inside(".tutor/workspace.lock"))
 
     def inside(self, name):
         path = (self.workspace / name).resolve()
@@ -68,6 +71,7 @@ class Tutor:
             raise ValueError("Path escapes learner workspace")
         return path
 
+    @locked
     def read(self):
         if not self.state_path.exists():
             raise ValueError("Workspace not initialized")
@@ -76,6 +80,7 @@ class Tutor:
             raise ValueError("Unsupported state version")
         return s
 
+    @locked
     def init(self, grade, phase, exam_date):
         if self.state_path.exists():
             raise ValueError("Workspace already initialized; use status")
@@ -86,6 +91,7 @@ class Tutor:
         save_json(self.state_path, dict(schema=1, profile=profile, attempts=[], progress={}, pending=None))
         return self.status()
 
+    @locked
     def status(self):
         s = self.read()
         topics = eligible(s)
@@ -105,6 +111,7 @@ class Tutor:
                     guided_reports=[dict(id=k,topic=g["topic"],outcome=g.get("outcome"),day=g.get("day")) for k,g in s.get("guides",{}).items()],
                     attempts=len(s["attempts"]))
 
+    @locked
     def configure_study(self,minutes,weekdays):
         s=self.read()
         if s["pending"]:
@@ -114,10 +121,12 @@ class Tutor:
         save_json(self.state_path,s)
         return self.study_plan()
 
+    @locked
     def study_plan(self):
         status=self.status()
         return make_plan(status,today().isoformat(),status["profile"].get("study_preferences"))
 
+    @locked
     def access_guide(self,topic):
         s=self.read()
         self.check_topic(s,topic)
@@ -134,6 +143,7 @@ class Tutor:
         return dict(card,guide_id=ident,path=str(path),native_access_verified=False,graded=False,
                     note="수동 실습 가이드. 학생 파일은 자동 검사하지 않으며 숙련도에 반영하지 않음.")
 
+    @locked
     def excel_guide(self,topic):
         s=self.read()
         self.check_topic(s,topic)
@@ -152,6 +162,7 @@ class Tutor:
                                                    issued=today().isoformat())
         save_json(self.state_path,state)
 
+    @locked
     def report_guide(self,guide_id,outcome,confirmed_checks):
         s=self.read()
         if s["pending"]:
@@ -173,21 +184,85 @@ class Tutor:
                     confirmed_checks=g["confirmed_checks"],evidence="learner-self-report",
                     graded=False,mastery_updated=False,native_office_verified=False)
 
+    @locked
     def learning_report(self):
         s=self.read()
         return build_report(s,eligible(s),today().isoformat())
 
+    @locked
+    def backup_state(self):
+        s=self.read()
+        data=sb.snapshot(s)
+        path=self.inside(".tutor/backups/"+data["id"]+".json")
+        if path.exists():
+            raise ValueError("Snapshot ID collision")
+        save_json(path,data)
+        return sb.metadata(data)
+
+    @locked
+    def list_backups(self):
+        directory=self.inside(".tutor/backups")
+        rows=[]
+        if directory.is_dir():
+            for path in sorted(directory.glob("*.json")):
+                if not sb.ID.fullmatch(path.stem):
+                    continue
+                try:
+                    rows.append(sb.metadata(sb.load(self.inside(".tutor/backups/"+path.name),path.stem)))
+                except (ValueError,OSError,KeyError,TypeError):
+                    rows.append(dict(id=path.stem,invalid=True))
+        return dict(backups=rows,state_only=True)
+
+    @locked
+    def restore_state(self,ident,confirm):
+        if confirm is not True:
+            raise ValueError("Explicit restore confirmation required")
+        if not isinstance(ident,str) or not sb.ID.fullmatch(ident):
+            raise ValueError("Invalid snapshot ID")
+        data=sb.load(self.inside(".tutor/backups/"+ident+".json"),ident)
+        restored=data["state"]
+        p=restored["profile"]
+        if edition_for(p["exam_date"])!=p["edition"]:
+            raise ValueError("Snapshot exam edition mismatch")
+        preserved=None
+        if self.state_path.exists():
+            raw=self.state_path.read_bytes()
+            if len(raw)>sb.MAX_STATE_BYTES*2:
+                raise ValueError("Current state too large; preserve it manually first")
+            try:
+                current=self.read()
+            except (ValueError,UnicodeError):
+                current=None
+            if current is not None:
+                if current["pending"] is not None:
+                    raise ValueError("Finish or abandon current activity before restore")
+                if any(current["profile"].get(k)!=p.get(k) for k in ("grade","phase","exam_date","edition")):
+                    raise ValueError("Snapshot belongs to a different profile")
+            # Preserve exact prior bytes, even if invalid JSON. Never delete on failure.
+            preserved=self.inside(".tutor/recovery/"+uuid.uuid4().hex+".json")
+            preserved.parent.mkdir(parents=True,exist_ok=True)
+            with preserved.open("xb") as f:
+                f.write(raw)
+                f.flush()
+                os.fsync(f.fileno())
+        save_json(self.state_path,restored)
+        return dict(restored=ident,prior_state_preserved=preserved is not None,
+                    state_only=True,files_restored=False,official_readiness=False)
+
+    @locked
     def next_activity(self):
         result=recommend(self.status(),today().isoformat())
         if result["action"]=="quiz":
             result["suggested_concept"]=focus(self.concept_status(),result["topic"])
         return result
 
+    @locked
     def concept_status(self):
         s=self.read()
         return summarize(s,load_json(ROOT/"knowledge/quiz.json"),load_json(ROOT/"knowledge/concepts.json"),
                          {t["id"] for t in eligible(s)})
 
+    @locked
     def lesson(self,concept):
         allowed={r["id"] for r in self.concept_status()}
         if concept not in allowed:
@@ -211,6 +286,7 @@ class Tutor:
         if state["pending"]:
             raise ValueError("Submit or abandon current task before issuing another")
 
+    @locked
     def quiz(self, topic, concept=None):
         s = self.read()
         self.check_topic(s, topic)
@@ -243,6 +319,7 @@ class Tutor:
         save_json(self.state_path, state)
         return dict(passed=passed, evidence=evidence, feedback=feedback, progress=p, official_score=False)
 
+    @locked
     def submit_quiz(self, task_id, answer, hints):
         s = self.read()
         task = self.pending(s, task_id, "quiz")
@@ -250,6 +327,7 @@ class Tutor:
             raise ValueError("Answer out of range")
         return self.record(s, task, answer == task["answer"], hints, "original-quiz-key", task["explanation"])
 
+    @locked
     def practice(self, topic):
         s = self.read()
         self.check_topic(s, topic)
@@ -271,6 +349,7 @@ class Tutor:
         save_json(self.state_path,s)
         return self.public_task(task)
 
+    @locked
     def demo(self, topic):
         s=self.read()
         self.check_topic(s,topic)
@@ -284,6 +363,7 @@ class Tutor:
         return dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
                     graded=False,note="시연용 예시. 학생 제출 파일 아님.")
 
+    @locked
     def submit_excel(self, task_id, hints):
         if type(hints) is not int or hints < 0:
             raise ValueError("Hints must be nonnegative")
@@ -306,6 +386,7 @@ class Tutor:
         return self.record(s,task,all(r["status"]=="pass" for r in results),hints,
                            "limited-workbook-structure",feedback)
 
+    @locked
     def access_practice(self):
         s=self.read()
         self.check_topic(s,al.TOPIC)
@@ -320,6 +401,7 @@ class Tutor:
         save_json(self.state_path,s)
         return self.public_task(task)
 
+    @locked
     def submit_access_sql(self,task_id,sql,hints):
         if type(hints) is not int or hints<0:
             raise ValueError("Hints must be nonnegative")
@@ -336,6 +418,7 @@ class Tutor:
         save_json(self.state_path,s)
         return dict(result,official_score=False,mastery_updated=False)
 
+    @locked
     def mock_start(self, mode="mini"):
         s=self.read()
         if s["profile"]["phase"]=="practical":
@@ -348,6 +431,7 @@ class Tutor:
         save_json(self.state_path,s)
         return self.public_task(task)
 
+    @locked
     def mock_answer(self,task_id,number,choice):
         s=self.read()
         task=self.pending(s,task_id,"mock")
@@ -355,6 +439,7 @@ class Tutor:
         save_json(self.state_path,s)
         return result
 
+    @locked
     def mock_finish(self,task_id):
         s=self.read()
         task=self.pending(s,task_id,"mock")
@@ -364,6 +449,7 @@ class Tutor:
         save_json(self.state_path,s)
         return result
 
+    @locked
     def practical_start(self):
         s=self.read()
         if s["profile"]["phase"]=="theory":
@@ -375,6 +461,7 @@ class Tutor:
         save_json(self.state_path,s)
         return self.public_task(task)
 
+    @locked
     def practical_submit(self,task_id,number):
         s=self.read()
         task=self.pending(s,task_id,"practical-mock")
@@ -382,6 +469,7 @@ class Tutor:
         save_json(self.state_path,s)
         return result
 
+    @locked
     def practical_finish(self,task_id):
         s=self.read()
         task=self.pending(s,task_id,"practical-mock")
@@ -391,6 +479,7 @@ class Tutor:
         save_json(self.state_path,s)
         return result
 
+    @locked
     def abandon(self, task_id):
         s = self.read()
         if not s["pending"] or s["pending"]["id"] != task_id:
@@ -408,6 +497,11 @@ def main():
     init.add_argument("--phase", choices=["theory","practical","both"], required=True)
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
+    sub.add_parser("backup-state")
+    sub.add_parser("list-backups")
+    rs=sub.add_parser("restore-state")
+    rs.add_argument("--id",required=True)
+    rs.add_argument("--confirm",action="store_true")
     sub.add_parser("next")
     sub.add_parser("study-plan")
     cfg=sub.add_parser("configure-study")
@@ -455,6 +549,12 @@ def main():
         t = Tutor(a.workspace)
         if a.command == "init":
             out = t.init(a.grade, a.phase, a.exam_date)
+        elif a.command == "backup-state":
+            out=t.backup_state()
+        elif a.command == "list-backups":
+            out=t.list_backups()
+        elif a.command == "restore-state":
+            out=t.restore_state(a.id,a.confirm)
         elif a.command == "status":
             out = t.status()
         elif a.command == "study-plan":

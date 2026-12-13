@@ -9,3 +9,10 @@ workspaces/
 *.accdb
 *.sqlite*
 .env
+
+access-exercises/
+access-guides/
+excel-guides/
+practical-exams/
+exercises/
+demos/
