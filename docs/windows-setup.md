@@ -12,3 +12,5 @@ Validation gates: actual setup/launch in Korean Windows, MCP list/call round tri
 For developer-only synthetic native Office validation, see [native Office gate](native-office-gate.md). It is not invoked automatically by setup or Claude.
 
 See [local data safety](data-safety.md) for state snapshots and full workspace backup. Operations are locked; still avoid simultaneous lessons in one workspace.
+
+For the simplified student entry point see [student-start.md](student-start.md). Check is read-only, Setup does not invoke Claude, Start is explicit.

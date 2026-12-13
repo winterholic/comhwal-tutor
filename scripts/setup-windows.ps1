@@ -25,4 +25,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Tests failed; setup not marked ready.' }
 & $venvPython (Join-Path $repo 'plugins\comhwal-tutor\tools\office_probe.py')
 if ($LASTEXITCODE -ne 0) { throw 'Environment probe failed.' }
 Write-Host 'Setup complete. Office/Claude operation is not verified by this step.'
-Write-Host 'Launch using scripts\start-windows.ps1 -Workspace <same directory>.'
+Write-Host 'Start with scripts\student-windows.ps1 -Action Start -Workspace <same directory>.'

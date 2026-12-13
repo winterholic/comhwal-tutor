@@ -54,3 +54,5 @@ Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --numb
 수동 실습 자기보고: `report-guide --id ID --outcome needs-help --checks 1`. `learning-report`는 자동 채점, 공통 SQL, 자기보고, 최근 평가를 분리 집계합니다. 실제 Office 숙련도나 합격 가능성을 의미하지 않습니다.
 
 [학습 데이터 보호 및 복구](docs/data-safety.md): 로컬 작업 단위 잠금, 명시적 상태 백업·복구(CLI 전용). 실습 파일은 별도 전체 폴더 백업 필요.
+
+학생용 Windows 진입점: [시작 안내](docs/student-start.md). Check → Setup → Start로 분리하며 Start 전에는 Claude를 호출하지 않습니다.

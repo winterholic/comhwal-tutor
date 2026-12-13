@@ -6,7 +6,7 @@ Status: initial prototype; release blocked.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
 - [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; b085c0a CI passed both Windows and Linux.
-- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; 8f7a380 Linux 40 tests passed; Windows failed only due to temporary path alias comparison (short vs long path). Canonical comparison corrected; bb56507 CI passed Windows and Linux; c2f1b7b CI passed Windows and Linux; e3d4218 CI passed Windows and Linux; 69fa721 CI queued at next review.
+- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; 8f7a380 Linux 40 tests passed; Windows failed only due to temporary path alias comparison (short vs long path). Canonical comparison corrected; bb56507 CI passed Windows and Linux; c2f1b7b CI passed Windows and Linux; e3d4218 CI passed Windows and Linux; 69fa721 CI passed Windows and Linux; 7c6af7e CI queued.
 - [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
 - [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
@@ -33,6 +33,7 @@ Status: initial prototype; release blocked.
 - [x] Development Windows setup/launcher, optional typed stdio MCP adapter bound to one workspace (SDK v2); registration and rubric tests authored; subprocess stdio round-trip/restart test added.
 - [ ] Actual Windows setup and Claude MCP round trip, native Office adapters, beginner installer/permission UX, dependency lock and update verification.
 - [ ] Student pilot: baseline and held-out posttest, time-to-mastery, independent performance, usage, feedback; record limitations.
+- [x] Consolidated runtime and six skills with shared pending/assessment policy, MCP-first routing and 26-tool contract check; student Windows Check/Setup/Start entry point and script parsing CI authored.
 No public release or claimed production readiness before gates pass.
 
 - [x] Guided exercise IDs, validated one-time learner reports with checklist indices; separate evidence summaries and full offline learning journey regression tests authored. Current CI pending.

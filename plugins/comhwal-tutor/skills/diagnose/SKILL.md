@@ -1,7 +1,7 @@
 ---
 name: diagnose
-description: Diagnose learner knowledge and practical skill without giving away answers.
+description: Diagnose knowledge and practical skill without revealing answers.
 ---
 # diagnose
-Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Read the referenced knowledge files relative to this path. Use the absolute path as a quoted argument, not as a shell environment variable.
-Read pedagogy and runtime. Ask one short question or ask the learner to perform one small task. Use actual grading tools for supported tasks; record only verified attempts, and note hints. For unsupported skills use qualitative feedback, not mastery. Pick a next topic based on performance, exam timeline and prerequisite gaps.
+Read knowledge/pedagogy.md and knowledge/runtime.md relative to `${CLAUDE_PLUGIN_ROOT}`. Follow the runtime's MCP-first routing and pending-task policy.
+If no pending task, ask one short retrieval question or issue one supported practice/quiz. Wait for learner performance, submit actual answer or file and hint count, then explain one misconception. For unsupported topics record only explicit learner observations through report_guide when a guide exists. Never call a self-report mastery. Use next_activity and concept evidence for the next step.
