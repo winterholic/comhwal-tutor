@@ -1,0 +1,53 @@
+[
+  {
+    "id": "access.table",
+    "title": "테이블과 관계",
+    "steps": [
+      "새 빈 데이터베이스에 Students 및 Scores CSV를 가져온다.",
+      "StudentID를 숫자(정수), StudentName과 ClassCode를 짧은 텍스트, Score를 숫자(정수)로 설정한다.",
+      "각 테이블의 StudentID를 기본 키로 설정한다.",
+      "관계 창에서 두 StudentID를 연결하고 참조 무결성을 확인한다."
+    ],
+    "checks": [
+      "Students 8행, Scores 7행",
+      "각 StudentID 기본 키",
+      "필드 형식 확인",
+      "존재하지 않는 StudentID 참조 제한"
+    ],
+    "misconception": "현재 Scores의 StudentID가 고유하므로 이 자료는 학생당 점수 한 개 모델이다. 일반적인 1:N 관계에서는 N쪽 외래 키가 반복될 수 있다."
+  },
+  {
+    "id": "access.form",
+    "title": "폼과 컨트롤",
+    "steps": [
+      "Students를 레코드 원본으로 새 폼을 만든다.",
+      "StudentID, StudentName, ClassCode에 연결된 텍스트 상자를 배치한다.",
+      "레이블을 읽기 쉽게 정리하고 탭 이동 순서를 확인한다.",
+      "폼 보기에서 기존 레코드를 이동해 각 컨트롤 표시가 바뀌는지 확인한다. 원본 데이터는 변경하지 않는다."
+    ],
+    "checks": [
+      "Record Source가 Students",
+      "각 Control Source가 올바른 필드",
+      "폼 보기에서 레코드 탐색",
+      "원본 값 유지"
+    ],
+    "misconception": "레이블의 Caption과 입력 컨트롤의 Control Source는 다른 속성이다."
+  },
+  {
+    "id": "access.report",
+    "title": "보고서와 그룹 집계",
+    "steps": [
+      "Scores와 Students를 연결하는 조회 쿼리를 만든다.",
+      "ClassCode, StudentName, Score를 표시하는 보고서를 만든다.",
+      "ClassCode로 그룹화하고 그룹 바닥글에 점수 합계를 표시한다.",
+      "인쇄 미리 보기에서 그룹 제목과 합계가 구분되는지 확인한다."
+    ],
+    "checks": [
+      "레코드 원본에 필요한 필드 포함",
+      "ClassCode 그룹 설정",
+      "그룹 바닥글의 Sum([Score])",
+      "인쇄 미리 보기 확인"
+    ],
+    "misconception": "그룹 바닥글의 합계와 보고서 전체 합계는 계산 범위가 다르다."
+  }
+]

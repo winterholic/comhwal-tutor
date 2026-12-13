@@ -13,6 +13,7 @@ from learning_plan import recommend
 import access_lab as al
 import mock_exam as me
 import practical_exam as pe
+from calendar_plan import settings,make_plan
 from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +100,34 @@ class Tutor:
                     mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
                     practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
                     attempts=len(s["attempts"]))
+
+    def configure_study(self,minutes,weekdays):
+        s=self.read()
+        if s["pending"]:
+            raise ValueError("Finish or abandon pending activity first")
+        cfg=settings(minutes,weekdays)
+        s["profile"]["study_preferences"]=cfg
+        save_json(self.state_path,s)
+        return self.study_plan()
+
+    def study_plan(self):
+        status=self.status()
+        return make_plan(status,today().isoformat(),status["profile"].get("study_preferences"))
+
+    def access_guide(self,topic):
+        s=self.read()
+        self.check_topic(s,topic)
+        cards=load_json(ROOT/"knowledge/access-guides.json")
+        card=next((c for c in cards if c["id"]==topic),None)
+        if card is None:
+            raise ValueError("No guided Access task for topic")
+        ident=uuid.uuid4().hex
+        path=self.inside("access-guides/"+ident)
+        # Reuse synthetic CSV generator; remove unrelated query exercise instructions.
+        al.build(path,1,int(ident,16))
+        (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
+        return dict(card,path=str(path),native_access_verified=False,graded=False,
+                    note="수동 실습 가이드. 학생 파일은 자동 검사하지 않으며 숙련도에 반영하지 않음.")
 
     def next_activity(self):
         result=recommend(self.status(),today().isoformat())
@@ -239,7 +268,7 @@ class Tutor:
         s=self.read()
         self.check_topic(s,al.TOPIC)
         last={a["item"]:i for i,a in enumerate(s["attempts"])}
-        variant=min((1,2),key=lambda n:last.get(f"access-sql-{n}",-1))
+        variant=min(al.VARIANTS,key=lambda n:last.get(f"access-sql-{n}",-1))
         ident=uuid.uuid4().hex
         path=self.inside("access-exercises/"+ident)
         payload=al.build(path,variant,int(ident,16))
@@ -338,6 +367,11 @@ def main():
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
     sub.add_parser("next")
+    sub.add_parser("study-plan")
+    cfg=sub.add_parser("configure-study")
+    cfg.add_argument("--minutes",required=True,type=int)
+    cfg.add_argument("--weekdays",required=True,nargs="+",type=int)
+    sub.add_parser("access-guide").add_argument("--topic",required=True)
     sub.add_parser("practical-start")
     ps=sub.add_parser("practical-submit")
     ps.add_argument("--id",required=True)
@@ -375,6 +409,12 @@ def main():
             out = t.init(a.grade, a.phase, a.exam_date)
         elif a.command == "status":
             out = t.status()
+        elif a.command == "study-plan":
+            out=t.study_plan()
+        elif a.command == "configure-study":
+            out=t.configure_study(a.minutes,a.weekdays)
+        elif a.command == "access-guide":
+            out=t.access_guide(a.topic)
         elif a.command == "next":
             out = t.next_activity()
         elif a.command == "practical-start":

@@ -46,3 +46,5 @@ Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실�
 분리 평가 문제 30개: `mock-start --mode independent` (2급 20문제, 1급 30문제). 공개된 자체 제작 평가은행이며 반복 응시·유사 개념으로 인한 제한이 있습니다.
 
 Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --number N` / `practical-finish --id ID` (2급 5과제 25분, 1급 6과제 30분). 제출 시 구조 검사 결과를 고정하고 종료 후 공개. Access 및 공식 실기 배점은 미지원.
+
+장기 학습 계획: `configure-study --minutes 45 --weekdays 1 3 5` / `study-plan`. Access SQL 6종 및 테이블·폼·보고서 수동 실습 가이드 3종 제공(실제 ACCDB 채점 아님).

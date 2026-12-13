@@ -11,3 +11,5 @@ Conditional formatting and sorting are supported on generated workbooks; check a
 For grade 1 access.query, use access-practice and guide CSV import in a fresh student database. After student independently creates a SELECT query, request SQL view text and submit-access-sql. Explain common SQL evaluation is not native Access verification. For access.table, access.form and access.report guide manually; no automated mastery claim.
 
 Functions and advanced topics now include additional IF, AVERAGE, MAX, SUMIF, COUNTIFS, SUMIFS, IFERROR and RANK.EQ practice. Follow the issued task rather than guessing its formula; structural equivalence outside the accepted patterns stays unverified.
+
+For grade 1 table/form/report use access_guide; guide one step at a time and ask the student to inspect the listed evidence. Do not report automated verification or mastery. SQL query practice now rotates six types.

@@ -116,6 +116,21 @@ def create_server(workspace):
         return call(t.practical_finish,task_id)
 
     @mcp.tool()
+    def configure_study(minutes:int,weekdays:list[int]) -> dict:
+        """Set confirmed daily minutes and ISO weekdays 1–7. No active task."""
+        return call(t.configure_study,minutes,weekdays)
+
+    @mcp.tool()
+    def study_plan() -> dict:
+        """Return a bounded calendar preview based on actual profile and topic evidence."""
+        return call(t.study_plan)
+
+    @mcp.tool()
+    def access_guide(topic:str) -> dict:
+        """Generate CSV and one guided Access table, form or report exercise; ungraded."""
+        return call(t.access_guide,topic)
+
+    @mcp.tool()
     def abandon(task_id:str) -> dict:
         """Cancel pending activity without score, only at learner request."""
         return call(t.abandon,task_id)

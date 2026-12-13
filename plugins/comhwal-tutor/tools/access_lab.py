@@ -8,6 +8,7 @@ from pathlib import Path
 
 MAX_SQL=2000
 TOPIC="access.query"
+VARIANTS=(1,2,3,4,5,6)
 
 def fixture(seed):
     rng=random.Random(seed)
@@ -16,7 +17,7 @@ def fixture(seed):
     return {"Students":students,"Scores":scores}
 
 def build(path,variant,seed):
-    if variant not in (1,2):
+    if variant not in VARIANTS:
         raise ValueError("Unknown SQL task")
     path=Path(path)
     path.mkdir(parents=True,exist_ok=False)
@@ -30,9 +31,17 @@ def build(path,variant,seed):
     if variant==1:
         question=("Students와 Scores를 StudentID로 내부 조인하고 Score가 70 이상인 학생의 "
                   "StudentID, StudentName, Score를 이 순서로 조회하세요. StudentID 오름차순으로 정렬하세요.")
-    else:
+    elif variant==2:
         question=("Students와 Scores를 StudentID로 내부 조인하고 ClassCode별 점수 합계를 "
                   "ClassCode, 합계 순서로 조회하세요. ClassCode 오름차순으로 정렬하세요.")
+    elif variant==3:
+        question="Students를 기준으로 Scores를 왼쪽 외부 조인하고 모든 학생의 StudentID, StudentName, Score를 조회하세요. 점수가 없는 학생도 포함하고 StudentID 오름차순으로 정렬하세요."
+    elif variant==4:
+        question="두 테이블을 내부 조인하고 ClassCode별 평균 점수가 70 이상인 그룹의 ClassCode, 평균 점수를 조회하세요. ClassCode 오름차순으로 정렬하세요."
+    elif variant==5:
+        question="두 테이블을 내부 조인하고 점수가 60 이상인 학생만 대상으로 ClassCode별 인원수를 조회하세요. ClassCode, 인원수 순서로 표시하고 ClassCode 오름차순으로 정렬하세요."
+    else:
+        question="두 테이블을 내부 조인하고 점수 내림차순, StudentID 오름차순으로 StudentID, StudentName, Score를 조회하세요."
     (path/"README.txt").write_text(
         "Access 새 빈 데이터베이스를 만든 뒤 두 CSV를 각각 Students, Scores 테이블로 가져오세요.\n"
         "첫 행은 필드명입니다. StudentID와 Score는 정수, StudentName과 ClassCode는 짧은 텍스트로 지정하세요.\n"
@@ -47,11 +56,23 @@ def expected(data,variant):
     students={row[0]:row for row in data["Students"]}
     if variant==1:
         return [(i,students[i][1],v) for i,v in data["Scores"] if v>=70]
-    totals={}
+    if variant==3:
+        scores=dict(data["Scores"])
+        return [(i,row[1],scores.get(i)) for i,row in sorted(students.items())]
+    if variant==6:
+        return [(i,students[i][1],v) for i,v in sorted(data["Scores"],key=lambda r:(-r[1],r[0]))]
+    groups={}
     for i,v in data["Scores"]:
-        cls=students[i][2]
-        totals[cls]=totals.get(cls,0)+v
-    return sorted(totals.items())
+        if variant==5 and v<60:
+            continue
+        groups.setdefault(students[i][2],[]).append(v)
+    if variant==2:
+        return sorted((cls,sum(v)) for cls,v in groups.items())
+    if variant==4:
+        return sorted((cls,sum(v)/len(v)) for cls,v in groups.items() if sum(v)/len(v)>=70)
+    if variant==5:
+        return sorted((cls,len(v)) for cls,v in groups.items())
+    raise ValueError("Unknown SQL task")
 
 def evaluate_one(sql,data,variant):
     conn=sqlite3.connect(":memory:")
@@ -93,7 +114,7 @@ def evaluate_one(sql,data,variant):
 def grade(sql,task):
     if not isinstance(sql,str) or not sql.strip() or len(sql)>MAX_SQL:
         raise ValueError("SQL must be 1–2000 characters")
-    if not sql.lstrip().upper().startswith("SELECT "):
+    if not sql.lstrip().split(None,1)[0].upper()=="SELECT":
         return {"passed":None,"evidence":"unsupported-sql","note":"SELECT 공통 SQL만 지원; Access 문법은 별도 확인."}
     # Check the visible data plus two hidden, deterministic variations.
     checks=[evaluate_one(sql,fixture(task["seed"]+offset),task["variant"])
