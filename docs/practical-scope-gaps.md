@@ -1,0 +1,15 @@
+# Practical scope gap review (2026-12-14 KST)
+Candidate source: [2023-06 dated 2024–26 criteria copy](https://www.iyulim.com/builder/board/1754982809_a93e4cdc24f1a9737e8c.pdf), externally hosted; official byte match and July revision unverified. [Official materials listing](https://license.korcham.net/co/examguide04.do?cd=0103&mm=203). Printed page references, original paraphrases, not official task weights or full criteria mapping.
+
+| Sample area | Grade | Page | Local evidence / gap |
+|---|---|---|---|
+| Worksheet and file operations | 1/2 | 10,26 | Not covered by structural samples; guided workflow needed |
+| Formatting and calculated values | 1/2 | 10–11,26–28 | Existing samples; shared lookup/text/date newly added; other families and arrays still missing |
+| Input constraints | 1/2 | 11,27 | excel.validation: two structural samples; actual dialog behavior unverified |
+| Summary and what-if analysis | 1/2 | 11,27 | Pivot guide; goal seek/scenario work missing |
+| Chart setup and editing | 1/2 | 11,27 | Existing chart samples; title/axis/layout variants incomplete |
+| Print configuration | 1/2 | 11,27 | excel.print-layout: two structural samples; rendering and driver behavior unverified |
+| Macro/VBA | 1/2, advanced 1 | 11,14,27 | Guided only; no native execution |
+| Database operations | 1 | 12–13,22 | Portable SQL and guided table/form/report only; parameter/action/crosstab, events, actual Access grading still missing |
+
+Eight original Excel workbook variants added (four lookup/text/date, two validation, two print). Existing mock blueprint and theory/independent assessment banks unchanged. Structural settings are not actual calculated output or printer evidence. New tasks apply to both currently provisional editions without claiming 2027 coverage. No source PDF or actual exam item copied into repository.

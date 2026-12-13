@@ -9,9 +9,12 @@ from math import isfinite
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
-          "excel.integrated", "excel.integrated-advanced")
+          "excel.integrated", "excel.integrated-advanced", "excel.lookup-text",
+          "excel.validation", "excel.print-layout")
 
 def variants(topic):
+    if topic == "excel.lookup-text":
+        return (1,2,3,4)
     return (1,2,3,4,5,6) if topic in ("excel.functions","excel.advanced") else (1,2)
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
@@ -87,6 +90,70 @@ def build(topic, variant, seed, path, solved=False):
             ws["A8"]="최고 점수"
             question="B8에 MAX 함수로 B2:B6 중 최고 점수를 구하세요."
             formula("B8","=MAX(B2:B6)","=MAX($B$2:$B$6)")
+    elif topic == "excel.lookup-text":
+        if variant in (1,2):
+            ws.append(["코드","상품","가격"])
+            for i in range(4):
+                ws.append([101+i,f"상품{i+1}",rng.randint(10,99)*100])
+            ws["E1"],ws["E2"],ws["F1"]="조회 코드",rng.randint(101,104),"가격"
+            if variant==1:
+                question="F2에 VLOOKUP 정확 일치로 E2 코드의 가격을 조회하세요."
+                formula("F2","=VLOOKUP(E2,A2:C5,3,FALSE)","=VLOOKUP(E2,A2:C5,3,0)",
+                        "=VLOOKUP(E2,$A$2:$C$5,3,FALSE)","=VLOOKUP(E2,$A$2:$C$5,3,0)")
+            else:
+                question="F2에 INDEX와 MATCH 정확 일치로 E2 코드의 가격을 조회하세요."
+                formula("F2","=INDEX(C2:C5,MATCH(E2,A2:A5,0))",
+                        "=INDEX($C$2:$C$5,MATCH(E2,$A$2:$A$5,0))")
+        elif variant==3:
+            ws.append(["상품코드","분류"])
+            for i in range(2,7):
+                ws.append([f"{rng.choice(['AB','CD','EF'])}-{rng.randint(100,999)}"])
+            question="B2:B6에 LEFT 함수로 상품코드의 처음 두 글자를 추출하세요."
+            for i in range(2,7):
+                formula(f"B{i}",f"=LEFT(A{i},2)",f"=LEFT($A{i},2)")
+        else:
+            ws.append(["연","월","일","날짜"])
+            for i in range(2,7):
+                ws.append([2026,rng.randint(1,12),rng.randint(1,28)])
+            question="D2:D6에 DATE 함수로 날짜를 만들고 yyyy-mm-dd 표시 형식을 적용하세요."
+            for i in range(2,7):
+                formula(f"D{i}",f"=DATE(A{i},B{i},C{i})",f"=DATE($A{i},$B{i},$C{i})")
+                style(f"D{i}","number_format","yyyy-mm-dd")
+    elif topic == "excel.validation":
+        from openpyxl.worksheet.datavalidation import DataValidation
+        ws.append(["상품","입력값"])
+        for i in range(5):
+            ws.append([f"상품{i+1}"])
+        if variant==1:
+            question="B2:B6에 1 이상 20 이하 정수만 허용하고, 빈 셀을 허용하며 잘못된 값 입력 시 중지 오류를 표시하는 유효성 검사 하나를 설정하세요."
+            rule=dict(kind="validation",ref="B2:B6",validation_type="whole",operator="between",
+                      formula1="1",formula2="20")
+        else:
+            question='B2:B6에 목록 직접 입력 방식으로 "대기,진행,완료"를 선택하도록 설정하세요. 빈 셀 허용, 드롭다운 표시, 잘못된 값에는 중지 오류를 표시하세요.'
+            rule=dict(kind="validation",ref="B2:B6",validation_type="list",operator=None,
+                      formula1='"대기,진행,완료"',formula2=None)
+        checks.append(rule)
+        if solved:
+            dv=DataValidation(type=rule["validation_type"],operator=rule["operator"],
+                formula1=rule["formula1"],formula2=rule["formula2"],allow_blank=True,
+                showErrorMessage=True,errorStyle="stop",showDropDown=False)
+            ws.add_data_validation(dv)
+            dv.add(rule["ref"])
+    elif topic == "excel.print-layout":
+        ws.append(["상품","수량","단가"])
+        for i in range(5):
+            ws.append([f"상품{i+1}",rng.randint(1,20),rng.randint(10,99)*100])
+        orientation="landscape" if variant==1 else "portrait"
+        question=f"A4 용지, {'가로' if variant==1 else '세로'} 방향, 인쇄 영역 A1:C6, 반복할 행 1행을 설정하세요. 실제 인쇄하지 마세요."
+        checks.extend([dict(kind="page-setting",prop="orientation",value=orientation),
+                       dict(kind="page-setting",prop="paperSize",value=str(ws.PAPERSIZE_A4)),
+                       dict(kind="page-setting",prop="print_area",value="$A$1:$C$6"),
+                       dict(kind="page-setting",prop="print_title_rows",value="$1:$1")])
+        if solved:
+            ws.page_setup.orientation=orientation
+            ws.page_setup.paperSize=ws.PAPERSIZE_A4
+            ws.print_area="A1:C6"
+            ws.print_title_rows="1:1"
     elif topic == "excel.advanced":
         ws.append(["상품코드","상품","가격"])
         for i in range(4):
@@ -472,6 +539,33 @@ def conditional_matches(ws,c):
             return True
     return False
 
+def validation_matches(ws, check):
+    rules=list(ws.data_validations.dataValidation)
+    if len(rules)!=1:
+        return False
+    rule=rules[0]
+    # showDropDown=True suppresses the Excel arrow; missing errorStyle means Stop.
+    return (str(rule.sqref)==check["ref"] and rule.type==check["validation_type"]
+            and (rule.type=="list" or rule.operator==check["operator"])
+            and rule.formula1==check["formula1"] and rule.formula2==check["formula2"]
+            and rule.allowBlank is True and rule.showErrorMessage is True
+            and rule.errorStyle in (None,"stop")
+            and (rule.type!="list" or rule.showDropDown in (None,False)))
+
+
+def page_setting_matches(ws, check):
+    prop=check["prop"]
+    if prop=="print_area":
+        # openpyxl returns a sheet-qualified range string. Reject unions.
+        actual=str(ws.print_area or "")
+        return local_ref(actual)==check["value"].replace("$","")
+    if prop=="print_title_rows":
+        actual=ws.print_title_rows
+        return isinstance(actual,str) and actual.replace("$","")==check["value"].replace("$","")
+    value=getattr(ws.page_setup,prop)
+    return value is not None and str(value)==check["value"]
+
+
 def inspect(path, task):
     from openpyxl import load_workbook
     from zipfile import BadZipFile
@@ -510,6 +604,10 @@ def inspect(path, task):
                 status="pass" if ws.auto_filter.ref==check["ref"] and not ws.auto_filter.filterColumn else "fail"
             elif kind=="conditional":
                 status="pass" if conditional_matches(ws,check) else "fail"
+            elif kind=="validation":
+                status="pass" if validation_matches(ws,check) else "fail"
+            elif kind=="page-setting":
+                status="pass" if page_setting_matches(ws,check) else "fail"
             elif kind=="sort":
                 rows=[[c.value for c in row] for row in ws[check["ref"]]]
                 status="pass" if len(rows)==len(check["rows"]) and all(len(a)==len(b) and all(same_value(x,y) for x,y in zip(a,b)) for a,b in zip(rows,check["rows"])) else "fail"
@@ -517,7 +615,7 @@ def inspect(path, task):
                 status="pass" if chart_matches(ws,check) else "fail"
             else:
                 raise ValueError("Unsupported rubric")
-            results.append(dict(kind=kind,target=cell or check.get("ref") or "chart",status=status))
+            results.append(dict(kind=kind,target=cell or check.get("ref") or check.get("prop") or "chart",status=status))
         return results
     finally:
         wb.close()

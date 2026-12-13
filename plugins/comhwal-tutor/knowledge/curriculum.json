@@ -193,6 +193,33 @@
         1
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.lookup-text",
+      "title": "조회·문자열·날짜 함수",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.validation",
+      "title": "데이터 유효성 검사",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.print-layout",
+      "title": "페이지 및 인쇄 설정",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
     }
   ]
 }
