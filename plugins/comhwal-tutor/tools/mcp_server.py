@@ -1,0 +1,116 @@
+"""Local stdio MCP adapter. One explicitly selected workspace; no arbitrary shell or Office calls."""
+import argparse
+import threading
+from pathlib import Path
+from mcp.server import MCPServer
+from tutor import Tutor
+from office_probe import probe
+
+def create_server(workspace):
+    path=Path(workspace).expanduser()
+    if not path.is_absolute():
+        raise ValueError("An absolute learner workspace is required")
+    path=path.resolve()
+    if not path.is_dir() or path==Path(path.anchor) or path==Path.home().resolve():
+        raise ValueError("Choose an existing dedicated learner directory")
+    t=Tutor(path)
+    lock=threading.RLock()
+    mcp=MCPServer("comhwal-tutor")
+    def call(method,*args):
+        with lock:
+            return method(*args)
+
+    @mcp.tool()
+    def environment() -> dict:
+        """Read-only capability hints; not native Office verification."""
+        return probe()
+
+    @mcp.tool()
+    def initialize(grade:int,phase:str,exam_date:str) -> dict:
+        """Initialize the dedicated learner workspace after asking grade, phase, and date."""
+        return call(t.init,grade,phase,exam_date)
+
+    @mcp.tool()
+    def status() -> dict:
+        """Read learner progress and resume pending activity without answer keys."""
+        return call(t.status)
+
+    @mcp.tool()
+    def next_activity() -> dict:
+        """Recommend the next activity based on learning evidence."""
+        return call(t.next_activity)
+
+    @mcp.tool()
+    def concepts() -> list[dict]:
+        """Return observed theory concept counts, not mastery."""
+        return call(t.concept_status)
+
+    @mcp.tool()
+    def lesson(concept:str) -> dict:
+        """Load one eligible theory card outside a pending exam."""
+        return call(t.lesson,concept)
+
+    @mcp.tool()
+    def quiz(topic:str,concept:str|None=None) -> dict:
+        """Issue one original question without the answer key."""
+        return call(t.quiz,topic,concept)
+
+    @mcp.tool()
+    def submit_quiz(task_id:str,answer:int,hints:int) -> dict:
+        """Grade the learner's answer to the pending quiz."""
+        return call(t.submit_quiz,task_id,answer,hints)
+
+    @mcp.tool()
+    def demo(topic:str) -> dict:
+        """Generate a separate solved demonstration before issuing practice."""
+        return call(t.demo,topic)
+
+    @mcp.tool()
+    def practice(topic:str) -> dict:
+        """Generate an unsolved workbook inside the learner workspace."""
+        return call(t.practice,topic)
+
+    @mcp.tool()
+    def submit_excel(task_id:str,hints:int) -> dict:
+        """Inspect only the pending workbook; structure only, never execute formulas."""
+        return call(t.submit_excel,task_id,hints)
+
+    @mcp.tool()
+    def access_practice() -> dict:
+        """Generate grade-one CSV import and SQL practice, not a native Access DB."""
+        return call(t.access_practice)
+
+    @mcp.tool()
+    def submit_access_sql(task_id:str,sql:str,hints:int) -> dict:
+        """Evaluate restricted SELECT using isolated synthetic fixtures, never native Access."""
+        return call(t.submit_access_sql,task_id,sql,hints)
+
+    @mcp.tool()
+    def mock_start(mode:str="mini") -> dict:
+        """Start timed mini or extended theory diagnostic; shared study bank."""
+        return call(t.mock_start,mode)
+
+    @mcp.tool()
+    def mock_answer(task_id:str,number:int,answer:int) -> dict:
+        """Submit only the current diagnostic question without correctness feedback."""
+        return call(t.mock_answer,task_id,number,answer)
+
+    @mcp.tool()
+    def mock_finish(task_id:str) -> dict:
+        """Finalize diagnostic, including unanswered questions, with feedback."""
+        return call(t.mock_finish,task_id)
+
+    @mcp.tool()
+    def abandon(task_id:str) -> dict:
+        """Cancel pending activity without score, only at learner request."""
+        return call(t.abandon,task_id)
+    return mcp
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--workspace",required=True)
+    args=p.parse_args()
+    create_server(args.workspace).run(transport="stdio")
+
+if __name__=="__main__":
+    main()

@@ -37,3 +37,6 @@ Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실�
 추가 오프라인 기능: `mock-start` / `mock-answer` / `mock-finish` (급수별 미니 필기 진단, 공식 점수 아님). `access-practice` / `submit-access-sql` (1급 CSV 가져오기 + 공통 SQL 결과 검사, 실제 ACCDB 검사 아님).
 
 필기 개념 카드 14개, 개념별 오답 관찰 및 선택 훈련: `concepts`, `lesson --concept ID`, `quiz --topic TOPIC --concept ID`. `mock-start --mode extended`는 학습 문제은행을 공유하는 40/60문제 진단이며 독립 모의고사는 아닙니다.
+
+## Windows 개발용 실행 준비
+[설치·실행 안내](docs/windows-setup.md) — 전용 Python 환경, 테스트 및 고정 작업 폴더를 사용하는 로컬 MCP 실행기. Claude 로그인 및 실제 Office 설치는 별도. [교육 품질 다중 턴 평가](benchmarks/tutor-eval.md)도 모델 실행 전 준비했습니다.
