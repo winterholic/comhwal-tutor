@@ -184,7 +184,7 @@ class Tutor:
         def item(n):
             # Preserve item identity across the first prototype.
             return f"ref-{n}" if topic=="excel.references" else xp.item_id(topic,n)
-        variant = min((1,2),key=lambda n:last.get(item(n),-1))
+        variant = min(xp.variants(topic),key=lambda n:last.get(item(n),-1))
         task_id = uuid.uuid4().hex
         path = self.inside("exercises/"+task_id+".xlsx")
         if path.exists():
@@ -267,7 +267,8 @@ class Tutor:
             raise ValueError("Theory diagnostic outside selected phase")
         if s["pending"]:
             raise ValueError("Submit or abandon current task before starting diagnostic")
-        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge/quiz.json"),uuid.uuid4().hex,me.now(),mode=mode)
+        bank_file="assessment.json" if mode=="independent" else "quiz.json"
+        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge"/bank_file),uuid.uuid4().hex,me.now(),mode=mode)
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -311,7 +312,7 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended"),default="mini")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent"),default="mini")
     sub.add_parser("concepts")
     sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")

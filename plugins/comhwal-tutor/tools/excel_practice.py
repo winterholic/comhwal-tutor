@@ -5,6 +5,9 @@ from zipfile import ZipFile
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort")
+
+def variants(topic):
+    return (1,2,3,4,5,6) if topic in ("excel.functions","excel.advanced") else (1,2)
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
 
@@ -16,7 +19,7 @@ def build(topic, variant, seed, path, solved=False):
     from openpyxl.styles import Font, PatternFill
     from openpyxl.formatting.rule import CellIsRule
     from openpyxl.chart import BarChart, LineChart, Reference
-    if topic not in TOPICS or variant not in (1, 2):
+    if topic not in TOPICS or variant not in variants(topic):
         raise ValueError("Unsupported exercise")
     rng = random.Random(seed)
     wb = Workbook()
@@ -56,11 +59,29 @@ def build(topic, variant, seed, path, solved=False):
             ws["A8"] = "합계"
             question = "B8에 SUM 함수로 B2:B6의 합계를 구하세요."
             formula("B8","=SUM(B2:B6)","=SUM($B$2:$B$6)")
-        else:
+        elif variant==2:
             ws["A8"] = "기준 이상 인원"
             question = "B8에 COUNTIF 함수를 사용해 D2 이상인 점수의 개수를 구하세요."
             formula("B8",'=COUNTIF(B2:B6,">="&D2)','=COUNTIF(B2:B6,">="&$D$2)',
                     '=COUNTIF($B$2:$B$6,">="&$D$2)')
+        elif variant==3:
+            ws["A8"]="평균"
+            question="B8에 AVERAGE 함수로 B2:B6의 평균을 구하세요."
+            formula("B8","=AVERAGE(B2:B6)","=AVERAGE($B$2:$B$6)")
+        elif variant==4:
+            ws["C1"]="판정"
+            question="C2:C6에 IF 함수로 D2 이상이면 합격, 미만이면 재시험을 표시하세요. D2는 절대 참조로 고정하세요."
+            for i in range(2,7):
+                formula(f"C{i}",f'=IF(B{i}>=$D$2,"합격","재시험")')
+        elif variant==5:
+            ws["A8"]="기준 이상 점수 합계"
+            question="B8에 SUMIF 함수로 D2 이상인 점수의 합계를 구하세요."
+            formula("B8",'=SUMIF(B2:B6,">="&D2)','=SUMIF(B2:B6,">="&D2,B2:B6)',
+                    '=SUMIF(B2:B6,">="&$D$2)','=SUMIF($B$2:$B$6,">="&$D$2,$B$2:$B$6)')
+        else:
+            ws["A8"]="최고 점수"
+            question="B8에 MAX 함수로 B2:B6 중 최고 점수를 구하세요."
+            formula("B8","=MAX(B2:B6)","=MAX($B$2:$B$6)")
     elif topic == "excel.advanced":
         ws.append(["상품코드","상품","가격"])
         for i in range(4):
@@ -70,10 +91,34 @@ def build(topic, variant, seed, path, solved=False):
             question = "F2에 VLOOKUP의 정확 일치 방식으로 E2 코드의 가격을 구하세요."
             formula("F2","=VLOOKUP(E2,A2:C5,3,FALSE)","=VLOOKUP(E2,A2:C5,3,0)",
                     "=VLOOKUP(E2,$A$2:$C$5,3,FALSE)","=VLOOKUP(E2,$A$2:$C$5,3,0)")
-        else:
+        elif variant==2:
             question = "F2에 INDEX와 MATCH(정확 일치)를 함께 사용해 E2 코드의 가격을 구하세요."
             formula("F2","=INDEX(C2:C5,MATCH(E2,A2:A5,0))",
                     "=INDEX($C$2:$C$5,MATCH(E2,$A$2:$A$5,0))")
+        elif variant==3:
+            ws["E2"]=999
+            question='F2에 IFERROR와 정확 일치 VLOOKUP을 사용해 검색 코드가 없으면 "없음"을 표시하세요.'
+            formula("F2",'=IFERROR(VLOOKUP(E2,A2:C5,3,FALSE),"없음")',
+                    '=IFERROR(VLOOKUP(E2,A2:C5,3,0),"없음")')
+        elif variant==4:
+            ws["E4"]="기준 가격"
+            ws["E5"]=5000
+            ws["F1"]="개수"
+            question="F2에 COUNTIFS로 A2:A5 코드가 E2 이상이고 C2:C5 가격이 E5 이상인 상품 수를 구하세요."
+            formula("F2",'=COUNTIFS(A2:A5,">="&E2,C2:C5,">="&E5)',
+                    '=COUNTIFS($A$2:$A$5,">="&$E$2,$C$2:$C$5,">="&$E$5)')
+        elif variant==5:
+            ws["F1"]="순위"
+            question="F2:F5에 RANK.EQ로 각 행의 가격(C2:C5)을 내림차순 순위로 계산하세요. 비교 범위는 절대 참조로 고정하세요."
+            for i in range(2,6):
+                formula(f"F{i}",f"=RANK.EQ(C{i},$C$2:$C$5,0)",f"=_xlfn.RANK.EQ(C{i},$C$2:$C$5,0)")
+        else:
+            ws["E4"]="기준 가격"
+            ws["E5"]=5000
+            ws["F1"]="합계"
+            question="F2에 SUMIFS로 코드가 E2 이상이고 가격이 E5 이상인 상품의 가격 합계를 구하세요."
+            formula("F2",'=SUMIFS(C2:C5,A2:A5,">="&E2,C2:C5,">="&E5)',
+                    '=SUMIFS($C$2:$C$5,$A$2:$A$5,">="&$E$2,$C$2:$C$5,">="&$E$5)')
     elif topic == "excel.format":
         ws.append(["상품","값"])
         for i in range(3):

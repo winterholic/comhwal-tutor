@@ -16,7 +16,7 @@ EXPECTED={"environment","initialize","status","next_activity","concepts","lesson
 @unittest.skipUnless(importlib.util.find_spec("mcp"),"optional MCP SDK not installed")
 class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_stdio_roundtrip_and_restart(self):
-        from mcp import Client,StdioServerParameters
+        from mcp import Client,StdioServerParameters,stdio_client
         with tempfile.TemporaryDirectory(prefix="comhwal workspace ") as tmp:
             workspace=Path(tmp)/"learner space"
             workspace.mkdir()
@@ -27,7 +27,7 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 if isinstance(result.structured_content,dict):
                     return result.structured_content
                 return json.loads(result.content[0].text)
-            async with Client(params,read_timeout_seconds=20) as c:
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
                 tools=await c.list_tools()
                 self.assertEqual({t.name for t in tools.tools},EXPECTED)
                 self.assertEqual((await invoke(c,"environment"))["native_office"],"not-tested")
@@ -37,7 +37,7 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("answer",q)
                 self.assertNotIn("explanation",q)
                 self.assertEqual((await invoke(c,"status"))["pending"]["id"],q["id"])
-            async with Client(params,read_timeout_seconds=20) as c:
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
                 self.assertEqual((await invoke(c,"next_activity"))["pending"]["id"],q["id"])
                 result=await invoke(c,"submit_quiz",task_id=q["id"],answer=2,hints=0)
                 self.assertTrue(result["passed"])

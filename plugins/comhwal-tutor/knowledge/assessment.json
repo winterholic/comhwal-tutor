@@ -1,0 +1,422 @@
+[
+  {
+    "id": "assessment-01",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "CPU 캐시의 일반적인 목적은?",
+    "choices": [
+      "영구 파일 보관",
+      "모니터 해상도 증가",
+      "네트워크 주소 변환",
+      "자주 쓰는 데이터 접근 지연 감소"
+    ],
+    "answer": 4,
+    "explanation": "캐시는 CPU와 느린 저장 계층 사이의 접근 비용을 줄인다."
+  },
+  {
+    "id": "assessment-02",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "RAM 용량이 부족해 디스크를 보조 메모리로 사용하면 일반적으로?",
+    "choices": [
+      "메모리 접근보다 느릴 수 있다",
+      "CPU 클럭이 반드시 증가한다",
+      "파일이 모두 암호화된다",
+      "디스크 용량이 두 배가 된다"
+    ],
+    "answer": 1,
+    "explanation": "저장장치는 보통 RAM보다 접근 지연이 크다."
+  },
+  {
+    "id": "assessment-03",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "파일을 휴지통에 넣었을 때 일반적으로 가능한 작업은?",
+    "choices": [
+      "인터넷 차단",
+      "휴지통에 남아 있다면 복원",
+      "CPU 교체",
+      "확장자 자동 변환"
+    ],
+    "answer": 2,
+    "explanation": "휴지통에서 삭제 전 위치로 복원할 수 있다."
+  },
+  {
+    "id": "assessment-04",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "여러 프로그램 실행 시 운영체제가 CPU 사용 시간을 배분하는 기능은?",
+    "choices": [
+      "화면 캡처",
+      "DNS 조회",
+      "프로세스 스케줄링",
+      "파일 압축"
+    ],
+    "answer": 3,
+    "explanation": "스케줄러가 실행할 작업과 CPU 시간을 관리한다."
+  },
+  {
+    "id": "assessment-05",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "웹 주소의 도메인 이름을 해석하는 시스템은?",
+    "choices": [
+      "RAM",
+      "PDF",
+      "NTFS",
+      "DNS"
+    ],
+    "answer": 4,
+    "explanation": "DNS는 도메인 이름의 관련 레코드를 찾는다."
+  },
+  {
+    "id": "assessment-06",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "IP 주소와 MAC 주소의 역할 설명으로 적절한 것은?",
+    "choices": [
+      "IP는 네트워크 계층 주소, MAC은 링크 계층 주소",
+      "둘 다 파일 확장자",
+      "MAC은 압축 형식",
+      "IP는 저장장치 규격"
+    ],
+    "answer": 1,
+    "explanation": "IP와 MAC은 서로 다른 계층의 주소다."
+  },
+  {
+    "id": "assessment-07",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "랜섬웨어 피해에 대비한 백업 방식 중 적절한 것은?",
+    "choices": [
+      "비밀번호 공개",
+      "원본과 독립된 복구 가능한 백업",
+      "같은 파일의 바로가기만 생성",
+      "백업을 삭제"
+    ],
+    "answer": 2,
+    "explanation": "독립된 백업은 원본과 함께 손상될 위험을 줄인다."
+  },
+  {
+    "id": "assessment-08",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "사용자가 실제로 어떤 작업을 할 수 있는지 제한하는 것은?",
+    "choices": [
+      "렌더링",
+      "인쇄",
+      "인가",
+      "압축"
+    ],
+    "answer": 3,
+    "explanation": "인가는 인증된 주체의 접근 권한을 결정한다."
+  },
+  {
+    "id": "assessment-09",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "16비트로 표현 가능한 서로 다른 비트 패턴의 개수는?",
+    "choices": [
+      "16",
+      "256",
+      "1024",
+      "65536"
+    ],
+    "answer": 4,
+    "explanation": "각 비트는 두 가지 상태이므로 2의 16승이다."
+  },
+  {
+    "id": "assessment-10",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "원본과 바이트 단위로 동일하게 복원해야 할 문서에 적절한 압축은?",
+    "choices": [
+      "무손실",
+      "손실만 가능",
+      "압축 금지",
+      "화면 확대"
+    ],
+    "answer": 1,
+    "explanation": "무손실은 원본 정보의 완전 복원을 지원한다."
+  },
+  {
+    "id": "assessment-11",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "D4의 =B$2를 E5로 복사하면?",
+    "choices": [
+      "=C3",
+      "=C$2",
+      "=B$3",
+      "=$C2"
+    ],
+    "answer": 2,
+    "explanation": "열은 상대 참조이고 행 2는 고정이다."
+  },
+  {
+    "id": "assessment-12",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "D4의 =$B2를 E5로 복사하면?",
+    "choices": [
+      "=$B2",
+      "=C3",
+      "=$B3",
+      "=C2"
+    ],
+    "answer": 3,
+    "explanation": "열 B는 고정, 행은 이동한다."
+  },
+  {
+    "id": "assessment-13",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=SUM(3,7,2)의 결과는?",
+    "choices": [
+      "7",
+      "3",
+      "4",
+      "12"
+    ],
+    "answer": 4,
+    "explanation": "SUM은 인수의 합계를 계산한다."
+  },
+  {
+    "id": "assessment-14",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=OR(FALSE,TRUE)의 결과는?",
+    "choices": [
+      "TRUE",
+      "FALSE",
+      "#REF!",
+      "빈 셀"
+    ],
+    "answer": 1,
+    "explanation": "OR는 하나 이상 참이면 TRUE다."
+  },
+  {
+    "id": "assessment-15",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "=COUNT(2,5,9)의 결과는?",
+    "choices": [
+      "2",
+      "3",
+      "16",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "COUNT는 숫자 인수의 개수다."
+  },
+  {
+    "id": "assessment-16",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "정확 일치 조회에서 찾는 값이 없을 때 일반적으로 발생하는 오류는?",
+    "choices": [
+      "#REF!",
+      "#NULL!",
+      "#N/A",
+      "#DIV/0!"
+    ],
+    "answer": 3,
+    "explanation": "일치하는 값을 찾지 못하면 #N/A가 나타날 수 있다."
+  },
+  {
+    "id": "assessment-17",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "함수 이름 오타로 이름을 인식하지 못하면 일반적으로?",
+    "choices": [
+      "#DIV/0!",
+      "#N/A",
+      "0",
+      "#NAME?"
+    ],
+    "answer": 4,
+    "explanation": "정의되지 않은 이름은 #NAME? 오류의 원인이다."
+  },
+  {
+    "id": "assessment-18",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "값 12.345를 소수 둘째 자리 표시 형식으로 바꾸면 원래 저장된 값은?",
+    "choices": [
+      "일반적으로 12.345 유지",
+      "반드시 12.35로 저장",
+      "항상 12로 저장",
+      "문자열로 변경"
+    ],
+    "answer": 1,
+    "explanation": "표시 형식은 일반적으로 실제 저장 값을 바꾸지 않는다."
+  },
+  {
+    "id": "assessment-19",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "피벗 테이블의 값 영역을 합계에서 개수로 변경하면?",
+    "choices": [
+      "행 레이블이 반드시 사라진다",
+      "집계 방식이 달라진다",
+      "원본 행이 삭제된다",
+      "파일이 암호화된다"
+    ],
+    "answer": 2,
+    "explanation": "값 필드 설정에서 집계 함수를 선택한다."
+  },
+  {
+    "id": "assessment-20",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "필터 해제 시 일반적으로?",
+    "choices": [
+      "원본 값이 0으로 바뀐다",
+      "통합 문서가 닫힌다",
+      "필터로 숨겼던 행이 다시 표시된다",
+      "삭제된 행이 복구된다"
+    ],
+    "answer": 3,
+    "explanation": "필터 해제는 필터에 의해 숨겨진 행을 표시한다."
+  },
+  {
+    "id": "assessment-21",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "고객 테이블의 한 고객을 여러 주문이 참조할 때 주문 쪽 고객 ID는?",
+    "choices": [
+      "반드시 고유한 기본 키",
+      "보고서 제목",
+      "계산 필드만 가능",
+      "중복될 수 있는 외래 키"
+    ],
+    "answer": 4,
+    "explanation": "1:N 관계에서 N쪽 외래 키는 반복될 수 있다."
+  },
+  {
+    "id": "assessment-22",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "관계에서 참조 대상 고객이 없는데 주문을 추가하는 것을 막는 제약은?",
+    "choices": [
+      "참조 무결성",
+      "화면 필터",
+      "글꼴",
+      "페이지 여백"
+    ],
+    "answer": 1,
+    "explanation": "참조 무결성은 유효한 부모 키 참조를 요구한다."
+  },
+  {
+    "id": "assessment-23",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "테이블에서 점수가 80 이상인 행만 조회하는 조건에 사용하는 절은?",
+    "choices": [
+      "HAVING만",
+      "WHERE",
+      "ORDER BY",
+      "SELECT만"
+    ],
+    "answer": 2,
+    "explanation": "WHERE는 개별 행 조건을 적용한다."
+  },
+  {
+    "id": "assessment-24",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "부서별 급여 합계를 계산할 때 부서를 그룹으로 묶는 절은?",
+    "choices": [
+      "DELETE",
+      "DISTINCT만",
+      "GROUP BY",
+      "UPDATE"
+    ],
+    "answer": 3,
+    "explanation": "GROUP BY는 그룹별 집계의 기준을 지정한다."
+  },
+  {
+    "id": "assessment-25",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "두 테이블에서 서로 일치하는 행만 반환하는 일반적 조인은?",
+    "choices": [
+      "LEFT JOIN",
+      "FULL OUTER JOIN",
+      "ORDER BY",
+      "INNER JOIN"
+    ],
+    "answer": 4,
+    "explanation": "INNER JOIN은 조인 조건이 일치하는 행을 반환한다."
+  },
+  {
+    "id": "assessment-26",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "쿼리 결과를 화면에서 입력·수정할 수 있는 객체를 만들려면 일반적으로?",
+    "choices": [
+      "폼",
+      "보고서만",
+      "인덱스",
+      "관계 창"
+    ],
+    "answer": 1,
+    "explanation": "업데이트 가능한 원본에 연결한 폼은 입력·수정에 쓰인다."
+  },
+  {
+    "id": "assessment-27",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "Access 보고서의 그룹 머리글은 무엇에 쓰이는가?",
+    "choices": [
+      "테이블 삭제",
+      "그룹별 제목과 관련 정보 표시",
+      "기본 키 자동 생성",
+      "데이터 암호화"
+    ],
+    "answer": 2,
+    "explanation": "그룹 머리글은 그룹 시작 부분의 표시 영역이다."
+  },
+  {
+    "id": "assessment-28",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "계산에 사용할 판매 수량 필드에 적절한 타입은?",
+    "choices": [
+      "긴 텍스트",
+      "하이퍼링크",
+      "숫자",
+      "첨부 파일"
+    ],
+    "answer": 3,
+    "explanation": "정수 수량은 적절한 숫자 타입으로 저장한다."
+  },
+  {
+    "id": "assessment-29",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "NULL이 포함된 필드에서 COUNT(필드)는 일반적으로?",
+    "choices": [
+      "항상 모든 행을 센다",
+      "NULL만 센다",
+      "합계를 계산한다",
+      "NULL이 아닌 값의 개수를 센다"
+    ],
+    "answer": 4,
+    "explanation": "COUNT(필드)는 NULL을 제외한다."
+  },
+  {
+    "id": "assessment-30",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "인덱스가 많을 때 데이터 갱신의 일반적인 영향은?",
+    "choices": [
+      "인덱스 유지 비용이 증가할 수 있다",
+      "항상 비용이 감소한다",
+      "모든 데이터가 삭제된다",
+      "필드 타입이 자동 변경된다"
+    ],
+    "answer": 1,
+    "explanation": "갱신 시 관련 인덱스도 유지해야 한다."
+  }
+]

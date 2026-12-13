@@ -11,9 +11,9 @@ def now():
     return datetime.now(timezone.utc)
 
 def create(grade, bank, ident, started, mode="mini"):
-    if mode not in ("mini","extended"):
+    if mode not in ("mini","extended","independent"):
         raise ValueError("Unsupported diagnostic mode")
-    per_subject=PER_SUBJECT if mode=="mini" else 20
+    per_subject={"mini":PER_SUBJECT,"extended":20,"independent":10}[mode]
     rng=random.Random(int(ident,16))
     items=[]
     for topic in SUBJECTS[grade]:
@@ -84,4 +84,4 @@ def finish(task, at):
                 subjects=breakdown,missed=missed,concept_evidence=concept_evidence,answered=len(task["answers"]),
                 expired=at>=datetime.fromisoformat(task["deadline"]),
                 finished=at.isoformat(),official_score=False,
-                note="자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님.")
+                note=("분리된 자체 평가 문제은행. 반복 응시 시 독립성 제한. 공식 점수·합격 판정 아님." if task.get("mode")=="independent" else "자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님."))
