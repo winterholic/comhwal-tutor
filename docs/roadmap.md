@@ -68,3 +68,5 @@ No public release or claimed production readiness before gates pass.
 - [x] ed82b7b integrated practical CI passed both platforms (104 tests each). Added wheelhouse sealing/verification, offline hash-checked install, retained license evidence and Windows Setup/Check CI smoke. New CI pending; provenance, vulnerability and license review remain open.
 
 - [x] 88883f3 portable unit tests passed on Windows (108); Linux job passed, Windows setup failed because multiple PATH Python executables were treated as one command. Shared Python 3.11 x64 resolver now filters candidates individually, skips Store aliases, and is used by Check/Setup; CI asserts a single executable and exercises offline setup. New CI pending.
+
+- [x] Office provider source preflight: inspected actual MIT texts, identified Access MCP 1.x versus tutor 2.x dependency conflict, prohibited @latest and broad direct registration; added versioned required-schema inventory contract, developer-only stdio discovery/offline inspection and synthetic regression tests. Artifact mapping, protocol execution, native adapter and student authorization remain blocked; CI pending.

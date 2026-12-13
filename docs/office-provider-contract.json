@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "providers": {
+    "excel": {
+      "repository": "https://github.com/sbroenne/mcp-server-excel",
+      "reviewed_revision": "f5914b6244cd04020be3b3df876209361c4668e4",
+      "package": "@sbroenne/mcp-server-excel",
+      "artifact_version": null,
+      "runtime": "separate Node 18+ Windows x64 package",
+      "required_tools": {
+        "file": [
+          "action",
+          "file_path",
+          "workbook_session_id",
+          "save"
+        ],
+        "file_read": [
+          "action",
+          "file_path"
+        ],
+        "workbook_read": [
+          "action",
+          "workbook_session_id"
+        ],
+        "range_read": [
+          "action",
+          "workbook_session_id",
+          "range_address"
+        ]
+      }
+    },
+    "access": {
+      "repository": "https://github.com/unmateria/MCP-Access",
+      "reviewed_revision": "c042655fd063db481eb543780430aca5fe847099",
+      "package": "mcp-msaccess-database",
+      "artifact_version": "0.7.66",
+      "runtime": "separate Python 3.11 environment; MCP SDK <2",
+      "required_tools": {
+        "access_list_objects": [
+          "db_path",
+          "object_type"
+        ],
+        "access_table_info": [
+          "db_path",
+          "table_name"
+        ],
+        "access_get_code": [
+          "db_path",
+          "object_type",
+          "object_name"
+        ],
+        "access_close": []
+      }
+    }
+  }
+}
