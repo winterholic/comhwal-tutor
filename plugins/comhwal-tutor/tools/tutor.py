@@ -12,6 +12,7 @@ import excel_practice as xp
 from learning_plan import recommend
 import access_lab as al
 import mock_exam as me
+import practical_exam as pe
 from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,7 @@ class Tutor:
                     mastery_scope="sample-rubrics-only",
                     available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
                     mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
+                    practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
                     attempts=len(s["attempts"]))
 
     def next_activity(self):
@@ -114,13 +116,15 @@ class Tutor:
         if concept not in allowed:
             raise ValueError("Concept outside selected grade/phase")
         s=self.read()
-        if s["pending"] and s["pending"]["kind"]=="mock":
+        if s["pending"] and s["pending"]["kind"] in ("mock","practical-mock"):
             raise ValueError("Finish diagnostic before loading teaching material")
         return next(c for c in load_json(ROOT/"knowledge/concepts.json") if c["id"]==concept)
 
     def public_task(self, task):
         if task["kind"]=="mock":
             return me.public(task,me.now())
+        if task["kind"]=="practical-mock":
+            return pe.public(task,self.inside,me.now())
         allowed = ("id", "topic", "kind", "question", "choices", "path", "note")
         return {k: task[k] for k in allowed if k in task}
 
@@ -289,6 +293,33 @@ class Tutor:
         save_json(self.state_path,s)
         return result
 
+    def practical_start(self):
+        s=self.read()
+        if s["profile"]["phase"]=="theory":
+            raise ValueError("Practical diagnostic outside selected phase")
+        if s["pending"]:
+            raise ValueError("Finish or abandon current task first")
+        task=pe.create(s["profile"]["grade"],uuid.uuid4().hex,self.inside,me.now)
+        s["pending"]=task
+        save_json(self.state_path,s)
+        return self.public_task(task)
+
+    def practical_submit(self,task_id,number):
+        s=self.read()
+        task=self.pending(s,task_id,"practical-mock")
+        result=pe.submit(task,number,self.inside,me.now)
+        save_json(self.state_path,s)
+        return result
+
+    def practical_finish(self,task_id):
+        s=self.read()
+        task=self.pending(s,task_id,"practical-mock")
+        result=pe.finish(task,me.now())
+        s.setdefault("practical_history",[]).append(result)
+        s["pending"]=None
+        save_json(self.state_path,s)
+        return result
+
     def abandon(self, task_id):
         s = self.read()
         if not s["pending"] or s["pending"]["id"] != task_id:
@@ -307,6 +338,11 @@ def main():
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
     sub.add_parser("next")
+    sub.add_parser("practical-start")
+    ps=sub.add_parser("practical-submit")
+    ps.add_argument("--id",required=True)
+    ps.add_argument("--number",required=True,type=int)
+    sub.add_parser("practical-finish").add_argument("--id",required=True)
     sub.add_parser("access-practice")
     ac=sub.add_parser("submit-access-sql")
     ac.add_argument("--id",required=True)
@@ -341,6 +377,12 @@ def main():
             out = t.status()
         elif a.command == "next":
             out = t.next_activity()
+        elif a.command == "practical-start":
+            out=t.practical_start()
+        elif a.command == "practical-submit":
+            out=t.practical_submit(a.id,a.number)
+        elif a.command == "practical-finish":
+            out=t.practical_finish(a.id)
         elif a.command == "access-practice":
             out=t.access_practice()
         elif a.command == "submit-access-sql":

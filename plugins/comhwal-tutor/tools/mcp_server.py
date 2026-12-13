@@ -101,6 +101,21 @@ def create_server(workspace):
         return call(t.mock_finish,task_id)
 
     @mcp.tool()
+    def practical_start() -> dict:
+        """Start timed Excel-only structural diagnostic, not a full official exam."""
+        return call(t.practical_start)
+
+    @mcp.tool()
+    def practical_submit(task_id:str,number:int) -> dict:
+        """Freeze structural result for one numbered task before expiry without feedback."""
+        return call(t.practical_submit,task_id,number)
+
+    @mcp.tool()
+    def practical_finish(task_id:str) -> dict:
+        """Finalize Excel diagnostic and reveal per-task results, including unsubmitted tasks."""
+        return call(t.practical_finish,task_id)
+
+    @mcp.tool()
     def abandon(task_id:str) -> dict:
         """Cancel pending activity without score, only at learner request."""
         return call(t.abandon,task_id)

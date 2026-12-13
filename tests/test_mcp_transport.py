@@ -11,14 +11,14 @@ ROOT=Path(__file__).resolve().parents[1]
 SERVER=ROOT/"plugins/comhwal-tutor/tools/mcp_server.py"
 EXPECTED={"environment","initialize","status","next_activity","concepts","lesson","quiz",
           "submit_quiz","demo","practice","submit_excel","access_practice","submit_access_sql",
-          "mock_start","mock_answer","mock_finish","abandon"}
+          "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish"}
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"),"optional MCP SDK not installed")
 class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_stdio_roundtrip_and_restart(self):
         from mcp import Client,StdioServerParameters,stdio_client
         with tempfile.TemporaryDirectory(prefix="comhwal workspace ") as tmp:
-            workspace=Path(tmp)/"learner space"
+            workspace=(Path(tmp)/"learner space").resolve()
             workspace.mkdir()
             params=StdioServerParameters(command=sys.executable,args=[str(SERVER),"--workspace",str(workspace)])
             async def invoke(client,name,**args):

@@ -6,7 +6,7 @@ Status: initial prototype; release blocked.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
 - [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; b085c0a CI passed both Windows and Linux.
-- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; new CI pending.
+- [ ] Validate actual Claude plugin install; ef38ae4 CI passed Windows and Linux; bd4eedb CI passed Windows and Linux; 3bdd553 CI passed Windows and Linux; 9e86145 CI passed Windows and Linux; d253938 Linux MCP integration failed due to SDK 2.0.0 transport construction, Windows cancelled; explicit stdio_client and independent matrix execution added; 8f7a380 Linux 40 tests passed; Windows failed only due to temporary path alias comparison (short vs long path). Canonical comparison corrected; current CI pending.
 - [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
 - [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
@@ -24,7 +24,8 @@ Status: initial prototype; release blocked.
 - [x] Timed mini theory diagnostic for both grades: 8/12 original items, resumable, subject breakdown and post-finish feedback; no mastery or official pass claim.
 - [x] 14 compact theory concept cards; concept-level evidence and targeted quizzes; timed 40/60-item extended diagnostic using shared study bank.
 - [x] Separate public 30-item assessment bank, independent mode (20/30 items, 20/30 minutes); not a blind or validated exam.
-- [ ] Larger independent exam bank, practical mock exam timing and native rubrics; no fake scores.
+- [x] Timed Excel-only practical diagnostic: grade 2 five tasks/25 min, grade 1 six tasks/30 min, frozen submission results, resume and end-of-session feedback; 3 additional MCP operations.
+- [ ] Larger independent exam bank, native practical rubrics and Access practical assessment; no fake scores.
 - [x] Development Windows setup/launcher, optional typed stdio MCP adapter bound to one workspace (SDK v2); registration and rubric tests authored; subprocess stdio round-trip/restart test added.
 - [ ] Actual Windows setup and Claude MCP round trip, native Office adapters, beginner installer/permission UX, dependency lock and update verification.
 - [ ] Student pilot: baseline and held-out posttest, time-to-mastery, independent performance, usage, feedback; record limitations.
