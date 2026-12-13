@@ -1,0 +1,13 @@
+# Exam scope register — 2026-12-13 KST
+Sources: [KCCI materials](https://license.korcham.net/co/examguide04.do?cd=0103), [2027–2029 announcement and three attachments](https://license.korcham.net/customer/materialview.do?flag=0103&num=320236), [2024 Office upgrade](https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=273172), [exam guide](https://license.korcham.net/co/examguide.do?mm=22).
+Confirmed announcement: 2027–2029 criteria published 2026-06-29. Applies from 2027-01-01. Detailed attachment access was unsuccessful; do not claim complete mapping or unchanged 2027 rules.
+## 2024–2026 high-level structure
+| Grade | Theory subjects | Practical subjects | Time |
+|---|---|---|---|
+| 1 | Computer, spreadsheet, database | Spreadsheet, database | Theory 60 min; practical 45 min each |
+| 2 | Computer, spreadsheet | Spreadsheet | Theory 40 min; practical 40 min |
+2024 Office upgrade announcement specifies LTSC Professional Plus 2021. Current guide also allows LTSC Standard 2021 for grade 2. Treat 2027 environment as unconfirmed until edition-specific review. 
+Theory: each subject >=40 and mean >=60. Practical: each required subject >=70. These are exam rules, not our prototype scores.
+## Mapping workflow
+For every official detail row record edition, grade, phase, subject, original PDF page, source URL, short paraphrase, local topic ID, knowledge check, practice rubric, review status. Do not import actual exam items. When the same topic changes across editions, retain topic ID but version the scope and question eligibility. Original provisional topics remain in curriculum.json until reviewed. 
+Remaining: retrieve both official PDFs and comparison attachments, confirm Office version and 2027 scoring, map row-by-row, independent review. No full scope claim.

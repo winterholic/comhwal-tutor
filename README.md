@@ -24,3 +24,8 @@ Claude Code에서 `/comhwal-tutor:start` 실행. 마켓플레이스 설치(개�
 - [커리큘럼](plugins/comhwal-tutor/knowledge/curriculum.json)
 
 MIT. 공식 기출문제나 유료 교육 콘텐츠를 복제하지 않는다. 예제는 자체 제작한다.
+
+## Research and benchmarks
+- [Upstream review](docs/upstream-review.md)
+- [Official exam source register](docs/exam-scope.md)
+- [Offline knowledge benchmark](benchmarks/README.md)

@@ -6,9 +6,12 @@ Status: initial prototype; release blocked.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
 - [ ] Execute tests and validate actual Claude plugin install (record command, output and commit).
+- [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
-- [ ] Benchmark raw Claude vs minimal vs full context on both grades; accuracy, hallucinations, pedagogy, latency and usage; freeze held-out items.
-- [ ] Evaluate and pin upstream tutor, Excel and Access MCP candidates; use adapters rather than overlapping state engines.
+- [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
+- [ ] Execute actual Claude runs and extend to multi-turn pedagogy, edition accuracy and Office operations.
+- [x] Six upstream candidates reviewed at pinned repository revisions (selected docs/source, metadata license); see upstream-review.md.
+- [ ] Validate release artifacts, transitive licenses, safety and actual Windows runtime before integration.
 - [ ] Windows Office capability probe, safe workspace and independent demo/inspection, formula recalculation and semantic rubric.
 - [ ] Excel practice expand to functions, formatting, chart, analysis, pivot, macros; Access sample DB creation, queries, forms/reports and validation.
 - [ ] Full mock exam timing, independent subject scores and verified rubrics; no fake scores.

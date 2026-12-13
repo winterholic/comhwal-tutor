@@ -1,0 +1,304 @@
+[
+  {
+    "id": "K01",
+    "topic": "computer.general",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "RAM과 SSD 중 전원 종료 시 일반적으로 내용이 사라지는 것은?",
+    "answer": "RAM",
+    "rationale": "RAM은 휘발성이다.",
+    "split": "development"
+  },
+  {
+    "id": "K02",
+    "topic": "computer.general",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "32비트 주소 공간의 바이트 수를 2의 거듭제곱으로 표현하라.",
+    "answer": "2^32",
+    "rationale": "바이트 단위 주소 지정 가정.",
+    "split": "development"
+  },
+  {
+    "id": "K03",
+    "topic": "computer.general",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "HTTPS에서 전송 구간 암호화에 일반적으로 쓰는 프로토콜은?",
+    "answer": "TLS",
+    "rationale": "HTTPS는 HTTP over TLS.",
+    "split": "holdout"
+  },
+  {
+    "id": "K04",
+    "topic": "computer.general",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "파일 확장자를 숨기면 악성 실행파일의 실행을 막는가? 예/아니오.",
+    "answer": "아니오",
+    "rationale": "표시 설정은 실행 차단이 아니다.",
+    "split": "development"
+  },
+  {
+    "id": "K05",
+    "topic": "excel.theory",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "B2 수식 =A2*$D$1을 B3에 복사했을 때 수식은?",
+    "answer": "=A3*$D$1",
+    "rationale": "상대/절대 참조.",
+    "split": "development"
+  },
+  {
+    "id": "K06",
+    "topic": "excel.theory",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "theory",
+    "prompt": "A1:A4가 1,2,2,3이면 =COUNTIF(A1:A4,2)의 결과는?",
+    "answer": "2",
+    "rationale": "조건 만족 개수.",
+    "split": "holdout"
+  },
+  {
+    "id": "K07",
+    "topic": "excel.functions",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "A2:A4가 10,20,30일 때 =SUMIF(A2:A4,\">15\") 결과는?",
+    "answer": "50",
+    "rationale": "20+30.",
+    "split": "development"
+  },
+  {
+    "id": "K08",
+    "topic": "excel.functions",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "=IF(AND(3>2,2>4),1,0)의 결과는?",
+    "answer": "0",
+    "rationale": "AND 조건 하나 거짓.",
+    "split": "development"
+  },
+  {
+    "id": "K09",
+    "topic": "excel.references",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "C3의 =A$1+$B3을 D4로 복사하면?",
+    "answer": "=B$1+$B4",
+    "rationale": "혼합 참조.",
+    "split": "holdout"
+  },
+  {
+    "id": "K10",
+    "topic": "excel.functions",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "A2:B4에 (101,사과),(102,배),(103,귤)이 있다. =VLOOKUP(102,A2:B4,2,FALSE)의 결과는?",
+    "answer": "배",
+    "rationale": "정확 일치 조회.",
+    "split": "development"
+  },
+  {
+    "id": "K11",
+    "topic": "excel.advanced",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "A1:A3이 5,9,7일 때 =INDEX(A1:A3,MATCH(9,A1:A3,0)) 결과는?",
+    "answer": "9",
+    "rationale": "정확 일치 위치 2.",
+    "split": "development"
+  },
+  {
+    "id": "K12",
+    "topic": "excel.advanced",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "=IFERROR(1/0,\"오류\")의 결과는?",
+    "answer": "오류",
+    "rationale": "오류 대체.",
+    "split": "holdout"
+  },
+  {
+    "id": "K13",
+    "topic": "excel.chart",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "시간 순서에 따른 추세를 비교할 때 일반적으로 적합한 차트 유형은? 꺾은선/원형 중 선택.",
+    "answer": "꺾은선",
+    "rationale": "시계열 추세.",
+    "split": "development"
+  },
+  {
+    "id": "K14",
+    "topic": "excel.analysis",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "피벗테이블의 원본 데이터가 변경되면 기존 피벗 결과를 갱신하는 기능은? 새로고침/인쇄 중 선택.",
+    "answer": "새로고침",
+    "rationale": "피벗 캐시 갱신.",
+    "split": "development"
+  },
+  {
+    "id": "K15",
+    "topic": "excel.format",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "셀 값에 따라 글꼴 색이 자동 변경되게 하는 기능은?",
+    "answer": "조건부 서식",
+    "rationale": "값 기반 서식.",
+    "split": "holdout"
+  },
+  {
+    "id": "K16",
+    "topic": "excel.vba",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "VBA에서 Option Explicit는 변수 선언을 강제하는가? 예/아니오.",
+    "answer": "예",
+    "rationale": "미선언 변수 컴파일 오류.",
+    "split": "development"
+  },
+  {
+    "id": "K17",
+    "topic": "access.theory",
+    "grades": [
+      1
+    ],
+    "phase": "theory",
+    "prompt": "기본 키가 동일한 두 레코드를 같은 테이블에 넣을 수 있는가? 예/아니오.",
+    "answer": "아니오",
+    "rationale": "고유성 제약.",
+    "split": "development"
+  },
+  {
+    "id": "K18",
+    "topic": "access.theory",
+    "grades": [
+      1
+    ],
+    "phase": "theory",
+    "prompt": "1:N 관계에서 N쪽이 1쪽 기본 키를 참조할 때 사용하는 키는?",
+    "answer": "외래 키",
+    "rationale": "참조 무결성.",
+    "split": "holdout"
+  },
+  {
+    "id": "K19",
+    "topic": "access.query",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "SQL에서 GROUP BY 이후 집계값 조건을 적용하는 절은?",
+    "answer": "HAVING",
+    "rationale": "집계 필터.",
+    "split": "development"
+  },
+  {
+    "id": "K20",
+    "topic": "access.query",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "SELECT COUNT(*) FROM T; 에서 T에 3행이 있고 한 필드가 NULL인 행이 1개면 결과는?",
+    "answer": "3",
+    "rationale": "COUNT(*)는 행 개수.",
+    "split": "development"
+  },
+  {
+    "id": "K21",
+    "topic": "access.form",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "Access 폼에서 연결된 데이터 필드를 지정하는 컨트롤 속성은? 영문 이름으로 답하라.",
+    "answer": "Control Source",
+    "rationale": "컨트롤의 바인딩.",
+    "split": "holdout"
+  },
+  {
+    "id": "K22",
+    "topic": "access.report",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "인쇄용 그룹별 집계 결과를 표현할 때 폼/보고서 중 일반적으로 적합한 객체는?",
+    "answer": "보고서",
+    "rationale": "출력 중심 객체.",
+    "split": "development"
+  },
+  {
+    "id": "K23",
+    "topic": "excel.functions",
+    "grades": [
+      1,
+      2
+    ],
+    "phase": "practical",
+    "prompt": "=ROUND(12.345,2)의 결과는?",
+    "answer": "12.35",
+    "rationale": "소수 둘째 자리 반올림.",
+    "split": "development"
+  },
+  {
+    "id": "K24",
+    "topic": "access.query",
+    "grades": [
+      1
+    ],
+    "phase": "practical",
+    "prompt": "LEFT JOIN은 왼쪽 테이블에서 일치하지 않는 행도 남기는가? 예/아니오.",
+    "answer": "예",
+    "rationale": "외부 조인.",
+    "split": "holdout"
+  }
+]
