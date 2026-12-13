@@ -15,3 +15,6 @@ Prior main df1a128 passed Windows/Linux portable CI. This audit is deliberately 
 5. Student pilot and measured model cost/latency. No causal or official exam performance claims.
 
 Additional finding: two successful sample questions could mark a subject mastered before most concepts were practiced. The next-activity selector now checks ordinary concept exposure separately, including after a diagnostic; no premature rest while unpracticed eligible concepts remain. A regression test verifies this without changing mastery flags or records.
+
+## Question-bank audit
+Reviewed all 158 question/choice/key/explanation records in the three banks. No clear answer-index error identified in this review; clarified authentication, list validation, Access Required vs empty string, cache and referential-integrity wording. Strengthened all 22 post items to match narrower baseline skills; added version compatibility guard. Ordinary quizzes now shuffle choices at issue time and preserve the frozen order and key on restart. Added cross-bank structural consistency checks and regression tests. This is one review, not independently verified subject-matter certification or calibrated difficulty. Official scope remains provisional.

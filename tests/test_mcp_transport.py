@@ -39,7 +39,7 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((await invoke(c,"status"))["pending"]["id"],q["id"])
             async with Client(stdio_client(params),read_timeout_seconds=20) as c:
                 self.assertEqual((await invoke(c,"next_activity"))["pending"]["id"],q["id"])
-                result=await invoke(c,"submit_quiz",task_id=q["id"],answer=2,hints=0)
+                result=await invoke(c,"submit_quiz",task_id=q["id"],answer=q["choices"].index("실행 중인 프로그램 데이터를 임시 저장")+1,hints=0)
                 self.assertTrue(result["passed"])
                 self.assertEqual((await invoke(c,"status"))["attempts"],1)
                 demo=await invoke(c,"demo",topic="excel.references")

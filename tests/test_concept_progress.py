@@ -33,7 +33,7 @@ class ConceptTests(unittest.TestCase):
                 t.lesson("access.keys")
             q=t.quiz("excel.theory","excel.reference")
             self.assertNotIn("answer",q)
-            t.submit_quiz(q["id"],1,0)
+            t.submit_quiz(q["id"],q["choices"].index("A1")+1,0)
             row=next(r for r in t.concept_status() if r["id"]=="excel.reference")
             self.assertEqual(row["incorrect"],1)
             self.assertEqual(row["correct"],0)

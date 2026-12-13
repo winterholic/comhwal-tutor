@@ -11,7 +11,7 @@
       "자주 쓰는 데이터 접근 지연 감소"
     ],
     "answer": 4,
-    "explanation": "캐시는 CPU와 느린 저장 계층 사이의 접근 비용을 줄인다."
+    "explanation": "CPU 캐시는 자주 쓰거나 최근 접근한 명령·데이터를 가까운 빠른 메모리에 보관해 주기억장치 접근 지연을 줄인다."
   },
   {
     "id": "assessment-02",
@@ -297,7 +297,7 @@
     "id": "assessment-22",
     "topic": "access.theory",
     "concept": "access.keys",
-    "question": "관계에서 참조 대상 고객이 없는데 주문을 추가하는 것을 막는 제약은?",
+    "question": "고객 ID가 NULL이 아닌 외래 키로 지정되고 참조 대상 고객이 없을 때 주문 추가를 막는 제약은?",
     "choices": [
       "참조 무결성",
       "화면 필터",
@@ -305,7 +305,7 @@
       "페이지 여백"
     ],
     "answer": 1,
-    "explanation": "참조 무결성은 유효한 부모 키 참조를 요구한다."
+    "explanation": "참조 무결성은 NULL이 아닌 외래 키가 유효한 부모 키를 참조하도록 요구한다."
   },
   {
     "id": "assessment-23",

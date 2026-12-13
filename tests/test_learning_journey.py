@@ -14,7 +14,7 @@ class LearningJourneyTests(unittest.TestCase):
             t.init(1,"both","2027-01-01")
             self.assertTrue(t.configure_study(60,[1,3,5])["configured"])
             q=t.quiz("computer.general")
-            self.assertTrue(t.submit_quiz(q["id"],2,0)["passed"])
+            self.assertTrue(t.submit_quiz(q["id"],q["choices"].index("실행 중인 프로그램 데이터를 임시 저장")+1,0)["passed"])
             q=t.practice("excel.references")
             wb=load_workbook(q["path"])
             for i in range(2,5):

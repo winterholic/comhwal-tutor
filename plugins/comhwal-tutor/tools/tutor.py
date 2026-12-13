@@ -1,6 +1,7 @@
 """Local prototype CLI. No network access and no official exam scoring."""
 import argparse
 import json
+import random
 import os
 import sys
 import tempfile
@@ -335,7 +336,11 @@ class Tutor:
             raise ValueError("No verified sample for topic/concept")
         last = {a["item"]: i for i, a in enumerate(s["attempts"])}
         q = min(bank, key=lambda q: last.get(q["id"], -1))
-        task = dict(q, item=q["id"], id=uuid.uuid4().hex, kind="quiz")
+        ident=uuid.uuid4().hex
+        order=list(range(len(q["choices"])))
+        random.Random(int(ident,16)).shuffle(order)
+        task = dict(q, item=q["id"], id=ident, kind="quiz",
+                    choices=[q["choices"][i] for i in order],answer=order.index(q["answer"]-1)+1)
         s["pending"] = task
         save_json(self.state_path, s)
         return self.public_task(task)
@@ -469,6 +474,8 @@ class Tutor:
                 raise ValueError("Pilot form already exposed; do not repeat")
             if mode=="pilot-post" and not any(m["id"]==started.get("pilot-pre") for m in s.get("mock_history",[])):
                 raise ValueError("Complete the baseline form first")
+            if mode=="pilot-post" and not any(m["id"]==started.get("pilot-pre") and m.get("form_version")==2 for m in s.get("mock_history",[])):
+                raise ValueError("Baseline uses a different pilot form version; comparison unavailable")
             bank_file="pilot-assessment.json"
         else:
             bank_file="assessment.json" if mode=="independent" else "quiz.json"
@@ -477,6 +484,7 @@ class Tutor:
             s.setdefault("pilot_started",{})[mode]=task["id"]
             task["attempts_at_start"]=len(s["attempts"])
             task["edition"]=s["profile"]["edition"]
+            task["form_version"]=2
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -495,7 +503,7 @@ class Tutor:
         task=self.pending(s,task_id,"mock")
         result=me.finish(task,me.now())
         if task.get("mode") in ("pilot-pre","pilot-post"):
-            result.update(edition=task["edition"],attempts_at_start=task["attempts_at_start"],form_version=1)
+            result.update(edition=task["edition"],attempts_at_start=task["attempts_at_start"],form_version=task.get("form_version",1))
         s.setdefault("mock_history",[]).append(result)
         s["pending"]=None
         save_json(self.state_path,s)

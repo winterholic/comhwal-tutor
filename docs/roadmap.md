@@ -53,3 +53,6 @@ No public release or claimed production readiness before gates pass.
 - [x] df1a128 CI passed Windows/Linux. Pre-Claude audit: guided/portable progression and resume, concept focus recovery, dependency inventory/pip check and synthetic storage profile authored; external release gates remain open. See docs/pre-claude-audit.md.
 
 - [x] Separate ordinary concept exposure from topic mastery and diagnostic participation; prevent premature rest and add regression coverage.
+
+- [x] Prior pre-Claude audit commits f26d99d and 45df8bc passed Windows/Linux; 82 tests per platform. 10,000-attempt synthetic profile: status 14.15/15.18 ms, recommendation 33.48/32.83 ms, report 13.4/14.22 ms, save 63.49/101.3 ms (Linux/Windows median of three). Keep JSON at this scale; no real-world latency claim.
+- [x] Review 158 bank entries, clarify five ambiguous explanations/questions, match 22 pilot subskills (form v2), ordinary quiz option shuffle, cross-bank regression checks. New CI pending; independent semantic validation remains open.

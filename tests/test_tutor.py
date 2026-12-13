@@ -30,11 +30,12 @@ class TutorTest(unittest.TestCase):
         other = Tutor(Path(self.tmp.name) / "other")
         other.init(1, "theory", "2027-01-01")
         q = other.quiz("access.theory")
-        self.assertTrue(other.submit_quiz(q["id"], 1, 0)["passed"])
+        self.assertTrue(other.submit_quiz(q["id"], self.answer_for(q), 0)["passed"])
 
     def answer_for(self, q):
         bank=json.loads((ROOT/"plugins/comhwal-tutor/knowledge/quiz.json").read_text(encoding="utf-8"))
-        return next(x["answer"] for x in bank if x["question"]==q["question"])
+        item=next(x for x in bank if x["question"]==q["question"])
+        return q["choices"].index(item["choices"][item["answer"]-1])+1
 
     def test_quiz_persistence_and_mastery(self):
         q=self.t.quiz("computer.general")

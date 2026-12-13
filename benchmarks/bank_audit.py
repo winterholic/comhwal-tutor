@@ -1,0 +1,57 @@
+"""Offline bank consistency audit; not a semantic or official-exam certification."""
+import json,unicodedata
+from collections import Counter,defaultdict
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]/"plugins/comhwal-tutor/knowledge"
+
+def norm(s):
+    return " ".join(unicodedata.normalize("NFKC",s).casefold().split())
+
+def load(name):
+    return json.loads((ROOT/name).read_text(encoding="utf-8"))
+
+def run():
+    cards={c["id"]:c for c in load("concepts.json")}
+    curriculum=load("curriculum.json")
+    editions={e["id"] for e in curriculum["editions"]}
+    ids=set()
+    prompts=set()
+    pairs=defaultdict(list)
+    counts={}
+    for name in ("quiz.json","assessment.json","pilot-assessment.json"):
+        rows=load(name)
+        counts[name]=len(rows)
+        for q in rows:
+            if q["id"] in ids or norm(q["question"]) in prompts:
+                raise ValueError("Duplicate ID or normalized question: "+q["id"])
+            ids.add(q["id"])
+            prompts.add(norm(q["question"]))
+            if q["concept"] not in cards or q["topic"]!=cards[q["concept"]]["topic"]:
+                raise ValueError("Invalid concept mapping: "+q["id"])
+            if any(not isinstance(q[k],str) or not q[k].strip() for k in ("question","explanation")):
+                raise ValueError("Empty question/explanation: "+q["id"])
+            choices=q["choices"]
+            if len(choices)!=4 or any(not isinstance(x,str) or not x.strip() for x in choices) or len({norm(x) for x in choices})!=4:
+                raise ValueError("Invalid choices: "+q["id"])
+            if type(q["answer"]) is not int or not 1<=q["answer"]<=4:
+                raise ValueError("Invalid answer index: "+q["id"])
+            scope=set(q.get("editions",editions))
+            if not scope or not scope<=set(cards[q["concept"]].get("editions",editions)):
+                raise ValueError("Edition mismatch: "+q["id"])
+            if name=="pilot-assessment.json":
+                if q.get("form_version")!=2 or not q.get("pair_skill"):
+                    raise ValueError("Pilot version/skill missing: "+q["id"])
+                pairs[q["concept"]].append(q)
+    if set(pairs)!=set(cards):
+        raise ValueError("Incomplete pilot concept coverage")
+    for cid,rows in pairs.items():
+        if len(rows)!=2 or {q["form"] for q in rows}!={"pilot-pre","pilot-post"} or len({q["pair_skill"] for q in rows})!=1:
+            raise ValueError("Invalid pilot pair: "+cid)
+        if set(rows[0].get("editions",editions))!=set(rows[1].get("editions",editions)):
+            raise ValueError("Pilot edition mismatch: "+cid)
+    return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
+                structural_checks_passed=True,semantic_certification=False,
+                difficulty_calibrated=False,official_scope_verified=False,model_calls=0)
+
+if __name__=="__main__":
+    print(json.dumps(run(),ensure_ascii=True,indent=2))

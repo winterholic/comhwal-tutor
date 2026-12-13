@@ -12,22 +12,26 @@
       "파일 이름만 바뀐다"
     ],
     "answer": 1,
-    "explanation": "대부분의 RAM은 휘발성이다."
+    "explanation": "대부분의 RAM은 휘발성이다.",
+    "pair_skill": "volatile-memory",
+    "form_version": 2
   },
   {
     "id": "pilot-post-01",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.hardware",
-    "question": "정전 후에도 보관한 사진을 읽으려면 필요한 저장장치는?",
+    "question": "컴퓨터 전원이 갑자기 끊겼을 때 저장하지 않은 작업 데이터가 사라지는 이유는?",
     "choices": [
-      "CPU 캐시",
-      "비휘발성 저장장치",
-      "CPU 레지스터",
-      "일반 RAM"
+      "일반 RAM은 휘발성이기 때문",
+      "SSD는 읽기 전용이기 때문",
+      "운영체제가 항상 디스크를 초기화하기 때문",
+      "CPU 캐시가 영구 저장장치이기 때문"
     ],
-    "answer": 2,
-    "explanation": "SSD 등은 전원 없이 데이터를 보존한다."
+    "answer": 1,
+    "explanation": "일반 RAM은 전원이 끊기면 저장 내용을 유지하지 못한다.",
+    "pair_skill": "volatile-memory",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-02",
@@ -42,22 +46,26 @@
       "운영체제"
     ],
     "answer": 4,
-    "explanation": "운영체제가 메모리 자원을 관리한다."
+    "explanation": "운영체제가 메모리 자원을 관리한다.",
+    "pair_skill": "os-resource-management",
+    "form_version": 2
   },
   {
     "id": "pilot-post-02",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.os",
-    "question": "문서 확장자를 .jpg로 바꾸면 일반적으로?",
+    "question": "실행 중인 여러 앱의 메모리 공간을 할당하고 회수하는 소프트웨어는?",
     "choices": [
-      "이미지 형식으로 자동 변환되지 않는다",
-      "항상 이미지가 된다",
-      "파일이 압축된다",
-      "운영체제가 삭제된다"
+      "운영체제",
+      "장치 드라이버만",
+      "파일 압축 프로그램",
+      "응용 프로그램 설치 관리자"
     ],
     "answer": 1,
-    "explanation": "이름 변경은 내부 형식 변환이 아니다."
+    "explanation": "운영체제는 프로세스별 메모리 자원을 관리한다.",
+    "pair_skill": "os-resource-management",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-03",
@@ -72,22 +80,26 @@
       "파일 압축 의무"
     ],
     "answer": 3,
-    "explanation": "HTTPS는 TLS로 통신을 보호한다."
+    "explanation": "HTTPS는 TLS로 통신을 보호한다.",
+    "pair_skill": "https-transport",
+    "form_version": 2
   },
   {
     "id": "pilot-post-03",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.network",
-    "question": "DNS 조회에 실패하면 직접 영향을 받는 것은?",
+    "question": "브라우저와 서버 사이의 HTTPS 통신에서 TLS가 제공하는 대표적 보호는?",
     "choices": [
-      "RAM 용량 확인",
-      "화면 해상도 변경",
-      "문서 인쇄",
-      "도메인 이름으로 목적지 주소 찾기"
+      "전송 중 기밀성과 무결성",
+      "웹 페이지 내용의 사실성 검증",
+      "서버 저장 파일의 자동 암호화",
+      "사용자 계정 권한의 자동 제한"
     ],
-    "answer": 4,
-    "explanation": "DNS는 이름과 관련 주소 레코드를 해석한다."
+    "answer": 1,
+    "explanation": "TLS는 통신 중 기밀성과 무결성 등을 제공하지만 내용의 사실성이나 서버 저장 보안을 보장하지 않는다.",
+    "pair_skill": "https-transport",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-04",
@@ -102,22 +114,26 @@
       "비밀번호 회신"
     ],
     "answer": 2,
-    "explanation": "독립된 연락 경로로 확인하는 것이 적절하다."
+    "explanation": "독립된 연락 경로로 확인하는 것이 적절하다.",
+    "pair_skill": "phishing-verification",
+    "form_version": 2
   },
   {
     "id": "pilot-post-04",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.security",
-    "question": "노출된 비밀번호의 재사용 위험을 줄이는 방법은?",
+    "question": "거래처를 사칭한 계좌 변경 안내가 의심스러울 때 적절한 확인 방법은?",
     "choices": [
-      "암호를 메일로 공유",
-      "브라우저 이름 변경",
-      "사이트별 다른 비밀번호와 다중 인증",
-      "동일 암호를 모든 사이트에 사용"
+      "기존에 알고 있던 연락처로 변경 요청 확인",
+      "메일에 적힌 새 연락처만 사용",
+      "첨부파일을 열어 발신자 이름 확인",
+      "회신 주소가 같으면 바로 송금"
     ],
-    "answer": 3,
-    "explanation": "서로 다른 비밀번호와 다중 인증으로 위험을 줄일 수 있다."
+    "answer": 1,
+    "explanation": "메시지와 독립된 신뢰할 수 있는 기존 연락 경로에서 확인한다.",
+    "pair_skill": "phishing-verification",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-05",
@@ -132,22 +148,26 @@
       "32"
     ],
     "answer": 1,
-    "explanation": "8비트가 1바이트다."
+    "explanation": "8비트가 1바이트다.",
+    "pair_skill": "bit-byte-conversion",
+    "form_version": 2
   },
   {
     "id": "pilot-post-05",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.data",
-    "question": "압축 후 원본과 완전히 같은 데이터를 복원해야 할 때 알맞은 방식은?",
+    "question": "48비트는 몇 바이트인가?",
     "choices": [
-      "파일 이름 변경",
-      "무손실 압축",
-      "손실 압축만",
-      "해상도 축소"
+      "6",
+      "8",
+      "12",
+      "48"
     ],
-    "answer": 2,
-    "explanation": "무손실 압축은 원본을 복원할 수 있다."
+    "answer": 1,
+    "explanation": "8비트가 1바이트이므로 48÷8=6이다.",
+    "pair_skill": "bit-byte-conversion",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-06",
@@ -162,22 +182,26 @@
       "작업 관리자"
     ],
     "answer": 4,
-    "explanation": "작업 관리자에서 프로세스 상태를 확인한다."
+    "explanation": "작업 관리자에서 프로세스 상태를 확인한다.",
+    "pair_skill": "task-manager",
+    "form_version": 2
   },
   {
     "id": "pilot-post-06",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.windows",
-    "question": "장치에 드라이버 오류 표시가 있는지 확인할 도구는?",
+    "question": "Windows에서 응답이 없는 프로그램의 프로세스 상태와 자원 사용량을 함께 확인하려면?",
     "choices": [
+      "작업 관리자",
       "장치 관리자",
-      "휴지통",
-      "계산기",
-      "문자표"
+      "디스크 관리",
+      "이벤트 뷰어"
     ],
     "answer": 1,
-    "explanation": "장치 관리자는 장치 상태를 표시한다."
+    "explanation": "작업 관리자는 현재 실행 중인 프로세스와 CPU·메모리 등의 사용량을 확인하는 도구다.",
+    "pair_skill": "task-manager",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-07",
@@ -195,25 +219,29 @@
     "explanation": "대상의 범주를 예측하는 문제다.",
     "editions": [
       "2027-2029"
-    ]
+    ],
+    "pair_skill": "classification",
+    "form_version": 2
   },
   {
     "id": "pilot-post-07",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.ai",
-    "question": "AI 답변에 존재하지 않는 문헌이 포함될 수 있는 이유는?",
+    "question": "거래 내역을 정상 거래와 의심 거래 중 하나로 예측하는 모델의 작업 유형은?",
     "choices": [
-      "모든 AI는 검색만 하기 때문",
-      "문헌은 모두 비공개이기 때문",
-      "데이터는 항상 정확하기 때문",
-      "생성 결과가 사실 확인을 보장하지 않기 때문"
+      "분류",
+      "회귀",
+      "군집화",
+      "차원 축소"
     ],
-    "answer": 4,
-    "explanation": "생성 결과는 별도 확인이 필요하다.",
+    "answer": 1,
+    "explanation": "미리 정한 범주를 예측하는 작업은 분류다.",
     "editions": [
       "2027-2029"
-    ]
+    ],
+    "pair_skill": "classification",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-08",
@@ -231,25 +259,29 @@
     "explanation": "처리 권한과 민감정보 노출을 확인한다.",
     "editions": [
       "2027-2029"
-    ]
+    ],
+    "pair_skill": "privacy-minimization",
+    "form_version": 2
   },
   {
     "id": "pilot-post-08",
     "form": "pilot-post",
     "topic": "computer.general",
     "concept": "computer.ai-ethics",
-    "question": "AI가 만든 채용 추천의 편향이 의심될 때 적절한 조치는?",
+    "question": "직원 연락처가 포함된 보고서를 외부 AI에 요약 요청하기 전에 가장 적절한 조치는?",
     "choices": [
-      "불리한 사례만 삭제",
-      "AI에 책임을 전부 넘김",
-      "결과와 평가 기준을 검토하고 인간이 판단",
-      "모델 출력을 무조건 승인"
+      "처리 권한과 필요한 정보 범위를 확인하고 불필요한 개인정보를 제거",
+      "유료 AI 서비스이면 전부 입력",
+      "파일 이름만 변경해서 입력",
+      "개인정보 대신 직원 번호를 넣으면 무조건 안전하다고 판단"
     ],
-    "answer": 3,
-    "explanation": "편향 검토와 인간의 책임이 필요하다.",
+    "answer": 1,
+    "explanation": "처리 권한과 데이터 최소화가 필요하며 가명 처리만으로 모든 위험이 사라지지는 않는다.",
     "editions": [
       "2027-2029"
-    ]
+    ],
+    "pair_skill": "privacy-minimization",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-09",
@@ -264,22 +296,26 @@
       "=B2"
     ],
     "answer": 1,
-    "explanation": "행 1은 고정되고 열이 이동한다."
+    "explanation": "행 1은 고정되고 열이 이동한다.",
+    "pair_skill": "mixed-reference",
+    "form_version": 2
   },
   {
     "id": "pilot-post-09",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.reference",
-    "question": "E5의 =$C3을 G7로 복사하면?",
+    "question": "B4의 =C$2를 D5로 복사하면?",
     "choices": [
-      "=$C3",
-      "=$C5",
-      "=$E5",
-      "=C3"
+      "=E$2",
+      "=E$3",
+      "=C$3",
+      "=$E2"
     ],
-    "answer": 2,
-    "explanation": "열 C는 고정, 행은 두 칸 이동한다."
+    "answer": 1,
+    "explanation": "열은 두 칸 이동하고 고정된 행 2는 변하지 않는다.",
+    "pair_skill": "mixed-reference",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-10",
@@ -294,22 +330,26 @@
       "20"
     ],
     "answer": 4,
-    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다."
+    "explanation": "조건이 거짓이므로 세 번째 인수를 반환한다.",
+    "pair_skill": "if-evaluation",
+    "form_version": 2
   },
   {
     "id": "pilot-post-10",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.function",
-    "question": "=AVERAGE(2,4,9)의 결과는?",
+    "question": "=IF(7>=7,30,40)의 결과는?",
     "choices": [
-      "5",
-      "15",
-      "4",
-      "3"
+      "30",
+      "40",
+      "7",
+      "TRUE"
     ],
     "answer": 1,
-    "explanation": "합계 15를 개수 3으로 나눈다."
+    "explanation": "조건이 참이므로 두 번째 인수 30을 반환한다.",
+    "pair_skill": "if-evaluation",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-11",
@@ -324,22 +364,26 @@
       "#N/A"
     ],
     "answer": 3,
-    "explanation": "잘못된 셀 참조는 #REF! 오류를 일으킨다."
+    "explanation": "잘못된 셀 참조는 #REF! 오류를 일으킨다.",
+    "pair_skill": "invalid-reference",
+    "form_version": 2
   },
   {
     "id": "pilot-post-11",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.errors",
-    "question": "=5/0에서 발생하는 대표 오류는?",
+    "question": "참조하던 열을 삭제하여 수식에서 해당 참조가 유효하지 않게 되면 대표적으로 어떤 오류가 발생하는가?",
     "choices": [
       "#REF!",
       "#N/A",
-      "#NAME?",
-      "#DIV/0!"
+      "#VALUE!",
+      "#NAME?"
     ],
-    "answer": 4,
-    "explanation": "0으로 나눌 수 없다."
+    "answer": 1,
+    "explanation": "유효하지 않은 참조는 #REF! 오류의 원인이다.",
+    "pair_skill": "invalid-reference",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-12",
@@ -354,22 +398,26 @@
       "3.75%"
     ],
     "answer": 2,
-    "explanation": "백분율은 100배로 표시한다."
+    "explanation": "백분율은 100배로 표시한다.",
+    "pair_skill": "percent-display",
+    "form_version": 2
   },
   {
     "id": "pilot-post-12",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.presentation",
-    "question": "월별 매출 추세를 시간 순서대로 비교하기에 일반적으로 적절한 차트는?",
+    "question": "값 0.248에 백분율 소수 한 자리 표시를 적용한 결과는?",
     "choices": [
-      "텍스트 상자",
-      "도넛형만",
-      "꺾은선형",
-      "단일 값 원형"
+      "24.8%",
+      "0.2%",
+      "2.5%",
+      "248.0%"
     ],
-    "answer": 3,
-    "explanation": "꺾은선형은 시간에 따른 변화를 비교하기 좋다."
+    "answer": 1,
+    "explanation": "백분율 표시 형식은 100배한 값을 %로 표시한다.",
+    "pair_skill": "percent-display",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-13",
@@ -384,22 +432,26 @@
       "글꼴 변경"
     ],
     "answer": 1,
-    "explanation": "큰 값을 먼저 배열하는 것이 내림차순이다."
+    "explanation": "큰 값을 먼저 배열하는 것이 내림차순이다.",
+    "pair_skill": "descending-sort",
+    "form_version": 2
   },
   {
     "id": "pilot-post-13",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.data",
-    "question": "원본에 새 행을 추가한 뒤 피벗 테이블 값이 그대로라면 먼저 확인할 것은?",
+    "question": "상품 목록을 가격이 큰 것부터 작은 것 순으로 배열하려면 어떤 정렬을 사용하는가?",
     "choices": [
-      "문서 이름 변경",
-      "원본 범위와 새로고침",
-      "글꼴만 변경",
-      "데이터 삭제"
+      "가격 내림차순",
+      "가격 오름차순",
+      "가격 기준 필터만 적용",
+      "상품명 오름차순"
     ],
-    "answer": 2,
-    "explanation": "피벗은 원본 범위와 갱신 상태를 확인해야 한다."
+    "answer": 1,
+    "explanation": "큰 값부터 작은 값으로 배열하는 정렬은 내림차순이다.",
+    "pair_skill": "descending-sort",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-14",
@@ -414,22 +466,26 @@
       "C열"
     ],
     "answer": 4,
-    "explanation": "표 범위의 첫 열 B부터 센다."
+    "explanation": "표 범위의 첫 열 B부터 센다.",
+    "pair_skill": "lookup-column-index",
+    "form_version": 2
   },
   {
     "id": "pilot-post-14",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.lookup",
-    "question": "A1:A3 값이 3,8,12일 때 =MATCH(12,A1:A3,0)의 결과는?",
+    "question": "VLOOKUP에서 표 범위 D3:G8의 열 번호 3은 어느 열을 반환하는가?",
     "choices": [
-      "3",
-      "12",
-      "1",
-      "8"
+      "F열",
+      "C열",
+      "E열",
+      "G열"
     ],
     "answer": 1,
-    "explanation": "MATCH는 일치 값의 상대 위치를 반환한다."
+    "explanation": "열 번호는 표 범위의 첫 열 D부터 세므로 세 번째는 F다.",
+    "pair_skill": "lookup-column-index",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-15",
@@ -444,22 +500,26 @@
       "KOR2"
     ],
     "answer": 3,
-    "explanation": "오른쪽에서 네 문자를 반환한다."
+    "explanation": "오른쪽에서 네 문자를 반환한다.",
+    "pair_skill": "right-function",
+    "form_version": 2
   },
   {
     "id": "pilot-post-15",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.text-date",
-    "question": "=MID(\"ABCDEF\",2,3)의 결과는?",
+    "question": "=RIGHT(\"ITEM-042\",3)의 결과는?",
     "choices": [
-      "ABC",
-      "CDE",
-      "DEF",
-      "BCD"
+      "042",
+      "42",
+      "ITE",
+      "-042"
     ],
-    "answer": 4,
-    "explanation": "두 번째 문자부터 세 문자를 반환한다."
+    "answer": 1,
+    "explanation": "RIGHT는 오른쪽부터 세 문자를 텍스트로 반환하므로 앞자리 0도 유지한다.",
+    "pair_skill": "right-function",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-16",
@@ -474,22 +534,26 @@
       "차트 범례"
     ],
     "answer": 2,
-    "explanation": "목록 제한으로 입력 후보를 지정할 수 있다."
+    "explanation": "목록 제한으로 입력 후보를 지정할 수 있다.",
+    "pair_skill": "validation-list",
+    "form_version": 2
   },
   {
     "id": "pilot-post-16",
     "form": "pilot-post",
     "topic": "excel.theory",
     "concept": "excel.validation",
-    "question": "판매 수량을 바꿔 이익 수식 결과가 50만원이 되도록 찾으려면?",
+    "question": "등급 입력 셀에서 A·B·C 중 하나를 선택하게 하려면 적절한 기능은?",
     "choices": [
-      "조건부 서식",
-      "틀 고정",
-      "목표값 찾기",
-      "자동 필터"
+      "데이터 유효성 검사 목록",
+      "자동 필터 목록",
+      "조건부 서식의 데이터 막대",
+      "피벗 테이블의 행 필드"
     ],
-    "answer": 3,
-    "explanation": "목표값 찾기는 한 입력 셀을 조정한다."
+    "answer": 1,
+    "explanation": "데이터 유효성 검사 목록은 허용하는 입력 후보를 지정한다.",
+    "pair_skill": "validation-list",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-17",
@@ -504,22 +568,26 @@
       "정렬 옵션"
     ],
     "answer": 1,
-    "explanation": "기본 키는 행을 고유하게 식별한다."
+    "explanation": "기본 키는 행을 고유하게 식별한다.",
+    "pair_skill": "primary-key",
+    "form_version": 2
   },
   {
     "id": "pilot-post-17",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.keys",
-    "question": "존재하지 않는 부서 번호를 직원의 외래 키로 넣지 못하게 하는 제약은?",
+    "question": "상품 테이블에서 상품번호가 각 상품 레코드를 고유하게 식별하도록 지정하는 키는?",
     "choices": [
-      "폼 색상",
-      "참조 무결성",
-      "조건부 서식",
-      "페이지 번호"
+      "기본 키",
+      "외래 키",
+      "중복 허용 인덱스",
+      "정렬 키"
     ],
-    "answer": 2,
-    "explanation": "유효한 부모 키를 참조하도록 제한한다."
+    "answer": 1,
+    "explanation": "기본 키는 레코드를 유일하게 식별한다.",
+    "pair_skill": "primary-key",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-18",
@@ -534,22 +602,26 @@
       "HAVING"
     ],
     "answer": 4,
-    "explanation": "HAVING은 그룹 집계 조건을 지정한다."
+    "explanation": "HAVING은 그룹 집계 조건을 지정한다.",
+    "pair_skill": "having-aggregate",
+    "form_version": 2
   },
   {
     "id": "pilot-post-18",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.sql",
-    "question": "모든 고객을 표시하되 주문이 없는 고객도 포함하려면 고객 기준 어떤 조인이 적절한가?",
+    "question": "분류별 매출 합계가 100만원 이상인 그룹만 조회할 때 집계 조건을 지정하는 절은?",
     "choices": [
-      "LEFT JOIN",
-      "INNER JOIN",
-      "CROSS JOIN",
-      "DELETE"
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "GROUP BY"
     ],
     "answer": 1,
-    "explanation": "왼쪽 테이블의 행을 유지한다."
+    "explanation": "HAVING은 그룹별 집계값에 대한 조건을 지정한다.",
+    "pair_skill": "having-aggregate",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-19",
@@ -564,22 +636,26 @@
       "인덱스"
     ],
     "answer": 3,
-    "explanation": "폼은 입력 및 편집 화면에 주로 사용한다."
+    "explanation": "폼은 입력 및 편집 화면에 주로 사용한다.",
+    "pair_skill": "form-input",
+    "form_version": 2
   },
   {
     "id": "pilot-post-19",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.objects",
-    "question": "부서별 합계를 인쇄 형식으로 배치하기 위한 객체는?",
+    "question": "Access에서 고객 정보를 입력하고 기존 레코드를 수정하는 화면을 설계하려면 적절한 객체는?",
     "choices": [
-      "기본 키",
-      "필드 형식",
+      "폼",
+      "보고서",
       "관계 창",
-      "보고서"
+      "모듈"
     ],
-    "answer": 4,
-    "explanation": "보고서는 데이터 출력 표현에 쓰인다."
+    "answer": 1,
+    "explanation": "폼은 레코드 입력·수정 및 화면 표시를 위한 객체로 주로 사용된다.",
+    "pair_skill": "form-input",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-20",
@@ -594,22 +670,26 @@
       "통화"
     ],
     "answer": 2,
-    "explanation": "계산 대상이 아닌 코드의 선행 0을 보존한다."
+    "explanation": "계산 대상이 아닌 코드의 선행 0을 보존한다.",
+    "pair_skill": "text-leading-zero",
+    "form_version": 2
   },
   {
     "id": "pilot-post-20",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.types",
-    "question": "SQL에서 NULL을 검사하는 적절한 조건은?",
+    "question": "제품 코드 0012를 앞자리 0까지 유지하고 계산하지 않으려면 적절한 Access 필드 형식은?",
     "choices": [
-      "= ''",
-      "= NULL",
-      "IS NULL",
-      "= 0"
+      "짧은 텍스트",
+      "정수",
+      "자동 번호",
+      "통화"
     ],
-    "answer": 3,
-    "explanation": "NULL 비교에는 IS NULL을 사용한다."
+    "answer": 1,
+    "explanation": "식별 코드는 문자열로 저장하면 선행 0을 보존할 수 있다.",
+    "pair_skill": "text-leading-zero",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-21",
@@ -624,22 +704,26 @@
       "중복이 불가능해진다"
     ],
     "answer": 1,
-    "explanation": "같은 정보의 반복 저장은 갱신 이상을 일으킬 수 있다."
+    "explanation": "같은 정보의 반복 저장은 갱신 이상을 일으킬 수 있다.",
+    "pair_skill": "update-anomaly",
+    "form_version": 2
   },
   {
     "id": "pilot-post-21",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.normalization",
-    "question": "상품 정보를 주문 상세와 분리했을 때 상품명을 조회하려면?",
+    "question": "여러 주문 행에 같은 고객 주소를 반복 저장하면 주소 변경 때 발생할 수 있는 문제는?",
     "choices": [
-      "테이블 이름만 같게 설정",
-      "상품 키로 연결해 조회",
-      "모든 주문을 삭제",
-      "폼의 글꼴 변경"
+      "일부 행만 갱신되어 주소가 불일치",
+      "기본 키가 자동 변경",
+      "참조 무결성이 항상 강화",
+      "모든 중복 데이터가 자동 제거"
     ],
-    "answer": 2,
-    "explanation": "키를 통해 관련 정보를 연결한다."
+    "answer": 1,
+    "explanation": "반복 저장된 정보를 일부만 갱신하면 갱신 이상이 발생할 수 있다.",
+    "pair_skill": "update-anomaly",
+    "form_version": 2
   },
   {
     "id": "pilot-pre-22",
@@ -654,21 +738,25 @@
       "기본값"
     ],
     "answer": 4,
-    "explanation": "기본값은 새 레코드에 초기값을 제공한다."
+    "explanation": "기본값은 새 레코드에 초기값을 제공한다.",
+    "pair_skill": "field-default",
+    "form_version": 2
   },
   {
     "id": "pilot-post-22",
     "form": "pilot-post",
     "topic": "access.theory",
     "concept": "access.properties",
-    "question": "폼의 입력란이 Score 필드에 연결되도록 설정하는 속성은?",
+    "question": "새 주문 레코드의 상태 필드에 처음부터 '대기'가 제안되도록 설정하는 속성은?",
     "choices": [
-      "컨트롤 원본",
-      "레이블 색",
-      "페이지 번호",
-      "폼 너비"
+      "기본값",
+      "유효성 검사 규칙",
+      "필수",
+      "입력 마스크"
     ],
     "answer": 1,
-    "explanation": "컨트롤 원본이 필드와 연결한다."
+    "explanation": "기본값은 새 레코드에 초기 값을 제공한다.",
+    "pair_skill": "field-default",
+    "form_version": 2
   }
 ]
