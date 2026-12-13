@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "providers": {
+    "excel": {
+      "candidate_version": "2.6.13",
+      "release_tag": "v2.6.13",
+      "release_commit": "8834f7e332c7e78ed442d1a50970b547b4879329",
+      "reviewed_commit": "f5914b6244cd04020be3b3df876209361c4668e4",
+      "source": "https://github.com/sbroenne/mcp-server-excel/releases/tag/v2.6.13",
+      "artifact": {
+        "name": "ExcelMcp-MCP-Server-2.6.13-windows.zip",
+        "sha256": "809f92e2cbe8e114a123c5beaa8cd454d06aa064f028ee3c953298afeeb2874c"
+      },
+      "source_equivalence_verified": false
+    },
+    "access": {
+      "candidate_version": "0.7.66",
+      "reviewed_commit": "c042655fd063db481eb543780430aca5fe847099",
+      "source": "https://github.com/unmateria/MCP-Access/blob/c042655fd063db481eb543780430aca5fe847099/pyproject.toml",
+      "artifact": null,
+      "source_equivalence_verified": false
+    }
+  }
+}

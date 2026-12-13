@@ -49,7 +49,12 @@
           "object_type",
           "object_name"
         ],
-        "access_close": []
+        "access_close": [],
+        "access_list_linked_tables": [
+          "db_path",
+          "names_only",
+          "mask_password"
+        ]
       }
     }
   }
