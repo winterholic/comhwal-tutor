@@ -18,7 +18,8 @@ def run():
     prompts=set()
     pairs=defaultdict(list)
     counts={}
-    for name in ("quiz.json","assessment.json","pilot-assessment.json"):
+    application=defaultdict(set)
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json"):
         rows=load(name)
         counts[name]=len(rows)
         for q in rows:
@@ -38,10 +39,16 @@ def run():
             scope=set(q.get("editions",editions))
             if not scope or not scope<=set(cards[q["concept"]].get("editions",editions)):
                 raise ValueError("Edition mismatch: "+q["id"])
+            if name=="application-quiz.json":
+                if q.get("difficulty") not in ("applied","reasoning") or q["difficulty"] in application[q["concept"]]:
+                    raise ValueError("Invalid application tier: "+q["id"])
+                application[q["concept"]].add(q["difficulty"])
             if name=="pilot-assessment.json":
                 if q.get("form_version")!=2 or not q.get("pair_skill"):
                     raise ValueError("Pilot version/skill missing: "+q["id"])
                 pairs[q["concept"]].append(q)
+    if set(application)!=set(cards) or any(v!={"applied","reasoning"} for v in application.values()):
+        raise ValueError("Incomplete application coverage")
     if set(pairs)!=set(cards):
         raise ValueError("Incomplete pilot concept coverage")
     for cid,rows in pairs.items():

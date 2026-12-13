@@ -58,6 +58,12 @@ def recommend(status, day, concept_rows=()):
     if unpracticed:
         row=max(unpracticed,key=lambda r:bool(r.get("needs_review")))
         return dict(auto(row["topic"],"unpracticed-concept"),suggested_concept=row["id"])
+    deeper=[r for r in concept_rows if r["topic"] in status["available_quiz"] and unlocked(r["topic"])
+            and r.get("suggested_difficulty") in ("basic","applied","reasoning")
+            and r.get("difficulty_evidence",{}).get(r["suggested_difficulty"])!="independent-pass"]
+    if deeper:
+        row=deeper[0]
+        return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
     weak=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")

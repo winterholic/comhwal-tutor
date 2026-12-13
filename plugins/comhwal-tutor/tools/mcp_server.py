@@ -55,9 +55,9 @@ def create_server(workspace):
         return call(t.lesson,concept)
 
     @mcp.tool()
-    def quiz(topic:StrictStr,concept:StrictStr|None=None) -> dict:
-        """Issue one original question without the answer key."""
-        return call(t.quiz,topic,concept)
+    def quiz(topic:StrictStr,concept:StrictStr|None=None,difficulty:StrictStr="basic") -> dict:
+        """Issue one original question without the answer key; basic, applied, reasoning or auto (concept required)."""
+        return call(t.quiz,topic,concept,difficulty)
 
     @mcp.tool()
     def submit_quiz(task_id:StrictStr,answer:StrictInt,hints:StrictInt) -> dict:

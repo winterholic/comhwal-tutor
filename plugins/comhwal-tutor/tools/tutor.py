@@ -293,12 +293,14 @@ class Tutor:
         result=recommend(status,today().isoformat(),rows)
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(rows,result["topic"])
+        if result["action"]=="quiz" and result.get("suggested_concept"):
+            result.setdefault("suggested_difficulty",next(r["suggested_difficulty"] for r in rows if r["id"]==result["suggested_concept"]))
         return result
 
     @locked
     def concept_status(self):
         s=self.read()
-        return summarize(s,edition_items(load_json(ROOT/"knowledge/quiz.json"),s),edition_items(load_json(ROOT/"knowledge/concepts.json"),s),
+        return summarize(s,edition_items(load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json"),s),edition_items(load_json(ROOT/"knowledge/concepts.json"),s),
                          {t["id"] for t in eligible(s)})
 
     @locked
@@ -316,7 +318,7 @@ class Tutor:
             return me.public(task,me.now())
         if task["kind"]=="practical-mock":
             return pe.public(task,self.inside,me.now())
-        allowed = ("id", "topic", "kind", "question", "choices", "path", "note")
+        allowed = ("id", "topic", "kind", "question", "choices", "path", "note", "difficulty")
         return {k: task[k] for k in allowed if k in task}
 
     def check_topic(self, state, topic):
@@ -326,10 +328,17 @@ class Tutor:
             raise ValueError("Submit or abandon current task before issuing another")
 
     @locked
-    def quiz(self, topic, concept=None):
+    def quiz(self, topic, concept=None, difficulty="basic"):
         s = self.read()
         self.check_topic(s, topic)
-        bank = [q for q in edition_items(load_json(ROOT / "knowledge" / "quiz.json"),s) if q["topic"] == topic]
+        if difficulty not in ("basic","applied","reasoning","auto"):
+            raise ValueError("Unknown learning difficulty")
+        if difficulty=="auto":
+            if concept is None:
+                raise ValueError("Auto difficulty requires a concept")
+            difficulty=next((r["suggested_difficulty"] for r in self.concept_status() if r["id"]==concept and r["topic"]==topic),"basic")
+        source="quiz.json" if difficulty=="basic" else "application-quiz.json"
+        bank = [q for q in edition_items(load_json(ROOT/"knowledge"/source),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]
         if concept is not None:
             bank=[q for q in bank if q.get("concept")==concept]
         if not bank:
@@ -339,7 +348,7 @@ class Tutor:
         ident=uuid.uuid4().hex
         order=list(range(len(q["choices"])))
         random.Random(int(ident,16)).shuffle(order)
-        task = dict(q, item=q["id"], id=ident, kind="quiz",
+        task = dict(q, item=q["id"], id=ident, kind="quiz", difficulty=difficulty,
                     choices=[q["choices"][i] for i in order],answer=order.index(q["answer"]-1)+1)
         s["pending"] = task
         save_json(self.state_path, s)
@@ -602,6 +611,7 @@ def main():
         cmd.add_argument("--topic", required=True)
         if name=="quiz":
             cmd.add_argument("--concept")
+            cmd.add_argument("--difficulty",choices=("basic","applied","reasoning","auto"),default="basic")
     for name in ("submit-quiz", "submit-excel"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--id", required=True)
@@ -661,7 +671,7 @@ def main():
         elif a.command == "lesson":
             out=t.lesson(a.concept)
         elif a.command == "quiz":
-            out = t.quiz(a.topic,a.concept)
+            out = t.quiz(a.topic,a.concept,a.difficulty)
         elif a.command == "practice":
             out = t.practice(a.topic)
         elif a.command == "demo":

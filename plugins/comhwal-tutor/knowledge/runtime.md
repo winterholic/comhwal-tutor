@@ -33,3 +33,5 @@ Ordinary quiz choices are shuffled when issued; use the learner's actual visible
 Portable workbook inspection uses a bounded immutable byte snapshot; unsupported XML or oversized worksheets are technical errors, not student mistakes. MCP integer arguments are strict (no string or Boolean coercion). SQL uses bounded SQLite and tests two scan orders per fixture. Never claim native Office execution or arbitrary-file security.
 
 Pinned student setup uses Python 3.11 x64 on Windows; portable CI uses the same version lock. If readiness check fails, ask the operator to rerun Setup, never bypass it or automatically invoke Claude.
+
+quiz accepts difficulty basic (default), applied, reasoning or auto (requires concept). When next_activity gives suggested_concept and suggested_difficulty, pass both; do not invent difficulty or mastery. Correct unhinted lower-tier evidence unlocks the next recommended tier; wrong/hinted upper-tier results suggest prerequisite review. Existing assessments use their original banks. Difficulty labels are author-designed, not official or calibrated.

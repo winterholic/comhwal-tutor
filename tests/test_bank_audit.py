@@ -8,7 +8,7 @@ from bank_audit import run
 class BankAuditTests(unittest.TestCase):
     def test_all_banks(self):
         result=run()
-        self.assertEqual(result["total"],158)
+        self.assertEqual(result["total"],202)
         self.assertEqual(result["pilot_pairs"],22)
         self.assertFalse(result["semantic_certification"])
         self.assertFalse(result["difficulty_calibrated"])

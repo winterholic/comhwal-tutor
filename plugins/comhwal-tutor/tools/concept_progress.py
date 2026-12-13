@@ -7,6 +7,7 @@ def summarize(state, bank, concepts, allowed_topics):
     counts=defaultdict(lambda:dict(correct=0,incorrect=0,hinted=0,unanswered=0))
     recent_quiz=defaultdict(list)
     recent_mock={}
+    levels=defaultdict(dict)
     def add(item,passed,hints=0,unanswered=False):
         cid=item.get("concept")
         if cid not in by_concept:
@@ -26,6 +27,8 @@ def summarize(state, bank, concepts, allowed_topics):
             add(item,a["passed"],a["hints"])
             cid=item.get("concept")
             if cid in by_concept:
+                level=item.get("difficulty","basic")
+                levels[cid][level]=bool(a["passed"] and a["hints"]==0)
                 records=recent_quiz[cid]
                 records[:]=[(i,v) for i,v in records if i!=a["item"]]
                 records.append((a["item"],bool(a["passed"] and a["hints"]==0)))
@@ -42,8 +45,21 @@ def summarize(state, bank, concepts, allowed_topics):
         # Prefer recent distinct ordinary practice over older diagnostic errors.
         # This is a teaching focus heuristic, not mastery.
         needs_review=(not all(recent)) if recent else (recent_mock.get(cid) is False)
+        evidence=levels[cid]
+        # A wrong/hinted upper-tier result returns to its prerequisite; no mastery claim.
+        stage="basic"
+        if evidence.get("basic"):
+            stage="applied"
+            if evidence.get("applied"):
+                stage="reasoning"
+            elif "applied" in evidence:
+                stage="basic" if recent and not recent[-1] else "applied"
+        if stage=="reasoning" and evidence.get("reasoning") is False and recent and not recent[-1]:
+            stage="applied"
         result.append(dict(id=cid,topic=c["topic"],title=c["title"],**b,
                            needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
+                           difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
+                           suggested_difficulty=stage,
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
