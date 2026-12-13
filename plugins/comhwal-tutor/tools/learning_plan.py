@@ -5,6 +5,7 @@ PREREQUISITES = {
     "excel.conditional": ("excel.format",),
     "excel.sort": ("excel.analysis",),
     "excel.chart": ("excel.references",),
+    "excel.pivot": ("excel.analysis",),
     "excel.macro": ("excel.references",),
     "excel.vba": ("excel.macro",),
     "access.query": ("access.table",),

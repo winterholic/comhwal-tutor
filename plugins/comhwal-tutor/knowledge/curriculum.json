@@ -159,6 +159,15 @@
         2
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.pivot",
+      "title": "피벗 테이블",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
     }
   ]
 }

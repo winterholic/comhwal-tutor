@@ -48,3 +48,5 @@ Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실�
 Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --number N` / `practical-finish --id ID` (2급 5과제 25분, 1급 6과제 30분). 제출 시 구조 검사 결과를 고정하고 종료 후 공개. Access 및 공식 실기 배점은 미지원.
 
 장기 학습 계획: `configure-study --minutes 45 --weekdays 1 3 5` / `study-plan`. Access SQL 6종 및 테이블·폼·보고서 수동 실습 가이드 3종 제공(실제 ACCDB 채점 아님).
+
+피벗·매크로·VBA 수동 실습 3종: `excel-guide --topic excel.pivot` 등. 매크로 실행이나 보안 설정 변경은 하지 않습니다. 복습 일정은 1/3/7/14/30일 간격으로 조정되며 공식 숙련도를 뜻하지 않습니다.

@@ -131,6 +131,11 @@ def create_server(workspace):
         return call(t.access_guide,topic)
 
     @mcp.tool()
+    def excel_guide(topic:str) -> dict:
+        """Generate an ungraded pivot, macro-recording or VBA reading exercise without active content."""
+        return call(t.excel_guide,topic)
+
+    @mcp.tool()
     def abandon(task_id:str) -> dict:
         """Cancel pending activity without score, only at learner request."""
         return call(t.abandon,task_id)

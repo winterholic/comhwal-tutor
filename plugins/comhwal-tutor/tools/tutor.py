@@ -14,6 +14,8 @@ import access_lab as al
 import mock_exam as me
 import practical_exam as pe
 from calendar_plan import settings,make_plan
+import guided_excel as ge
+from review_schedule import update as update_review
 from concept_progress import summarize, focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,6 +131,17 @@ class Tutor:
         return dict(card,path=str(path),native_access_verified=False,graded=False,
                     note="수동 실습 가이드. 학생 파일은 자동 검사하지 않으며 숙련도에 반영하지 않음.")
 
+    def excel_guide(self,topic):
+        s=self.read()
+        self.check_topic(s,topic)
+        cards=load_json(ROOT/"knowledge/excel-guides.json")
+        card=next((c for c in cards if c["id"]==topic),None)
+        if card is None:
+            raise ValueError("No guided Excel task for topic")
+        ident=uuid.uuid4().hex
+        path=self.inside("excel-guides/"+ident+".xlsx")
+        return ge.build(path,topic,int(ident,16),card)
+
     def next_activity(self):
         result=recommend(self.status(),today().isoformat())
         if result["action"]=="quiz":
@@ -188,13 +201,7 @@ class Tutor:
         if type(hints) is not int or hints < 0:
             raise ValueError("Hints must be nonnegative")
         p = state["progress"].setdefault(task["topic"], {"streak_items": [], "mastered": False})
-        if passed and hints == 0:
-            if task["item"] not in p["streak_items"]:
-                p["streak_items"].append(task["item"])
-        else:
-            p["streak_items"] = []
-        p["mastered"] = len(p["streak_items"]) >= 2
-        p["due"] = (today() + timedelta(days=3 if p["mastered"] else 1)).isoformat()
+        update_review(p,task["item"],passed,hints,today().isoformat())
         state["attempts"].append(dict(id=task["id"], item=task["item"], topic=task["topic"],
                                       passed=passed, hints=hints, evidence=evidence, day=today().isoformat()))
         state["pending"] = None
@@ -372,6 +379,7 @@ def main():
     cfg.add_argument("--minutes",required=True,type=int)
     cfg.add_argument("--weekdays",required=True,nargs="+",type=int)
     sub.add_parser("access-guide").add_argument("--topic",required=True)
+    sub.add_parser("excel-guide").add_argument("--topic",required=True)
     sub.add_parser("practical-start")
     ps=sub.add_parser("practical-submit")
     ps.add_argument("--id",required=True)
@@ -413,6 +421,8 @@ def main():
             out=t.study_plan()
         elif a.command == "configure-study":
             out=t.configure_study(a.minutes,a.weekdays)
+        elif a.command == "excel-guide":
+            out=t.excel_guide(a.topic)
         elif a.command == "access-guide":
             out=t.access_guide(a.topic)
         elif a.command == "next":

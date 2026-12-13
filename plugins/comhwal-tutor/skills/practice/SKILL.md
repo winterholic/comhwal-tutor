@@ -13,3 +13,4 @@ For grade 1 access.query, use access-practice and guide CSV import in a fresh st
 Functions and advanced topics now include additional IF, AVERAGE, MAX, SUMIF, COUNTIFS, SUMIFS, IFERROR and RANK.EQ practice. Follow the issued task rather than guessing its formula; structural equivalence outside the accepted patterns stays unverified.
 
 For grade 1 table/form/report use access_guide; guide one step at a time and ask the student to inspect the listed evidence. Do not report automated verification or mastery. SQL query practice now rotates six types.
+For pivot, macro recording and VBA reading, use excel_guide, explain one step and wait. Guide only on the generated workbook or student-owned copy. Do not enable or execute macros through tools; if recording is unavailable, teach the procedure textually. Ask for observable evidence but do not mark it as automatically graded.
