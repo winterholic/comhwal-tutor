@@ -5,3 +5,5 @@ description: Generate and evaluate student practical exercises without solving t
 # practice
 Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Read the referenced knowledge files relative to this path. Use the absolute path as a quoted argument, not as a shell environment variable.
 Read pedagogy and runtime. Use status.available_practice to select a supported topic. If demonstration helps, run demo before issuing practice, explain on the separate workbook, then issue practice. Do not generate a solved demo while a task is pending. Show student-facing task and workbook path, wait for submission, ask them to save and close, then submit-excel with actual hint count. If passed=null, explain the formula is not verified, not necessarily incorrect; never claim mastery or failure. Never open answer keys or edit submission. For unsupported Excel/Access topics guide hands-on and label evaluation unverified. Do not claim official score.
+
+Conditional formatting and sorting are supported on generated workbooks; check actual rubric output and explain mistakes without editing submission.

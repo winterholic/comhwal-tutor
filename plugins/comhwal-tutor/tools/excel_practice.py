@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
-          "excel.chart", "excel.advanced")
+          "excel.chart", "excel.advanced", "excel.conditional", "excel.sort")
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
 
@@ -13,7 +13,8 @@ def item_id(topic, variant):
 
 def build(topic, variant, seed, path, solved=False):
     from openpyxl import Workbook
-    from openpyxl.styles import Font
+    from openpyxl.styles import Font, PatternFill
+    from openpyxl.formatting.rule import CellIsRule
     from openpyxl.chart import BarChart, LineChart, Reference
     if topic not in TOPICS or variant not in (1, 2):
         raise ValueError("Unsupported exercise")
@@ -93,6 +94,38 @@ def build(topic, variant, seed, path, solved=False):
         checks.append(dict(kind="autofilter",ref=ref))
         if solved:
             ws.auto_filter.ref = ref
+    elif topic == "excel.conditional":
+        ws.append(["이름","점수"])
+        for i, score in enumerate(rng.sample(range(40,100),5),1):
+            ws.append([f"학생{i}",score])
+        ws["D1"],ws["D2"]="기준",70
+        operator="greaterThanOrEqual" if variant==1 else "lessThan"
+        rgb="FFFFC7CE" if variant==1 else "FFC6EFCE"
+        relation="이상" if variant==1 else "미만"
+        color="연한 빨강(FFC7CE)" if variant==1 else "연한 초록(C6EFCE)"
+        question=f"B2:B6에 D2 값 {relation}인 셀을 {color} 단색 채우기로 표시하는 셀 값 조건부 서식 규칙 하나를 설정하세요. 기준값은 D2의 행을 고정한 참조($D$2 또는 D$2)로 지정하세요."
+        checks.append(dict(kind="conditional",ref="B2:B6",operator=operator,formula="$D$2",rgb=rgb))
+        if solved:
+            ws.conditional_formatting.add("B2:B6",CellIsRule(operator=operator,formula=["$D$2"],
+                fill=PatternFill(patternType="solid",fgColor=rgb)))
+    elif topic == "excel.sort":
+        ws.append(["ID","지역","수량"])
+        records=[[f"P{i+1}", "서울" if i%2 else "수원", q]
+                 for i,q in enumerate(rng.sample(range(1,30),6))]
+        # Start in an order different from either target order.
+        by_region={"서울":0,"수원":1}
+        if variant==1:
+            ordered=sorted(records,key=lambda r:(by_region[r[1]],-r[2]))
+            question="A2:C7의 행 전체를 지역 오름차순(서울→수원), 수량 내림차순으로 정렬하세요. 머리글 및 원본 값은 유지하세요."
+        else:
+            ordered=sorted(records,key=lambda r:(r[2],r[0]))
+            question="A2:C7의 행 전체를 수량 오름차순으로 정렬하세요. 머리글 및 원본 값은 유지하세요."
+        initial=records[:]
+        if initial==ordered:
+            initial.reverse()
+        for row in ordered if solved else initial:
+            ws.append(row)
+        checks.append(dict(kind="sort",ref="A2:C7",rows=ordered))
     elif topic == "excel.chart":
         ws.append(["월","매출"])
         for i in range(4):
@@ -113,7 +146,8 @@ def build(topic, variant, seed, path, solved=False):
             ws.add_chart(chart,"D2")
     formula_cells = {c["cell"] for c in checks if c["kind"]=="formula"}
     inputs = {c.coordinate:c.value for row in ws.iter_rows() for c in row
-              if c.value is not None and c.coordinate not in formula_cells}
+              if c.value is not None and c.coordinate not in formula_cells
+              and not (topic=="excel.sort" and 2<=c.row<=7 and c.column<=3)}
     path = Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
     try:
@@ -165,6 +199,30 @@ def chart_matches(ws,c):
     cat_ref=getattr(getattr(cat,"strRef",None),"f",None) or getattr(getattr(cat,"numRef",None),"f",None)
     return local_ref(val)==c["values"] and local_ref(cat_ref)==c["categories"]
 
+def conditional_matches(ws,c):
+    rules=list(ws.conditional_formatting)
+    if len(rules)!=1 or str(rules[0].sqref)!=c["ref"]:
+        return False
+    group=ws.conditional_formatting[rules[0]]
+    if len(group)!=1:
+        return False
+    r=group[0]
+    if r.type!="cellIs" or r.operator!=c["operator"] or len(r.formula or [])!=1:
+        return False
+    if r.formula[0].strip().lstrip("=") not in ("D2","$D$2","D$2","$D2"):
+        return False
+    # Relative reference would shift down the range; require a fixed row.
+    if "$2" not in r.formula[0]:
+        return False
+    fill=getattr(r.dxf,"fill",None)
+    if fill is None or fill.patternType!="solid":
+        return False
+    # Excel may serialize differential fills as fgColor or bgColor.
+    for color in (fill.fgColor,fill.bgColor):
+        if color.type=="rgb" and color.rgb[-6:].upper()==c["rgb"][-6:]:
+            return True
+    return False
+
 def inspect(path, task):
     from openpyxl import load_workbook
     from zipfile import BadZipFile
@@ -198,6 +256,11 @@ def inspect(path, task):
                 status="pass" if value==check["value"] else "fail"
             elif kind=="autofilter":
                 status="pass" if ws.auto_filter.ref==check["ref"] and not ws.auto_filter.filterColumn else "fail"
+            elif kind=="conditional":
+                status="pass" if conditional_matches(ws,check) else "fail"
+            elif kind=="sort":
+                rows=[[c.value for c in row] for row in ws[check["ref"]]]
+                status="pass" if rows==check["rows"] else "fail"
             elif kind=="chart":
                 status="pass" if chart_matches(ws,check) else "fail"
             else:

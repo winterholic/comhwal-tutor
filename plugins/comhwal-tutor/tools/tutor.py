@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import excel_practice as xp
+from learning_plan import recommend
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -82,12 +83,18 @@ class Tutor:
         topics = eligible(s)
         progress = s["progress"]
         pending = s["pending"]
+        quiz_topics={q["topic"] for q in load_json(ROOT/"knowledge/quiz.json")}
         return dict(profile=s["profile"], curriculum_status="provisional",
                     topics=[dict(t, progress=progress.get(t["id"], {})) for t in topics],
                     due=[t["id"] for t in topics if progress.get(t["id"], {}).get("due", "9999") <= today().isoformat()],
                     pending=self.public_task(pending) if pending else None,
                     available_practice=[t["id"] for t in topics if t["id"] in xp.TOPICS],
+                    available_quiz=[t["id"] for t in topics if t["id"] in quiz_topics],
+                    mastery_scope="sample-rubrics-only",
                     attempts=len(s["attempts"]))
+
+    def next_activity(self):
+        return recommend(self.status(),today().isoformat())
 
     def public_task(self, task):
         allowed = ("id", "topic", "kind", "question", "choices", "path")
@@ -215,6 +222,7 @@ def main():
     init.add_argument("--phase", choices=["theory","practical","both"], required=True)
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
+    sub.add_parser("next")
     for name in ("quiz", "practice", "demo"):
         sub.add_parser(name).add_argument("--topic", required=True)
     for name in ("submit-quiz", "submit-excel"):
@@ -231,6 +239,8 @@ def main():
             out = t.init(a.grade, a.phase, a.exam_date)
         elif a.command == "status":
             out = t.status()
+        elif a.command == "next":
+            out = t.next_activity()
         elif a.command == "quiz":
             out = t.quiz(a.topic)
         elif a.command == "practice":

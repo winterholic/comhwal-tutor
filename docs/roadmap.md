@@ -5,8 +5,8 @@ Status: initial prototype; release blocked.
 - [x] Portable workspace state, evidence-driven streak and review scheduling.
 - [x] Original theory samples for both grades; restricted Excel sample generation and structural grading.
 - [x] Unit tests authored.
-- [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; new CI result pending.
-- [ ] Validate actual Claude plugin install and execute new portable CI.
+- [x] Prior CI (9e7f25e): Linux 14 tests passed; Windows 13 passed, one UTF-8 manifest test failed. Fixed explicit UTF-8 reads; b085c0a CI passed both Windows and Linux.
+- [ ] Validate actual Claude plugin install; verify current CI for expanded practice.
 - [x] High-level source register and edition-specific verification policy (docs/exam-scope.md).
 - [ ] Map every official 2024–26 and 2027–29 criterion to stable topic IDs; review versions and scoring, capture sources.
 - [x] Initial original knowledge benchmark: 24 probes, 3 context arms, split, offline export and scoring.
@@ -15,8 +15,9 @@ Status: initial prototype; release blocked.
 - [ ] Validate release artifacts, transitive licenses, safety and actual Windows runtime before integration.
 - [x] Read-only Office registration probe; separate solved demo and learner workbook; bounded archive inspection.
 - [ ] Native Office capability execution, recalculation and semantic rubric.
-- [x] Original Excel structural exercises: references, functions, formatting, autofilter, chart, advanced lookup (12 variants); 24 original theory questions.
-- [ ] Excel pivot, conditional formatting, macros and richer semantic evaluation; Access sample DB creation, queries, forms/reports and validation.
+- [x] Original Excel structural exercises: references, functions, formatting, autofilter, chart, advanced lookup, conditional formatting, sorting (16 variants); 24 original theory questions.
+- [ ] Excel pivot, macros and richer semantic evaluation; Access sample DB creation, queries, forms/reports and validation.
+- [x] Deterministic next-activity selection with pending/due/prerequisite/manual boundaries (sample mastery only).
 - [ ] Full mock exam timing, independent subject scores and verified rubrics; no fake scores.
 - [ ] Windows beginner installer and permission onboarding; plugin update preserves data.
 - [ ] Student pilot: baseline and held-out posttest, time-to-mastery, independent performance, usage, feedback; record limitations.

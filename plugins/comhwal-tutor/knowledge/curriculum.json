@@ -141,6 +141,24 @@
         1
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.conditional",
+      "title": "조건부 서식",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.sort",
+      "title": "데이터 정렬",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
     }
   ]
 }
