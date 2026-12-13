@@ -18,3 +18,5 @@ Additional finding: two successful sample questions could mark a subject mastere
 
 ## Question-bank audit
 Reviewed all 158 question/choice/key/explanation records in the three banks. No clear answer-index error identified in this review; clarified authentication, list validation, Access Required vs empty string, cache and referential-integrity wording. Strengthened all 22 post items to match narrower baseline skills; added version compatibility guard. Ordinary quizzes now shuffle choices at issue time and preserve the frozen order and key on restart. Added cross-bank structural consistency checks and regression tests. This is one review, not independently verified subject-matter certification or calibrated difficulty. Official scope remains provisional.
+
+Dependency follow-up: pinned exact observed transitive versions from successful b6f55db CI, separated platform marker, added strict runtime verification and readiness marker. License metadata and local installed file hashes are evidence only, not legal clearance. Artifact hash lock and release review remain blocked.

@@ -10,8 +10,11 @@ if ($Workspace -eq [IO.Path]::GetPathRoot($Workspace) -or $Workspace -eq $HOME) 
     throw 'Choose a dedicated learning folder.'
 }
 $runtime = Join-Path $env:LOCALAPPDATA 'comhwal-tutor\runtime'
-$python = Join-Path $runtime 'venv\Scripts\python.exe'
 $repo = Split-Path -Parent $PSScriptRoot
+$lockPath = Join-Path $repo 'requirements-lock-py311.txt'
+$lockId = (Get-FileHash -LiteralPath $lockPath -Algorithm SHA256).Hash.Substring(0,16).ToLowerInvariant()
+$venv = Join-Path $runtime ("venv-py311-"+$lockId)
+$python = Join-Path $venv 'Scripts\python.exe'
 $claude = Get-Command claude -ErrorAction SilentlyContinue
 $systemPython = Get-Command python -CommandType Application -ErrorAction SilentlyContinue
 if ($Action -eq 'Check') {
@@ -25,8 +28,10 @@ if ($Action -eq 'Check') {
         native_office_verified = $false
     }
     if ($report.runtime_found) {
-        & $python (Join-Path $repo 'plugins\comhwal-tutor\tools\office_probe.py')
-        if ($LASTEXITCODE -ne 0) { throw 'Runtime check failed; run Setup.' }
+        $null = & $python (Join-Path $repo 'scripts\runtime_guard.py') check 2>$null
+        $report.setup_verified = ($LASTEXITCODE -eq 0)
+        $probe = & $python (Join-Path $repo 'plugins\comhwal-tutor\tools\office_probe.py')
+        if ($LASTEXITCODE -eq 0) { $report.office_hints = ($probe | ConvertFrom-Json) }
     }
     $report | ConvertTo-Json
     return

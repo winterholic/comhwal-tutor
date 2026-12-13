@@ -6,8 +6,13 @@ $workspacePath = [IO.Path]::GetFullPath($Workspace)
 if (-not (Test-Path -LiteralPath $workspacePath -PathType Container)) { throw 'Run setup first.' }
 if ($workspacePath -eq [IO.Path]::GetPathRoot($workspacePath) -or $workspacePath -eq $HOME) { throw 'Choose a dedicated directory.' }
 $runtime = Join-Path $env:LOCALAPPDATA 'comhwal-tutor\runtime'
-$python = Join-Path $runtime 'venv\Scripts\python.exe'
+$lockPath = Join-Path $repo 'requirements-lock-py311.txt'
+$lockId = (Get-FileHash -LiteralPath $lockPath -Algorithm SHA256).Hash.Substring(0,16).ToLowerInvariant()
+$venv = Join-Path $runtime ("venv-py311-"+$lockId)
+$python = Join-Path $venv 'Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Run setup first.' }
+& $python (Join-Path $repo 'scripts\runtime_guard.py') check
+if ($LASTEXITCODE -ne 0) { throw 'Run Setup again before starting Claude.' }
 $claude = Get-Command claude -ErrorAction Stop
 $plugin = Join-Path $repo 'plugins\comhwal-tutor'
 $server = Join-Path $plugin 'tools\mcp_server.py'

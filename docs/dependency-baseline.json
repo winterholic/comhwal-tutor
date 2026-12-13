@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "source_commit": "b6f55dbef7c88130a070eadf15c9a76fdbd03d26",
+  "source_run": 49128683700,
+  "python": {
+    "linux": "3.11.18",
+    "windows": "3.11.9"
+  },
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "platform": "common",
+      "license_expression": "MIT-0",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "platform": "common",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "platform": "common",
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "platform": "common",
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "mcp",
+      "version": "2.0.0",
+      "platform": "common",
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.0.0",
+      "platform": "common",
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "platform": "common",
+      "license_expression": null,
+      "license_metadata": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "platform": "common",
+      "license_expression": "Apache-2.0",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "platform": "common",
+      "license_expression": "Apache-2.0",
+      "license_metadata": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ]
+    },
+    {
+      "name": "pywin32",
+      "version": "312",
+      "platform": "windows",
+      "license_expression": null,
+      "license_metadata": "PSF",
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.8.0",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "platform": "common",
+      "license_expression": "PSF-2.0",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "platform": "common",
+      "license_expression": "MIT",
+      "license_metadata": null,
+      "license_classifiers": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "platform": "common",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata": null,
+      "license_classifiers": []
+    }
+  ],
+  "limitations": "Observed installed metadata only; not verified license text, artifact hashes, vulnerability or legal approval. Bootstrap pip/setuptools excluded."
+}

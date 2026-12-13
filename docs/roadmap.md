@@ -58,3 +58,5 @@ No public release or claimed production readiness before gates pass.
 - [x] Review 158 bank entries, clarify five ambiguous explanations/questions, match 22 pilot subskills (form v2), ordinary quiz option shuffle, cross-bank regression checks. New CI pending; independent semantic validation remains open.
 
 - [x] e6d7798 Windows/Linux CI passed. Second grading and MCP boundary audit: immutable workbook snapshot, XML resource limits, SQL resource/scan-order checks, strict scalar inputs, real stdio exam isolation tests authored. Current CI pending.
+
+- [x] b6f55db portable CI passed both platforms (91 tests each). Observed 30 shared dependencies + Windows pywin32 version lock, isolated wheel install, exact version verification and setup readiness marker, offline installed license-file inventory. Fresh lock CI pending; wheel hashes, vulnerability and license-text review still open.
