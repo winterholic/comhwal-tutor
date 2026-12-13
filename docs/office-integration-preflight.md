@@ -20,3 +20,6 @@
 7. Validate synthetic truth cases, negative cases, native errors, timeouts, file changes and shutdown; then run native/portable grading comparisons. Only after runtime and security gates pass, expose a small set of tutor-level capabilities.
 
 The probe is not the runtime adapter or a security sandbox. No Windows/Office/Claude runtime claim. Windows-MCP remains deferred.
+
+## Synthetic Excel sequence (offline only)
+`scripts/office_excel_trial.py` generates its own temporary XLSX and executes a fixed open → workbook overview → close-without-save sequence through an injected test transport. No live launcher or student API. The expected shape (one sheet, four rows/four columns) is source-derived, not a native result. Bounded responses, strict positive outcomes, owned session cleanup, timeout/unknown-session reporting, and file digest checks are covered by mocks. No arbitrary actions, paths or session IDs accepted from learners. A close acknowledgment is not proof the process has exited. A native transport must handle cancellation/late results, cleanup and isolated file retention before use; this prototype must not be pointed at a live provider. Access fixture creation and startup isolation remain separate work. The inventory probe can re-read its own exported evidence; previous report flags are ignored and recomputed.

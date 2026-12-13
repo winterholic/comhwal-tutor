@@ -41,6 +41,14 @@ class OfficeProviderProbeTests(unittest.TestCase):
         self.assertNotEqual(before["schema_sha256"], after["schema_sha256"])
         self.assertFalse(after["authorized_for_students"])
 
+    def test_evidence_roundtrip_recomputes_flags(self):
+        tools = self.inventory("access")
+        report = probe.inspect_inventory("access", tools)
+        envelope = {"report": dict(report, authorized_for_students=True), "tools": tools}
+        self.assertEqual(probe.inspect_inventory("access", probe.inventory_tools(envelope)), report)
+        with self.assertRaises(ValueError):
+            probe.inventory_tools({"report": {}, "tools": {}})
+
     def test_invalid_inventory(self):
         tools = self.inventory("access")
         for bad in ([tools[0], tools[0]], [{"name": "bad"}], {}, [None]):

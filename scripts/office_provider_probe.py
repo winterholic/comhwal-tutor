@@ -9,6 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "docs/office-provider-contract.json"
 
 
+def inventory_tools(payload):
+    # Accept the exported evidence envelope as well as a raw descriptor list.
+    if isinstance(payload, dict):
+        if not isinstance(payload.get("report"), dict) or not isinstance(payload.get("tools"), list):
+            raise ValueError("Invalid inventory evidence envelope")
+        return payload["tools"]
+    return payload
+
+
 def inspect_inventory(provider, tools, contract=None):
     contract = contract if contract is not None else json.loads(CONTRACT.read_text(encoding="utf-8"))
     spec = contract["providers"][provider]
@@ -83,7 +92,7 @@ def main():
             parser.error("--argument requires --executable")
         if args.inventory.stat().st_size > 8 * 1024 * 1024:
             parser.error("Inventory exceeds 8 MiB")
-        tools = json.loads(args.inventory.read_text(encoding="utf-8"))
+        tools = inventory_tools(json.loads(args.inventory.read_text(encoding="utf-8")))
     else:
         if not args.executable.is_absolute() or not args.executable.is_file():
             parser.error("Use an absolute existing executable path")
