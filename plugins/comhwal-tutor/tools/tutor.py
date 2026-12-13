@@ -10,6 +10,8 @@ from pathlib import Path
 
 import excel_practice as xp
 from learning_plan import recommend
+import access_lab as al
+import mock_exam as me
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -91,13 +93,17 @@ class Tutor:
                     available_practice=[t["id"] for t in topics if t["id"] in xp.TOPICS],
                     available_quiz=[t["id"] for t in topics if t["id"] in quiz_topics],
                     mastery_scope="sample-rubrics-only",
+                    available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
+                    mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
                     attempts=len(s["attempts"]))
 
     def next_activity(self):
         return recommend(self.status(),today().isoformat())
 
     def public_task(self, task):
-        allowed = ("id", "topic", "kind", "question", "choices", "path")
+        if task["kind"]=="mock":
+            return me.public(task,me.now())
+        allowed = ("id", "topic", "kind", "question", "choices", "path", "note")
         return {k: task[k] for k in allowed if k in task}
 
     def check_topic(self, state, topic):
@@ -205,6 +211,63 @@ class Tutor:
         return self.record(s,task,all(r["status"]=="pass" for r in results),hints,
                            "limited-workbook-structure",feedback)
 
+    def access_practice(self):
+        s=self.read()
+        self.check_topic(s,al.TOPIC)
+        last={a["item"]:i for i,a in enumerate(s["attempts"])}
+        variant=min((1,2),key=lambda n:last.get(f"access-sql-{n}",-1))
+        ident=uuid.uuid4().hex
+        path=self.inside("access-exercises/"+ident)
+        payload=al.build(path,variant,int(ident,16))
+        task=dict(id=ident,kind="access-sql",topic=al.TOPIC,item=f"access-sql-{variant}",
+                  path=str(path),**payload)
+        s["pending"]=task
+        save_json(self.state_path,s)
+        return self.public_task(task)
+
+    def submit_access_sql(self,task_id,sql,hints):
+        if type(hints) is not int or hints<0:
+            raise ValueError("Hints must be nonnegative")
+        s=self.read()
+        task=self.pending(s,task_id,"access-sql")
+        result=al.grade(sql,task)
+        if result["passed"] is None:
+            return dict(result,pending=True,official_score=False)
+        # Track portable SQL evidence separately: it is not native Access mastery.
+        s["attempts"].append(dict(id=task_id,item=task["item"],topic=task["topic"],
+                                  passed=result["passed"],hints=hints,evidence=result["evidence"],
+                                  day=today().isoformat()))
+        s["pending"]=None
+        save_json(self.state_path,s)
+        return dict(result,official_score=False,mastery_updated=False)
+
+    def mock_start(self):
+        s=self.read()
+        if s["profile"]["phase"]=="practical":
+            raise ValueError("Theory diagnostic outside selected phase")
+        if s["pending"]:
+            raise ValueError("Submit or abandon current task before starting diagnostic")
+        task=me.create(s["profile"]["grade"],load_json(ROOT/"knowledge/quiz.json"),uuid.uuid4().hex,me.now())
+        s["pending"]=task
+        save_json(self.state_path,s)
+        return self.public_task(task)
+
+    def mock_answer(self,task_id,number,choice):
+        s=self.read()
+        task=self.pending(s,task_id,"mock")
+        result=me.answer(task,number,choice,me.now())
+        save_json(self.state_path,s)
+        return result
+
+    def mock_finish(self,task_id):
+        s=self.read()
+        task=self.pending(s,task_id,"mock")
+        result=me.finish(task,me.now())
+        s.setdefault("mock_history",[]).append(result)
+        s["pending"]=None
+        save_json(self.state_path,s)
+        return result
+
     def abandon(self, task_id):
         s = self.read()
         if not s["pending"] or s["pending"]["id"] != task_id:
@@ -223,6 +286,17 @@ def main():
     init.add_argument("--exam-date", required=True)
     sub.add_parser("status")
     sub.add_parser("next")
+    sub.add_parser("access-practice")
+    ac=sub.add_parser("submit-access-sql")
+    ac.add_argument("--id",required=True)
+    ac.add_argument("--sql",required=True)
+    ac.add_argument("--hints",required=True,type=int)
+    sub.add_parser("mock-start")
+    ma=sub.add_parser("mock-answer")
+    ma.add_argument("--id",required=True)
+    ma.add_argument("--number",required=True,type=int)
+    ma.add_argument("--answer",required=True,type=int)
+    sub.add_parser("mock-finish").add_argument("--id",required=True)
     for name in ("quiz", "practice", "demo"):
         sub.add_parser(name).add_argument("--topic", required=True)
     for name in ("submit-quiz", "submit-excel"):
@@ -241,6 +315,16 @@ def main():
             out = t.status()
         elif a.command == "next":
             out = t.next_activity()
+        elif a.command == "access-practice":
+            out=t.access_practice()
+        elif a.command == "submit-access-sql":
+            out=t.submit_access_sql(a.id,a.sql,a.hints)
+        elif a.command == "mock-start":
+            out=t.mock_start()
+        elif a.command == "mock-answer":
+            out=t.mock_answer(a.id,a.number,a.answer)
+        elif a.command == "mock-finish":
+            out=t.mock_finish(a.id)
         elif a.command == "quiz":
             out = t.quiz(a.topic)
         elif a.command == "practice":

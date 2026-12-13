@@ -33,3 +33,5 @@ MIT. 공식 기출문제나 유료 교육 콘텐츠를 복제하지 않는다. �
 Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실제 Office를 실행하지 않으며, Excel 구조 검사는 계산 결과·공식 시험 점수를 검증하지 않습니다.
 
 학습 추천: `next` 명령은 대기 중인 실습, 복습 예정일, 선수 학습, 신규 학습, 자동 채점 미지원 주제를 고려합니다. 샘플 숙련도를 시험 합격 가능성과 동일시하지 않습니다.
+
+추가 오프라인 기능: `mock-start` / `mock-answer` / `mock-finish` (급수별 미니 필기 진단, 공식 점수 아님). `access-practice` / `submit-access-sql` (1급 CSV 가져오기 + 공통 SQL 결과 검사, 실제 ACCDB 검사 아님).

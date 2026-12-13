@@ -1,0 +1,82 @@
+"""Timed original-question mini diagnostic. Not an official exam simulator."""
+import random
+from datetime import datetime, timedelta, timezone
+
+SUBJECTS={1:("computer.general","excel.theory","access.theory"),
+          2:("computer.general","excel.theory")}
+PER_SUBJECT=4
+SECONDS_PER_ITEM=60
+
+def now():
+    return datetime.now(timezone.utc)
+
+def create(grade, bank, ident, started):
+    rng=random.Random(int(ident,16))
+    items=[]
+    for topic in SUBJECTS[grade]:
+        candidates=[q for q in bank if q["topic"]==topic]
+        if len({q["id"] for q in candidates})<PER_SUBJECT:
+            raise ValueError("Insufficient distinct questions")
+        for q in rng.sample(candidates,PER_SUBJECT):
+            # Freeze selected items so later bank updates cannot alter a running exam.
+            order=list(range(len(q["choices"])))
+            rng.shuffle(order)
+            items.append(dict(item=q["id"],topic=topic,question=q["question"],
+                              choices=[q["choices"][i] for i in order],
+                              answer=order.index(q["answer"]-1)+1,explanation=q["explanation"]))
+    return dict(id=ident,kind="mock",topic="mock.theory",grade=grade,items=items,answers={},
+                started=started.isoformat(),
+                deadline=(started+timedelta(seconds=len(items)*SECONDS_PER_ITEM)).isoformat())
+
+def remaining(task, at):
+    return max(0,int((datetime.fromisoformat(task["deadline"])-at).total_seconds()))
+
+def public(task, at):
+    expired=at>=datetime.fromisoformat(task["deadline"])
+    unanswered=[i for i in range(len(task["items"])) if str(i) not in task["answers"]]
+    out=dict(id=task["id"],kind="mock",topic=task["topic"],grade=task["grade"],
+             total=len(task["items"]),answered=len(task["answers"]),remaining_seconds=remaining(task,at),
+             deadline=task["deadline"],expired=expired,complete=not unanswered,
+             official_score=False)
+    if unanswered and not expired:
+        i=unanswered[0]
+        q=task["items"][i]
+        out["current"]=dict(number=i+1,topic=q["topic"],question=q["question"],choices=q["choices"])
+    return out
+
+def answer(task, number, choice, at):
+    visible=public(task,at)
+    current=visible.get("current")
+    if current is None:
+        raise ValueError("Diagnostic expired or complete; finish instead")
+    if type(number) is not int or number!=current["number"]:
+        raise ValueError("Answer does not match the current question")
+    if type(choice) is not int or not 1<=choice<=len(current["choices"]):
+        raise ValueError("Answer out of range")
+    task["answers"][str(number-1)]=choice
+    return public(task,at)
+
+def finish(task, at):
+    breakdown={}
+    missed=[]
+    for i,q in enumerate(task["items"]):
+        b=breakdown.setdefault(q["topic"],dict(correct=0,total=0,unanswered=0))
+        b["total"]+=1
+        given=task["answers"].get(str(i))
+        if given==q["answer"]:
+            b["correct"]+=1
+        else:
+            b["unanswered"]+=int(given is None)
+            missed.append(dict(number=i+1,topic=q["topic"],question=q["question"],
+                               selected=given,correct_choice=q["answer"],choices=q["choices"],
+                               explanation=q["explanation"]))
+    for b in breakdown.values():
+        b["percent"]=round(100*b["correct"]/b["total"],2)
+    total=len(task["items"])
+    correct=sum(b["correct"] for b in breakdown.values())
+    return dict(id=task["id"],grade=task["grade"],kind="mini-theory-diagnostic",
+                correct=correct,total=total,percent=round(100*correct/total,2),
+                subjects=breakdown,missed=missed,answered=len(task["answers"]),
+                expired=at>=datetime.fromisoformat(task["deadline"]),
+                finished=at.isoformat(),official_score=False,
+                note="자체 제작 미니 진단. 공식 모의고사 점수·합격 판정 아님.")
