@@ -11,6 +11,9 @@ PREREQUISITES = {
     "access.query": ("access.table",),
     "access.form": ("access.table",),
     "access.report": ("access.query",),
+    "excel.integrated": ("excel.references","excel.functions","excel.format","excel.analysis","excel.chart","excel.conditional"),
+    "excel.integrated-advanced": ("excel.integrated","excel.advanced"),
+    "access.integrated": ("access.query","access.form","access.report"),
 }
 
 def recommend(status, day, concept_rows=()):

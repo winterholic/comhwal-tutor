@@ -85,9 +85,9 @@ def create_server(workspace):
         return result
 
     @mcp.tool()
-    def access_practice() -> dict:
-        """Generate grade-one CSV import and SQL practice, not a native Access DB."""
-        return call(t.access_practice)
+    def access_practice(topic:StrictStr="access.query") -> dict:
+        """Generate grade-one CSV/SQL exercise: access.query or access.integrated; no native Access DB."""
+        return call(t.access_practice,topic)
 
     @mcp.tool()
     def submit_access_sql(task_id:StrictStr,sql:StrictStr,hints:StrictInt) -> dict:

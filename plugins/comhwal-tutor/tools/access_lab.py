@@ -8,7 +8,9 @@ from pathlib import Path
 
 MAX_SQL=2000
 TOPIC="access.query"
-VARIANTS=(1,2,3,4,5,6)
+INTEGRATED_TOPIC="access.integrated"
+TOPIC_VARIANTS={TOPIC:(1,2,3,4,5,6),INTEGRATED_TOPIC:(7,8,9)}
+VARIANTS=tuple(n for variants in TOPIC_VARIANTS.values() for n in variants)
 
 def fixture(seed):
     rng=random.Random(seed)
@@ -40,8 +42,14 @@ def build(path,variant,seed):
         question="두 테이블을 내부 조인하고 ClassCode별 평균 점수가 70 이상인 그룹의 ClassCode, 평균 점수를 조회하세요. ClassCode 오름차순으로 정렬하세요."
     elif variant==5:
         question="두 테이블을 내부 조인하고 점수가 60 이상인 학생만 대상으로 ClassCode별 인원수를 조회하세요. ClassCode, 인원수 순서로 표시하고 ClassCode 오름차순으로 정렬하세요."
-    else:
+    elif variant==6:
         question="두 테이블을 내부 조인하고 점수 내림차순, StudentID 오름차순으로 StudentID, StudentName, Score를 조회하세요."
+    elif variant==7:
+        question="Students 기준 왼쪽 외부 조인으로 반별 전체 학생 수와 점수가 있는 학생 수를 계산하세요. 점수가 없는 학생만 있는 반도 포함하고 ClassCode, 전체 인원, 점수 있는 인원 순서로 반환하세요. ClassCode 오름차순 정렬."
+    elif variant==8:
+        question="두 테이블 내부 조인 후 점수 60 이상인 행만 대상으로 반별 인원수와 평균을 계산하세요. 평균 75 이상인 반의 ClassCode, 인원수, 평균 순서로 반환하고 평균 내림차순, ClassCode 오름차순 정렬."
+    else:
+        question="두 테이블 내부 조인 후 점수가 있는 학생이 2명 이상인 반의 ClassCode, 최저 점수, 최고 점수, 점수 합계를 반환하세요. 합계 내림차순, ClassCode 오름차순 정렬."
     (path/"README.txt").write_text(
         "Access 새 빈 데이터베이스를 만든 뒤 두 CSV를 각각 Students, Scores 테이블로 가져오세요.\n"
         "첫 행은 필드명입니다. StudentID와 Score는 정수, StudentName과 ClassCode는 짧은 텍스트로 지정하세요.\n"
@@ -71,9 +79,17 @@ def expected(data,variant):
         return [(i,row[1],scores.get(i)) for i,row in sorted(students.items())]
     if variant==6:
         return [(i,students[i][1],v) for i,v in sorted(data["Scores"],key=lambda r:(-r[1],r[0]))]
+    if variant==7:
+        score_ids={i for i,v in data["Scores"] if v is not None}
+        groups={}
+        for i,_,cls in data["Students"]:
+            counts=groups.setdefault(cls,[0,0])
+            counts[0]+=1
+            counts[1]+=int(i in score_ids)
+        return sorted((cls,n,m) for cls,(n,m) in groups.items())
     groups={}
     for i,v in data["Scores"]:
-        if variant==5 and v<60:
+        if variant in (5,8) and v<60:
             continue
         groups.setdefault(students[i][2],[]).append(v)
     if variant==2:
@@ -82,6 +98,12 @@ def expected(data,variant):
         return sorted((cls,sum(v)/len(v)) for cls,v in groups.items() if sum(v)/len(v)>=70)
     if variant==5:
         return sorted((cls,len(v)) for cls,v in groups.items())
+    if variant==8:
+        return sorted(((cls,len(v),sum(v)/len(v)) for cls,v in groups.items() if sum(v)/len(v)>=75),
+                      key=lambda r:(-r[2],r[0]))
+    if variant==9:
+        return sorted(((cls,min(v),max(v),sum(v)) for cls,v in groups.items() if len(v)>=2),
+                      key=lambda r:(-r[3],r[0]))
     raise ValueError("Unknown SQL task")
 
 def evaluate_one(sql,data,variant):
@@ -146,6 +168,14 @@ def grade(sql,task):
         return {"passed":None,"evidence":"unsupported-sql","note":"SELECT 공통 SQL만 지원; Access 문법은 별도 확인."}
     # Visible data, seeded variations and fixed boundary/key challenges.
     datasets=[fixture(task["seed"]+offset) for offset in (0,101,503)]+challenge_fixtures()
+    if task["variant"] in TOPIC_VARIANTS[INTEGRATED_TOPIC]:
+        # All-missing group, exact threshold, tie and single-row group.
+        datasets += [
+            {"Students":[(1,"가","A"),(2,"나","A"),(3,"다","B"),(4,"라","B"),(5,"마","C"),(6,"바","D")],
+             "Scores":[(1,60),(2,90),(3,59),(4,75),(6,99)]},
+            {"Students":[(11,"가","B"),(12,"나","B"),(21,"다","A"),(22,"라","A"),(31,"마","C"),(32,"바","C")],
+             "Scores":[(11,75),(12,75),(21,60),(22,90),(31,74)]}
+        ]
     checks=[evaluate_one(sql,data,task["variant"]) for data in datasets]
     if None in checks:
         return {"passed":None,"evidence":"unsupported-sql","note":"지원하지 않는 문법 또는 안전 제한; 실제 Access에서 확인 필요."}

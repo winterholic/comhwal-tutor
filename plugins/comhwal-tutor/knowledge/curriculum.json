@@ -168,6 +168,31 @@
         2
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.integrated",
+      "title": "Excel 종합 실습",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.integrated-advanced",
+      "title": "Excel 1급 복합 함수 종합 실습",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.integrated",
+      "title": "Access 복합 쿼리 종합 실습",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
     }
   ]
 }

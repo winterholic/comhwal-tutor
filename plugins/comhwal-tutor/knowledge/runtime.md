@@ -35,3 +35,5 @@ Portable workbook inspection uses a bounded immutable byte snapshot; unsupported
 Pinned student setup uses Python 3.11 x64 on Windows; portable CI uses the same version lock. If readiness check fails, ask the operator to rerun Setup, never bypass it or automatically invoke Claude.
 
 quiz accepts difficulty basic (default), applied, reasoning or auto (requires concept). When next_activity gives suggested_concept and suggested_difficulty, pass both; do not invent difficulty or mastery. Correct unhinted lower-tier evidence unlocks the next recommended tier; wrong/hinted upper-tier results suggest prerequisite review. Existing assessments use their original banks. Difficulty labels are author-designed, not official or calibrated.
+
+Integrated practice: practice/demo(topic=excel.integrated) for grades 1/2; excel.integrated-advanced for grade 1. When next_activity returns access-practice, pass its topic to access_practice(topic); default access.query, integrated access.integrated. Keep one pending task, do not expose rubric or infer native Office ability. Integrated SQL checks seven datasets; existing basic SQL uses five. Existing assessment blueprints unchanged.

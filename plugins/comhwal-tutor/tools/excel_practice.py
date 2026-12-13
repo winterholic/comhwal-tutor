@@ -8,7 +8,8 @@ from xml.etree import ElementTree as ET
 from math import isfinite
 
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
-          "excel.chart", "excel.advanced", "excel.conditional", "excel.sort")
+          "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
+          "excel.integrated", "excel.integrated-advanced")
 
 def variants(topic):
     return (1,2,3,4,5,6) if topic in ("excel.functions","excel.advanced") else (1,2)
@@ -193,6 +194,104 @@ def build(topic, variant, seed, path, solved=False):
             chart.add_data(Reference(ws,min_col=2,min_row=1,max_row=5),titles_from_data=True)
             chart.set_categories(Reference(ws,min_col=1,min_row=2,max_row=5))
             ws.add_chart(chart,"D2")
+
+    elif topic in ("excel.integrated","excel.integrated-advanced"):
+        # One workbook, multiple observable requirements; never compute formulas here.
+        def headers(cells):
+            for c in cells:
+                style(c,"bold",True)
+        def filter_range(ref):
+            checks.append(dict(kind="autofilter",ref=ref))
+            if solved:
+                ws.auto_filter.ref=ref
+        def chart_range(kind,val_col,cat_col,last,anchor):
+            from openpyxl.utils import get_column_letter
+            val=get_column_letter(val_col)
+            cat=get_column_letter(cat_col)
+            checks.append(dict(kind="chart",chart=kind,values=f"{val}2:{val}{last}",categories=f"{cat}2:{cat}{last}"))
+            if solved:
+                ch=BarChart() if kind=="bar" else LineChart()
+                if kind=="bar":
+                    ch.type="col"
+                    ch.grouping="clustered"
+                else:
+                    ch.grouping="standard"
+                ch.add_data(Reference(ws,min_col=val_col,min_row=1,max_row=last),titles_from_data=True)
+                ch.set_categories(Reference(ws,min_col=cat_col,min_row=2,max_row=last))
+                ws.add_chart(ch,anchor)
+        if topic=="excel.integrated" and variant==1:
+            ws.append(["상품","수량","단가","할인 후 매출"])
+            for i in range(6):
+                ws.append([f"상품{i+1}",rng.randint(1,12),rng.randint(20,99)*100])
+            ws["F1"],ws["F2"]="할인율",0.1
+            ws["A9"]="매출 합계"
+            for i in range(2,8):
+                formula(f"D{i}",f"=B{i}*C{i}*(1-$F$2)",f"=C{i}*B{i}*(1-$F$2)")
+                style(f"D{i}","number_format","#,##0")
+            formula("D9","=SUM(D2:D7)","=SUM($D$2:$D$7)")
+            style("D9","number_format","#,##0")
+            headers(("A1","B1","C1","D1"))
+            filter_range("A1:D7")
+            chart_range("bar",4,1,7,"H2")
+            question=("매출 보고서를 완성하세요. ① D2:D7에 수량×단가×(1-할인율), F2 절대 참조. "
+                      "② D9에 SUM으로 매출 합계. ③ A1:D1 굵게, D2:D7 및 D9 표시 형식 #,##0. "
+                      "④ A1:D7 자동 필터(조건 없음). ⑤ 상품별 할인 후 매출의 묶은 세로 막대형 차트 1개. 원본 값은 유지하세요.")
+        elif topic=="excel.integrated":
+            ws.append(["학생","점수","판정","기준"])
+            for i,score in enumerate(rng.sample(range(40,100),6),1):
+                ws.append([f"학생{i}",score])
+            ws["D2"]=70
+            ws["A9"],ws["A10"]="합격 인원","평균"
+            for i in range(2,8):
+                formula(f"C{i}",f'=IF(B{i}>=$D$2,"합격","재시험")')
+            formula("B9",'=COUNTIF(B2:B7,">="&$D$2)','=COUNTIF($B$2:$B$7,">="&$D$2)')
+            formula("B10","=AVERAGE(B2:B7)","=AVERAGE($B$2:$B$7)")
+            style("B10","number_format","0.00")
+            headers(("A1","B1","C1"))
+            checks.append(dict(kind="conditional",ref="B2:B7",operator="greaterThanOrEqual",formula="$D$2",rgb="FFFFC7CE"))
+            if solved:
+                ws.conditional_formatting.add("B2:B7",CellIsRule(operator="greaterThanOrEqual",formula=["$D$2"],
+                    fill=PatternFill(patternType="solid",fgColor="FFFFC7CE")))
+            filter_range("A1:C7")
+            chart_range("bar",2,1,7,"F2")
+            question=("성적 보고서를 완성하세요. ① C2:C7에 IF로 D2 이상은 합격, 미만은 재시험(D2 절대 참조). "
+                      "② B9에 COUNTIF로 합격 인원, B10에 AVERAGE로 평균. ③ A1:C1 굵게, B10 표시 형식 0.00. "
+                      "④ B2:B7에서 기준 이상인 셀을 연한 빨강(FFC7CE)으로 표시하는 셀 값 규칙 하나(D2 행 고정). "
+                      "⑤ A1:C7 자동 필터(조건 없음). ⑥ 학생별 점수 묶은 세로 막대형 차트 1개. 원본 값은 유지하세요.")
+        else:
+            ws.append(["상품코드","수량","단가","매출","순위"])
+            ws["H1"],ws["I1"],ws["J1"]="코드","상품","가격"
+            for i in range(2,6):
+                ws[f"H{i}"],ws[f"I{i}"],ws[f"J{i}"]=99+i,f"상품{i-1}",rng.randint(30,99)*100
+            codes=[101,102,103,104,101,103] if variant==1 else [101,999,103,104,102,999]
+            for i,code in enumerate(codes,2):
+                ws[f"A{i}"],ws[f"B{i}"]=code,rng.randint(1,10)
+                lookup=f"VLOOKUP(A{i},$H$2:$J$5,3,"
+                if variant==1:
+                    formula(f"C{i}",f"={lookup}FALSE)",f"={lookup}0)")
+                else:
+                    formula(f"C{i}",f"=IFERROR({lookup}FALSE),0)",f"=IFERROR({lookup}0),0)")
+                formula(f"D{i}",f"=B{i}*C{i}",f"=C{i}*B{i}")
+                style(f"D{i}","number_format","#,##0")
+                formula(f"E{i}",f"=RANK.EQ(D{i},$D$2:$D$7,0)",f"=_xlfn.RANK.EQ(D{i},$D$2:$D$7,0)")
+            headers(("A1","B1","C1","D1","E1"))
+            filter_range("A1:E7")
+            if variant==1:
+                ws["F1"],ws["F2"]="기준 매출",10000
+                ws["A9"]="기준 이상 매출 합계"
+                formula("D9",'=SUMIF(D2:D7,">="&$F$2,D2:D7)',
+                        '=SUMIF($D$2:$D$7,">="&$F$2,$D$2:$D$7)')
+                question=("상품 매출 분석을 완성하세요. ① C2:C7에 VLOOKUP 정확 일치로 H2:J5에서 단가 조회(표 범위 절대 참조). "
+                          "② D2:D7에 수량×단가, E2:E7에 RANK.EQ 내림차순 순위(비교 범위 절대 참조). "
+                          "③ D9에 SUMIF로 F2 이상 매출 합계. ④ A1:E1 굵게, D2:D7 표시 형식 #,##0. "
+                          "⑤ A1:E7 자동 필터(조건 없음). 원본 값은 유지하세요.")
+            else:
+                ws["A9"]="미등록 코드 건수"
+                formula("D9","=COUNTIF(C2:C7,0)","=COUNTIF($C$2:$C$7,0)")
+                question=("미등록 코드가 있는 상품 매출 분석을 완성하세요. ① C2:C7에 IFERROR와 VLOOKUP 정확 일치로 H2:J5에서 "
+                          "단가 조회, 코드가 없으면 숫자 0(표 범위 절대 참조). ② D2:D7에 수량×단가, "
+                          "E2:E7에 RANK.EQ 내림차순 순위(비교 범위 절대 참조). ③ D9에 COUNTIF로 단가 0인 건수. "
+                          "④ A1:E1 굵게, D2:D7 표시 형식 #,##0. ⑤ A1:E7 자동 필터(조건 없음). 원본 값은 유지하세요.")
     formula_cells = {c["cell"] for c in checks if c["kind"]=="formula"}
     inputs = {c.coordinate:c.value for row in ws.iter_rows() for c in row
               if c.value is not None and c.coordinate not in formula_cells

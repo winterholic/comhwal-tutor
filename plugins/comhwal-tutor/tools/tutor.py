@@ -111,7 +111,7 @@ class Tutor:
                     available_practice=[t["id"] for t in topics if t["id"] in xp.TOPICS],
                     available_quiz=[t["id"] for t in topics if t["id"] in quiz_topics],
                     mastery_scope="sample-rubrics-only",
-                    available_access_sql=[t["id"] for t in topics if t["id"]==al.TOPIC],
+                    available_access_sql=[t["id"] for t in topics if t["id"] in al.TOPIC_VARIANTS],
                     portable_independent_topics=sorted({a["topic"] for a in s["attempts"] if a["evidence"]=="portable-common-sql" and a["passed"] and a["hints"]==0}),
                     unreported_guides=cv.unreported_guides(s),
                     attempts=len(s["attempts"]))
@@ -439,15 +439,17 @@ class Tutor:
                            "limited-workbook-structure",feedback)
 
     @locked
-    def access_practice(self):
+    def access_practice(self,topic=al.TOPIC):
         s=self.read()
-        self.check_topic(s,al.TOPIC)
+        self.check_topic(s,topic)
+        if topic not in al.TOPIC_VARIANTS:
+            raise ValueError("No portable SQL rubric for topic")
         last={a["item"]:i for i,a in enumerate(s["attempts"])}
-        variant=min(al.VARIANTS,key=lambda n:last.get(f"access-sql-{n}",-1))
+        variant=min(al.TOPIC_VARIANTS[topic],key=lambda n:last.get(f"access-sql-{n}",-1))
         ident=uuid.uuid4().hex
         path=self.inside("access-exercises/"+ident)
         payload=al.build(path,variant,int(ident,16))
-        task=dict(id=ident,kind="access-sql",topic=al.TOPIC,item=f"access-sql-{variant}",
+        task=dict(id=ident,kind="access-sql",topic=topic,item=f"access-sql-{variant}",
                   path=str(path),**payload)
         s["pending"]=task
         save_json(self.state_path,s)
@@ -593,7 +595,7 @@ def main():
     ps.add_argument("--id",required=True)
     ps.add_argument("--number",required=True,type=int)
     sub.add_parser("practical-finish").add_argument("--id",required=True)
-    sub.add_parser("access-practice")
+    sub.add_parser("access-practice").add_argument("--topic",default=al.TOPIC)
     ac=sub.add_parser("submit-access-sql")
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
@@ -657,7 +659,7 @@ def main():
         elif a.command == "practical-finish":
             out=t.practical_finish(a.id)
         elif a.command == "access-practice":
-            out=t.access_practice()
+            out=t.access_practice(a.topic)
         elif a.command == "submit-access-sql":
             out=t.submit_access_sql(a.id,a.sql,a.hints)
         elif a.command == "mock-start":
