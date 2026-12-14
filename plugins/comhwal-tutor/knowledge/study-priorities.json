@@ -126,6 +126,26 @@
     "excel.function-library": {
       "priority": "extension",
       "estimated_minutes": 90
+    },
+    "excel.basic-layout": {
+      "priority": "core",
+      "estimated_minutes": 35
+    },
+    "excel.data-cleaning": {
+      "priority": "core",
+      "estimated_minutes": 40
+    },
+    "excel.subtotal": {
+      "priority": "extension",
+      "estimated_minutes": 20
+    },
+    "excel.consolidation": {
+      "priority": "extension",
+      "estimated_minutes": 20
+    },
+    "excel.data-table": {
+      "priority": "extension",
+      "estimated_minutes": 20
     }
   }
 }

@@ -11,9 +11,11 @@ from formula_signature import equivalent as structurally_equivalent
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
           "excel.integrated", "excel.integrated-advanced", "excel.lookup-text",
-          "excel.validation", "excel.print-layout", "excel.calculation-toolbox", "excel.function-library")
+          "excel.validation", "excel.print-layout", "excel.calculation-toolbox", "excel.function-library", "excel.basic-layout", "excel.data-cleaning")
 
 def variants(topic):
+    if topic in ("excel.basic-layout","excel.data-cleaning"):
+        return (1,2,3,4)
     if topic == "excel.function-library":
         return tuple(range(1,13))
     if topic == "excel.calculation-toolbox":
@@ -252,6 +254,82 @@ def build(topic, variant, seed, path, solved=False):
             question='B2:B6에 SUBSTITUTE로 A열 코드에 있는 모든 "-"를 "/"로 바꾸세요.'
             for i in range(2,7):
                 formula(f"B{i}",f'=SUBSTITUTE(A{i},"-","/")')
+    elif topic == "excel.basic-layout":
+        from openpyxl.styles import Alignment, Border, Side, Protection
+        ws.append(["상품","수량","금액"])
+        for i in range(5):
+            ws.append([f"상품{i+1}",rng.randint(1,20),rng.randint(10,99)*100])
+        if variant==1:
+            fmt='#,##0"원"'
+            question='C2:C6에 천 단위 구분 기호와 숫자 뒤에 원을 표시하는 사용자 지정 서식 #,##0"원"을 적용하세요. 원래 숫자는 유지하세요.'
+            for i in range(2,7):
+                style(f"C{i}","number_format",fmt)
+        elif variant==2:
+            question="A1:C1의 가로·세로 가운데 정렬과 자동 줄 바꿈을 설정하세요. 셀을 병합하지 마세요."
+            for col in "ABC":
+                cell=col+"1"
+                checks.append(dict(kind="alignment",cell=cell,horizontal="center",vertical="center",wrap_text=True))
+                if solved:
+                    ws[cell].alignment=Alignment(horizontal="center",vertical="center",wrap_text=True)
+        elif variant==3:
+            question="A1:C6의 모든 셀 네 방향에 가는 실선 테두리를 적용하세요. 원본 값을 유지하세요."
+            for row in ws["A1:C6"]:
+                for cell in row:
+                    checks.append(dict(kind="border",cell=cell.coordinate,value="thin"))
+                    if solved:
+                        side=Side(style="thin")
+                        cell.border=Border(left=side,right=side,top=side,bottom=side)
+        else:
+            question="B2:B6만 잠금 해제하고 나머지 실습 범위 A1:C6은 잠금 유지한 뒤 암호 없이 시트 보호를 설정하세요. 파일 암호는 설정하지 마세요."
+            checks.append(dict(kind="sheet-protection",ref="A1:C6",unlocked="B2:B6"))
+            if solved:
+                for cell in ws["B2:B6"]:
+                    cell[0].protection=Protection(locked=False)
+                ws.protection.sheet=True
+    elif topic == "excel.data-cleaning":
+        def result_grid(ref,rows):
+            checks.append(dict(kind="result-grid",ref=ref,rows=rows))
+            if solved:
+                for dest,values in zip(ws[ref],rows):
+                    for cell,value in zip(dest,values):
+                        cell.value=value
+        if variant==1:
+            ws.append(["ID","지역","매출"])
+            records=[["P1","서울",70],["P2","수원",95],["P3","서울",69],
+                     ["P4","서울",rng.randint(71,99)],["P5","수원",60],["P6","서울",rng.randint(40,68)]]
+            for row in records:
+                ws.append(row)
+            ws["E1"],ws["F1"],ws["E2"],ws["F2"]="지역","매출","서울",">=70"
+            question="고급 필터에서 목록 A1:C7, 조건 E1:F2를 사용하여 서울이고 매출 70 이상인 행을 H1:J7 영역에 다른 장소로 복사하세요. 머리글과 원래 순서를 유지하고 나머지 출력 셀은 비워 두세요."
+            rows=[["ID","지역","매출"]]+[r for r in records if r[1]=="서울" and r[2]>=70]
+            result_grid("H1:J7",rows+[[None]*3 for _ in range(7-len(rows))])
+        elif variant==2:
+            ws.append(["ID","지역","매출"])
+            records=[["P1","서울",70],["P2","수원",95],["P3","서울",69],
+                     ["P4","서울",rng.randint(71,99)],["P5","수원",60],["P6","서울",rng.randint(40,68)]]
+            for row in records:
+                ws.append(row)
+            ws["E1"],ws["F1"],ws["E2"],ws["F3"]="지역","매출","서울",">=90"
+            question="고급 필터에서 목록 A1:C7, 조건 E1:F3을 사용하여 서울이거나 매출 90 이상인 행을 H1:J7 영역에 다른 장소로 복사하세요. 머리글과 원래 순서를 유지하고 나머지 출력 셀은 비워 두세요."
+            rows=[["ID","지역","매출"]]+[r for r in records if r[1]=="서울" or r[2]>=90]
+            result_grid("H1:J7",rows+[[None]*3 for _ in range(7-len(rows))])
+        elif variant==3:
+            ws.append(["원본 코드"])
+            records=[[rng.choice(("AB","CD","EF")),str(rng.randint(100,999)),rng.choice(("A","B"))] for _ in range(5)]
+            for row in records:
+                ws.append(["-".join(row)])
+            ws["C1"],ws["D1"],ws["E1"]="분류","번호","등급"
+            question="A2:A6을 텍스트 나누기에서 하이픈(-) 구분 기호로 분리하여 C2:E6에 출력하세요. 번호는 일반 형식의 숫자로 변환하고 A열은 보존하세요."
+            result_grid("C2:E6",[[a,int(b),c] for a,b,c in records])
+        else:
+            ws.append(["코드","상품","수량"])
+            n=rng.randint(1,20)
+            records=[["A","사과",n],["B","배",3],["A","사과",n+1],["C","귤",5],["B","배",7],["D","포도",8]]
+            for row in records:
+                ws.append(row)
+            question="원본 A1:C7을 E1:G7에 복사한 후 코드 열 기준 중복 제거를 하세요. 처음 등장한 행과 머리글, 순서를 유지하고 남은 출력 셀은 비워 두세요."
+            rows=[["코드","상품","수량"]]+[records[i] for i in (0,1,3,5)]
+            result_grid("E1:G7",rows+[[None]*3 for _ in range(7-len(rows))])
     elif topic == "excel.validation":
         from openpyxl.worksheet.datavalidation import DataValidation
         ws.append(["상품","입력값"])
@@ -493,9 +571,19 @@ def build(topic, variant, seed, path, solved=False):
                           "E2:E7에 RANK.EQ 내림차순 순위(비교 범위 절대 참조). ③ D9에 COUNTIF로 단가 0인 건수. "
                           "④ A1:E1 굵게, D2:D7 표시 형식 #,##0. ⑤ A1:E7 자동 필터(조건 없음). 원본 값은 유지하세요.")
     formula_cells = {c["cell"] for c in checks if c["kind"]=="formula"}
+    from openpyxl.utils.cell import range_boundaries
+    output_cells=set()
+    for check in checks:
+        if check["kind"]=="result-grid":
+            output_cells.update(cell.coordinate for row in ws[check["ref"]] for cell in row)
     inputs = {c.coordinate:c.value for row in ws.iter_rows() for c in row
-              if c.value is not None and c.coordinate not in formula_cells
+              if c.value is not None and c.coordinate not in formula_cells and c.coordinate not in output_cells
               and not (topic=="excel.sort" and 2<=c.row<=7 and c.column<=3)}
+    # Blank criteria cells are part of the original AND/OR contract.
+    if topic=="excel.data-cleaning" and variant in (1,2):
+        for row in ws["E1:F3" if variant==2 else "E1:F2"]:
+            for cell in row:
+                inputs[cell.coordinate]=cell.value
     path = Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
     try:
@@ -735,6 +823,24 @@ def inspect(path, task):
                 obj=ws[cell]
                 value=obj.font.bold if check["prop"]=="bold" else obj.number_format
                 status="pass" if value==check["value"] else "fail"
+            elif kind=="alignment":
+                a=ws[cell].alignment
+                merged=any(cell in r for r in ws.merged_cells.ranges)
+                status="pass" if not merged and (a.horizontal,a.vertical,a.wrap_text)==(check["horizontal"],check["vertical"],check["wrap_text"]) else "fail"
+            elif kind=="border":
+                b=ws[cell].border
+                status="pass" if all(getattr(b,side,None) is not None and getattr(b,side).style==check["value"] for side in ("left","right","top","bottom")) else "fail"
+            elif kind=="sheet-protection":
+                unlocked={c.coordinate for row in ws[check["unlocked"]] for c in row}
+                # No password/hash accepted; the practice must be reversible.
+                protected=ws.protection
+                no_password=not any(getattr(protected,k,None) for k in ("password","hashValue","saltValue","algorithmName","spinCount"))
+                status="pass" if protected.sheet is True and no_password and all(c.protection.locked==(c.coordinate not in unlocked) for row in ws[check["ref"]] for c in row) else "fail"
+            elif kind=="result-grid":
+                cells=ws[check["ref"]]
+                expected=check["rows"]
+                matched=len(cells)==len(expected) and all(len(row)==len(values) and all(c.data_type!="f" and same_value(c.value,v) for c,v in zip(row,values)) for row,values in zip(cells,expected))
+                status="pass" if matched else "fail"
             elif kind=="autofilter":
                 status="pass" if ws.auto_filter.ref==check["ref"] and not ws.auto_filter.filterColumn else "fail"
             elif kind=="conditional":

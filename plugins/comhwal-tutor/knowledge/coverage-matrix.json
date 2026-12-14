@@ -85,9 +85,9 @@
     },
     {
       "id": "format",
-      "topic": "excel.format",
+      "topic": "excel.basic-layout",
       "status": "structural-sample",
-      "note": "number formats and bold; alignment/custom/borders gaps",
+      "note": "custom currency format, alignment/wrap, thin borders; original format topic also retained",
       "grades": [
         1,
         2
@@ -118,9 +118,9 @@
     },
     {
       "id": "advanced-filter",
-      "topic": null,
-      "status": "missing",
-      "note": "advanced filter criteria and copy results",
+      "topic": "excel.data-cleaning",
+      "status": "structural-sample",
+      "note": "AND and OR copied results, criteria and source preserved; native operation not verified",
       "grades": [
         1,
         2
@@ -129,9 +129,9 @@
     },
     {
       "id": "text-to-columns",
-      "topic": null,
-      "status": "missing",
-      "note": "delimited and fixed width",
+      "topic": "excel.data-cleaning",
+      "status": "structural-sample",
+      "note": "delimiter result and source preservation; native operation not verified",
       "grades": [
         1,
         2
@@ -140,9 +140,9 @@
     },
     {
       "id": "duplicates",
-      "topic": null,
-      "status": "missing",
-      "note": "remove duplicates",
+      "topic": "excel.data-cleaning",
+      "status": "structural-sample",
+      "note": "first occurrence per key, output and source preservation; native operation not verified",
       "grades": [
         1,
         2
@@ -151,9 +151,9 @@
     },
     {
       "id": "sheet-protection",
-      "topic": null,
-      "status": "missing",
-      "note": "worksheet protection",
+      "topic": "excel.basic-layout",
+      "status": "structural-sample",
+      "note": "unlocked input cells, protected worksheet without password",
       "grades": [
         1,
         2
@@ -248,9 +248,9 @@
     },
     {
       "id": "subtotal",
-      "topic": null,
-      "status": "missing",
-      "note": "grouped subtotal",
+      "topic": "excel.subtotal",
+      "status": "guided",
+      "note": "sort/group/SUM and outline checklist",
       "grades": [
         1,
         2
@@ -270,9 +270,9 @@
     },
     {
       "id": "consolidation",
-      "topic": null,
-      "status": "missing",
-      "note": "data consolidation",
+      "topic": "excel.consolidation",
+      "status": "guided",
+      "note": "two tables with different label order",
       "grades": [
         1,
         2
@@ -281,9 +281,9 @@
     },
     {
       "id": "data-table",
-      "topic": null,
-      "status": "missing",
-      "note": "what-if data table",
+      "topic": "excel.data-table",
+      "status": "guided",
+      "note": "one-variable column input and output verification",
       "grades": [
         1,
         2
@@ -502,6 +502,17 @@
       "topic": "excel.function-library",
       "status": "structural-sample",
       "note": "COUNT/COUNTA, MIN/LARGE/SMALL, AVERAGEIF, SUMPRODUCT, HLOOKUP, date parts, WEEKDAY, TEXT, FIND/SEARCH, SUBSTITUTE",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "basic-format-original",
+      "topic": "excel.format",
+      "status": "structural-sample",
+      "note": "original bold and number formats",
       "grades": [
         1,
         2

@@ -3,7 +3,7 @@ import random
 from pathlib import Path
 from openpyxl import Workbook
 
-TOPICS=("excel.pivot","excel.macro","excel.vba","excel.goal-seek","excel.scenario")
+TOPICS=("excel.pivot","excel.macro","excel.vba","excel.goal-seek","excel.scenario","excel.subtotal","excel.consolidation","excel.data-table")
 
 def build(path,topic,seed,card):
     if topic not in TOPICS or card["id"]!=topic:
@@ -33,6 +33,22 @@ def build(path,topic,seed,card):
                        ("보수",quantity-3,unit-100),("낙관",quantity+5,unit+200)),1):
                 for c,value in enumerate(row,4):
                     ws.cell(r,c,value)
+        elif topic=="excel.subtotal":
+            ws.append(["지역","상품","매출"])
+            for i,group in enumerate(("서울","수원","서울","수원","서울","수원"),1):
+                ws.append([group,f"상품{i}",rng.randint(5,20)*10])
+        elif topic=="excel.consolidation":
+            for start,order in ((1,("A","B","C")),(4,("C","A","B"))):
+                ws.cell(1,start,"상품")
+                ws.cell(1,start+1,"매출")
+                for i,name in enumerate(order,2):
+                    ws.cell(i,start,name)
+                    ws.cell(i,start+1,rng.randint(10,99)*10)
+        elif topic=="excel.data-table":
+            for row in (("항목","값"),("단가",rng.randint(5,20)*100),("수량",3),("매출","=B2*B3")):
+                ws.append(row)
+            for i,value in enumerate((1,2,4,5,8),2):
+                ws.cell(i,4,value)
         else:
             ws.append(["지역","상품","매출"])
             for i in range(8):

@@ -46,7 +46,7 @@ class PreflightRegressionTests(unittest.TestCase):
             sql="SELECT ClassCode,COUNT(*),COUNT(Scores.Score) FROM Students LEFT JOIN Scores ON Students.StudentID=Scores.StudentID GROUP BY ClassCode ORDER BY ClassCode"
             self.assertTrue(fresh.submit_access_sql(q["id"],sql,0)["passed"])
             # Newly added native-only guides must be offered before rest.
-            for topic in ("excel.goal-seek","excel.scenario","access.parameter-query","access.crosstab-query","access.action-query"):
+            for topic in ("excel.goal-seek","excel.scenario","access.parameter-query","access.crosstab-query","access.action-query","excel.subtotal","excel.consolidation","excel.data-table"):
                 self.assertEqual(fresh.next_activity()["topic"],topic)
                 g=fresh.access_guide(topic) if topic.startswith("access.") else fresh.excel_guide(topic)
                 fresh.report_guide(g["guide_id"],"completed",list(range(1,len(g["checks"])+1)))

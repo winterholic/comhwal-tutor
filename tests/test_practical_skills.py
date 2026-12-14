@@ -15,7 +15,7 @@ import excel_practice as xp
 class PracticalSkillTests(unittest.TestCase):
     def test_registry_and_all_new_templates(self):
         registry=cards()
-        self.assertEqual(len(registry),20)
+        self.assertEqual(len(registry),28)
         self.assertEqual(len({(c["topic"],c["variant"]) for c in registry}),len(registry))
         for topic in ("excel.calculation-toolbox","excel.function-library"):
             self.assertEqual({c["variant"] for c in registry if c["topic"]==topic},set(xp.variants(topic)))
