@@ -295,7 +295,7 @@ class Tutor:
         rows=self.concept_status() if not status["pending"] and status["available_quiz"] else []
         result=recommend(status,today().isoformat(),rows)
         if result["action"]=="quiz" and "suggested_concept" not in result:
-            result["suggested_concept"]=focus(rows,result["topic"])
+            result["suggested_concept"]=focus(rows,result["topic"],due_review=result.get("reason")=="due-review")
         if result["action"]=="quiz" and result.get("suggested_concept"):
             result.setdefault("suggested_difficulty",next(r["suggested_difficulty"] for r in rows if r["id"]==result["suggested_concept"]))
         return result

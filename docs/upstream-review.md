@@ -14,3 +14,5 @@ Review level: repository metadata + selected actual source/document at pinned SH
 - Restrict paths to generated exercise and separate demonstration artifacts; never expose arbitrary shell/SQL/VBA or personal files. Refuse network formatting. Demonstration writes only to demo copy; assessment reads only.
 - Establish baseline without upstream tutor; adopt components only if measurable improvement in accuracy, token cost or student UX.
 No upstream code copied, installed, or declared as a runtime dependency in this change.
+
+Follow-up: inspected Tutor MCP BKT/FSRS implementation and MIT license; FSRS-5 versus Py-FSRS 6.3.4 candidate reviewed. Keep current local scheduler, use isolated synthetic replay and consented later pilot before adoption; see review-model-comparison.md.

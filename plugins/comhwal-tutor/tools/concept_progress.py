@@ -7,6 +7,7 @@ def summarize(state, bank, concepts, allowed_topics):
     counts=defaultdict(lambda:dict(correct=0,incorrect=0,hinted=0,unanswered=0))
     recent_quiz=defaultdict(list)
     recent_mock={}
+    last_ordinary_day={}
     levels=defaultdict(dict)
     def add(item,passed,hints=0,unanswered=False):
         cid=item.get("concept")
@@ -27,6 +28,9 @@ def summarize(state, bank, concepts, allowed_topics):
             add(item,a["passed"],a["hints"])
             cid=item.get("concept")
             if cid in by_concept:
+                day=a.get("day")
+                if isinstance(day,str):
+                    last_ordinary_day[cid]=day
                 level=item.get("difficulty","basic")
                 levels[cid][level]=bool(a["passed"] and a["hints"]==0)
                 records=recent_quiz[cid]
@@ -58,18 +62,22 @@ def summarize(state, bank, concepts, allowed_topics):
             stage="applied"
         result.append(dict(id=cid,topic=c["topic"],title=c["title"],**b,
                            needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
+                           recent_independent_failures=len(recent)-sum(recent),
+                           last_ordinary_day=last_ordinary_day.get(cid),
                            difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
                            suggested_difficulty=stage,
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
 
-def focus(rows,topic):
+def focus(rows,topic,due_review=False):
     eligible=[r for r in rows if r["topic"]==topic]
     unseen=[r for r in eligible if r.get("ordinary_distinct_seen",r["correct"]+r["incorrect"])==0]
     if unseen:
         return max(unseen,key=lambda r:bool(r.get("needs_review")))["id"]
     weak=[r for r in eligible if r.get("needs_review",r["incorrect"]+r["hinted"]>r["correct"])]
     if weak:
-        return max(weak,key=lambda r:(r["incorrect"]+r["hinted"]-r["correct"],r["incorrect"],r["id"]))["id"]
+        return min(weak,key=lambda r:(-r.get("recent_independent_failures",1),r.get("last_ordinary_day") or "",r["id"]))["id"]
+    if due_review and eligible:
+        return min(eligible,key=lambda r:(r.get("last_ordinary_day") or "",r["id"]))["id"]
     return None
