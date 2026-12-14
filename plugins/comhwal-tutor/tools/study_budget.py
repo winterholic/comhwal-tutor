@@ -1,0 +1,63 @@
+"""Provisional time-budget policy; no measured frequency or readiness claim."""
+from datetime import date,timedelta
+import json
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def policy(status,day,prerequisites=None):
+    prefs=status.get("profile",{}).get("study_preferences")
+    if not prefs:
+        return {"mode":"unconfigured","deferred_topics":[],"available_minutes":None,
+                "estimated_core_minutes":None,"official_readiness":False}
+    metadata=json.loads((ROOT/"knowledge/study-priorities.json").read_text(encoding="utf-8"))["topics"]
+    current=date.fromisoformat(day)
+    exam=date.fromisoformat(status["profile"]["exam_date"])
+    days=max(0,(exam-current).days)
+    available=sum((current+timedelta(days=i)).isoweekday() in prefs["weekdays"] for i in range(days))*prefs["daily_minutes"]
+    completed=set(status.get("completed_guided_topics",[]))|set(status.get("portable_independent_topics",[]))
+    due=set(status.get("due",[]))
+    topics={t["id"]:t for t in status["topics"]}
+    def done(t):
+        return topics[t].get("progress",{}).get("mastered",False) or t in completed
+    def rank(t):
+        return metadata.get(t,{"priority":"core","estimated_minutes":20})
+    core={t for t in topics if rank(t)["priority"]=="core"}
+    # Never defer a prerequisite of a retained topic or an already due review.
+    retain=core|due
+    while True:
+        more={p for t in retain for p in (prerequisites or {}).get(t,()) if p in topics}
+        if more<=retain:
+            break
+        retain|=more
+    needed=sum(rank(t)["estimated_minutes"] for t in retain if t in topics and not done(t))
+    all_needed=sum(rank(t)["estimated_minutes"] for t in topics if not done(t))
+    constrained=available<all_needed
+    deferred=sorted(t for t in topics if constrained and t not in retain and not done(t))
+    return {"mode":"focused" if constrained else "standard","available_minutes":available,
+            "estimated_core_minutes":needed,"estimated_all_minutes":all_needed,
+            "deferred_topics":deferred,"official_readiness":False,
+            "basis":"unvalidated-first-pass-estimates-not-exam-frequency"}
+
+
+def restrict(status,budget):
+    """Keep all state intact; remove only deferred topics from this recommendation view."""
+    excluded=set(budget["deferred_topics"])
+    if not excluded or status.get("pending"):
+        return status
+    view=dict(status,topics=[t for t in status["topics"] if t["id"] not in excluded])
+    for key in ("available_practice","available_quiz","available_access_sql","due"):
+        view[key]=[t for t in status.get(key,[]) if t not in excluded]
+    return view
+
+
+def focus_rows(rows,budget):
+    # Under a tight budget, independently solved applied work need not trigger
+    # reasoning solely for curriculum completion. Recent errors still require practice.
+    if budget["mode"]!="focused":
+        return rows
+    return [dict(r,suggested_difficulty="applied")
+            if r.get("suggested_difficulty")=="reasoning" and not r.get("needs_review")
+            and r.get("difficulty_evidence",{}).get("applied")=="independent-pass"
+            else r for r in rows]

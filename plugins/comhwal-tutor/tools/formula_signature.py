@@ -27,6 +27,8 @@ FUNCTIONS = {
     "SUMIF": (2,3), "IF": (3,), "VLOOKUP": (4,), "INDEX": (2,),
     "MATCH": (3,), "LEFT": (2,), "DATE": (3,), "IFERROR": (2,),
     "COUNTIFS": (4,), "SUMIFS": (5,), "RANK.EQ": (3,), "_XLFN.RANK.EQ": (3,),
+    "ROUND": (2,), "ROUNDUP": (2,), "ROUNDDOWN": (2,), "INT": (1,), "MOD": (2,),
+    "RIGHT": (2,), "MID": (3,), "LEN": (1,), "AND": (2,), "OR": (2,),
 }
 PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
               "&":2,"+":3,"-":3,"*":4,"/":4}

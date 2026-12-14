@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "priority_basis": "provisional-instructional-order-not-exam-frequency",
+  "minutes_basis": "unvalidated-first-pass-estimates",
+  "topics": {
+    "computer.general": {
+      "priority": "core",
+      "estimated_minutes": 120
+    },
+    "excel.theory": {
+      "priority": "core",
+      "estimated_minutes": 100
+    },
+    "access.theory": {
+      "priority": "core",
+      "estimated_minutes": 100
+    },
+    "excel.references": {
+      "priority": "core",
+      "estimated_minutes": 20
+    },
+    "excel.functions": {
+      "priority": "core",
+      "estimated_minutes": 60
+    },
+    "excel.format": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "excel.analysis": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "excel.chart": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "excel.macro": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "excel.advanced": {
+      "priority": "core",
+      "estimated_minutes": 60
+    },
+    "excel.vba": {
+      "priority": "core",
+      "estimated_minutes": 60
+    },
+    "access.table": {
+      "priority": "core",
+      "estimated_minutes": 40
+    },
+    "access.query": {
+      "priority": "core",
+      "estimated_minutes": 60
+    },
+    "access.form": {
+      "priority": "core",
+      "estimated_minutes": 45
+    },
+    "access.report": {
+      "priority": "core",
+      "estimated_minutes": 45
+    },
+    "excel.conditional": {
+      "priority": "core",
+      "estimated_minutes": 25
+    },
+    "excel.sort": {
+      "priority": "core",
+      "estimated_minutes": 20
+    },
+    "excel.pivot": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "excel.integrated": {
+      "priority": "core",
+      "estimated_minutes": 45
+    },
+    "excel.integrated-advanced": {
+      "priority": "extension",
+      "estimated_minutes": 45
+    },
+    "access.integrated": {
+      "priority": "extension",
+      "estimated_minutes": 45
+    },
+    "excel.lookup-text": {
+      "priority": "core",
+      "estimated_minutes": 45
+    },
+    "excel.validation": {
+      "priority": "core",
+      "estimated_minutes": 20
+    },
+    "excel.print-layout": {
+      "priority": "extension",
+      "estimated_minutes": 15
+    },
+    "excel.goal-seek": {
+      "priority": "core",
+      "estimated_minutes": 20
+    },
+    "excel.scenario": {
+      "priority": "extension",
+      "estimated_minutes": 20
+    },
+    "access.parameter-query": {
+      "priority": "core",
+      "estimated_minutes": 25
+    },
+    "access.crosstab-query": {
+      "priority": "extension",
+      "estimated_minutes": 25
+    },
+    "access.action-query": {
+      "priority": "extension",
+      "estimated_minutes": 25
+    },
+    "excel.calculation-toolbox": {
+      "priority": "core",
+      "estimated_minutes": 60
+    }
+  }
+}

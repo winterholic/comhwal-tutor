@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "official_mapping_complete": false,
+  "frequency_verified": false,
+  "reviewed_on": "2026-12-15",
+  "sources": [
+    {
+      "url": "https://license.korcham.net/customer/materialview.do?flag=0103&num=320236",
+      "status": "official-announcement-only-attachments-unverified"
+    },
+    {
+      "url": "https://bnk.kpipa.or.kr/home/v3/addition/adiPromoMetaDataView01/seq_20260723133443424996",
+      "status": "2027-grade-2-public-book-metadata"
+    },
+    {
+      "url": "https://bnk.kpipa.or.kr/home/v3/addition/adiPromoMetaDataView01/seq_20260812104212017197",
+      "status": "2027-grade-1-public-book-metadata"
+    }
+  ],
+  "rows": [
+    {
+      "id": "computer-hardware",
+      "topic": "computer.general",
+      "status": "partial",
+      "note": "hardware/operating systems/data representation; more detail needed",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "computer-network-security",
+      "topic": "computer.general",
+      "status": "partial",
+      "note": "network/security and AI supplements; exact edition rows unverified",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "excel-theory",
+      "topic": "excel.theory",
+      "status": "partial",
+      "note": "spreadsheet concepts, function and data handling",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-theory",
+      "topic": "access.theory",
+      "status": "partial",
+      "note": "relational theory, objects and queries",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "worksheet-file",
+      "topic": null,
+      "status": "missing",
+      "note": "worksheet and file manipulation",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "cell-reference",
+      "topic": "excel.references",
+      "status": "structural-sample",
+      "note": "relative and absolute; mixed reference gap",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "format",
+      "topic": "excel.format",
+      "status": "structural-sample",
+      "note": "number formats and bold; alignment/custom/borders gaps",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "conditional-format",
+      "topic": "excel.conditional",
+      "status": "structural-sample",
+      "note": "cell value only; formula rules gap",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "filter",
+      "topic": "excel.analysis",
+      "status": "structural-sample",
+      "note": "auto filter setup; actual criteria gap",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "advanced-filter",
+      "topic": null,
+      "status": "missing",
+      "note": "advanced filter criteria and copy results",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "text-to-columns",
+      "topic": null,
+      "status": "missing",
+      "note": "delimited and fixed width",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "duplicates",
+      "topic": null,
+      "status": "missing",
+      "note": "remove duplicates",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "sheet-protection",
+      "topic": null,
+      "status": "missing",
+      "note": "worksheet protection",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "basic-functions",
+      "topic": "excel.functions",
+      "status": "structural-sample",
+      "note": "SUM, AVERAGE, COUNTIF, IF, SUMIF, MAX",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "lookup-text-date",
+      "topic": "excel.lookup-text",
+      "status": "structural-sample",
+      "note": "VLOOKUP, INDEX/MATCH, LEFT, DATE",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "round-text-logic",
+      "topic": "excel.calculation-toolbox",
+      "status": "structural-sample",
+      "note": "ROUND, ROUNDUP, ROUNDDOWN, INT, MOD, RIGHT, MID, LEN, AND, OR",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "advanced-functions",
+      "topic": "excel.advanced",
+      "status": "structural-sample",
+      "note": "IFERROR, COUNTIFS, RANK.EQ, SUMIFS and lookup",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "database-functions",
+      "topic": null,
+      "status": "missing",
+      "note": "DSUM/DCOUNT and other database function candidates",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "array-formulas",
+      "topic": null,
+      "status": "missing",
+      "note": "array calculations; grade and edition verification needed",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "validation",
+      "topic": "excel.validation",
+      "status": "structural-sample",
+      "note": "integer/list constraints",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "sort",
+      "topic": "excel.sort",
+      "status": "structural-sample",
+      "note": "one/two key sorting",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "subtotal",
+      "topic": null,
+      "status": "missing",
+      "note": "grouped subtotal",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "pivot",
+      "topic": "excel.pivot",
+      "status": "guided",
+      "note": "basic grouping only",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "consolidation",
+      "topic": null,
+      "status": "missing",
+      "note": "data consolidation",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "data-table",
+      "topic": null,
+      "status": "missing",
+      "note": "what-if data table",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "goal-seek",
+      "topic": "excel.goal-seek",
+      "status": "guided",
+      "note": "one-variable goal",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "scenario",
+      "topic": "excel.scenario",
+      "status": "guided",
+      "note": "scenario summary",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "chart",
+      "topic": "excel.chart",
+      "status": "structural-sample",
+      "note": "bar/line only, title/axis gap",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "macro",
+      "topic": "excel.macro",
+      "status": "guided",
+      "note": "recording; actual execution unverified",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "vba",
+      "topic": "excel.vba",
+      "status": "guided",
+      "note": "object/condition reading; procedures and events gap",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "print",
+      "topic": "excel.print-layout",
+      "status": "structural-sample",
+      "note": "page/area/repeat rows",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-table",
+      "topic": "access.table",
+      "status": "guided",
+      "note": "CSV/keys/relationships",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-field-properties",
+      "topic": null,
+      "status": "missing",
+      "note": "input mask, validation, defaults",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-query",
+      "topic": "access.query",
+      "status": "portable-sql",
+      "note": "select/join/group only",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-parameter",
+      "topic": "access.parameter-query",
+      "status": "guided",
+      "note": "typed parameter",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-crosstab",
+      "topic": "access.crosstab-query",
+      "status": "guided",
+      "note": "cross-tab aggregation",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-action",
+      "topic": "access.action-query",
+      "status": "guided",
+      "note": "disposable copy update; append/delete/make-table gap",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-form",
+      "topic": "access.form",
+      "status": "guided",
+      "note": "bound controls; subform/combo gap",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-subform",
+      "topic": null,
+      "status": "missing",
+      "note": "subform and combo box",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-report",
+      "topic": "access.report",
+      "status": "guided",
+      "note": "group/footer",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-events",
+      "topic": null,
+      "status": "missing",
+      "note": "macro, search, event procedures",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "excel-combined",
+      "topic": "excel.integrated",
+      "status": "structural-sample",
+      "note": "combined tasks, not exam format",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "excel-advanced-combined",
+      "topic": "excel.integrated-advanced",
+      "status": "structural-sample",
+      "note": "combined advanced tasks",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-combined",
+      "topic": "access.integrated",
+      "status": "portable-sql",
+      "note": "combined SQL",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "exam-format",
+      "topic": null,
+      "status": "missing",
+      "note": "full-duration complete grade-specific practical assessment",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    }
+  ]
+}

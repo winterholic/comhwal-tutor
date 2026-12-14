@@ -10,7 +10,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import excel_practice as xp
-from learning_plan import recommend
+from learning_plan import recommend,PREREQUISITES
+from study_budget import policy as budget_policy,restrict as budget_restrict,focus_rows as budget_focus_rows
 import access_lab as al
 import mock_exam as me
 import practical_exam as pe
@@ -296,7 +297,14 @@ class Tutor:
         s=self.read()
         status=self._status_view(s,compact=True)
         rows=self._concept_view(s) if not status["pending"] and status["available_quiz"] else []
-        result=recommend(status,today().isoformat(),rows)
+        day=today().isoformat()
+        budget=budget_policy(status,day,PREREQUISITES)
+        rows=budget_focus_rows(rows,budget)
+        result=recommend(budget_restrict(status,budget),day,rows)
+        if budget["mode"]!="unconfigured":
+            result["study_budget"]=budget
+            if result["action"]=="rest" and budget["deferred_topics"]:
+                result["reason"]="budget-limited-review"
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(rows,result["topic"],due_review=result.get("reason")=="due-review")
         if result["action"]=="quiz" and result.get("suggested_concept"):

@@ -1,6 +1,7 @@
 """Deterministic recommendation; guided progression is not automatic mastery."""
 PREREQUISITES = {
     "excel.lookup-text": ("excel.functions",),
+    "excel.calculation-toolbox": ("excel.functions",),
     "excel.validation": ("excel.analysis",),
     "excel.print-layout": ("excel.format",),
     "excel.goal-seek": ("excel.functions",),

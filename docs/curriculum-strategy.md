@@ -1,0 +1,14 @@
+# Curriculum expansion without compulsory workload
+2026-12-15 KST. Current coverage matrix is a candidate inventory, not an official exam map. 2027–29 KCCI announcement confirmed but attachments and grade-specific function lists still unverified. Cross-check public 2027 Sinagong grade 2 and IgiJeok grade 1 descriptions; no copied course text or questions. Priorities are pedagogical, not measured exam frequency. Study-minutes estimates are initial planning guesses, not observed duration or pass thresholds.
+
+## Learner path
+Collect confirmed study minutes/weekdays at a break; derive remaining time up to (excluding) exam day. If insufficient for estimated unfinished first-pass topics, focus on core, retain due reviews and dependency closure, disclose deferred IDs. Already mastered samples / completed guides do not count toward remaining first-pass estimate (not certification). If no preferences, existing full route remains, no invented time budget. Focused mode can defer further reasoning after independent applied success if no recent weakness. No data deletion, no new state migration; explicitly requested topics still available. Calendar and recommendation share policy. This does not promise completing all core tasks within budget or passing.
+
+## Expansion sequence
+1. Recover official current and 2027–29 PDFs and comparison sheets; map exact rows and grade/edition functions, independent review.
+2. Extend calculation families and original task variants; add one subskill at a time with mistake cues and verification.
+3. Add advanced filtering, formula conditional formatting, text splitting, protection, summary/data table, chart editing and Access field/form/event practice.
+4. Build full-duration grade-specific mock including Access after native gates.
+5. Compare learner effort and held-out performance, revise estimates and priorities; never claim frequency from book contents alone.
+## First delivery
+45 candidate rows distinguish missing, partial, guided, structural and portable evidence; 30 topic priorities, eight new Excel exercises, shared budget selector and regression coverage. Count from matrix programmatically; no complete official scope claim. Existing diagnostic bank and native runtime unchanged.

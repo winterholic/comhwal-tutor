@@ -11,9 +11,11 @@ from formula_signature import equivalent as structurally_equivalent
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
           "excel.integrated", "excel.integrated-advanced", "excel.lookup-text",
-          "excel.validation", "excel.print-layout")
+          "excel.validation", "excel.print-layout", "excel.calculation-toolbox")
 
 def variants(topic):
+    if topic == "excel.calculation-toolbox":
+        return tuple(range(1,9))
     if topic == "excel.lookup-text":
         return (1,2,3,4)
     return (1,2,3,4,5,6) if topic in ("excel.functions","excel.advanced") else (1,2)
@@ -120,6 +122,44 @@ def build(topic, variant, seed, path, solved=False):
             for i in range(2,7):
                 formula(f"D{i}",f"=DATE(A{i},B{i},C{i})",f"=DATE($A{i},$B{i},$C{i})")
                 style(f"D{i}","number_format","yyyy-mm-dd")
+    elif topic == "excel.calculation-toolbox":
+        if variant in (1,2,3):
+            name=("ROUND","ROUNDUP","ROUNDDOWN")[variant-1]
+            ws.append(["금액","계산 결과"])
+            for i in range(5):
+                ws.append([rng.choice((-1,1))*rng.randint(101,999)/10])
+            question=f"B2:B6에 {name} 함수로 A열 값을 정수 자리까지 계산하세요."
+            for i in range(2,7):
+                formula(f"B{i}",f"={name}(A{i},0)",f"={name}($A{i},0)")
+        elif variant==4:
+            ws.append(["수량","묶음 수","남는 수량"])
+            ws["E1"],ws["E2"]="묶음 크기",4
+            for i in range(5):
+                ws.append([rng.randint(5,40)])
+            question="B2:B6에 INT로 완성 묶음 수, C2:C6에 MOD로 남는 수량을 구하세요. 묶음 크기 E2는 절대참조로 고정하세요."
+            for i in range(2,7):
+                formula(f"B{i}",f"=INT(A{i}/$E$2)")
+                formula(f"C{i}",f"=MOD(A{i},$E$2)")
+        elif variant in (5,6,7):
+            name={5:"RIGHT",6:"MID",7:"LEN"}[variant]
+            ws.append(["상품 코드","계산 결과"])
+            for i in range(5):
+                ws.append([f"{rng.choice(('AB','CD','EF'))}-{rng.randint(100,999)}"])
+            question={5:"B2:B6에 RIGHT로 코드의 마지막 세 글자를 추출하세요.",
+                      6:"B2:B6에 MID로 코드의 네 번째 글자부터 두 글자를 추출하세요.",
+                      7:"B2:B6에 LEN으로 코드의 전체 문자 수를 구하세요."}[variant]
+            for i in range(2,7):
+                args={5:",3",6:",4,2",7:""}[variant]
+                formula(f"B{i}",f"={name}(A{i}{args})",f"={name}($A{i}{args})")
+        else:
+            ws.append(["필기","실기","둘 다 통과","하나라도 통과"])
+            ws["F1"],ws["F2"]="기준",70
+            for row in ((70,69),(69,70),(70,70),(60,60),(90,85)):
+                ws.append(row)
+            question='C2:C6에 IF와 AND로 두 점수가 기준 이상이면 "통과", 아니면 "미통과", D2:D6에 IF와 OR로 하나라도 기준 이상이면 "통과", 아니면 "미통과"를 표시하세요. F2는 절대참조로 고정하세요.'
+            for i in range(2,7):
+                for col,fn in (("C","AND"),("D","OR")):
+                    formula(f"{col}{i}",f'=IF({fn}(A{i}>=$F$2,B{i}>=$F$2),"통과","미통과")')
     elif topic == "excel.validation":
         from openpyxl.worksheet.datavalidation import DataValidation
         ws.append(["상품","입력값"])

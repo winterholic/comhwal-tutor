@@ -1,5 +1,7 @@
 """Calendar budget planning; suggestions, never official readiness or verified attendance."""
 from datetime import date,timedelta
+from study_budget import policy as budget_policy,restrict as budget_restrict
+from learning_plan import PREREQUISITES
 
 MAX_DAYS=14
 
@@ -21,6 +23,8 @@ def make_plan(status,day,preferences):
     cfg=settings(preferences["daily_minutes"],preferences["weekdays"])
     dates=[current+timedelta(days=i) for i in range(remaining)
            if (current+timedelta(days=i)).isoweekday() in cfg["weekdays"]]
+    budget_policy_result=budget_policy(status,day,PREREQUISITES)
+    status=budget_restrict(status,budget_policy_result)
     eligible=status["topics"]
     auto=set(status["available_practice"])|set(status["available_quiz"])
     portable=set(status.get("available_access_sql",[]))
@@ -56,7 +60,7 @@ def make_plan(status,day,preferences):
             budget-=duration
         days.append(dict(date=day_date.isoformat(),minutes=cfg["daily_minutes"]-budget,blocks=blocks))
     scheduled={b["topic"] for d in days for b in d["blocks"]}
-    return dict(configured=True,days_until_exam=remaining,study_days_until_exam=len(dates),
+    return dict(configured=True,study_budget=budget_policy_result,days_until_exam=remaining,study_days_until_exam=len(dates),
                 available_minutes=len(dates)*cfg["daily_minutes"],days=days,horizon_study_days=MAX_DAYS,
                 not_in_preview=[t["topic"] for t in topics if t["topic"] not in scheduled],
                 pending=status.get("pending") is not None,

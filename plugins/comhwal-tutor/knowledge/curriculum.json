@@ -262,6 +262,15 @@
         1
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.calculation-toolbox",
+      "title": "반올림·문자열·논리 복합 계산",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
     }
   ]
 }

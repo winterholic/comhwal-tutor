@@ -15,3 +15,5 @@ Candidate source: [2023-06 dated 2024–26 criteria copy](https://www.iyulim.com
 Eight original Excel workbook variants added (four lookup/text/date, two validation, two print). Existing mock blueprint and theory/independent assessment banks unchanged. Structural settings are not actual calculated output or printer evidence. New tasks apply to both currently provisional editions without claiming 2027 coverage. No source PDF or actual exam item copied into repository.
 
 Follow-up: added native-only guided Excel goal seek/scenario and Access parameter/crosstab/action queries with original deterministic fixtures and learner checklists. Access update is learner-operated on a disposable copy only. No native grading; actual UI, SQL dialect and result verification remain open.
+
+2026-12-15: candidate coverage matrix separates missing, guided, portable SQL and structural samples. Added calculation-toolbox eight original templates (rounding, integer/remainder, text and combined logic). Exact official grade/edition function scope remains unverified. Do not count matrix rows as exam coverage percentage.
