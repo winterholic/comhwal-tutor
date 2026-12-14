@@ -3,7 +3,7 @@ import random
 from pathlib import Path
 from openpyxl import Workbook
 
-TOPICS=("excel.pivot","excel.macro","excel.vba","excel.goal-seek","excel.scenario","excel.subtotal","excel.consolidation","excel.data-table")
+TOPICS=("excel.pivot","excel.macro","excel.vba","excel.goal-seek","excel.scenario","excel.subtotal","excel.consolidation","excel.data-table","excel.worksheet","excel.array-formulas")
 
 def build(path,topic,seed,card):
     if topic not in TOPICS or card["id"]!=topic:
@@ -49,6 +49,21 @@ def build(path,topic,seed,card):
                 ws.append(row)
             for i,value in enumerate((1,2,4,5,8),2):
                 ws.cell(i,4,value)
+        elif topic=="excel.worksheet":
+            ws.append(["상품","수량","단가"])
+            for i in range(4):
+                ws.append([f"상품{i+1}",rng.randint(1,9),rng.randint(10,99)*100])
+            ref=wb.create_sheet("참고")
+            ref.append(["구분","메모"])
+            ref.append(["연습","원본 유지"])
+        elif topic=="excel.array-formulas":
+            ws.append(["지역","매출","상태"])
+            for region,amount,status in (("서울",70,"완료"),("서울",69,"완료"),("수원",90,"완료"),
+                                          ("서울",80,"대기"),("서울",rng.randint(71,99),"완료")):
+                ws.append([region,amount,status])
+            ws["E1"],ws["E2"]="조건 지역","서울"
+            ws["F1"],ws["F2"]="최소 매출",70
+            ws["H1"],ws["H2"],ws["H3"]="결과","조건 합계","조건 개수"
         else:
             ws.append(["지역","상품","매출"])
             for i in range(8):

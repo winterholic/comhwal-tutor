@@ -63,9 +63,9 @@
     },
     {
       "id": "worksheet-file",
-      "topic": null,
-      "status": "missing",
-      "note": "worksheet and file manipulation",
+      "topic": "excel.worksheet",
+      "status": "guided",
+      "note": "copy/rename/move/hide/unhide within generated workbook; broader file operations unverified",
       "grades": [
         1,
         2
@@ -96,9 +96,9 @@
     },
     {
       "id": "conditional-format",
-      "topic": "excel.conditional",
+      "topic": "excel.presentation-advanced",
       "status": "structural-sample",
-      "note": "cell value only; formula rules gap",
+      "note": "formula-based row coloring, fixed column/relative row and multi-condition AND",
       "grades": [
         1,
         2
@@ -216,9 +216,9 @@
     },
     {
       "id": "array-formulas",
-      "topic": null,
-      "status": "missing",
-      "note": "array calculations; grade and edition verification needed",
+      "topic": "excel.array-formulas",
+      "status": "guided",
+      "note": "grade-one candidate legacy array SUM/IF, conditional sum/count, independent manual check",
       "grades": [
         1
       ],
@@ -314,9 +314,9 @@
     },
     {
       "id": "chart",
-      "topic": "excel.chart",
+      "topic": "excel.presentation-advanced",
       "status": "structural-sample",
-      "note": "bar/line only, title/axis gap",
+      "note": "bar/line title, axis titles, legend, series references; no rendered chart validation",
       "grades": [
         1,
         2
@@ -513,6 +513,28 @@
       "topic": "excel.format",
       "status": "structural-sample",
       "note": "original bold and number formats",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "conditional-cell-rule",
+      "topic": "excel.conditional",
+      "status": "structural-sample",
+      "note": "original cell-value rules",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "basic-chart",
+      "topic": "excel.chart",
+      "status": "structural-sample",
+      "note": "original basic bar and line charts",
       "grades": [
         1,
         2

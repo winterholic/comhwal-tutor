@@ -253,6 +253,42 @@
       "principle": "선택한 기준 열의 중복 여부로 첫 행을 남긴다.",
       "example": "동일 코드가 두 행이면 첫 행만 유지한다.",
       "mistake": "전체 행이 동일한지 검사하는 것과 특정 열 기준 제거는 다르다."
+    },
+    {
+      "topic": "excel.presentation-advanced",
+      "variant": 1,
+      "id": "formula-row",
+      "title": "수식 조건부 서식",
+      "principle": "적용 범위 왼쪽 위 셀을 기준으로 수식이 이동한다.",
+      "example": "행 전체를 검사할 때 $C2처럼 열만 고정한다.",
+      "mistake": "행까지 고정하면 모든 행이 첫 행을 기준으로 표시될 수 있다."
+    },
+    {
+      "topic": "excel.presentation-advanced",
+      "variant": 2,
+      "id": "formula-and",
+      "title": "조건부 서식 복합 조건",
+      "principle": "AND는 같은 행의 여러 조건을 모두 만족할 때 참이다.",
+      "example": "AND($C2>=10,$D2=\"완료\")처럼 열을 고정한다.",
+      "mistake": "고정 기준 셀과 행마다 달라지는 참조를 구분한다."
+    },
+    {
+      "topic": "excel.presentation-advanced",
+      "variant": 3,
+      "id": "chart-titles",
+      "title": "차트 제목과 축 제목",
+      "principle": "차트 제목은 전체 주제, 축 제목은 각 축의 의미를 설명한다.",
+      "example": "상품별 수량 차트의 축 제목은 상품과 수량이다.",
+      "mistake": "범례와 축 제목은 다른 요소다."
+    },
+    {
+      "topic": "excel.presentation-advanced",
+      "variant": 4,
+      "id": "chart-legend",
+      "title": "차트 요소 편집",
+      "principle": "범례는 계열 구분에 사용하며 계열 이름은 원본 머리글에 연결할 수 있다.",
+      "example": "한 계열 차트에서는 필요한 경우 범례를 제거한다.",
+      "mistake": "범례를 지워도 데이터 계열을 삭제하는 것은 아니다."
     }
   ]
 }

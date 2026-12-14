@@ -11,10 +11,10 @@ from formula_signature import equivalent as structurally_equivalent
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
           "excel.integrated", "excel.integrated-advanced", "excel.lookup-text",
-          "excel.validation", "excel.print-layout", "excel.calculation-toolbox", "excel.function-library", "excel.basic-layout", "excel.data-cleaning")
+          "excel.validation", "excel.print-layout", "excel.calculation-toolbox", "excel.function-library", "excel.basic-layout", "excel.data-cleaning", "excel.presentation-advanced")
 
 def variants(topic):
-    if topic in ("excel.basic-layout","excel.data-cleaning"):
+    if topic in ("excel.basic-layout","excel.data-cleaning","excel.presentation-advanced"):
         return (1,2,3,4)
     if topic == "excel.function-library":
         return tuple(range(1,13))
@@ -330,6 +330,48 @@ def build(topic, variant, seed, path, solved=False):
             question="원본 A1:C7을 E1:G7에 복사한 후 코드 열 기준 중복 제거를 하세요. 처음 등장한 행과 머리글, 순서를 유지하고 남은 출력 셀은 비워 두세요."
             rows=[["코드","상품","수량"]]+[records[i] for i in (0,1,3,5)]
             result_grid("E1:G7",rows+[[None]*3 for _ in range(7-len(rows))])
+    elif topic == "excel.presentation-advanced":
+        from openpyxl.formatting.rule import FormulaRule
+        if variant in (1,2):
+            ws.append(["학생","점수","반"])
+            for i,(score,group) in enumerate(((69,"A"),(70,"B"),(70,"A"),(91,"A"),(95,"B")),1):
+                ws.append([f"학생{i}",score if score<=70 else rng.randint(80,99),group])
+            ws["E1"],ws["E2"]="기준",70
+            if variant==1:
+                expression='$B2>=$E$2'
+                question="A2:C6 전체에 수식 기반 조건부 서식 규칙 하나를 설정하세요. 각 행의 B열 점수가 E2 이상일 때 그 행 전체를 연한 빨강(FFC7CE) 단색으로 채우세요. 기준 셀 E2는 절대참조로 고정하세요."
+            else:
+                expression='AND($B2>=$E$2,$C2="A")'
+                question='A2:C6 전체에 수식 기반 조건부 서식 규칙 하나를 설정하세요. AND를 사용하여 각 행의 B열 점수가 E2 이상이고 C열이 "A"일 때 행 전체를 연한 빨강(FFC7CE) 단색으로 채우세요. E2는 절대참조로 고정하세요.'
+            checks.append(dict(kind="conditional-expression",ref="A2:C6",accepted=["="+expression],rgb="FFFFC7CE"))
+            if solved:
+                ws.conditional_formatting.add("A2:C6",FormulaRule(formula=[expression],
+                    fill=PatternFill(patternType="solid",fgColor="FFFFC7CE")))
+        else:
+            ws.append(["월","매출"])
+            for i in range(4):
+                ws.append([f"{i+1}월",rng.randint(10,99)*100])
+            kind="bar" if variant==3 else "line"
+            title="월별 매출" if variant==3 else "매출 추이"
+            question=f'A1:B5를 사용하여 {"묶은 세로 막대형" if variant==3 else "기본 꺾은선형"} 차트 1개를 만드세요. 차트 제목 "{title}", 가로축 제목 "월", 세로축 제목 "매출"을 설정하고 범례는 {"아래쪽" if variant==3 else "표시하지 않도록"} 설정하세요.'
+            checks.append(dict(kind="chart",chart=kind,values="B2:B5",categories="A2:A5",
+                               title=title,x_title="월",y_title="매출",legend="b" if variant==3 else None,
+                               series_title="B1"))
+            if solved:
+                chart=BarChart() if variant==3 else LineChart()
+                if variant==3:
+                    chart.type="col"
+                    chart.grouping="clustered"
+                    chart.legend.position="b"
+                else:
+                    chart.grouping="standard"
+                    chart.legend=None
+                chart.title=title
+                chart.x_axis.title="월"
+                chart.y_axis.title="매출"
+                chart.add_data(Reference(ws,min_col=2,min_row=1,max_row=5),titles_from_data=True)
+                chart.set_categories(Reference(ws,min_col=1,min_row=2,max_row=5))
+                ws.add_chart(chart,"D2")
     elif topic == "excel.validation":
         from openpyxl.worksheet.datavalidation import DataValidation
         ws.append(["상품","입력값"])
@@ -579,6 +621,11 @@ def build(topic, variant, seed, path, solved=False):
     inputs = {c.coordinate:c.value for row in ws.iter_rows() for c in row
               if c.value is not None and c.coordinate not in formula_cells and c.coordinate not in output_cells
               and not (topic=="excel.sort" and 2<=c.row<=7 and c.column<=3)}
+    # Blank numeric source cells are meaningful in COUNT/COUNTA/DCOUNT.
+    if topic=="excel.function-library" and variant in (1,10,11):
+        for row in ws["A2:A6" if variant==1 else "A2:B6"]:
+            for cell in row:
+                inputs[cell.coordinate]=cell.value
     # Blank criteria cells are part of the original AND/OR contract.
     if topic=="excel.data-cleaning" and variant in (1,2):
         for row in ws["E1:F3" if variant==2 else "E1:F2"]:
@@ -715,6 +762,23 @@ def local_ref(ref):
         return None
     return cells.replace("$","").upper()
 
+def literal_chart_title(title):
+    # Read literal rich text only, not cached/formula-linked titles. Avoid treating
+    # unrelated fields or paragraph breaks as the requested literal title.
+    tx=getattr(title,"tx",None)
+    if tx is None or getattr(tx,"strRef",None) is not None:
+        return None
+    rich=getattr(tx,"rich",None)
+    paragraphs=getattr(rich,"p",None)
+    if not paragraphs or len(paragraphs)!=1:
+        return None
+    paragraph=paragraphs[0]
+    if getattr(paragraph,"fld",None) or getattr(paragraph,"br",None):
+        return None
+    runs=getattr(paragraph,"r",None) or []
+    return "".join(r.t for r in runs) if runs and all(isinstance(r.t,str) for r in runs) else None
+
+
 def chart_matches(ws,c):
     from openpyxl.chart import BarChart, LineChart
     charts=ws._charts
@@ -734,7 +798,23 @@ def chart_matches(ws,c):
     val=getattr(getattr(getattr(series,"val",None),"numRef",None),"f",None)
     cat=getattr(series,"cat",None)
     cat_ref=getattr(getattr(cat,"strRef",None),"f",None) or getattr(getattr(cat,"numRef",None),"f",None)
-    return local_ref(val)==c["values"] and local_ref(cat_ref)==c["categories"]
+    if local_ref(val)!=c["values"] or local_ref(cat_ref)!=c["categories"]:
+        return False
+    if "title" in c:
+        if (literal_chart_title(chart.title)!=c["title"]
+                or literal_chart_title(getattr(chart.x_axis,"title",None))!=c["x_title"]
+                or literal_chart_title(getattr(chart.y_axis,"title",None))!=c["y_title"]):
+            return False
+        legend=chart.legend
+        if c["legend"] is None:
+            if legend is not None:
+                return False
+        elif legend is None or legend.position!=c["legend"] or getattr(legend,"legendEntry",None):
+            return False
+        series_title=getattr(getattr(series,"tx",None),"strRef",None)
+        if local_ref(getattr(series_title,"f",None))!=c["series_title"]:
+            return False
+    return True
 
 def conditional_matches(ws,c):
     rules=list(ws.conditional_formatting)
@@ -759,6 +839,31 @@ def conditional_matches(ws,c):
         if color.type=="rgb" and color.rgb[-6:].upper()==c["rgb"][-6:]:
             return True
     return False
+
+def conditional_expression_matches(ws,c):
+    rules=list(ws.conditional_formatting)
+    if len(rules)!=1 or str(rules[0].sqref)!=c["ref"]:
+        return False
+    group=ws.conditional_formatting[rules[0]]
+    if len(group)!=1:
+        return False
+    r=group[0]
+    if r.type!="expression" or len(r.formula or [])!=1:
+        return False
+    actual=r.formula[0]
+    if not isinstance(actual,str):
+        return False
+    actual=actual if actual.startswith("=") else "="+actual
+    if not (normalize_formula(actual) in {normalize_formula(a) for a in c["accepted"]}
+            or structurally_equivalent(actual,c["accepted"])):
+        return False
+    fill=getattr(r.dxf,"fill",None)
+    if fill is None or fill.patternType!="solid":
+        return False
+    # Differential-format serialization differs by producer.
+    return any(color.type=="rgb" and color.rgb[-6:].upper()==c["rgb"][-6:]
+               for color in (fill.fgColor,fill.bgColor))
+
 
 def validation_matches(ws, check):
     rules=list(ws.data_validations.dataValidation)
@@ -845,6 +950,8 @@ def inspect(path, task):
                 status="pass" if ws.auto_filter.ref==check["ref"] and not ws.auto_filter.filterColumn else "fail"
             elif kind=="conditional":
                 status="pass" if conditional_matches(ws,check) else "fail"
+            elif kind=="conditional-expression":
+                status="pass" if conditional_expression_matches(ws,check) else "fail"
             elif kind=="validation":
                 status="pass" if validation_matches(ws,check) else "fail"
             elif kind=="page-setting":

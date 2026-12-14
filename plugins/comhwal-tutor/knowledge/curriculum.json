@@ -325,6 +325,32 @@
         2
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.presentation-advanced",
+      "title": "수식 기반 조건부 서식·차트 편집",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.worksheet",
+      "title": "워크시트 복사·이동·이름·숨기기",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "excel.array-formulas",
+      "title": "배열 수식: 조건별 합계와 개수",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
     }
   ]
 }

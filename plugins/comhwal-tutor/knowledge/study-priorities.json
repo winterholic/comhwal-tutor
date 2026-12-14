@@ -146,6 +146,18 @@
     "excel.data-table": {
       "priority": "extension",
       "estimated_minutes": 20
+    },
+    "excel.presentation-advanced": {
+      "priority": "core",
+      "estimated_minutes": 35
+    },
+    "excel.worksheet": {
+      "priority": "extension",
+      "estimated_minutes": 20
+    },
+    "excel.array-formulas": {
+      "priority": "extension",
+      "estimated_minutes": 30
     }
   }
 }
