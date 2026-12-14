@@ -99,7 +99,9 @@ class Tutor:
 
     @locked
     def status(self,compact=False):
-        s = self.read()
+        return self._status_view(self.read(),compact)
+
+    def _status_view(self,s,compact=False):
         topics = eligible(s)
         progress = s["progress"]
         pending = s["pending"]
@@ -291,8 +293,9 @@ class Tutor:
 
     @locked
     def next_activity(self):
-        status=self.status(compact=True)
-        rows=self.concept_status() if not status["pending"] and status["available_quiz"] else []
+        s=self.read()
+        status=self._status_view(s,compact=True)
+        rows=self._concept_view(s) if not status["pending"] and status["available_quiz"] else []
         result=recommend(status,today().isoformat(),rows)
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(rows,result["topic"],due_review=result.get("reason")=="due-review")
@@ -302,16 +305,18 @@ class Tutor:
 
     @locked
     def concept_status(self):
-        s=self.read()
+        return self._concept_view(self.read())
+
+    def _concept_view(self,s):
         return summarize(s,edition_items(load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json"),s),edition_items(load_json(ROOT/"knowledge/concepts.json"),s),
                          {t["id"] for t in eligible(s)})
 
     @locked
     def lesson(self,concept):
-        allowed={r["id"] for r in self.concept_status()}
+        s=self.read()
+        allowed={r["id"] for r in self._concept_view(s)}
         if concept not in allowed:
             raise ValueError("Concept outside selected grade/phase")
-        s=self.read()
         if s["pending"] and s["pending"]["kind"] in ("mock","practical-mock"):
             raise ValueError("Finish diagnostic before loading teaching material")
         return next(c for c in load_json(ROOT/"knowledge/concepts.json") if c["id"]==concept)
@@ -339,7 +344,7 @@ class Tutor:
         if difficulty=="auto":
             if concept is None:
                 raise ValueError("Auto difficulty requires a concept")
-            difficulty=next((r["suggested_difficulty"] for r in self.concept_status() if r["id"]==concept and r["topic"]==topic),"basic")
+            difficulty=next((r["suggested_difficulty"] for r in self._concept_view(s) if r["id"]==concept and r["topic"]==topic),"basic")
         source="quiz.json" if difficulty=="basic" else "application-quiz.json"
         bank = [q for q in edition_items(load_json(ROOT/"knowledge"/source),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]
         if concept is not None:
