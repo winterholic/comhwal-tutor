@@ -12,3 +12,5 @@ Collect confirmed study minutes/weekdays at a break; derive remaining time up to
 5. Compare learner effort and held-out performance, revise estimates and priorities; never claim frequency from book contents alone.
 ## First delivery
 45 candidate rows distinguish missing, partial, guided, structural and portable evidence; 30 topic priorities, eight new Excel exercises, shared budget selector and regression coverage. Count from matrix programmatically; no complete official scope claim. Existing diagnostic bank and native runtime unchanged.
+
+Second delivery: twelve additional original workbook variants (18 function names), twenty calculation-family teaching cards, independent latest family evidence and matching demo/practice selection. Extension library can be deferred under a constrained budget; never interpret topic sample mastery as covering all managed families. Registry currently covers calculation-toolbox and function-library only; other topics retain existing evidence semantics. Family mapping and priorities provisional; no official frequency or native execution claim.

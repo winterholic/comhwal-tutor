@@ -2,6 +2,7 @@
 PREREQUISITES = {
     "excel.lookup-text": ("excel.functions",),
     "excel.calculation-toolbox": ("excel.functions",),
+    "excel.function-library": ("excel.calculation-toolbox",),
     "excel.validation": ("excel.analysis",),
     "excel.print-layout": ("excel.format",),
     "excel.goal-seek": ("excel.functions",),
@@ -25,7 +26,7 @@ PREREQUISITES = {
     "access.integrated": ("access.query","access.form","access.report"),
 }
 
-def recommend(status, day, concept_rows=()):
+def recommend(status, day, concept_rows=(), practical_rows=()):
     topics=status["topics"]
     progress={t["id"]:t.get("progress",{}) for t in topics}
     supported=set(status["available_practice"])|set(status["available_quiz"])
@@ -76,6 +77,10 @@ def recommend(status, day, concept_rows=()):
     if deeper:
         row=deeper[0]
         return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
+    # Sample mastery at topic level must not hide an unobserved or weak family.
+    for row in practical_rows:
+        if row["topic"] in status["available_practice"] and unlocked(row["topic"]) and not row["independent_pass"]:
+            return dict(auto(row["topic"],"practical-subskill-practice"),suggested_practical_skill=row["skill"])
     weak=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")

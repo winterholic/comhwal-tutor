@@ -205,9 +205,9 @@
     },
     {
       "id": "database-functions",
-      "topic": null,
-      "status": "missing",
-      "note": "DSUM/DCOUNT and other database function candidates",
+      "topic": "excel.function-library",
+      "status": "structural-sample",
+      "note": "DSUM/DCOUNT with condition headers, zero and blank numeric fields; grade/edition scope unverified",
       "grades": [
         1,
         2
@@ -491,6 +491,17 @@
       "topic": null,
       "status": "missing",
       "note": "full-duration complete grade-specific practical assessment",
+      "grades": [
+        1,
+        2
+      ],
+      "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "additional-function-families",
+      "topic": "excel.function-library",
+      "status": "structural-sample",
+      "note": "COUNT/COUNTA, MIN/LARGE/SMALL, AVERAGEIF, SUMPRODUCT, HLOOKUP, date parts, WEEKDAY, TEXT, FIND/SEARCH, SUBSTITUTE",
       "grades": [
         1,
         2

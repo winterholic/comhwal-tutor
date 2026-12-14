@@ -12,6 +12,7 @@ from pathlib import Path
 import excel_practice as xp
 from learning_plan import recommend,PREREQUISITES
 from study_budget import policy as budget_policy,restrict as budget_restrict,focus_rows as budget_focus_rows
+import practical_skills as ps
 import access_lab as al
 import mock_exam as me
 import practical_exam as pe
@@ -300,7 +301,14 @@ class Tutor:
         day=today().isoformat()
         budget=budget_policy(status,day,PREREQUISITES)
         rows=budget_focus_rows(rows,budget)
-        result=recommend(budget_restrict(status,budget),day,rows)
+        view=budget_restrict(status,budget)
+        practical_rows=ps.evidence(s,set(view["available_practice"])) if not status["pending"] else []
+        result=recommend(view,day,rows,practical_rows)
+        if result["action"]=="practice":
+            selected=ps.choose(s,result["topic"],xp.variants(result["topic"]))
+            card=ps.card_for(result["topic"],selected) if selected is not None else None
+            if card:
+                result["suggested_practical_skill"]=card["id"]
         if budget["mode"]!="unconfigured":
             result["study_budget"]=budget
             if result["action"]=="rest" and budget["deferred_topics"]:
@@ -334,7 +342,7 @@ class Tutor:
             return me.public(task,me.now())
         if task["kind"]=="practical-mock":
             return pe.public(task,self.inside,me.now())
-        allowed = ("id", "topic", "kind", "question", "choices", "path", "note", "difficulty")
+        allowed = ("id", "topic", "kind", "question", "choices", "path", "note", "difficulty", "skill_id")
         return {k: task[k] for k in allowed if k in task}
 
     def check_topic(self, state, topic):
@@ -405,7 +413,9 @@ class Tutor:
         def item(n):
             # Preserve item identity across the first prototype.
             return f"ref-{n}" if topic=="excel.references" else xp.item_id(topic,n)
-        variant = min(xp.variants(topic),key=lambda n:last.get(item(n),-1))
+        variant = ps.choose(s,topic,xp.variants(topic))
+        if variant is None:
+            variant = min(xp.variants(topic),key=lambda n:last.get(item(n),-1))
         task_id = uuid.uuid4().hex
         path = self.inside("exercises/"+task_id+".xlsx")
         if path.exists():
@@ -413,6 +423,9 @@ class Tutor:
         payload = xp.build(topic,variant,int(task_id,16),path)
         task = dict(id=task_id,item=item(variant),topic=topic,kind="excel",
                     path=str(path),variant=variant,**payload)
+        card=ps.card_for(topic,variant)
+        if card:
+            task["skill_id"]=card["id"]
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -427,9 +440,14 @@ class Tutor:
         path=self.inside("demos/"+ident+".xlsx")
         if path.exists():
             raise ValueError("Demo path already exists")
-        payload=xp.build(topic,1,int(ident,16),path,solved=True)
-        return dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
+        variant=ps.choose(s,topic,xp.variants(topic)) or 1
+        payload=xp.build(topic,variant,int(ident,16),path,solved=True)
+        result=dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
                     graded=False,note="시연용 예시. 학생 제출 파일 아님.")
+        card=ps.card_for(topic,variant)
+        if card:
+            result["teaching"]={k:card[k] for k in ("id","title","principle","example","mistake")}
+        return result
 
     @locked
     def submit_excel(self, task_id, hints):

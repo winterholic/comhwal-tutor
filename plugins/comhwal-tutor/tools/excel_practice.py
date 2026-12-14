@@ -11,9 +11,11 @@ from formula_signature import equivalent as structurally_equivalent
 TOPICS = ("excel.references", "excel.functions", "excel.format", "excel.analysis",
           "excel.chart", "excel.advanced", "excel.conditional", "excel.sort",
           "excel.integrated", "excel.integrated-advanced", "excel.lookup-text",
-          "excel.validation", "excel.print-layout", "excel.calculation-toolbox")
+          "excel.validation", "excel.print-layout", "excel.calculation-toolbox", "excel.function-library")
 
 def variants(topic):
+    if topic == "excel.function-library":
+        return tuple(range(1,13))
     if topic == "excel.calculation-toolbox":
         return tuple(range(1,9))
     if topic == "excel.lookup-text":
@@ -160,6 +162,88 @@ def build(topic, variant, seed, path, solved=False):
             for i in range(2,7):
                 for col,fn in (("C","AND"),("D","OR")):
                     formula(f"{col}{i}",f'=IF({fn}(A{i}>=$F$2,B{i}>=$F$2),"통과","미통과")')
+    elif topic == "excel.function-library":
+        if variant==1:
+            ws.append(["입력"])
+            for row in ((0,),("문자",),(None,),(42,),("X",)):
+                ws.append(row)
+            ws["C1"],ws["C2"],ws["C3"]="항목","숫자 개수","비어 있지 않은 개수"
+            question="D2에 COUNT로 A2:A6의 숫자 개수, D3에 COUNTA로 비어 있지 않은 셀 개수를 구하세요."
+            formula("D2","=COUNT(A2:A6)","=COUNT($A$2:$A$6)")
+            formula("D3","=COUNTA(A2:A6)","=COUNTA($A$2:$A$6)")
+        elif variant==2:
+            ws.append(["점수"])
+            for v in (60,80,80,95,70):
+                ws.append([v])
+            ws["C1"],ws["C2"],ws["C3"],ws["C4"]="항목","최솟값","두 번째 큰 값","두 번째 작은 값"
+            question="D2에 MIN, D3에 LARGE, D4에 SMALL로 A2:A6의 최솟값, 두 번째 큰 값, 두 번째 작은 값을 각각 구하세요."
+            formula("D2","=MIN(A2:A6)","=MIN($A$2:$A$6)")
+            formula("D3","=LARGE(A2:A6,2)","=LARGE($A$2:$A$6,2)")
+            formula("D4","=SMALL(A2:A6,2)","=SMALL($A$2:$A$6,2)")
+        elif variant==3:
+            ws.append(["반","점수"])
+            for group in ("A","B","A","B","A"):
+                ws.append([group,rng.randint(50,95)])
+            ws["D1"],ws["D2"]="대상 반","A"
+            question="E2에 AVERAGEIF를 사용하여 D2의 반에 속하는 학생의 평균 점수를 구하세요."
+            formula("E2","=AVERAGEIF(A2:A6,D2,B2:B6)","=AVERAGEIF($A$2:$A$6,$D$2,$B$2:$B$6)")
+        elif variant==4:
+            ws.append(["수량","단가"])
+            for i in range(5):
+                ws.append([rng.randint(1,10),rng.randint(10,99)*100])
+            question="D2에 SUMPRODUCT로 각 행 수량과 단가를 곱한 총 매출을 구하세요."
+            formula("D2","=SUMPRODUCT(A2:A6,B2:B6)","=SUMPRODUCT($A$2:$A$6,$B$2:$B$6)")
+        elif variant==5:
+            ws.append(["코드",101,102,103,104])
+            ws.append(["가격",*rng.sample(range(1000,10000,100),4)])
+            ws["A4"],ws["B4"]="조회 코드",103
+            question="C4에 HLOOKUP 정확 일치로 B4의 코드 가격을 B1:E2 표에서 조회하세요."
+            formula("C4","=HLOOKUP(B4,B1:E2,2,FALSE)","=HLOOKUP(B4,B1:E2,2,0)",
+                    "=HLOOKUP(B4,$B$1:$E$2,2,FALSE)","=HLOOKUP(B4,$B$1:$E$2,2,0)")
+        elif variant in (6,7):
+            # Store genuine Excel date serials as integers (no locale parsing).
+            ws.append(["날짜 일련번호","연" if variant==6 else "요일 번호","월","일"] if variant==6 else ["날짜 일련번호","요일 번호"])
+            for offset in (0,1,2,6,7):
+                ws.append([46023+offset])
+            question=("A열은 Excel 날짜 일련번호입니다. B2:D6에 YEAR, MONTH, DAY로 연·월·일을 각각 구하세요."
+                      if variant==6 else "A열은 Excel 날짜 일련번호입니다. B2:B6에 WEEKDAY로 월요일=1, 일요일=7인 요일 번호를 구하세요.")
+            for i in range(2,7):
+                if variant==6:
+                    for col,fn in (("B","YEAR"),("C","MONTH"),("D","DAY")):
+                        formula(f"{col}{i}",f"={fn}(A{i})")
+                else:
+                    formula(f"B{i}",f"=WEEKDAY(A{i},2)")
+        elif variant==8:
+            ws.append(["코드 번호","세 자리 문자"])
+            for i in (1,9,10,99,100):
+                ws.append([i])
+            question='B2:B6에 TEXT로 A열 번호를 "000" 형식의 세 자리 텍스트로 변환하세요.'
+            for i in range(2,7):
+                formula(f"B{i}",f'=TEXT(A{i},"000")')
+        elif variant==9:
+            ws.append(["코드","대소문자 구분","대소문자 무시"])
+            for value in ("aA-1","AA-2","baA-3","zzAa-4","aabA-5"):
+                ws.append([value])
+            question='B2:B6에 FIND로 대문자 A의 첫 위치, C2:C6에 SEARCH로 대소문자 구분 없이 A의 첫 위치를 구하세요.'
+            for i in range(2,7):
+                formula(f"B{i}",f'=FIND("A",A{i})')
+                formula(f"C{i}",f'=SEARCH("A",A{i})')
+        elif variant in (10,11):
+            ws.append(["지역","매출"])
+            for group,value in (("서울",120),("수원",80),("서울",0),("서울",None),("수원",150)):
+                ws.append([group,value])
+            ws["D1"],ws["D2"]="지역","서울"
+            fn="DSUM" if variant==10 else "DCOUNT"
+            question=f"F2에 {fn}으로 A1:B6 데이터베이스의 매출 필드에 대해 D1:D2 조건을 적용하세요. {'합계' if variant==10 else '숫자 개수'}를 구하세요."
+            formula("F2",f'={fn}(A1:B6,"매출",D1:D2)',f"={fn}(A1:B6,2,D1:D2)",
+                    f'={fn}($A$1:$B$6,"매출",$D$1:$D$2)',f"={fn}($A$1:$B$6,2,$D$1:$D$2)")
+        else:
+            ws.append(["상품 코드","변환 코드"])
+            for value in ("AB-123","C-D-456","EF-789","GH-001","I-J-222"):
+                ws.append([value])
+            question='B2:B6에 SUBSTITUTE로 A열 코드에 있는 모든 "-"를 "/"로 바꾸세요.'
+            for i in range(2,7):
+                formula(f"B{i}",f'=SUBSTITUTE(A{i},"-","/")')
     elif topic == "excel.validation":
         from openpyxl.worksheet.datavalidation import DataValidation
         ws.append(["상품","입력값"])

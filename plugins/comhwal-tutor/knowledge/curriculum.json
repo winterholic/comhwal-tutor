@@ -271,6 +271,15 @@
         2
       ],
       "phase": "practical"
+    },
+    {
+      "id": "excel.function-library",
+      "title": "통계·조건 집계·날짜·조회·데이터베이스 함수",
+      "grades": [
+        1,
+        2
+      ],
+      "phase": "practical"
     }
   ]
 }

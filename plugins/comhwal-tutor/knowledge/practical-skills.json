@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "scope": "original-pedagogical-samples-not-official-exam-mapping",
+  "skills": [
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 1,
+      "id": "round",
+      "title": "반올림",
+      "principle": "ROUND는 지정 자릿수에서 가장 가까운 값으로 반올림한다.",
+      "example": "=ROUND(12.56,1) → 12.6",
+      "mistake": "두 번째 인수 0은 정수 자리, 양수는 소수 자리다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 2,
+      "id": "roundup",
+      "title": "올림",
+      "principle": "ROUNDUP은 0에서 멀어지는 방향으로 올린다.",
+      "example": "=ROUNDUP(-2.1,0) → -3",
+      "mistake": "음수에서도 무조건 큰 수가 되는 것은 아니다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 3,
+      "id": "rounddown",
+      "title": "내림",
+      "principle": "ROUNDDOWN은 0에 가까워지는 방향으로 자른다.",
+      "example": "=ROUNDDOWN(-2.9,0) → -2",
+      "mistake": "INT와 음수 처리 방식이 다르다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 4,
+      "id": "quotient-remainder",
+      "title": "정수 몫과 나머지",
+      "principle": "양수 묶음 문제에서 INT는 몫의 정수 부분, MOD는 나머지를 구한다.",
+      "example": "17개를 5개씩 묶으면 3묶음, 2개가 남는다.",
+      "mistake": "기준 크기가 여러 행에서 같으면 절대참조가 필요하다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 5,
+      "id": "right",
+      "title": "오른쪽 문자 추출",
+      "principle": "RIGHT는 오른쪽부터 지정 개수만큼 문자를 가져온다.",
+      "example": "=RIGHT(\"XY-456\",3) → \"456\"",
+      "mistake": "결과는 숫자처럼 보여도 텍스트다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 6,
+      "id": "mid",
+      "title": "중간 문자 추출",
+      "principle": "MID는 시작 위치와 가져올 문자 수를 지정한다.",
+      "example": "=MID(\"ZX-456\",4,2) → \"45\"",
+      "mistake": "첫 글자의 위치는 1이다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 7,
+      "id": "len",
+      "title": "문자 수",
+      "principle": "LEN은 공백과 기호까지 포함한 문자 수를 구한다.",
+      "example": "=LEN(\"A B\") → 3",
+      "mistake": "숫자의 자릿수와 문자 길이를 혼동하지 않는다."
+    },
+    {
+      "topic": "excel.calculation-toolbox",
+      "variant": 8,
+      "id": "logic",
+      "title": "AND와 OR",
+      "principle": "AND는 모든 조건, OR는 하나 이상의 조건이 참인지 확인한다.",
+      "example": "두 조건이 각각 참·거짓이면 AND는 거짓, OR는 참.",
+      "mistake": "IF의 두 결과와 조건식의 TRUE/FALSE를 구분한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 1,
+      "id": "count",
+      "title": "숫자 개수와 비어 있지 않은 개수",
+      "principle": "COUNT는 숫자 셀, COUNTA는 비어 있지 않은 셀을 센다.",
+      "example": "숫자 2개, 텍스트 1개, 빈 셀 1개 → COUNT 2, COUNTA 3.",
+      "mistake": "0도 숫자이고 빈 셀은 숫자 0과 다르다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 2,
+      "id": "min-rank-value",
+      "title": "최솟값과 순서 통계",
+      "principle": "MIN은 최솟값, LARGE/SMALL은 큰 쪽/작은 쪽에서 k번째 값이다.",
+      "example": "10, 30, 20에서 LARGE(범위,2)는 20.",
+      "mistake": "동점도 개별 값으로 순서를 차지한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 3,
+      "id": "averageif",
+      "title": "조건 평균",
+      "principle": "AVERAGEIF는 조건을 만족하는 행의 평균을 구한다.",
+      "example": "A반 60·80, B반 90이면 A반 평균은 70.",
+      "mistake": "조건 범위와 평균 범위를 같은 행에 대응시킨다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 4,
+      "id": "sumproduct",
+      "title": "대응 곱의 합",
+      "principle": "SUMPRODUCT는 대응 원소끼리 곱한 뒤 합한다.",
+      "example": "수량 2·3, 단가 10·20 → 80.",
+      "mistake": "배열의 크기와 대응 순서를 맞춘다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 5,
+      "id": "hlookup",
+      "title": "가로 방향 조회",
+      "principle": "HLOOKUP은 첫 행에서 검색값을 찾아 지정 행의 값을 반환한다.",
+      "example": "첫 행이 코드, 둘째 행이 가격인 표에서 코드의 가격을 찾는다.",
+      "mistake": "정확 일치에는 FALSE 또는 0을 명시한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 6,
+      "id": "date-parts",
+      "title": "날짜 부분 추출",
+      "principle": "YEAR, MONTH, DAY는 날짜에서 연·월·일을 각각 반환한다.",
+      "example": "2026-03-09 → 2026, 3, 9.",
+      "mistake": "날짜 일련번호와 화면의 표시 형식은 다른 개념이다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 7,
+      "id": "weekday",
+      "title": "요일 번호",
+      "principle": "WEEKDAY의 반환 유형 2는 월요일 1부터 일요일 7까지다.",
+      "example": "월요일 날짜에 WEEKDAY(날짜,2) → 1.",
+      "mistake": "반환 유형에 따라 번호가 달라진다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 8,
+      "id": "text-format",
+      "title": "숫자의 텍스트 표시",
+      "principle": "TEXT는 값과 형식 문자열을 받아 형식이 적용된 텍스트를 반환한다.",
+      "example": "=TEXT(7,\"000\") → \"007\".",
+      "mistake": "셀 표시 형식 변경과 TEXT 결과의 데이터 유형은 다르다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 9,
+      "id": "find-search",
+      "title": "문자 위치 검색",
+      "principle": "FIND는 대소문자를 구분하고 SEARCH는 구분하지 않는다.",
+      "example": "\"aA\"에서 FIND(\"A\",문자열)는 2, SEARCH는 1.",
+      "mistake": "찾는 문자와 검색 대상의 인수 순서를 확인한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 10,
+      "id": "dsum",
+      "title": "데이터베이스 조건 합계",
+      "principle": "DSUM은 머리글을 포함한 표와 별도 조건 범위로 합계를 구한다.",
+      "example": "지역 조건에 맞는 매출 필드만 합산한다.",
+      "mistake": "조건 머리글은 원본 필드명과 같아야 한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 11,
+      "id": "dcount",
+      "title": "데이터베이스 조건 개수",
+      "principle": "DCOUNT는 조건에 맞는 행의 지정 숫자 필드 개수를 센다.",
+      "example": "조건에 맞는 행 3개 중 숫자 값 2개라면 결과 2.",
+      "mistake": "행 수 전체 또는 DCOUNTA와 동일하다고 가정하지 않는다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 12,
+      "id": "substitute",
+      "title": "문자열 치환",
+      "principle": "SUBSTITUTE는 지정한 기존 문자열을 새 문자열로 바꾼다.",
+      "example": "=SUBSTITUTE(\"A-1-2\",\"-\",\"/\") → \"A/1/2\".",
+      "mistake": "인스턴스 번호를 생략하면 모든 일치 항목을 바꾼다."
+    }
+  ]
+}

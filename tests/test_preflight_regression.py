@@ -17,6 +17,10 @@ class PreflightRegressionTests(unittest.TestCase):
                 s["progress"][topic]={"mastered":True,"due":"2029-01-01"}
             for topic in ("excel.pivot","excel.macro","excel.vba"):
                 s.setdefault("guides",{})[topic]={"topic":topic,"outcome":"completed"}
+            # This fixture intentionally isolates Access; seed independent sample
+            # coverage for managed Excel families as well as topic-level flags.
+            from practical_skills import cards
+            s["attempts"].extend(dict(item=f'{c["topic"]}-{c["variant"]}',topic=c["topic"],passed=True,hints=0,evidence="limited-workbook-structure",day="2026-12-13") for c in cards())
             save_json(t.state_path,s)
             self.assertEqual(t.next_activity()["topic"],"access.table")
             g=t.access_guide("access.table")

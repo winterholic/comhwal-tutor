@@ -122,6 +122,10 @@
     "excel.calculation-toolbox": {
       "priority": "core",
       "estimated_minutes": 60
+    },
+    "excel.function-library": {
+      "priority": "extension",
+      "estimated_minutes": 90
     }
   }
 }

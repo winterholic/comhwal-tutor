@@ -29,6 +29,10 @@ FUNCTIONS = {
     "COUNTIFS": (4,), "SUMIFS": (5,), "RANK.EQ": (3,), "_XLFN.RANK.EQ": (3,),
     "ROUND": (2,), "ROUNDUP": (2,), "ROUNDDOWN": (2,), "INT": (1,), "MOD": (2,),
     "RIGHT": (2,), "MID": (3,), "LEN": (1,), "AND": (2,), "OR": (2,),
+    "COUNT": None, "COUNTA": None, "MIN": None, "LARGE": (2,), "SMALL": (2,),
+    "AVERAGEIF": (3,), "SUMPRODUCT": (2,), "HLOOKUP": (4,), "YEAR": (1,), "MONTH": (1,),
+    "DAY": (1,), "WEEKDAY": (2,), "TEXT": (2,), "FIND": (2,), "SEARCH": (2,),
+    "DSUM": (3,), "DCOUNT": (3,), "SUBSTITUTE": (3,),
 }
 PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
               "&":2,"+":3,"-":3,"*":4,"/":4}
@@ -81,7 +85,7 @@ def call_signature(name,args):
         refs=expand_refs(args)
         if refs is not None:
             args=refs
-    elif name=="VLOOKUP" and args[3]==("bool","FALSE"):
+    elif name in ("VLOOKUP","HLOOKUP") and args[3]==("bool","FALSE"):
         args=(*args[:3],("number","0"))
     elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
         args=args[:2]
