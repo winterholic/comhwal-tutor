@@ -60,6 +60,35 @@ class PracticalSkillTests(unittest.TestCase):
         s["attempts"].append(a(2,False))
         self.assertFalse(evidence(s,{"t"},registry)[0]["independent_pass"])
 
+    def test_review_demo_matches_and_report_separates_family_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Tutor(tmp)
+            t.init(2,"practical","2027-01-01")
+            state=t.read()
+            topic="excel.function-library"
+            registry=[c for c in cards() if c["topic"]==topic]
+            # Reverse completion order so the oldest review is not variant 1.
+            state["attempts"].extend(dict(item=f'{topic}-{c["variant"]}',topic=topic,passed=True,hints=0,
+                                           evidence="limited-workbook-structure",day="2026-12-13")
+                                     for c in reversed(registry))
+            save_json(t.state_path,state)
+            summary=next(r for r in t.learning_report()["topics"] if r["topic"]==topic)
+            self.assertEqual(summary["practical_family_evidence"]["independent_pass"],12)
+            self.assertFalse(summary["practical_family_evidence"]["native_verified"])
+            demo=t.demo(topic)
+            q=t.practice(topic)
+            self.assertEqual(demo["teaching"]["id"],q["skill_id"])
+            self.assertEqual(q["skill_id"],"substitute")
+
+    def test_seeded_data_variants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"sample.xlsx"
+            for v in xp.variants("excel.function-library"):
+                a=xp.build("excel.function-library",v,42,p)
+                b=xp.build("excel.function-library",v,123,p)
+                self.assertNotEqual(a["inputs"],b["inputs"],v)
+                self.assertEqual(a["checks"],b["checks"],v)
+
     def test_topic_mastery_cannot_skip_family(self):
         status=dict(topics=[dict(id="excel.function-library",progress=dict(mastered=True,due="2029-01-01"))],
                     available_practice=["excel.function-library"],available_quiz=[],pending=None,due=[])

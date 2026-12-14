@@ -1,6 +1,7 @@
 """Evidence summaries, deliberately separate from official readiness."""
 from collections import Counter,defaultdict
 from pilot_comparison import compare
+from practical_skills import evidence as practical_evidence
 
 def build_report(state,topics,day):
     rows=[]
@@ -25,6 +26,13 @@ def build_report(state,topics,day):
                          guided_reports=len(g),guided_completed=sum(x["outcome"]=="completed" for x in g),
                          guided_needs_help=sum(x["outcome"]=="needs-help" for x in g),
                          sample_mastered=p.get("mastered",False),due=p.get("due")))
+    skills=practical_evidence(state,{t["id"] for t in topics})
+    for row in rows:
+        observed=[s for s in skills if s["topic"]==row["topic"]]
+        if observed:
+            row["practical_family_evidence"]={"total":len(observed),"observed":sum(s["observed"] for s in observed),
+                                               "independent_pass":sum(s["independent_pass"] for s in observed),
+                                               "native_verified":False}
     totals=Counter()
     for row in rows:
         for k in ("auto_attempts","auto_correct","independent_correct","portable_attempts","portable_correct","guided_reports","guided_completed","guided_needs_help"):

@@ -165,7 +165,9 @@ def build(topic, variant, seed, path, solved=False):
     elif topic == "excel.function-library":
         if variant==1:
             ws.append(["입력"])
-            for row in ((0,),("문자",),(None,),(42,),("X",)):
+            rows=[(0,),("문자",),(None,),(rng.randint(1,99),),("X",)]
+            rng.shuffle(rows)
+            for row in rows:
                 ws.append(row)
             ws["C1"],ws["C2"],ws["C3"]="항목","숫자 개수","비어 있지 않은 개수"
             question="D2에 COUNT로 A2:A6의 숫자 개수, D3에 COUNTA로 비어 있지 않은 셀 개수를 구하세요."
@@ -173,7 +175,10 @@ def build(topic, variant, seed, path, solved=False):
             formula("D3","=COUNTA(A2:A6)","=COUNTA($A$2:$A$6)")
         elif variant==2:
             ws.append(["점수"])
-            for v in (60,80,80,95,70):
+            tied=rng.randint(70,85)
+            values=[rng.randint(50,65),tied,tied,rng.randint(90,99),rng.randint(66,69)]
+            rng.shuffle(values)
+            for v in values:
                 ws.append([v])
             ws["C1"],ws["C2"],ws["C3"],ws["C4"]="항목","최솟값","두 번째 큰 값","두 번째 작은 값"
             question="D2에 MIN, D3에 LARGE, D4에 SMALL로 A2:A6의 최솟값, 두 번째 큰 값, 두 번째 작은 값을 각각 구하세요."
@@ -196,15 +201,16 @@ def build(topic, variant, seed, path, solved=False):
         elif variant==5:
             ws.append(["코드",101,102,103,104])
             ws.append(["가격",*rng.sample(range(1000,10000,100),4)])
-            ws["A4"],ws["B4"]="조회 코드",103
+            ws["A4"],ws["B4"]="조회 코드",rng.randint(101,104)
             question="C4에 HLOOKUP 정확 일치로 B4의 코드 가격을 B1:E2 표에서 조회하세요."
             formula("C4","=HLOOKUP(B4,B1:E2,2,FALSE)","=HLOOKUP(B4,B1:E2,2,0)",
                     "=HLOOKUP(B4,$B$1:$E$2,2,FALSE)","=HLOOKUP(B4,$B$1:$E$2,2,0)")
         elif variant in (6,7):
             # Store genuine Excel date serials as integers (no locale parsing).
             ws.append(["날짜 일련번호","연" if variant==6 else "요일 번호","월","일"] if variant==6 else ["날짜 일련번호","요일 번호"])
+            start=46023+rng.randint(0,350)
             for offset in (0,1,2,6,7):
-                ws.append([46023+offset])
+                ws.append([start+offset])
             question=("A열은 Excel 날짜 일련번호입니다. B2:D6에 YEAR, MONTH, DAY로 연·월·일을 각각 구하세요."
                       if variant==6 else "A열은 Excel 날짜 일련번호입니다. B2:B6에 WEEKDAY로 월요일=1, 일요일=7인 요일 번호를 구하세요.")
             for i in range(2,7):
@@ -215,22 +221,24 @@ def build(topic, variant, seed, path, solved=False):
                     formula(f"B{i}",f"=WEEKDAY(A{i},2)")
         elif variant==8:
             ws.append(["코드 번호","세 자리 문자"])
-            for i in (1,9,10,99,100):
+            for i in (rng.randint(1,9),rng.randint(1,9),rng.randint(10,99),rng.randint(10,99),rng.randint(100,999)):
                 ws.append([i])
             question='B2:B6에 TEXT로 A열 번호를 "000" 형식의 세 자리 텍스트로 변환하세요.'
             for i in range(2,7):
                 formula(f"B{i}",f'=TEXT(A{i},"000")')
         elif variant==9:
             ws.append(["코드","대소문자 구분","대소문자 무시"])
-            for value in ("aA-1","AA-2","baA-3","zzAa-4","aabA-5"):
-                ws.append([value])
+            for prefix in ("aA","AA","baA","zzAa","aabA"):
+                ws.append([f"{prefix}-{rng.randint(1,999)}"])
             question='B2:B6에 FIND로 대문자 A의 첫 위치, C2:C6에 SEARCH로 대소문자 구분 없이 A의 첫 위치를 구하세요.'
             for i in range(2,7):
                 formula(f"B{i}",f'=FIND("A",A{i})')
                 formula(f"C{i}",f'=SEARCH("A",A{i})')
         elif variant in (10,11):
             ws.append(["지역","매출"])
-            for group,value in (("서울",120),("수원",80),("서울",0),("서울",None),("수원",150)):
+            rows=[("서울",rng.randint(100,199)),("수원",rng.randint(50,99)),("서울",0),("서울",None),("수원",rng.randint(100,199))]
+            rng.shuffle(rows)
+            for group,value in rows:
                 ws.append([group,value])
             ws["D1"],ws["D2"]="지역","서울"
             fn="DSUM" if variant==10 else "DCOUNT"
@@ -239,8 +247,8 @@ def build(topic, variant, seed, path, solved=False):
                     f'={fn}($A$1:$B$6,"매출",$D$1:$D$2)',f"={fn}($A$1:$B$6,2,$D$1:$D$2)")
         else:
             ws.append(["상품 코드","변환 코드"])
-            for value in ("AB-123","C-D-456","EF-789","GH-001","I-J-222"):
-                ws.append([value])
+            for prefix in ("AB","C-D","EF","GH","I-J"):
+                ws.append([f"{prefix}-{rng.randint(0,999):03d}"])
             question='B2:B6에 SUBSTITUTE로 A열 코드에 있는 모든 "-"를 "/"로 바꾸세요.'
             for i in range(2,7):
                 formula(f"B{i}",f'=SUBSTITUTE(A{i},"-","/")')

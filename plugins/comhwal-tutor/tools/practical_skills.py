@@ -51,5 +51,14 @@ def choose(state,topic,variants,registry=None):
     return min((v for v in row["variants"] if v in variants),key=lambda v:last.get(f"{topic}-{v}",-1))
 
 
+def select_variant(state,topic,variants):
+    """Managed families get weak/unseen first, then least recently used review."""
+    selected=choose(state,topic,variants)
+    if selected is not None:
+        return selected
+    last={a["item"]:i for i,a in enumerate(state["attempts"])}
+    return min(variants,key=lambda v:last.get(f"{topic}-{v}",-1))
+
+
 def card_for(topic,variant,registry=None):
     return next((c for c in (cards() if registry is None else registry) if c["topic"]==topic and c["variant"]==variant),None)

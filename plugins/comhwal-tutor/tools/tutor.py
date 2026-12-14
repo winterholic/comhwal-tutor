@@ -305,8 +305,8 @@ class Tutor:
         practical_rows=ps.evidence(s,set(view["available_practice"])) if not status["pending"] else []
         result=recommend(view,day,rows,practical_rows)
         if result["action"]=="practice":
-            selected=ps.choose(s,result["topic"],xp.variants(result["topic"]))
-            card=ps.card_for(result["topic"],selected) if selected is not None else None
+            selected=ps.select_variant(s,result["topic"],xp.variants(result["topic"]))
+            card=ps.card_for(result["topic"],selected)
             if card:
                 result["suggested_practical_skill"]=card["id"]
         if budget["mode"]!="unconfigured":
@@ -440,7 +440,7 @@ class Tutor:
         path=self.inside("demos/"+ident+".xlsx")
         if path.exists():
             raise ValueError("Demo path already exists")
-        variant=ps.choose(s,topic,xp.variants(topic)) or 1
+        variant=ps.select_variant(s,topic,xp.variants(topic)) if ps.card_for(topic,1) else 1
         payload=xp.build(topic,variant,int(ident,16),path,solved=True)
         result=dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
                     graded=False,note="시연용 예시. 학생 제출 파일 아님.")
