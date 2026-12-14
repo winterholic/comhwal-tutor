@@ -40,6 +40,38 @@ def build_guided_query(path, card):
     (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")
 
 
+GUIDED_OBJECT_TOPICS=("access.field-properties","access.subform","access.combo-box",
+                      "access.search-form","access.event-procedure")
+
+
+def build_guided_object(path,card):
+    """Synthetic CSVs only; no ACCDB, SQL mutation, macro or VBA execution."""
+    topic=card["id"]
+    if topic not in GUIDED_OBJECT_TOPICS:
+        raise ValueError("Unknown guided object")
+    path=Path(path)
+    path.mkdir(parents=True,exist_ok=False)
+    students=(("StudentID","StudentName","ClassCode"),[(1,"학생1","A"),(2,"학생2","B"),(3,"학생3","A")])
+    if topic=="access.field-properties":
+        tables={"FieldPractice":(("StudentID","MemberCode","ClassCode","Score"),
+                   [(1,"001234","A",0),(2,"002345","B",100),(3,"003456","C",70)])}
+    elif topic=="access.subform":
+        tables={"Students":students,"Results":(("ResultID","StudentID","SubjectName","Score"),
+                    [(101,1,"필기",70),(102,1,"실기",90),(103,2,"필기",60)])}
+    elif topic=="access.combo-box":
+        tables={"Classes":(("ClassCode","ClassName"),[("A","기초반"),("B","응용반"),("C","심화반")]),
+                "Members":(("MemberID","MemberName","ClassCode"),[(1,"회원1","A"),(2,"회원2","B"),(3,"회원3","C")])}
+    else:
+        tables={"Students":students}
+    for name,(headers,rows) in tables.items():
+        with (path/(name+".csv")).open("w",encoding="utf-8-sig",newline="") as handle:
+            writer=csv.writer(handle)
+            writer.writerow(headers)
+            writer.writerows(rows)
+    (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",
+                                  encoding="utf-8-sig")
+
+
 def build(path,variant,seed):
     if variant not in VARIANTS:
         raise ValueError("Unknown SQL task")

@@ -351,6 +351,46 @@
         1
       ],
       "phase": "practical"
+    },
+    {
+      "id": "access.field-properties",
+      "title": "필드 속성·입력 마스크·유효성 검사",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.subform",
+      "title": "일대다 관계와 하위 폼",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.combo-box",
+      "title": "콤보 상자와 바운드 열",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.search-form",
+      "title": "검색 폼과 조건 조회",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
+    },
+    {
+      "id": "access.event-procedure",
+      "title": "버튼 이벤트·매크로·VBA 읽기",
+      "grades": [
+        1
+      ],
+      "phase": "practical"
     }
   ]
 }

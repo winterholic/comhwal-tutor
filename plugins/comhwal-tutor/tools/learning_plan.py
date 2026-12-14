@@ -1,5 +1,10 @@
 """Deterministic recommendation; guided progression is not automatic mastery."""
 PREREQUISITES = {
+    "access.event-procedure": ("access.search-form",),
+    "access.search-form": ("access.form",),
+    "access.combo-box": ("access.form",),
+    "access.subform": ("access.form",),
+    "access.field-properties": ("access.table",),
     "excel.array-formulas": ("excel.advanced",),
     "excel.presentation-advanced": ("excel.conditional","excel.chart",),
     "excel.data-table": ("excel.functions",),

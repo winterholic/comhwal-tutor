@@ -367,9 +367,9 @@
     },
     {
       "id": "access-field-properties",
-      "topic": null,
-      "status": "missing",
-      "note": "input mask, validation, defaults",
+      "topic": "access.field-properties",
+      "status": "guided",
+      "note": "field size, required/default, mask and validation; boundary input checks",
       "grades": [
         1
       ],
@@ -427,9 +427,9 @@
     },
     {
       "id": "access-subform",
-      "topic": null,
-      "status": "missing",
-      "note": "subform and combo box",
+      "topic": "access.subform",
+      "status": "guided",
+      "note": "one-to-many parent/child link and no-child case",
       "grades": [
         1
       ],
@@ -447,9 +447,9 @@
     },
     {
       "id": "access-events",
-      "topic": null,
-      "status": "missing",
-      "note": "macro, search, event procedures",
+      "topic": "access.event-procedure",
+      "status": "guided",
+      "note": "read-only event procedure tracing and learner-operated built-in navigation; no active code generated",
       "grades": [
         1
       ],
@@ -540,6 +540,26 @@
         2
       ],
       "edition_status": "candidate-unverified"
+    },
+    {
+      "id": "access-combo",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified",
+      "topic": "access.combo-box",
+      "status": "guided",
+      "note": "lookup display vs bound ID and limit-to-list"
+    },
+    {
+      "id": "access-search",
+      "grades": [
+        1
+      ],
+      "edition_status": "candidate-unverified",
+      "topic": "access.search-form",
+      "status": "guided",
+      "note": "parameterized SELECT and no-match result"
     }
   ]
 }

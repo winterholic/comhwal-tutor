@@ -159,6 +159,8 @@ class Tutor:
         # Reuse synthetic CSV generator; remove unrelated query exercise instructions.
         if topic in al.GUIDED_QUERY_TOPICS:
             al.build_guided_query(path,card)
+        elif topic in al.GUIDED_OBJECT_TOPICS:
+            al.build_guided_object(path,card)
         else:
             al.build(path,1,int(ident,16))
             (path/"README.txt").write_text(card["title"]+"\n"+"\n".join(card["steps"])+"\n",encoding="utf-8-sig")

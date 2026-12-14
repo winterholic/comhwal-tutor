@@ -13,11 +13,14 @@ from learning_plan import recommend
 
 class PromptBudgetTests(unittest.TestCase):
     def test_entry_budget(self):
-        core=sum((PLUGIN/"knowledge"/name).stat().st_size for name in ("runtime.md","pedagogy.md"))
-        reference=(PLUGIN/"knowledge/runtime-reference.md").stat().st_size
+        # Measure normalized prompt text, not Windows checkout CRLF overhead.
+        def size(path):
+            return len(path.read_text(encoding="utf-8").encode("utf-8"))
+        core=sum(size(PLUGIN/"knowledge"/name) for name in ("runtime.md","pedagogy.md"))
+        reference=size(PLUGIN/"knowledge/runtime-reference.md")
         for skill in (PLUGIN/"skills").glob("*/SKILL.md"):
-            self.assertLess(core+skill.stat().st_size,7000)
-            self.assertLess(core+skill.stat().st_size+reference,11000)
+            self.assertLess(core+size(skill),7000)
+            self.assertLess(core+size(skill)+reference,11000)
 
     def test_single_snapshot_recommendation_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp:

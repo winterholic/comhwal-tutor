@@ -158,6 +158,26 @@
     "excel.array-formulas": {
       "priority": "extension",
       "estimated_minutes": 30
+    },
+    "access.field-properties": {
+      "priority": "core",
+      "estimated_minutes": 30
+    },
+    "access.subform": {
+      "priority": "core",
+      "estimated_minutes": 35
+    },
+    "access.combo-box": {
+      "priority": "core",
+      "estimated_minutes": 25
+    },
+    "access.search-form": {
+      "priority": "core",
+      "estimated_minutes": 25
+    },
+    "access.event-procedure": {
+      "priority": "extension",
+      "estimated_minutes": 30
     }
   }
 }
