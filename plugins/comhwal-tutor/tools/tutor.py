@@ -67,7 +67,8 @@ def theory_cards():
 
 def study_questions():
     return (load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json")
-            +load_json(ROOT/"knowledge/theory-expansion-quiz.json"))
+            +load_json(ROOT/"knowledge/theory-expansion-quiz.json")
+            +load_json(ROOT/"knowledge/theory-contrast-quiz.json"))
 
 
 def eligible(state):
@@ -327,7 +328,10 @@ class Tutor:
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(rows,result["topic"],due_review=result.get("reason")=="due-review")
         if result["action"]=="quiz" and result.get("suggested_concept"):
-            result.setdefault("suggested_difficulty",next(r["suggested_difficulty"] for r in rows if r["id"]==result["suggested_concept"]))
+            selected_row=next(r for r in rows if r["id"]==result["suggested_concept"])
+            result.setdefault("suggested_difficulty",selected_row["suggested_difficulty"])
+            if selected_row.get("recent_choice_feedback"):
+                result["recent_choice_feedback"]=selected_row["recent_choice_feedback"]
         return result
 
     @locked
@@ -384,6 +388,8 @@ class Tutor:
         random.Random(int(ident,16)).shuffle(order)
         task = dict(q, item=q["id"], id=ident, kind="quiz", difficulty=difficulty,
                     choices=[q["choices"][i] for i in order],answer=order.index(q["answer"]-1)+1)
+        if "choice_feedback" in q:
+            task["choice_feedback"]=[q["choice_feedback"][i] for i in order]
         s["pending"] = task
         save_json(self.state_path, s)
         return self.public_task(task)
@@ -394,16 +400,22 @@ class Tutor:
             raise ValueError("No matching pending task")
         return task
 
-    def record(self, state, task, passed, hints, evidence, feedback):
+    def record(self, state, task, passed, hints, evidence, feedback, choice_feedback=None):
         if type(hints) is not int or hints < 0:
             raise ValueError("Hints must be nonnegative")
         p = state["progress"].setdefault(task["topic"], {"streak_items": [], "mastered": False})
         update_review(p,task["item"],passed,hints,today().isoformat())
-        state["attempts"].append(dict(id=task["id"], item=task["item"], topic=task["topic"],
-                                      passed=passed, hints=hints, evidence=evidence, day=today().isoformat()))
+        attempt=dict(id=task["id"], item=task["item"], topic=task["topic"],
+                     passed=passed, hints=hints, evidence=evidence, day=today().isoformat())
+        if choice_feedback is not None:
+            attempt["choice_feedback"]=choice_feedback
+        state["attempts"].append(attempt)
         state["pending"] = None
         save_json(self.state_path, state)
-        return dict(passed=passed, evidence=evidence, feedback=feedback, progress=p, official_score=False)
+        result=dict(passed=passed, evidence=evidence, feedback=feedback, progress=p, official_score=False)
+        if choice_feedback is not None:
+            result["choice_feedback"]=choice_feedback
+        return result
 
     @locked
     def submit_quiz(self, task_id, answer, hints):
@@ -411,7 +423,9 @@ class Tutor:
         task = self.pending(s, task_id, "quiz")
         if type(answer) is not int or not 1 <= answer <= len(task["choices"]):
             raise ValueError("Answer out of range")
-        return self.record(s, task, answer == task["answer"], hints, "original-quiz-key", task["explanation"])
+        passed=answer==task["answer"]
+        choice_feedback=None if passed else task.get("choice_feedback",[None]*len(task["choices"]))[answer-1]
+        return self.record(s,task,passed,hints,"original-quiz-key",task["explanation"],choice_feedback)
 
     @locked
     def practice(self, topic):

@@ -33,6 +33,19 @@ def build_report(state,topics,day):
             row["practical_family_evidence"]={"total":len(observed),"observed":sum(s["observed"] for s in observed),
                                                "independent_pass":sum(s["independent_pass"] for s in observed),
                                                "native_verified":False}
+    for row in rows:
+        if row["phase"]=="theory":
+            latest={}
+            for a in attempts[row["topic"]]:
+                if a["evidence"]!="original-quiz-key":
+                    continue
+                if not a["passed"]:
+                    latest[a["item"]]=a.get("choice_feedback")
+                elif a["hints"]==0:
+                    latest.pop(a["item"],None)
+            tagged=[x for x in latest.values() if x]
+            if tagged:
+                row["recent_wrong_choice_samples"]=tagged[-3:]
     totals=Counter()
     for row in rows:
         for k in ("auto_attempts","auto_correct","independent_correct","portable_attempts","portable_correct","guided_reports","guided_completed","guided_needs_help"):

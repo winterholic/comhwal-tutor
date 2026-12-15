@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugins/comhwal-tutor/tools"))
-from tutor import Tutor, edition_for
+from tutor import Tutor, edition_for, study_questions, edition_items
 
 class TutorTest(unittest.TestCase):
     def setUp(self):
@@ -33,7 +33,7 @@ class TutorTest(unittest.TestCase):
         self.assertTrue(other.submit_quiz(q["id"], self.answer_for(q), 0)["passed"])
 
     def answer_for(self, q):
-        bank=json.loads((ROOT/"plugins/comhwal-tutor/knowledge/quiz.json").read_text(encoding="utf-8"))
+        bank=study_questions()
         item=next(x for x in bank if x["question"]==q["question"])
         return q["choices"].index(item["choices"][item["answer"]-1])+1
 
@@ -54,8 +54,8 @@ class TutorTest(unittest.TestCase):
         self.assertFalse(fresh.submit_quiz(q["id"],wrong,0)["progress"]["mastered"])
 
     def test_hinted_and_duplicate(self):
-        bank=json.loads((ROOT/"plugins/comhwal-tutor/knowledge/quiz.json").read_text(encoding="utf-8"))
-        count=sum(q["topic"]=="computer.general" for q in bank)
+        bank=edition_items(study_questions(),self.t.read())
+        count=sum(q["topic"]=="computer.general" and q.get("difficulty","basic")=="basic" for q in bank)
         for _ in range(count):
             q=self.t.quiz("computer.general")
             self.assertFalse(self.t.submit_quiz(q["id"],self.answer_for(q),1)["progress"]["mastered"])

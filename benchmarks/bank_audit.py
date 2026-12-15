@@ -24,7 +24,8 @@ def run():
     counts={}
     application=defaultdict(set)
     expanded=defaultdict(Counter)
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json"):
+    contrast=Counter()
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json"):
         rows=load(name)
         counts[name]=len(rows)
         for q in rows:
@@ -50,10 +51,20 @@ def run():
                 application[q["concept"]].add(q["difficulty"])
             if name=="theory-expansion-quiz.json":
                 expanded[q["concept"]][q.get("difficulty")]+=1
+            if name=="theory-contrast-quiz.json":
+                contrast[q["concept"]]+=1
+                feedback=q.get("choice_feedback",[])
+                if q.get("difficulty")!="applied" or len(feedback)!=4 or feedback[q["answer"]-1] is not None:
+                    raise ValueError("Invalid contrast feedback alignment: "+q["id"])
+                wrong=[v for i,v in enumerate(feedback,1) if i!=q["answer"]]
+                if any(not isinstance(v,dict) or set(v)!={"code","note"} or not v["code"].startswith(q["concept"]+".") or not v["note"].strip() for v in wrong) or len({v["code"] for v in wrong})!=3:
+                    raise ValueError("Invalid contrast distractor: "+q["id"])
             if name=="pilot-assessment.json":
                 if q.get("form_version")!=2 or not q.get("pair_skill"):
                     raise ValueError("Pilot version/skill missing: "+q["id"])
                 pairs[q["concept"]].append(q)
+    if set(contrast)!={c["id"] for c in expansion} or any(n!=1 for n in contrast.values()):
+        raise ValueError("Incomplete contrast coverage")
     base_ids={c["id"] for c in baseline}
     if set(expanded)!={c["id"] for c in expansion} or any(v!={"basic":2,"applied":1,"reasoning":1} for v in expanded.values()):
         raise ValueError("Incomplete expansion tiers")

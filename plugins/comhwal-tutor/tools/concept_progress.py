@@ -9,6 +9,7 @@ def summarize(state, bank, concepts, allowed_topics):
     recent_mock={}
     last_ordinary_day={}
     levels=defaultdict(dict)
+    last_choice_feedback={}
     def add(item,passed,hints=0,unanswered=False):
         cid=item.get("concept")
         if cid not in by_concept:
@@ -31,6 +32,11 @@ def summarize(state, bank, concepts, allowed_topics):
                 day=a.get("day")
                 if isinstance(day,str):
                     last_ordinary_day[cid]=day
+                if not a["passed"]:
+                    # A new unannotated wrong answer supersedes an old annotation.
+                    last_choice_feedback[cid]=a.get("choice_feedback")
+                elif a["hints"]==0:
+                    last_choice_feedback.pop(cid,None)
                 level=item.get("difficulty","basic")
                 levels[cid][level]=bool(a["passed"] and a["hints"]==0)
                 records=recent_quiz[cid]
@@ -66,12 +72,16 @@ def summarize(state, bank, concepts, allowed_topics):
                            last_ordinary_day=last_ordinary_day.get(cid),
                            difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
                            suggested_difficulty=stage,
+                           recent_choice_feedback=last_choice_feedback.get(cid),
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
 
 def focus(rows,topic,due_review=False):
     eligible=[r for r in rows if r["topic"]==topic]
+    tagged_weak=[r for r in eligible if r.get("needs_review") and r.get("recent_choice_feedback")]
+    if tagged_weak:
+        return min(tagged_weak,key=lambda r:(-r.get("recent_independent_failures",1),r.get("last_ordinary_day") or "",r["id"]))["id"]
     unseen=[r for r in eligible if r.get("ordinary_distinct_seen",r["correct"]+r["incorrect"])==0]
     if unseen:
         return max(unseen,key=lambda r:bool(r.get("needs_review")))["id"]
