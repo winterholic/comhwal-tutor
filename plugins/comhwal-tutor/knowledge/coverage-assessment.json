@@ -1,0 +1,788 @@
+[
+  {
+    "id": "coverage-01",
+    "topic": "computer.general",
+    "concept": "computer.hardware",
+    "question": "문서 편집 중 저장하지 않은 내용이 일반 RAM에만 있고 갑자기 전원이 끊겼다. 예상되는 결과는?",
+    "choices": [
+      "해당 미저장 내용은 사라질 수 있다",
+      "SSD의 모든 파일이 삭제된다",
+      "RAM은 항상 전원 없이 내용을 유지한다",
+      "CPU가 문서를 자동으로 복원한다"
+    ],
+    "answer": 1,
+    "explanation": "일반 RAM은 휘발성이다. 저장한 파일과 미저장 작업 내용을 구분한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-02",
+    "topic": "computer.general",
+    "concept": "computer.os",
+    "question": "운영체제가 서로 다른 프로그램의 메모리 접근을 제한하는 주된 목적은?",
+    "choices": [
+      "모니터 색감 개선",
+      "파일 이름 압축",
+      "네트워크 케이블 교체",
+      "프로그램 간 격리와 안정성"
+    ],
+    "answer": 4,
+    "explanation": "메모리 보호는 프로그램 간 무단 접근을 제한한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-03",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "question": "웹사이트 접속 시 주소 이름은 해석되지만 전송 중 데이터 보호가 필요한 경우 관련 프로토콜은?",
+    "choices": [
+      "DNS만",
+      "SMTP만",
+      "HTTPS",
+      "DHCP만"
+    ],
+    "answer": 3,
+    "explanation": "HTTPS는 HTTP 통신을 TLS로 보호한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-04",
+    "topic": "computer.general",
+    "concept": "computer.security",
+    "question": "의심스러운 링크가 금융기관을 사칭한다. 안전한 확인 방법은?",
+    "choices": [
+      "첨부 실행 파일을 먼저 실행한다",
+      "링크를 열지 않고 직접 확인한 공식 경로로 접속한다",
+      "링크에 로그인 정보를 입력한다",
+      "보안 경고를 해제한다"
+    ],
+    "answer": 2,
+    "explanation": "의심 메시지와 독립된 공식 경로에서 확인한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-05",
+    "topic": "computer.general",
+    "concept": "computer.data",
+    "question": "원본 문자 데이터가 한 글자도 달라지면 안 되는 압축 보관에서 요구되는 특성은?",
+    "choices": [
+      "압축 해제 후 원본과 일치",
+      "일부 문자 제거",
+      "임의의 글자 치환",
+      "확장자만 변경"
+    ],
+    "answer": 1,
+    "explanation": "무손실 압축은 원본을 정확히 복원한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-06",
+    "topic": "excel.theory",
+    "concept": "excel.reference",
+    "question": "E5의 수식 =$B$3+C5를 F7로 복사하면?",
+    "choices": [
+      "=$C$5+D7",
+      "=$B$3+C5",
+      "=B3+D7",
+      "=$B$3+D7"
+    ],
+    "answer": 4,
+    "explanation": "절대 참조는 고정, 상대 참조는 열 하나와 행 두 개 이동한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-07",
+    "topic": "excel.theory",
+    "concept": "excel.function",
+    "question": "A1:A4에 2,4,6,8이 입력되어 있다. =SUM(A1:A4)-COUNT(A1:A4)의 결과는?",
+    "choices": [
+      "4",
+      "24",
+      "16",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "합계 20에서 숫자 셀 개수 4를 뺀다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-08",
+    "topic": "excel.theory",
+    "concept": "excel.errors",
+    "question": "분모가 빈 셀이고 분자가 20인 일반 셀 나눗셈에서 나타날 수 있는 오류는?",
+    "choices": [
+      "#N/A",
+      "#DIV/0!",
+      "#REF!",
+      "#NAME?"
+    ],
+    "answer": 2,
+    "explanation": "빈 셀을 0으로 처리하여 0으로 나누는 오류가 발생한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-09",
+    "topic": "excel.theory",
+    "concept": "excel.presentation",
+    "question": "숫자 0.25인 셀에 백분율 표시 형식만 적용했다. 실제 저장값은?",
+    "choices": [
+      "0.25",
+      "25",
+      "25라는 텍스트",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "표시 형식은 저장값을 바꾸지 않는다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-10",
+    "topic": "excel.theory",
+    "concept": "excel.data",
+    "question": "필터를 적용해 일부 행만 화면에 표시했다. 원본 데이터에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "표시되지 않는 행은 삭제된다",
+      "모든 값이 텍스트로 바뀐다",
+      "행 순서가 반드시 변경된다",
+      "조건에 맞지 않는 행도 원본에 남는다"
+    ],
+    "answer": 4,
+    "explanation": "필터는 표시 여부를 제한하며 원본 행을 삭제하지 않는다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-11",
+    "topic": "access.theory",
+    "concept": "access.keys",
+    "question": "사원 테이블에서 사원번호가 각 사원을 고유하게 식별한다면 적절한 기본 키는?",
+    "choices": [
+      "생년월일",
+      "직급",
+      "사원번호",
+      "부서명"
+    ],
+    "answer": 3,
+    "explanation": "기본 키는 레코드를 고유하게 식별해야 한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-12",
+    "topic": "access.theory",
+    "concept": "access.sql",
+    "question": "SELECT 결과를 특정 필드의 내림차순으로 정렬하려면?",
+    "choices": [
+      "HAVING 필드 DESC",
+      "ORDER BY 필드 DESC",
+      "GROUP BY 필드 DESC",
+      "WHERE 필드 DESC"
+    ],
+    "answer": 2,
+    "explanation": "ORDER BY의 DESC는 내림차순이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-13",
+    "topic": "access.theory",
+    "concept": "access.objects",
+    "question": "거래 내역의 월별 집계와 페이지 번호를 인쇄용으로 표현하기에 적절한 Access 개체는?",
+    "choices": [
+      "보고서",
+      "테이블만",
+      "관계 창",
+      "입력 마스크"
+    ],
+    "answer": 1,
+    "explanation": "보고서는 인쇄 및 출력 표현에 사용한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-14",
+    "topic": "access.theory",
+    "concept": "access.types",
+    "question": "전화번호에 앞자리 0과 하이픈이 있고 계산에 사용하지 않는다. 적절한 저장 형식은?",
+    "choices": [
+      "자동 번호",
+      "통화",
+      "예/아니오",
+      "짧은 텍스트"
+    ],
+    "answer": 4,
+    "explanation": "식별 문자열은 텍스트가 적절하다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-15",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "특정 프로그램이 CPU를 많이 사용하는지 확인하는 Windows 기본 도구는?",
+    "choices": [
+      "메모장",
+      "계산기",
+      "작업 관리자",
+      "휴지통"
+    ],
+    "answer": 3,
+    "explanation": "작업 관리자는 프로세스별 자원 사용량을 확인한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-16",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "생성형 AI가 실제 존재하지 않는 참고문헌을 답변에 넣었다. 적절한 판단은?",
+    "choices": [
+      "다른 답변을 물으면 자동으로 검증된다",
+      "별도 원문으로 확인해야 한다",
+      "문장이 자연스러우면 반드시 사실이다",
+      "모델 출력은 항상 공식 문서다"
+    ],
+    "answer": 2,
+    "explanation": "생성형 출력의 사실성은 보장되지 않는다.",
+    "study_priority": "core",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "coverage-17",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "고객의 개인정보가 포함된 문서를 외부 AI 도구로 처리하려고 한다. 먼저 고려할 것은?",
+    "choices": [
+      "처리 권한과 개인정보 최소화 및 보안 정책",
+      "문서 글꼴만",
+      "AI 답변 길이만",
+      "파일 이름 변경만"
+    ],
+    "answer": 1,
+    "explanation": "개인정보 처리 권한과 최소화, 조직 정책을 확인한다.",
+    "study_priority": "core",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "coverage-18",
+    "topic": "excel.theory",
+    "concept": "excel.lookup",
+    "question": "A열에 상품코드, B열에 가격이 있다. E2의 코드에 정확히 일치하는 가격을 찾는 수식은?",
+    "choices": [
+      "=VLOOKUP(E2,A2:B8,1,FALSE)",
+      "=VLOOKUP(E2,A2:B8,2,TRUE)",
+      "=VLOOKUP(E2,B2:B8,1,FALSE)",
+      "=VLOOKUP(E2,A2:B8,2,FALSE)"
+    ],
+    "answer": 4,
+    "explanation": "정확 일치로 첫 열의 코드를 찾아 두 번째 열을 반환한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-19",
+    "topic": "excel.theory",
+    "concept": "excel.text-date",
+    "question": "A1의 값이 문자열 ABC-567이고 =MID(A1,5,3)을 계산하면?",
+    "choices": [
+      "-56",
+      "67",
+      "567",
+      "ABC"
+    ],
+    "answer": 3,
+    "explanation": "다섯 번째 문자부터 세 글자를 추출한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-20",
+    "topic": "excel.theory",
+    "concept": "excel.validation",
+    "question": "입력 셀에는 정수 1~5만 허용하고 싶다. 적절한 Excel 기능은?",
+    "choices": [
+      "차트 범례",
+      "데이터 유효성 검사",
+      "목표값 찾기",
+      "피벗 테이블"
+    ],
+    "answer": 2,
+    "explanation": "데이터 유효성 검사는 허용 입력값을 제한한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-21",
+    "topic": "access.theory",
+    "concept": "access.normalization",
+    "question": "주문 테이블마다 동일 고객의 주소가 반복되어 주소 변경 시 여러 행을 수정해야 한다. 개선 방향은?",
+    "choices": [
+      "고객 정보와 주문 정보를 분리하고 고객 키로 연결",
+      "주소 필드를 주문마다 하나 더 추가",
+      "고객 이름을 모두 빈 값으로 변경",
+      "모든 주문을 한 레코드에 저장"
+    ],
+    "answer": 1,
+    "explanation": "중복을 줄여 갱신 이상을 완화한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-22",
+    "topic": "access.theory",
+    "concept": "access.properties",
+    "question": "폼의 레이블 글자만 바꾸고 테이블 필드 값은 유지하려면?",
+    "choices": [
+      "테이블 UPDATE 실행",
+      "필드 자료형 변경",
+      "폼 Record Source 삭제",
+      "레이블 Caption 변경"
+    ],
+    "answer": 4,
+    "explanation": "Caption은 표시 문구다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-23",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "question": "이진수 10011과 00101을 비트 단위 OR 하면?",
+    "choices": [
+      "10001",
+      "11000",
+      "10111",
+      "00001"
+    ],
+    "answer": 3,
+    "explanation": "각 자리에서 하나 이상 1이면 1이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-24",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "question": "4 KiB는 몇 비트인가?",
+    "choices": [
+      "512",
+      "32768",
+      "4096",
+      "32000"
+    ],
+    "answer": 2,
+    "explanation": "4×1024×8=32768비트다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-25",
+    "topic": "computer.general",
+    "concept": "computer.cache",
+    "question": "동일 데이터가 CPU 캐시에 없어서 더 아래 메모리 계층에서 읽는 상황은?",
+    "choices": [
+      "캐시 미스",
+      "캐시 적중",
+      "디스크 초기화",
+      "파일 삭제"
+    ],
+    "answer": 1,
+    "explanation": "필요한 데이터가 캐시에 없으면 미스다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-26",
+    "topic": "computer.general",
+    "concept": "computer.file-paths",
+    "question": "현재 C:\\Lab\\Work 폴더에서 ..\\..\\memo.txt가 가리키는 경로는?",
+    "choices": [
+      "C:\\Lab\\memo.txt",
+      "C:\\Lab\\Work\\memo.txt",
+      "C:\\Work\\memo.txt",
+      "C:\\memo.txt"
+    ],
+    "answer": 4,
+    "explanation": "두 번 상위 폴더로 이동하면 C:\\ 루트가 된다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-27",
+    "topic": "computer.general",
+    "concept": "computer.backup",
+    "question": "금요일 전체 백업, 토요일 증분, 일요일 증분이 있다. 토요일 상태 복원에 필요한 것은?",
+    "choices": [
+      "일요일 증분만",
+      "금요일 전체만",
+      "금요일 전체와 토요일 증분",
+      "토요일 증분만"
+    ],
+    "answer": 3,
+    "explanation": "토요일 증분은 전체 이후 변경분을 포함한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-28",
+    "topic": "computer.general",
+    "concept": "computer.auth",
+    "question": "업무상 문서 열람만 필요한 계정에 삭제 권한을 주지 않는 조치는?",
+    "choices": [
+      "DNS 캐시 초기화",
+      "최소 권한 적용",
+      "다중 비밀번호만",
+      "데이터 압축"
+    ],
+    "answer": 2,
+    "explanation": "업무 수행에 필요한 권한만 부여한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-29",
+    "topic": "computer.general",
+    "concept": "computer.network-devices",
+    "question": "같은 이더넷 LAN에서 일반 2계층 스위치가 목적지 프레임을 전달할 때 참고하는 주소는?",
+    "choices": [
+      "MAC 주소",
+      "전자메일 주소",
+      "파일 절대 경로",
+      "URL 경로"
+    ],
+    "answer": 1,
+    "explanation": "2계층 스위치는 MAC 주소를 사용한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-30",
+    "topic": "computer.general",
+    "concept": "computer.protocols",
+    "question": "메일 앱이 서버에 남은 받은편지함을 여러 기기에서 조회한다. 가장 관련 있는 프로토콜은?",
+    "choices": [
+      "DHCP",
+      "ARP",
+      "SMTP만",
+      "IMAP"
+    ],
+    "answer": 4,
+    "explanation": "IMAP은 서버 메일함 접근에 쓰인다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-31",
+    "topic": "computer.general",
+    "concept": "computer.multimedia",
+    "question": "가로 200, 세로 100 픽셀의 비압축 24비트 이미지에서 헤더·패딩을 제외한 크기는?",
+    "choices": [
+      "480000바이트",
+      "30000바이트",
+      "60000바이트",
+      "20000바이트"
+    ],
+    "answer": 3,
+    "explanation": "200×100×3바이트다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "coverage-32",
+    "topic": "computer.general",
+    "concept": "computer.os-process",
+    "question": "한 프로세스의 두 스레드가 각각 함수 호출을 수행할 때 별도로 관리되는 자원은?",
+    "choices": [
+      "공유 힙 전체",
+      "호출 스택",
+      "전체 프로세스 주소 공간",
+      "모든 전역 변수"
+    ],
+    "answer": 2,
+    "explanation": "스레드는 개별 호출 스택을 갖는다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "coverage-33",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "question": "B3의 =A$2+$C3을 C5로 복사하면?",
+    "choices": [
+      "=B$2+$C5",
+      "=A$4+$D5",
+      "=A$2+$C3",
+      "=B2+C5"
+    ],
+    "answer": 1,
+    "explanation": "상대 열은 한 칸, 상대 행은 두 칸 이동한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-34",
+    "topic": "excel.theory",
+    "concept": "excel.operator",
+    "question": "=18/(2+4)*2의 값은?",
+    "choices": [
+      "3",
+      "12",
+      "9",
+      "6"
+    ],
+    "answer": 4,
+    "explanation": "괄호 안 6을 먼저 구한 뒤 나눗셈과 곱셈을 왼쪽부터 계산한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-35",
+    "topic": "excel.theory",
+    "concept": "excel.counting",
+    "question": "범위에 숫자 0, 실제 빈 셀, 숫자 12, 텍스트 X가 있을 때 COUNTBLANK의 결과는?",
+    "choices": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "실제 빈 셀만 한 개다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-36",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "question": "=ROUNDUP(-8.01,0)의 결과는?",
+    "choices": [
+      "-8.01",
+      "-9",
+      "-8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "ROUNDUP은 0에서 멀어지는 방향으로 올린다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-37",
+    "topic": "excel.theory",
+    "concept": "excel.logical",
+    "question": "A1=55, B1=90일 때 =IF(OR(A1>=80,B1>=80),\"T\",\"F\")의 결과는?",
+    "choices": [
+      "T",
+      "F",
+      "90",
+      "TRUE"
+    ],
+    "answer": 1,
+    "explanation": "OR가 참이므로 IF는 T를 반환한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-38",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "question": "A1:A4에 10,20,20,30이 있을 때 =COUNTIF(A1:A4,\">20\")의 결과는?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 4,
+    "explanation": "초과 조건이므로 20은 제외한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-39",
+    "topic": "excel.theory",
+    "concept": "excel.conditional-rules",
+    "question": "B2:E6에 각 행의 E열 값이 0일 때 전체 행을 강조하는 수식으로 적절한 것은?",
+    "choices": [
+      "=E$2=0",
+      "=E2=0",
+      "=$E2=0",
+      "=$E$2=0"
+    ],
+    "answer": 3,
+    "explanation": "E열만 고정하고 행 번호는 이동시킨다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-40",
+    "topic": "excel.theory",
+    "concept": "excel.filter-logic",
+    "question": "고급 필터에서 첫 조건 행에 지역=부산, 둘째 조건 행에 금액>=200을 두었다. 의미는?",
+    "choices": [
+      "금액이 정확히 200인 부산만",
+      "부산이거나 금액 200 이상",
+      "부산이며 금액 200 이상",
+      "부산만"
+    ],
+    "answer": 2,
+    "explanation": "다른 조건 행은 OR다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-41",
+    "topic": "excel.theory",
+    "concept": "excel.pivot-aggregation",
+    "question": "피벗 원본에서 A지역 매출이 5,15,40이면 평균 집계 결과는?",
+    "choices": [
+      "20",
+      "60",
+      "3",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "합 60을 3으로 나눈다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-42",
+    "topic": "excel.theory",
+    "concept": "excel.chart-elements",
+    "question": "두 제품의 월별 매출을 비교하는 차트에서 각 제품을 서로 다른 색으로 구분한다. 그 색과 제품 이름을 대응시키는 요소는?",
+    "choices": [
+      "가로축 제목",
+      "인쇄 영역",
+      "데이터 유효성",
+      "범례"
+    ],
+    "answer": 4,
+    "explanation": "범례는 계열을 식별한다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "coverage-43",
+    "topic": "access.theory",
+    "concept": "access.relationships",
+    "question": "Customers.CustomerID가 기본 키이고 Orders.CustomerID가 외래 키다. 고객 한 명의 주문을 여러 건 저장하려면?",
+    "choices": [
+      "Customers.CustomerID를 중복 허용한다",
+      "두 테이블의 키를 모두 삭제한다",
+      "Orders.CustomerID의 중복을 허용한다",
+      "Orders.CustomerID를 단독 고유 키로 강제한다"
+    ],
+    "answer": 3,
+    "explanation": "외래 키 반복을 허용해야 일대다 관계를 표현한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-44",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "question": "상품 5개 중 판매 기록이 있는 상품은 3개이며 상품당 판매 기록은 최대 한 건이다. 상품을 왼쪽으로 LEFT JOIN하면 몇 행인가?",
+    "choices": [
+      "8",
+      "5",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "일치하지 않는 상품도 포함한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-45",
+    "topic": "access.theory",
+    "concept": "access.criteria",
+    "question": "점수 59,60,75,90에서 WHERE Score>=60 AND Score<90에 맞는 값은?",
+    "choices": [
+      "60,75",
+      "59,60,75",
+      "60,75,90",
+      "75,90"
+    ],
+    "answer": 1,
+    "explanation": "60은 포함하고 90은 제외한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-46",
+    "topic": "access.theory",
+    "concept": "access.aggregate",
+    "question": "부서별 인원수 2명 이상인 부서만 표시하는 그룹 조건은?",
+    "choices": [
+      "WHERE COUNT(*)>=2",
+      "ORDER BY COUNT(*)만",
+      "GROUP BY COUNT(*)",
+      "HAVING COUNT(*)>=2"
+    ],
+    "answer": 4,
+    "explanation": "집계 조건은 HAVING이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-47",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "question": "Score가 Null,40,80,0일 때 AVG(Score)의 결과는?",
+    "choices": [
+      "60",
+      "120",
+      "40",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "Null 제외, 0 포함하여 120/3=40이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-48",
+    "topic": "access.theory",
+    "concept": "access.field-rules",
+    "question": "점수 필드에 0 이상 100 이하만 저장하도록 제한하려면 필요한 속성은?",
+    "choices": [
+      "필드 설명만",
+      "유효성 검사 규칙",
+      "기본값 50만",
+      "폼 캡션"
+    ],
+    "answer": 2,
+    "explanation": "유효성 검사 규칙이 허용값 범위를 검사한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-49",
+    "topic": "access.theory",
+    "concept": "access.form-links",
+    "question": "부모 폼의 주문번호에 따라 해당 주문의 품목만 하위 폼에 표시하려면?",
+    "choices": [
+      "부모·자식 연결 필드를 주문번호로 지정",
+      "하위 폼 제목만 주문으로 변경",
+      "자식 테이블을 전부 삭제",
+      "부모 폼의 글꼴만 변경"
+    ],
+    "answer": 1,
+    "explanation": "공통 키를 연결 필드로 사용한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-50",
+    "topic": "access.theory",
+    "concept": "access.combo-source",
+    "question": "목록 첫 열이 코드 7, 둘째 열이 상품명이고 Bound Column=1이다. 첫 열을 숨겼을 때 연결 필드에 저장될 값은?",
+    "choices": [
+      "상품명",
+      "0",
+      "Null",
+      "7"
+    ],
+    "answer": 4,
+    "explanation": "숨김 설정과 저장값은 별개다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "coverage-51",
+    "topic": "access.theory",
+    "concept": "access.form-criteria",
+    "question": "폼 입력값을 조건으로 쓰는 저장 쿼리를 다시 실행했는데 해당 폼을 닫아 둔 상태다. 예상되는 현상은?",
+    "choices": [
+      "테이블 레코드가 자동 삭제된다",
+      "조건이 반드시 정확하게 적용된다",
+      "참조값을 해석하지 못해 매개변수 입력을 요구할 수 있다",
+      "닫힌 폼의 값을 항상 자동 복원한다"
+    ],
+    "answer": 3,
+    "explanation": "폼 참조에는 해당 폼과 컨트롤이 필요하다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "coverage-52",
+    "topic": "access.theory",
+    "concept": "access.action-types",
+    "question": "연습용 복사 테이블에서 특정 레코드를 삭제하는 쿼리 종류는?",
+    "choices": [
+      "GROUP BY",
+      "DELETE",
+      "SELECT",
+      "ORDER BY"
+    ],
+    "answer": 2,
+    "explanation": "DELETE는 행을 삭제하므로 대상과 조건을 확인해야 한다.",
+    "study_priority": "extension"
+  }
+]

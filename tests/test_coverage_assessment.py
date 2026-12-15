@@ -1,0 +1,48 @@
+import sys,tempfile,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"plugins/comhwal-tutor/tools"))
+from tutor import Tutor
+
+
+class CoverageAssessmentTests(unittest.TestCase):
+    def test_grade_edition_core_and_full(self):
+        for grade,year,full,core in ((1,2026,50,45),(1,2027,52,47),(2,2026,34,31),(2,2027,36,33)):
+            for mode,n in (("coverage",full),("coverage-core",core)):
+                with self.subTest(grade=grade,year=year,mode=mode),tempfile.TemporaryDirectory() as tmp:
+                    t=Tutor(tmp)
+                    t.init(grade,"theory",f"{year}-12-31")
+                    q=t.mock_start(mode)
+                    self.assertEqual(q["total"],n)
+                    items=t.read()["pending"]["items"]
+                    self.assertEqual(len({i["concept"] for i in items}),n)
+                    self.assertTrue(all(i["item"].startswith("coverage-") for i in items))
+                    eligible={r["id"] for r in t.concept_status() if mode=="coverage" or r["study_priority"]=="core"}
+                    self.assertEqual({i["concept"] for i in items},eligible)
+                    self.assertNotIn("answer",q["current"])
+                    self.assertEqual(Tutor(tmp).status()["pending"]["current"],q["current"])
+                    r=t.mock_finish(q["id"])
+                    self.assertEqual(r["coverage_summary"]["unanswered"],n)
+                    self.assertFalse(r["official_score"])
+
+    def test_practical_phase_and_pending_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Tutor(tmp)
+            t.init(2,"practical","2027-12-31")
+            with self.assertRaises(ValueError):
+                t.mock_start("coverage")
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Tutor(tmp)
+            t.init(2,"theory","2027-12-31")
+            q=t.mock_start("coverage-core")
+            before=t.state_path.read_bytes()
+            with self.assertRaises(ValueError):
+                t.mock_start("coverage")
+            with self.assertRaises(ValueError):
+                t.lesson("computer.binary")
+            self.assertEqual(before,t.state_path.read_bytes())
+            t.abandon(q["id"])
+
+
+if __name__=="__main__":
+    unittest.main()

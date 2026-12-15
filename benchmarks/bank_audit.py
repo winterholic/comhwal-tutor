@@ -25,7 +25,8 @@ def run():
     application=defaultdict(set)
     expanded=defaultdict(Counter)
     contrast=Counter()
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json"):
+    coverage=Counter()
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json"):
         rows=load(name)
         counts[name]=len(rows)
         for q in rows:
@@ -59,10 +60,16 @@ def run():
                 wrong=[v for i,v in enumerate(feedback,1) if i!=q["answer"]]
                 if any(not isinstance(v,dict) or set(v)!={"code","note"} or not v["code"].startswith(q["concept"]+".") or not v["note"].strip() for v in wrong) or len({v["code"] for v in wrong})!=3:
                     raise ValueError("Invalid contrast distractor: "+q["id"])
+            if name=="coverage-assessment.json":
+                coverage[q["concept"]]+=1
+                if scope!=set(cards[q["concept"]].get("editions",editions)) or q.get("study_priority")!=cards[q["concept"]].get("study_priority","core"):
+                    raise ValueError("Coverage scope/priority mismatch: "+q["id"])
             if name=="pilot-assessment.json":
                 if q.get("form_version")!=2 or not q.get("pair_skill"):
                     raise ValueError("Pilot version/skill missing: "+q["id"])
                 pairs[q["concept"]].append(q)
+    if set(coverage)!=set(cards) or any(n!=1 for n in coverage.values()):
+        raise ValueError("Incomplete coverage diagnostic")
     if set(contrast)!={c["id"] for c in expansion} or any(n!=1 for n in contrast.values()):
         raise ValueError("Incomplete contrast coverage")
     base_ids={c["id"] for c in baseline}

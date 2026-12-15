@@ -546,9 +546,13 @@ class Tutor:
             if mode=="pilot-post" and not any(m["id"]==started.get("pilot-pre") and m.get("form_version")==2 for m in s.get("mock_history",[])):
                 raise ValueError("Baseline uses a different pilot form version; comparison unavailable")
             bank_file="pilot-assessment.json"
+        elif mode in ("coverage","coverage-core"):
+            bank_file="coverage-assessment.json"
         else:
             bank_file="assessment.json" if mode=="independent" else "quiz.json"
         task=me.create(s["profile"]["grade"],edition_items(load_json(ROOT/"knowledge"/bank_file),s),uuid.uuid4().hex,me.now(),mode=mode)
+        if mode in ("coverage","coverage-core"):
+            task["attempts_at_start"]=len(s["attempts"])
         if mode in ("pilot-pre","pilot-post"):
             s.setdefault("pilot_started",{})[mode]=task["id"]
             task["attempts_at_start"]=len(s["attempts"])
@@ -658,7 +662,7 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post"),default="mini")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core"),default="mini")
     sub.add_parser("concepts")
     sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")

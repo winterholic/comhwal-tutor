@@ -1,7 +1,7 @@
 # Activity reference (only when relevant)
 Safety and pending-task policy: runtime.md.
 ## Assessment
-mock_start: mini 8/12 (grade 2/1), extended 40/60, independent 20/30 separate public bank; 1 min/item. practical_start: grade 2 five/25 min, grade 1 six/30 min, Excel only. Finish distinguishes pass/fail/unverified/unsubmitted; never grade expired unsubmitted work. No blind or official exam claim.
+mock_start: mini 8/12 (grade 2/1), extended 40/60, independent 20/30; coverage 34/50 (2024–26 grade 2/1), 36/52 (2027–29); coverage-core 31/45 or 33/47. Separate public banks; 1 min/item. Coverage optional; use mini for short sessions. practical_start: grade 2 five/25 min, grade 1 six/30 min, Excel only. Finish distinguishes pass/fail/unverified/unsubmitted; never grade expired unsubmitted work. No blind or official exam claim.
 Pilot pre/post: 2024–26 grade 1/2 20/14 items; 2027–29 22/16. Agreement, pre before instruction, post after. Each once/workspace; abandoned pre blocks post; v1 pre incompatible with v2 post. Full answers for learning_report.pilot_comparison; no calibrated or causal claim.
 ## Practical routing
 Use next_activity action/topic; manual access.*→access_guide, excel.*→excel_guide; resume-guide→resume_guide. Portable SQL: access.query, access.integrated only. All other Access topics use guides; no native SQL, macro/VBA execution by tutor. Action query only learner-operated on disposable ScoresPractice. Field-properties/subform/combo-box/search-form/event-procedure are generated CSV/checklist guides, not native grading. Event guide traces code as text; never enable security settings.
@@ -11,6 +11,6 @@ Ordinary quiz choices shuffled once, preserved on restart. Recent distinct evide
 ## Setup and CLI
 Pinned Windows Python 3.11 x64; readiness failure→operator rerun Setup. Hyphenated CLI names except initialize→init, next_activity→next; report-guide --id --checks, resume-guide --id, status --compact, assessment-review --id --offset --limit. CLI finish full results; MCP summary and recent 3 histories each, aggregate guides, all completed topics. Calendar previews 14 study days. No stored data removed.
 
-Expanded theory cards use the ordinary lesson/quiz routes. Focused mode skips unseen extension concepts unless weak; explicit study remains available. Existing mini/extended, independent and pilot banks are baseline samples only, not full expanded coverage.
+Expanded theory cards use the ordinary lesson/quiz routes. Focused mode skips unseen extension concepts unless weak; explicit study remains available. Mini/extended, independent and pilot remain baseline samples. Coverage tests one question per selected concept; repeated exposure limits independence.
 
 When submit_quiz returns choice_feedback, explain that selected alternative, not a diagnosis of the learner. recent_choice_feedback is observed evidence; use the indicated correction before a fresh problem. Never reveal private choice feedback before submission.
