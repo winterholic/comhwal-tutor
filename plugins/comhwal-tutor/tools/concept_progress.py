@@ -10,6 +10,8 @@ def summarize(state, bank, concepts, allowed_topics):
     last_ordinary_day={}
     levels=defaultdict(dict)
     last_choice_feedback={}
+    last_independent_index={}
+    coverage_observations={}
     def add(item,passed,hints=0,unanswered=False):
         cid=item.get("concept")
         if cid not in by_concept:
@@ -23,12 +25,14 @@ def summarize(state, bank, concepts, allowed_topics):
         else:
             b["incorrect"]+=1
             b["hinted"]+=int(hints>0)
-    for a in state["attempts"]:
+    for index,a in enumerate(state["attempts"]):
         if a["evidence"]=="original-quiz-key":
             item=by_item.get(a["item"],{})
             add(item,a["passed"],a["hints"])
             cid=item.get("concept")
             if cid in by_concept:
+                if a["passed"] and a["hints"]==0:
+                    last_independent_index[cid]=index
                 day=a.get("day")
                 if isinstance(day,str):
                     last_ordinary_day[cid]=day
@@ -48,6 +52,9 @@ def summarize(state, bank, concepts, allowed_topics):
             add(item,item["passed"],unanswered=item["unanswered"])
             if item.get("concept") in by_concept and not item["unanswered"]:
                 recent_mock[item["concept"]]=bool(item["passed"])
+                marker=m.get("attempts_at_start")
+                if m.get("assessment_bank")=="coverage-v1" and type(marker) is int and 0<=marker<=len(state["attempts"]):
+                    coverage_observations[item["concept"]]=(marker,bool(item["passed"]))
     result=[]
     for cid,c in by_concept.items():
         b=counts[cid]
@@ -55,6 +62,10 @@ def summarize(state, bank, concepts, allowed_topics):
         # Prefer recent distinct ordinary practice over older diagnostic errors.
         # This is a teaching focus heuristic, not mastery.
         needs_review=(not all(recent)) if recent else (recent_mock.get(cid) is False)
+        observation=coverage_observations.get(cid)
+        coverage_weak=bool(observation and not observation[1] and last_independent_index.get(cid,-1)<observation[0])
+        if coverage_weak:
+            needs_review=True
         evidence=levels[cid]
         # A wrong/hinted upper-tier result returns to its prerequisite; no mastery claim.
         stage="basic"
@@ -66,6 +77,8 @@ def summarize(state, bank, concepts, allowed_topics):
                 stage="basic" if recent and not recent[-1] else "applied"
         if stage=="reasoning" and evidence.get("reasoning") is False and recent and not recent[-1]:
             stage="applied"
+        if coverage_weak:
+            stage="basic"
         result.append(dict(id=cid,topic=c["topic"],title=c["title"],study_priority=c.get("study_priority","core"),**b,
                            needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
                            recent_independent_failures=len(recent)-sum(recent),
@@ -73,12 +86,16 @@ def summarize(state, bank, concepts, allowed_topics):
                            difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
                            suggested_difficulty=stage,
                            recent_choice_feedback=last_choice_feedback.get(cid),
+                           coverage_review_needed=coverage_weak,
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
 
 def focus(rows,topic,due_review=False):
     eligible=[r for r in rows if r["topic"]==topic]
+    diagnostic_weak=[r for r in eligible if r.get("coverage_review_needed")]
+    if diagnostic_weak:
+        return min(diagnostic_weak,key=lambda r:(r.get("last_ordinary_day") or "",r["id"]))["id"]
     tagged_weak=[r for r in eligible if r.get("needs_review") and r.get("recent_choice_feedback")]
     if tagged_weak:
         return min(tagged_weak,key=lambda r:(-r.get("recent_independent_failures",1),r.get("last_ordinary_day") or "",r["id"]))["id"]

@@ -25,6 +25,36 @@ class CoverageAssessmentTests(unittest.TestCase):
                     self.assertEqual(r["coverage_summary"]["unanswered"],n)
                     self.assertFalse(r["official_score"])
 
+    def test_wrong_diagnostic_reopens_previously_studied_concept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Tutor(tmp)
+            t.init(2,"theory","2027-12-31")
+            concept="computer.binary"
+            q=t.quiz("computer.general",concept)
+            t.submit_quiz(q["id"],t.read()["pending"]["answer"],0)
+            q=t.mock_start("coverage")
+            items=t.read()["pending"]["items"]
+            for i,item in enumerate(items,1):
+                choice=item["answer"]%4+1 if item["concept"]==concept else item["answer"]
+                public=t.mock_answer(q["id"],i,choice)
+                self.assertNotIn("correct",public)
+            r=t.mock_finish(q["id"])
+            self.assertEqual(r["correct"],r["total"]-1)
+            self.assertEqual(t.learning_report()["latest_coverage"]["coverage_summary"]["assessed"],36)
+            def row():
+                return next(c for c in t.concept_status() if c["id"]==concept)
+            self.assertTrue(row()["coverage_review_needed"])
+            self.assertTrue(row()["needs_review"])
+            self.assertEqual(t.next_activity()["suggested_concept"],concept)
+            self.assertEqual(t.next_activity()["suggested_difficulty"],"basic")
+            q=t.quiz("computer.general",concept)
+            t.submit_quiz(q["id"],t.read()["pending"]["answer"],1)
+            self.assertTrue(row()["coverage_review_needed"])
+            q=t.quiz("computer.general",concept)
+            t.submit_quiz(q["id"],t.read()["pending"]["answer"],0)
+            self.assertFalse(row()["coverage_review_needed"])
+            self.assertEqual(t.status()["attempts"],3)
+
     def test_practical_phase_and_pending_guard(self):
         with tempfile.TemporaryDirectory() as tmp:
             t=Tutor(tmp)

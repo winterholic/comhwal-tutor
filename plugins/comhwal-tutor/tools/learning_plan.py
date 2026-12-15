@@ -63,6 +63,10 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     due=[t for t in status["due"] if t in supported and unlocked(t)]
     if due:
         return auto(min(due,key=lambda t:(progress[t].get("due",""),progress[t].get("mastered",False),t)),"due-review")
+    diagnostic_weak=[r for r in concept_rows if r.get("coverage_review_needed") and r["topic"] in status["available_quiz"] and unlocked(r["topic"])]
+    if diagnostic_weak:
+        row=diagnostic_weak[0]
+        return dict(auto(row["topic"],"coverage-diagnostic-review"),suggested_concept=row["id"],suggested_difficulty="basic")
     new=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]] and unlocked(t["id"])]
     if new:
         return auto(new[0],"new-topic")

@@ -11,6 +11,6 @@ Ordinary quiz choices shuffled once, preserved on restart. Recent distinct evide
 ## Setup and CLI
 Pinned Windows Python 3.11 x64; readiness failure→operator rerun Setup. Hyphenated CLI names except initialize→init, next_activity→next; report-guide --id --checks, resume-guide --id, status --compact, assessment-review --id --offset --limit. CLI finish full results; MCP summary and recent 3 histories each, aggregate guides, all completed topics. Calendar previews 14 study days. No stored data removed.
 
-Expanded theory cards use the ordinary lesson/quiz routes. Focused mode skips unseen extension concepts unless weak; explicit study remains available. Mini/extended, independent and pilot remain baseline samples. Coverage tests one question per selected concept; repeated exposure limits independence.
+Expanded theory cards use the ordinary lesson/quiz routes. Focused mode skips unseen extension concepts unless weak; explicit study remains available. Mini/extended, independent and pilot remain baseline samples. Coverage tests one question per selected concept; repeated exposure limits independence. Wrong coverage answers trigger basic review until a later unhinted pass or new correct coverage answer; unanswered is not an error diagnosis.
 
 When submit_quiz returns choice_feedback, explain that selected alternative, not a diagnosis of the learner. recent_choice_feedback is observed evidence; use the indicated correction before a fresh problem. Never reveal private choice feedback before submission.
