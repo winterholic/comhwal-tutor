@@ -5,15 +5,15 @@
   "topics": {
     "computer.general": {
       "priority": "core",
-      "estimated_minutes": 120
+      "estimated_minutes": 180
     },
     "excel.theory": {
       "priority": "core",
-      "estimated_minutes": 100
+      "estimated_minutes": 160
     },
     "access.theory": {
       "priority": "core",
-      "estimated_minutes": 100
+      "estimated_minutes": 160
     },
     "excel.references": {
       "priority": "core",

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "computer.binary",
+    "topic": "computer.general",
+    "title": "이진수와 비트 연산",
+    "principle": "이진수는 각 자리에 2의 거듭제곱 값을 부여한다. AND는 두 비트가 모두 1일 때 1이다.",
+    "check": "1010₂는 8+2=10이다.",
+    "misconception": "이진수 10을 십진수 10으로 읽지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.units",
+    "topic": "computer.general",
+    "title": "저장 단위와 전송량",
+    "principle": "1바이트는 8비트다. KiB는 1024바이트이고 kB는 1000바이트다. 속도와 용량의 단위를 구분한다.",
+    "check": "16비트=2바이트.",
+    "misconception": "Mb/s의 b를 바이트로 계산하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.cache",
+    "topic": "computer.general",
+    "title": "캐시·메모리 계층",
+    "principle": "캐시는 자주 접근하는 정보를 빠르게 재사용하기 위한 공간이며 CPU 캐시와 RAM, 저장장치의 역할은 다르다.",
+    "check": "같은 데이터를 반복 참조하면 캐시 적중이 늘 수 있다.",
+    "misconception": "캐시가 모든 파일을 영구 보존하는 것은 아니다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.file-paths",
+    "topic": "computer.general",
+    "title": "경로·파일 형식",
+    "principle": "절대 경로는 루트 기준, 상대 경로는 현재 위치 기준이다. 확장자만 바꿔도 파일 내부 형식은 자동 변환되지 않는다.",
+    "check": "현재 D:\\작업에서 하위 data 폴더는 data로 참조할 수 있다.",
+    "misconception": "확장자가 같다고 내용까지 동일하지 않다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.backup",
+    "topic": "computer.general",
+    "title": "백업 방식과 복구",
+    "principle": "전체 백업은 대상 전체, 증분은 직전 백업 이후 변경분, 차등은 직전 전체 백업 이후 변경분을 저장한다.",
+    "check": "월요일 전체·화요일 증분·수요일 증분 복구에는 세 백업이 필요할 수 있다.",
+    "misconception": "동기화만으로 삭제나 손상까지 복구할 수 있다고 단정하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.auth",
+    "topic": "computer.general",
+    "title": "인증과 접근 권한",
+    "principle": "인증은 신원 확인, 인가는 허용된 동작 결정이다. 서로 다른 인증 요소를 결합하면 단일 요소 탈취 위험을 줄일 수 있다.",
+    "check": "비밀번호와 등록된 보안키는 서로 다른 요소다.",
+    "misconception": "비밀번호 두 개는 반드시 다중 요소 인증인 것은 아니다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.network-devices",
+    "topic": "computer.general",
+    "title": "네트워크 장비",
+    "principle": "스위치는 일반적으로 LAN에서 MAC 주소 기반 전달, 라우터는 IP 네트워크 사이 패킷 전달을 담당한다.",
+    "check": "다른 IP 네트워크로 나갈 때 기본 게이트웨이를 사용한다.",
+    "misconception": "스위치와 라우터의 계층 역할을 혼동하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.protocols",
+    "topic": "computer.general",
+    "title": "인터넷 서비스 프로토콜",
+    "principle": "DNS는 이름을 해석하고 DHCP는 IP 설정을 할당한다. SMTP는 메일 전송, IMAP은 서버 메일 접근에 사용된다.",
+    "check": "웹 주소 해석과 자동 IP 할당은 서로 다른 기능이다.",
+    "misconception": "메일 수신과 발송 프로토콜을 혼동하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.multimedia",
+    "topic": "computer.general",
+    "title": "멀티미디어와 압축",
+    "principle": "무손실 압축은 원본 데이터를 정확히 복원할 수 있고 손실 압축은 일부 정보를 버려 크기를 줄인다.",
+    "check": "PNG는 무손실 이미지 압축의 예다.",
+    "misconception": "손실 압축과 파일 크기 감소를 항상 같은 것으로 보지 않는다.",
+    "study_priority": "extension",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "computer.os-process",
+    "topic": "computer.general",
+    "title": "프로세스와 스레드",
+    "principle": "프로세스는 실행 중인 프로그램의 자원 단위이고 스레드는 실행 흐름이다. 같은 프로세스의 스레드는 주소 공간을 공유한다.",
+    "check": "브라우저 작업이 여러 스레드에서 실행될 수 있다.",
+    "misconception": "프로세스와 저장된 실행 파일은 동일하지 않다.",
+    "study_priority": "extension",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.mixed-reference",
+    "topic": "excel.theory",
+    "title": "혼합 참조와 채우기",
+    "principle": "$가 붙은 행 또는 열만 고정된다. 수식을 복사하면 상대 참조 부분만 이동한다.",
+    "check": "$A2는 A열 고정, 행은 이동한다.",
+    "misconception": "$A$2와 $A2를 같은 참조로 보지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.operator",
+    "topic": "excel.theory",
+    "title": "수식 연산 순서",
+    "principle": "괄호가 계산 순서를 정하고 일반적인 산술에서는 곱셈·나눗셈이 덧셈·뺄셈보다 우선한다.",
+    "check": "=2+3*4는 14이다.",
+    "misconception": "왼쪽부터 무조건 계산하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.counting",
+    "topic": "excel.theory",
+    "title": "개수·빈 셀·평균",
+    "principle": "COUNT는 숫자, COUNTA는 비어 있지 않은 값, COUNTBLANK는 빈 셀을 센다. AVERAGE는 범위의 숫자 값을 평균낸다.",
+    "check": "0은 숫자이며 빈 셀과 다르다.",
+    "misconception": "숫자 0이 평균 계산에서 제외된다고 생각하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.rounding",
+    "topic": "excel.theory",
+    "title": "반올림·올림·내림",
+    "principle": "ROUND는 지정 자릿수에서 반올림하고 ROUNDUP은 0에서 멀어지며 ROUNDDOWN은 0에 가까워진다. INT는 아래쪽 정수다.",
+    "check": "ROUNDUP(-2.1,0)=-3, ROUNDDOWN(-2.1,0)=-2.",
+    "misconception": "음수에서 INT와 ROUNDDOWN을 혼동하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.logical",
+    "topic": "excel.theory",
+    "title": "논리 함수와 중첩",
+    "principle": "AND는 전부 참, OR는 하나 이상 참, IF는 논리 검사 결과에 따라 두 값을 선택한다.",
+    "check": "AND(TRUE,FALSE)는 FALSE이다.",
+    "misconception": "OR를 두 조건이 모두 참인 것으로 착각하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.criteria",
+    "topic": "excel.theory",
+    "title": "조건 집계와 비교 연산",
+    "principle": "COUNTIF는 조건을 만족하는 개수, SUMIF는 조건을 만족하는 값의 합계를 구한다. 비교 연산자와 참조를 &로 연결할 수 있다.",
+    "check": "COUNTIF(A1:A5,\">=\"&B1)은 기준 셀 이상인 개수를 센다.",
+    "misconception": "문자열 \">=B1\"은 B1 참조를 조합한 식과 다르다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.conditional-rules",
+    "topic": "excel.theory",
+    "title": "조건부 서식 기준 참조",
+    "principle": "수식 기반 조건부 서식은 적용 범위의 왼쪽 위 셀에 대해 식을 정의하고 상대 참조를 각 셀로 이동한다.",
+    "check": "A2:C5에서 =$B2>=70은 행별 B열을 검사한다.",
+    "misconception": "$B$2는 행이 변하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.filter-logic",
+    "topic": "excel.theory",
+    "title": "고급 필터 조건표",
+    "principle": "고급 필터 조건 범위에서 같은 행의 여러 필드 조건은 AND, 다른 행의 조건은 OR로 해석된다. 머리글은 원본과 대응해야 한다.",
+    "check": "지역=A와 점수>=70을 같은 행에 쓰면 동시에 적용된다.",
+    "misconception": "조건 범위에 완전히 빈 조건 행을 포함하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.pivot-aggregation",
+    "topic": "excel.theory",
+    "title": "피벗 집계와 데이터 표",
+    "principle": "피벗 테이블은 그룹별로 합계·개수·평균 등을 계산한다. 숫자와 텍스트 저장 유형에 따라 기본 집계가 달라질 수 있다.",
+    "check": "지역을 행, 매출을 값 합계로 지정한다.",
+    "misconception": "개수와 합계를 혼동하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "excel.chart-elements",
+    "topic": "excel.theory",
+    "title": "차트 종류와 구성 요소",
+    "principle": "범주는 비교 대상, 계열은 데이터 묶음, 범례는 계열 구분을 돕는다. 꺾은선형은 순서 있는 변화, 막대형은 범주 비교에 적합하다.",
+    "check": "월별 매출은 순서 있는 시계열이다.",
+    "misconception": "차트 제목과 범례를 같은 것으로 보지 않는다.",
+    "study_priority": "extension",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.relationships",
+    "topic": "access.theory",
+    "title": "일대다 관계와 참조 무결성",
+    "principle": "일대다에서 부모 기본 키는 고유하고 자식 외래 키는 반복 가능하다. 참조 무결성은 존재하지 않는 부모 참조를 제한한다.",
+    "check": "한 학생이 여러 과목 결과를 가질 수 있다.",
+    "misconception": "자식 외래 키를 무조건 기본 키로 만들지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.join-types",
+    "topic": "access.theory",
+    "title": "내부·외부 조인",
+    "principle": "INNER JOIN은 조건에 맞는 행, LEFT JOIN은 왼쪽 행을 유지하고 일치하지 않는 오른쪽 값은 Null로 표현한다.",
+    "check": "점수가 없는 학생도 보려면 학생을 왼쪽에 둔다.",
+    "misconception": "왼쪽 조인 후 오른쪽 열 WHERE 조건에 주의한다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.criteria",
+    "topic": "access.theory",
+    "title": "쿼리 조건과 논리",
+    "principle": "WHERE는 개별 레코드를 필터링한다. AND/OR와 비교 연산자, 괄호로 조건 범위를 결정한다.",
+    "check": "Score>=70 AND ClassCode='A'는 두 조건을 모두 요구한다.",
+    "misconception": "괄호 없는 복합식의 논리 순서를 확인한다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.aggregate",
+    "topic": "access.theory",
+    "title": "GROUP BY와 HAVING",
+    "principle": "GROUP BY는 동일 값의 행을 묶고 HAVING은 집계된 그룹을 필터링한다. WHERE는 집계 전에 행을 거른다.",
+    "check": "반 평균 70 이상인 그룹은 HAVING AVG(Score)>=70으로 표현한다.",
+    "misconception": "개별 점수 조건과 그룹 평균 조건을 혼동하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.null",
+    "topic": "access.theory",
+    "title": "Null·빈 값·집계",
+    "principle": "Null은 값 없음 또는 미상 상태이며 0과 다르다. COUNT(*)는 행을 세고 COUNT(필드)는 Null이 아닌 값만 센다.",
+    "check": "점수 0, Null, 80이면 COUNT(Score)=2다.",
+    "misconception": "Null을 =Null로 비교하는 대신 IS NULL을 사용한다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.field-rules",
+    "topic": "access.theory",
+    "title": "필드 속성과 입력 마스크",
+    "principle": "입력 마스크는 입력 형식, 기본값은 새 레코드 초기값, 유효성 검사는 허용 조건, 필수 속성은 Null 허용 여부를 제어한다.",
+    "check": "점수 범위 0~100은 유효성 검사 규칙으로 제한한다.",
+    "misconception": "기본값 0이 범위 제한을 대신하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.form-links",
+    "topic": "access.theory",
+    "title": "폼·하위 폼 연결 속성",
+    "principle": "폼 레코드 원본은 데이터 집합, 컨트롤 원본은 개별 필드/식이다. 하위 폼은 부모와 자식 연결 필드에 따라 레코드를 표시한다.",
+    "check": "부모·자식 연결에 StudentID를 지정한다.",
+    "misconception": "하위 폼의 캡션이 연결 필드를 대신하지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.combo-source",
+    "topic": "access.theory",
+    "title": "콤보 상자의 행·컨트롤 원본",
+    "principle": "Row Source는 목록 데이터, Control Source는 연결 필드, Bound Column은 선택 시 저장할 열을 정한다.",
+    "check": "코드 A를 저장하며 화면에는 기초반을 표시할 수 있다.",
+    "misconception": "첫 번째 열을 숨겨도 바운드 열이 자동 변경되지 않는다.",
+    "study_priority": "core",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.form-criteria",
+    "topic": "access.theory",
+    "title": "폼 참조 검색 조건",
+    "principle": "Access 쿼리는 열린 폼의 컨트롤 값을 Forms 컬렉션을 통해 참조할 수 있다. 비연결 컨트롤은 입력값을 레코드 필드에 직접 저장하지 않는다.",
+    "check": "[Forms]![frmSearch]![txtClass]는 해당 열린 폼 컨트롤 값을 참조한다.",
+    "misconception": "폼과 컨트롤 이름 오타가 매개변수 입력으로 나타날 수 있다.",
+    "study_priority": "extension",
+    "scope_status": "supplementary-unverified"
+  },
+  {
+    "id": "access.action-types",
+    "topic": "access.theory",
+    "title": "실행 쿼리와 조회 쿼리",
+    "principle": "SELECT는 조회, UPDATE는 수정, INSERT는 추가, DELETE는 삭제를 위한 문장이다. 실행 쿼리는 대상과 조건을 먼저 검토한다.",
+    "check": "복사 테이블의 변경 대상 행을 SELECT로 먼저 확인한다.",
+    "misconception": "실행 쿼리를 조회처럼 취급하지 않는다.",
+    "study_priority": "extension",
+    "scope_status": "supplementary-unverified"
+  }
+]

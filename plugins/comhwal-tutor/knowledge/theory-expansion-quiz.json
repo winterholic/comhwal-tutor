@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "expansion-01-1",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "difficulty": "basic",
+    "question": "이진수 1101의 십진수 값은?",
+    "choices": [
+      "13",
+      "11",
+      "12",
+      "14"
+    ],
+    "answer": 1,
+    "explanation": "8+4+1=13이다."
+  },
+  {
+    "id": "expansion-01-2",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "difficulty": "basic",
+    "question": "십진수 9를 이진수로 표현한 것은?",
+    "choices": [
+      "1010",
+      "1100",
+      "0111",
+      "1001"
+    ],
+    "answer": 4,
+    "explanation": "9=8+1이다."
+  },
+  {
+    "id": "expansion-01-3",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "difficulty": "applied",
+    "question": "1010과 1100을 비트 단위 AND 하면?",
+    "choices": [
+      "0110",
+      "0100",
+      "1000",
+      "1110"
+    ],
+    "answer": 3,
+    "explanation": "각 자리에서 둘 다 1인 자리만 남긴다."
+  },
+  {
+    "id": "expansion-01-4",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "difficulty": "reasoning",
+    "question": "8비트 부호 없는 정수의 표현 범위는?",
+    "choices": [
+      "0~256",
+      "0~255",
+      "1~256",
+      "-128~127"
+    ],
+    "answer": 2,
+    "explanation": "2의 8제곱인 256개의 값이 있고 0부터 시작한다."
+  },
+  {
+    "id": "expansion-02-1",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "difficulty": "basic",
+    "question": "24비트는 몇 바이트인가?",
+    "choices": [
+      "8",
+      "24",
+      "192",
+      "3"
+    ],
+    "answer": 4,
+    "explanation": "24를 8로 나눈다."
+  },
+  {
+    "id": "expansion-02-2",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "difficulty": "basic",
+    "question": "2 KiB는 몇 바이트인가?",
+    "choices": [
+      "1024",
+      "16384",
+      "2048",
+      "2000"
+    ],
+    "answer": 3,
+    "explanation": "2×1024=2048이다."
+  },
+  {
+    "id": "expansion-02-3",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "difficulty": "applied",
+    "question": "오버헤드 없이 80 Mb/s로 데이터를 전송하면 초당 몇 MB인가?",
+    "choices": [
+      "8",
+      "10",
+      "80",
+      "640"
+    ],
+    "answer": 2,
+    "explanation": "십진 단위에서 8비트가 1바이트다."
+  },
+  {
+    "id": "expansion-02-4",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "difficulty": "reasoning",
+    "question": "1 MiB 파일 네 개의 총 크기는 몇 KiB인가?",
+    "choices": [
+      "4096",
+      "4000",
+      "1024",
+      "8192"
+    ],
+    "answer": 1,
+    "explanation": "1 MiB=1024 KiB이므로 네 배다."
+  },
+  {
+    "id": "expansion-03-1",
+    "topic": "computer.general",
+    "concept": "computer.cache",
+    "difficulty": "basic",
+    "question": "CPU 캐시의 주요 목적은?",
+    "choices": [
+      "인터넷 주소 할당",
+      "화면 밝기 조절",
+      "메모리 접근 지연 감소",
+      "전원 차단 후 모든 파일 보존"
+    ],
+    "answer": 3,
+    "explanation": "자주 쓰는 명령과 데이터를 가까운 저장 공간에서 재사용한다."
+  },
+  {
+    "id": "expansion-03-2",
+    "topic": "computer.general",
+    "concept": "computer.cache",
+    "difficulty": "basic",
+    "question": "캐시 적중은 어떤 상황인가?",
+    "choices": [
+      "CPU 전원이 꺼짐",
+      "필요한 데이터가 캐시에 있음",
+      "SSD 용량이 가득 참",
+      "파일을 휴지통으로 보냄"
+    ],
+    "answer": 2,
+    "explanation": "적중이면 하위 저장 계층 접근을 줄일 수 있다."
+  },
+  {
+    "id": "expansion-03-3",
+    "topic": "computer.general",
+    "concept": "computer.cache",
+    "difficulty": "applied",
+    "question": "같은 작은 배열을 반복 읽을 때 빨라질 수 있는 이유는?",
+    "choices": [
+      "캐시 재사용",
+      "디스크 용량 증가",
+      "IP 변경",
+      "파일 확장자 변경"
+    ],
+    "answer": 1,
+    "explanation": "시간적 지역성으로 캐시 적중이 증가할 수 있다."
+  },
+  {
+    "id": "expansion-03-4",
+    "topic": "computer.general",
+    "concept": "computer.cache",
+    "difficulty": "reasoning",
+    "question": "전원이 끊기고 일반적인 CPU 캐시와 SSD만 비교하면?",
+    "choices": [
+      "캐시 데이터만 영구 보존된다",
+      "둘 모두 항상 지워진다",
+      "둘 모두 항상 RAM으로 이동한다",
+      "SSD에 저장된 파일은 보통 남는다"
+    ],
+    "answer": 4,
+    "explanation": "SSD는 비휘발성 저장장치이고 일반 CPU 캐시는 휘발성이다."
+  },
+  {
+    "id": "expansion-04-1",
+    "topic": "computer.general",
+    "concept": "computer.file-paths",
+    "difficulty": "basic",
+    "question": "Windows에서 절대 경로인 예는?",
+    "choices": [
+      ".\\a.txt",
+      "C:\\Work\\a.txt",
+      "a.txt",
+      "..\\a.txt"
+    ],
+    "answer": 2,
+    "explanation": "드라이브와 루트부터 위치를 지정한다."
+  },
+  {
+    "id": "expansion-04-2",
+    "topic": "computer.general",
+    "concept": "computer.file-paths",
+    "difficulty": "basic",
+    "question": "폴더 경로에서 ..의 일반적인 의미는?",
+    "choices": [
+      "상위 폴더",
+      "현재 파일 확장자",
+      "시스템 시간",
+      "새 파일 생성"
+    ],
+    "answer": 1,
+    "explanation": "상위 디렉터리를 나타낸다."
+  },
+  {
+    "id": "expansion-04-3",
+    "topic": "computer.general",
+    "concept": "computer.file-paths",
+    "difficulty": "applied",
+    "question": "C:\\Work\\Data에서 ..\\report.txt가 가리키는 위치는?",
+    "choices": [
+      "C:\\Work\\Data\\report.txt",
+      "C:\\report.txt",
+      "C:\\Data\\report.txt",
+      "C:\\Work\\report.txt"
+    ],
+    "answer": 4,
+    "explanation": "Data의 부모는 Work이다."
+  },
+  {
+    "id": "expansion-04-4",
+    "topic": "computer.general",
+    "concept": "computer.file-paths",
+    "difficulty": "reasoning",
+    "question": "사진.jpg를 사진.png로 이름만 변경했을 때 옳은 설명은?",
+    "choices": [
+      "해상도가 자동 두 배가 된다",
+      "압축률이 항상 0이 된다",
+      "실제 이미지 인코딩은 변환되지 않는다",
+      "반드시 PNG로 재인코딩된다"
+    ],
+    "answer": 3,
+    "explanation": "확장자 변경은 파일 내용 변환과 다르다."
+  },
+  {
+    "id": "expansion-05-1",
+    "topic": "computer.general",
+    "concept": "computer.backup",
+    "difficulty": "basic",
+    "question": "차등 백업의 비교 기준은?",
+    "choices": [
+      "최근 전체 백업",
+      "항상 어제 자정",
+      "최초 파일 생성",
+      "현재 화면"
+    ],
+    "answer": 1,
+    "explanation": "마지막 전체 백업 이후 변경분을 담는다."
+  },
+  {
+    "id": "expansion-05-2",
+    "topic": "computer.general",
+    "concept": "computer.backup",
+    "difficulty": "basic",
+    "question": "백업의 복구 가능성을 직접 확인하는 방법은?",
+    "choices": [
+      "백업 파일 이름 변경",
+      "보안 기능 해제",
+      "원본 파일 삭제",
+      "별도 환경에서 복원 시험"
+    ],
+    "answer": 4,
+    "explanation": "복원 시험으로 실제 복구 가능성을 확인한다."
+  },
+  {
+    "id": "expansion-05-3",
+    "topic": "computer.general",
+    "concept": "computer.backup",
+    "difficulty": "applied",
+    "question": "월요일 전체, 화·수요일 증분 백업으로 수요일 상태 복원에 필요한 것은?",
+    "choices": [
+      "화요일 증분만",
+      "전체 백업만",
+      "전체와 화·수 증분",
+      "수요일 증분만"
+    ],
+    "answer": 3,
+    "explanation": "증분 체인은 누적 변경을 순서대로 복원해야 한다."
+  },
+  {
+    "id": "expansion-05-4",
+    "topic": "computer.general",
+    "concept": "computer.backup",
+    "difficulty": "reasoning",
+    "question": "월요일 전체, 화·수요일 차등 백업에서 수요일 상태를 복구하려면?",
+    "choices": [
+      "수요일 차등만",
+      "월요일 전체와 수요일 차등",
+      "화요일 차등만",
+      "화·수요일 차등만"
+    ],
+    "answer": 2,
+    "explanation": "최신 차등에 전체 이후 변경분이 포함된다."
+  },
+  {
+    "id": "expansion-06-1",
+    "topic": "computer.general",
+    "concept": "computer.auth",
+    "difficulty": "basic",
+    "question": "인증에 해당하는 작업은?",
+    "choices": [
+      "문서 수정 권한 배정",
+      "디스크 압축",
+      "폴더 정렬",
+      "로그인 사용자의 신원 확인"
+    ],
+    "answer": 4,
+    "explanation": "인증은 주체가 누구인지 확인한다."
+  },
+  {
+    "id": "expansion-06-2",
+    "topic": "computer.general",
+    "concept": "computer.auth",
+    "difficulty": "basic",
+    "question": "다중 요소 인증의 예로 적절한 것은?",
+    "choices": [
+      "사용자 이름 두 개",
+      "문서 이름과 확장자",
+      "비밀번호와 등록된 보안키",
+      "비밀번호와 다른 비밀번호"
+    ],
+    "answer": 3,
+    "explanation": "지식 요소와 소유 요소를 결합한다."
+  },
+  {
+    "id": "expansion-06-3",
+    "topic": "computer.general",
+    "concept": "computer.auth",
+    "difficulty": "applied",
+    "question": "로그인은 성공했지만 특정 폴더 수정이 금지된 이유는?",
+    "choices": [
+      "DNS 주소가 변경됨",
+      "인가 정책에 수정 권한이 없음",
+      "인증이 반드시 실패함",
+      "RAM이 부족함"
+    ],
+    "answer": 2,
+    "explanation": "인증 성공이 모든 권한을 의미하지 않는다."
+  },
+  {
+    "id": "expansion-06-4",
+    "topic": "computer.general",
+    "concept": "computer.auth",
+    "difficulty": "reasoning",
+    "question": "업무에 필요한 파일의 읽기 권한만 주는 원칙은?",
+    "choices": [
+      "최소 권한",
+      "최대 권한",
+      "무조건 익명 접근",
+      "전체 디스크 공유"
+    ],
+    "answer": 1,
+    "explanation": "필요한 작업 범위만 권한을 부여한다."
+  },
+  {
+    "id": "expansion-07-1",
+    "topic": "computer.general",
+    "concept": "computer.network-devices",
+    "difficulty": "basic",
+    "question": "서로 다른 IP 네트워크 사이 패킷 전달이 주 역할인 장비는?",
+    "choices": [
+      "프린터",
+      "모니터",
+      "라우터",
+      "키보드"
+    ],
+    "answer": 3,
+    "explanation": "라우터가 경로를 선택한다."
+  },
+  {
+    "id": "expansion-07-2",
+    "topic": "computer.general",
+    "concept": "computer.network-devices",
+    "difficulty": "basic",
+    "question": "일반적인 이더넷 스위치의 프레임 전달 기준은?",
+    "choices": [
+      "문서 제목",
+      "MAC 주소",
+      "파일 확장자",
+      "화면 해상도"
+    ],
+    "answer": 2,
+    "explanation": "2계층 스위치는 MAC 주소 테이블을 사용한다."
+  },
+  {
+    "id": "expansion-07-3",
+    "topic": "computer.general",
+    "concept": "computer.network-devices",
+    "difficulty": "applied",
+    "question": "같은 LAN의 PC끼리 통신하고 외부 인터넷은 연결되지 않을 때 적절한 설명은?",
+    "choices": [
+      "로컬 통신은 가능할 수 있다",
+      "LAN도 반드시 전부 중단된다",
+      "SSD가 자동 삭제된다",
+      "MAC 주소가 모두 같아진다"
+    ],
+    "answer": 1,
+    "explanation": "외부 연결과 로컬 네트워크 동작은 별개다."
+  },
+  {
+    "id": "expansion-07-4",
+    "topic": "computer.general",
+    "concept": "computer.network-devices",
+    "difficulty": "reasoning",
+    "question": "다른 네트워크의 주소로 가는 경로가 없고 기본 게이트웨이도 없다면?",
+    "choices": [
+      "모든 파일이 암호화된다",
+      "CPU 속도가 두 배가 된다",
+      "DNS가 라우팅을 대신한다",
+      "해당 외부 네트워크 통신이 제한된다"
+    ],
+    "answer": 4,
+    "explanation": "네트워크 사이 전달 경로가 필요하다."
+  },
+  {
+    "id": "expansion-08-1",
+    "topic": "computer.general",
+    "concept": "computer.protocols",
+    "difficulty": "basic",
+    "question": "자동으로 IP 주소 설정을 할당하는 프로토콜은?",
+    "choices": [
+      "HTTPS",
+      "DHCP",
+      "SMTP",
+      "IMAP"
+    ],
+    "answer": 2,
+    "explanation": "DHCP는 주소 등 네트워크 설정을 제공한다."
+  },
+  {
+    "id": "expansion-08-2",
+    "topic": "computer.general",
+    "concept": "computer.protocols",
+    "difficulty": "basic",
+    "question": "전자우편 발송에 주로 사용하는 프로토콜은?",
+    "choices": [
+      "SMTP",
+      "DNS",
+      "DHCP",
+      "ARP"
+    ],
+    "answer": 1,
+    "explanation": "SMTP는 메일 전송에 쓰인다."
+  },
+  {
+    "id": "expansion-08-3",
+    "topic": "computer.general",
+    "concept": "computer.protocols",
+    "difficulty": "applied",
+    "question": "메일 서버에 저장된 메시지를 여러 기기에서 동기화해 읽는 데 적합한 것은?",
+    "choices": [
+      "FTP 전용",
+      "DHCP",
+      "NTP",
+      "IMAP"
+    ],
+    "answer": 4,
+    "explanation": "IMAP은 서버의 메일함 접근과 동기화를 지원한다."
+  },
+  {
+    "id": "expansion-08-4",
+    "topic": "computer.general",
+    "concept": "computer.protocols",
+    "difficulty": "reasoning",
+    "question": "IP 주소로 웹 서버에 접근 가능하지만 이름으로 접근할 수 없다면 우선 확인할 기능은?",
+    "choices": [
+      "프린터 드라이버",
+      "텍스트 압축",
+      "DNS 이름 해석",
+      "CPU 캐시"
+    ],
+    "answer": 3,
+    "explanation": "이름을 IP로 해석하는 단계에 문제가 있을 수 있다."
+  },
+  {
+    "id": "expansion-09-1",
+    "topic": "computer.general",
+    "concept": "computer.multimedia",
+    "difficulty": "basic",
+    "question": "원본 픽셀 복원이 가능한 압축 방식은?",
+    "choices": [
+      "무손실 압축",
+      "손실 압축만",
+      "삭제",
+      "화면 축소만"
+    ],
+    "answer": 1,
+    "explanation": "무손실 압축은 원본을 정확히 복원한다."
+  },
+  {
+    "id": "expansion-09-2",
+    "topic": "computer.general",
+    "concept": "computer.multimedia",
+    "difficulty": "basic",
+    "question": "일반적인 JPEG 사진 저장의 특징은?",
+    "choices": [
+      "항상 모든 픽셀 완전 복원",
+      "오디오 전용",
+      "텍스트 파일 전용",
+      "손실 압축을 사용할 수 있음"
+    ],
+    "answer": 4,
+    "explanation": "일반 JPEG 압축은 일부 정보를 잃을 수 있다."
+  },
+  {
+    "id": "expansion-09-3",
+    "topic": "computer.general",
+    "concept": "computer.multimedia",
+    "difficulty": "applied",
+    "question": "1000×1000 픽셀 24비트 비압축 이미지의 픽셀 데이터 크기는?",
+    "choices": [
+      "24,000,000바이트",
+      "300,000바이트",
+      "3,000,000바이트",
+      "1,000,000바이트"
+    ],
+    "answer": 3,
+    "explanation": "픽셀당 3바이트이며 헤더와 패딩은 제외한다."
+  },
+  {
+    "id": "expansion-09-4",
+    "topic": "computer.general",
+    "concept": "computer.multimedia",
+    "difficulty": "reasoning",
+    "question": "계산 데이터의 정확한 복원이 필수인 파일을 줄일 때 적절한 선택은?",
+    "choices": [
+      "확장자 변경",
+      "무손실 압축",
+      "일부 숫자를 버리는 손실 압축",
+      "임의 값 치환"
+    ],
+    "answer": 2,
+    "explanation": "정확한 복원을 보장하는 방식이 필요하다."
+  },
+  {
+    "id": "expansion-10-1",
+    "topic": "computer.general",
+    "concept": "computer.os-process",
+    "difficulty": "basic",
+    "question": "프로세스의 의미로 가장 적절한 것은?",
+    "choices": [
+      "저장장치의 빈 공간",
+      "파일 확장자",
+      "네트워크 케이블",
+      "실행 중인 프로그램 인스턴스"
+    ],
+    "answer": 4,
+    "explanation": "프로세스는 실행 자원과 상태를 가진다."
+  },
+  {
+    "id": "expansion-10-2",
+    "topic": "computer.general",
+    "concept": "computer.os-process",
+    "difficulty": "basic",
+    "question": "한 프로세스의 스레드들이 일반적으로 공유하는 것은?",
+    "choices": [
+      "각 스레드의 프로그램 카운터",
+      "독립된 파일 시스템 전체",
+      "프로세스 주소 공간",
+      "각 스레드의 개별 스택"
+    ],
+    "answer": 3,
+    "explanation": "스레드마다 스택과 실행 상태는 별도일 수 있다."
+  },
+  {
+    "id": "expansion-10-3",
+    "topic": "computer.general",
+    "concept": "computer.os-process",
+    "difficulty": "applied",
+    "question": "두 스레드가 같은 변수에 동시에 쓰면 발생 가능한 문제는?",
+    "choices": [
+      "화면 확대",
+      "경쟁 상태",
+      "DNS 자동 갱신",
+      "디스크 포맷"
+    ],
+    "answer": 2,
+    "explanation": "동기화가 없으면 실행 순서에 따라 결과가 달라질 수 있다."
+  },
+  {
+    "id": "expansion-10-4",
+    "topic": "computer.general",
+    "concept": "computer.os-process",
+    "difficulty": "reasoning",
+    "question": "코어가 하나여도 여러 실행 작업이 번갈아 진행되는 이유는?",
+    "choices": [
+      "운영체제의 스케줄링",
+      "저장장치의 비휘발성",
+      "모니터 색상",
+      "파일 확장자"
+    ],
+    "answer": 1,
+    "explanation": "시간을 분할해 실행 기회를 배정할 수 있다."
+  },
+  {
+    "id": "expansion-11-1",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "difficulty": "basic",
+    "question": "A$2에서 고정된 부분은?",
+    "choices": [
+      "행과 열 모두",
+      "없음",
+      "2행",
+      "A열"
+    ],
+    "answer": 3,
+    "explanation": "행 번호 앞에만 $가 있다."
+  },
+  {
+    "id": "expansion-11-2",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "difficulty": "basic",
+    "question": "$C7의 의미는?",
+    "choices": [
+      "모두 고정",
+      "C열 고정, 행 상대",
+      "행 고정, 열 상대",
+      "모두 상대"
+    ],
+    "answer": 2,
+    "explanation": "열 문자 앞의 $가 열을 고정한다."
+  },
+  {
+    "id": "expansion-11-3",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "difficulty": "applied",
+    "question": "B2의 =A$1을 D5로 복사하면?",
+    "choices": [
+      "=C$1",
+      "=A$4",
+      "=$A$1",
+      "=C4"
+    ],
+    "answer": 1,
+    "explanation": "열은 두 칸 이동하고 행은 고정된다."
+  },
+  {
+    "id": "expansion-11-4",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "difficulty": "reasoning",
+    "question": "C3의 =$A3*B$2를 D4에 복사하면?",
+    "choices": [
+      "=$B4*C$3",
+      "=$A3*B$2",
+      "=A4*C3",
+      "=$A4*C$2"
+    ],
+    "answer": 4,
+    "explanation": "고정된 A열과 2행은 유지하고 상대 부분만 이동한다."
+  },
+  {
+    "id": "expansion-12-1",
+    "topic": "excel.theory",
+    "concept": "excel.operator",
+    "difficulty": "basic",
+    "question": "=10+2*3의 값은?",
+    "choices": [
+      "30",
+      "16",
+      "36",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "곱셈 6을 먼저 계산한다."
+  },
+  {
+    "id": "expansion-12-2",
+    "topic": "excel.theory",
+    "concept": "excel.operator",
+    "difficulty": "basic",
+    "question": "=(10+2)*3의 값은?",
+    "choices": [
+      "36",
+      "16",
+      "30",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "괄호 안 12를 먼저 계산한다."
+  },
+  {
+    "id": "expansion-12-3",
+    "topic": "excel.theory",
+    "concept": "excel.operator",
+    "difficulty": "applied",
+    "question": "A1=8, B1=2일 때 =A1/B1+3은?",
+    "choices": [
+      "1.6",
+      "20",
+      "4",
+      "7"
+    ],
+    "answer": 4,
+    "explanation": "8/2=4, 4+3=7이다."
+  },
+  {
+    "id": "expansion-12-4",
+    "topic": "excel.theory",
+    "concept": "excel.operator",
+    "difficulty": "reasoning",
+    "question": "단가 1000, 수량 3, 할인율 10%일 때 =1000*3*(1-10%)의 값은?",
+    "choices": [
+      "300",
+      "3300",
+      "2700",
+      "2900"
+    ],
+    "answer": 3,
+    "explanation": "할인 후 비율 0.9를 전체 금액에 곱한다."
+  },
+  {
+    "id": "expansion-13-1",
+    "topic": "excel.theory",
+    "concept": "excel.counting",
+    "difficulty": "basic",
+    "question": "범위에 숫자 셀 개수를 구하는 함수는?",
+    "choices": [
+      "COUNT",
+      "COUNTA",
+      "COUNTBLANK",
+      "SUM"
+    ],
+    "answer": 1,
+    "explanation": "COUNT는 숫자 값을 센다."
+  },
+  {
+    "id": "expansion-13-2",
+    "topic": "excel.theory",
+    "concept": "excel.counting",
+    "difficulty": "basic",
+    "question": "A1:A3이 0, 텍스트 X, 빈 셀일 때 COUNTA는?",
+    "choices": [
+      "1",
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 4,
+    "explanation": "0과 텍스트 X는 비어 있지 않다."
+  },
+  {
+    "id": "expansion-13-3",
+    "topic": "excel.theory",
+    "concept": "excel.counting",
+    "difficulty": "applied",
+    "question": "숫자 0, 10, 빈 셀의 범위에 AVERAGE를 적용하면?",
+    "choices": [
+      "0",
+      "3.33",
+      "5",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "빈 셀은 제외하지만 0은 포함한다."
+  },
+  {
+    "id": "expansion-13-4",
+    "topic": "excel.theory",
+    "concept": "excel.counting",
+    "difficulty": "reasoning",
+    "question": "A1:A4가 0, 5, 빈 셀, 텍스트 '5'일 때 COUNT와 COUNTA 결과는?",
+    "choices": [
+      "2와 4",
+      "2와 3",
+      "3과 3",
+      "1과 2"
+    ],
+    "answer": 2,
+    "explanation": "실제 숫자는 2개, 비어 있지 않은 셀은 3개다."
+  },
+  {
+    "id": "expansion-14-1",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "difficulty": "basic",
+    "question": "=ROUND(12.36,1)의 결과는?",
+    "choices": [
+      "12.3",
+      "13",
+      "12",
+      "12.4"
+    ],
+    "answer": 4,
+    "explanation": "소수 둘째 자리에서 반올림한다."
+  },
+  {
+    "id": "expansion-14-2",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "difficulty": "basic",
+    "question": "=ROUNDDOWN(18.9,0)의 결과는?",
+    "choices": [
+      "20",
+      "18.9",
+      "18",
+      "19"
+    ],
+    "answer": 3,
+    "explanation": "정수 자리까지 0 방향으로 자른다."
+  },
+  {
+    "id": "expansion-14-3",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "difficulty": "applied",
+    "question": "=INT(-3.2)의 값은?",
+    "choices": [
+      "4",
+      "-4",
+      "-3",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "INT는 해당 수 이하의 가장 큰 정수다."
+  },
+  {
+    "id": "expansion-14-4",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "difficulty": "reasoning",
+    "question": "=ROUNDUP(-3.21,1)과 =ROUNDDOWN(-3.21,1)의 결과는?",
+    "choices": [
+      "-3.3과 -3.2",
+      "-3.2와 -3.3",
+      "3.3과 3.2",
+      "-3과 -4"
+    ],
+    "answer": 1,
+    "explanation": "올림은 0에서 멀어지고 내림은 0에 가까워진다."
+  },
+  {
+    "id": "expansion-15-1",
+    "topic": "excel.theory",
+    "concept": "excel.logical",
+    "difficulty": "basic",
+    "question": "=OR(FALSE,TRUE)의 값은?",
+    "choices": [
+      "0만 가능",
+      "오류",
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 3,
+    "explanation": "조건 하나가 참이므로 TRUE다."
+  },
+  {
+    "id": "expansion-15-2",
+    "topic": "excel.theory",
+    "concept": "excel.logical",
+    "difficulty": "basic",
+    "question": "=AND(TRUE,TRUE,FALSE)의 값은?",
+    "choices": [
+      "오류",
+      "FALSE",
+      "TRUE",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "하나라도 거짓이면 AND는 거짓이다."
+  },
+  {
+    "id": "expansion-15-3",
+    "topic": "excel.theory",
+    "concept": "excel.logical",
+    "difficulty": "applied",
+    "question": "A1=70, B1=69일 때 =IF(AND(A1>=70,B1>=70),1,0)은?",
+    "choices": [
+      "0",
+      "1",
+      "70",
+      "69"
+    ],
+    "answer": 1,
+    "explanation": "두 번째 조건이 거짓이다."
+  },
+  {
+    "id": "expansion-15-4",
+    "topic": "excel.theory",
+    "concept": "excel.logical",
+    "difficulty": "reasoning",
+    "question": "A1=70, B1=69일 때 =IF(OR(A1>=70,B1>=70),\"Y\",\"N\")의 결과는?",
+    "choices": [
+      "N",
+      "TRUE",
+      "70",
+      "Y"
+    ],
+    "answer": 4,
+    "explanation": "OR가 참이어서 IF는 첫 번째 결과 Y를 반환한다."
+  },
+  {
+    "id": "expansion-16-1",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "difficulty": "basic",
+    "question": "COUNTIF에서 기준값이 50 이상인 조건 문자열은?",
+    "choices": [
+      "\"<>50\"",
+      "\">=50\"",
+      "\"<=50\"",
+      "\"<50\""
+    ],
+    "answer": 2,
+    "explanation": ">=는 이상을 의미한다."
+  },
+  {
+    "id": "expansion-16-2",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "difficulty": "basic",
+    "question": "조건을 만족하는 값을 합산하는 함수는?",
+    "choices": [
+      "SUMIF",
+      "COUNTIF",
+      "LEN",
+      "RIGHT"
+    ],
+    "answer": 1,
+    "explanation": "SUMIF는 조건부 합계를 계산한다."
+  },
+  {
+    "id": "expansion-16-3",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "difficulty": "applied",
+    "question": "A1:A4가 49,50,51,80일 때 COUNTIF(A1:A4,\">=50\")은?",
+    "choices": [
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 4,
+    "explanation": "경계값 50도 포함한다."
+  },
+  {
+    "id": "expansion-16-4",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "difficulty": "reasoning",
+    "question": "A1:A3이 A,B,A이고 B1:B3이 10,20,30일 때 SUMIF(A1:A3,\"A\",B1:B3)은?",
+    "choices": [
+      "60",
+      "2",
+      "40",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "조건 A인 첫째·셋째 행의 B열 합계다."
+  },
+  {
+    "id": "expansion-17-1",
+    "topic": "excel.theory",
+    "concept": "excel.conditional-rules",
+    "difficulty": "basic",
+    "question": "조건부 서식이 바꾸는 것은 일반적으로?",
+    "choices": [
+      "조건에 따른 표시 서식",
+      "원본 숫자 값 자체",
+      "파일 확장자",
+      "기본 키"
+    ],
+    "answer": 1,
+    "explanation": "조건부 서식은 표시 방식에 적용된다."
+  },
+  {
+    "id": "expansion-17-2",
+    "topic": "excel.theory",
+    "concept": "excel.conditional-rules",
+    "difficulty": "basic",
+    "question": "A2:C6에서 각 행의 B열을 기준으로 하려면 적절한 참조는?",
+    "choices": [
+      "$B$2",
+      "B$2",
+      "$C$1",
+      "$B2"
+    ],
+    "answer": 4,
+    "explanation": "열 고정, 행 상대가 필요하다."
+  },
+  {
+    "id": "expansion-17-3",
+    "topic": "excel.theory",
+    "concept": "excel.conditional-rules",
+    "difficulty": "applied",
+    "question": "A2:C6에 =$B2>=70을 적용하고 B3이 70이면?",
+    "choices": [
+      "B열만 반드시 표시",
+      "기준 70이 제외됨",
+      "3행의 적용 범위가 조건을 만족",
+      "2행만 조건을 만족"
+    ],
+    "answer": 3,
+    "explanation": "행마다 B열 값으로 평가하고 이상은 경계를 포함한다."
+  },
+  {
+    "id": "expansion-17-4",
+    "topic": "excel.theory",
+    "concept": "excel.conditional-rules",
+    "difficulty": "reasoning",
+    "question": "A2:C6에 =$B$2>=70을 적용하면 B3~B6 값이 다를 때도 어떤 문제가 생기는가?",
+    "choices": [
+      "B2 참조가 C2로 이동한다",
+      "모든 셀이 B2만 검사한다",
+      "각 행을 올바르게 검사한다",
+      "모든 값이 70으로 수정된다"
+    ],
+    "answer": 2,
+    "explanation": "행과 열이 모두 고정되어 같은 셀을 검사한다."
+  },
+  {
+    "id": "expansion-18-1",
+    "topic": "excel.theory",
+    "concept": "excel.filter-logic",
+    "difficulty": "basic",
+    "question": "같은 조건 행의 지역=A와 점수>=70 관계는?",
+    "choices": [
+      "OR",
+      "NOT만",
+      "정렬",
+      "AND"
+    ],
+    "answer": 4,
+    "explanation": "같은 행의 서로 다른 필드 조건은 동시에 충족해야 한다."
+  },
+  {
+    "id": "expansion-18-2",
+    "topic": "excel.theory",
+    "concept": "excel.filter-logic",
+    "difficulty": "basic",
+    "question": "서로 다른 조건 행에 지역 A와 지역 B를 지정한 효과는?",
+    "choices": [
+      "A도 B도 아님",
+      "전체 삭제",
+      "A 또는 B",
+      "A이고 동시에 B"
+    ],
+    "answer": 3,
+    "explanation": "다른 조건 행은 대안 조건이다."
+  },
+  {
+    "id": "expansion-18-3",
+    "topic": "excel.theory",
+    "concept": "excel.filter-logic",
+    "difficulty": "applied",
+    "question": "서울 69, 서울 70, 수원 95 중 서울 AND 70 이상에 해당하는 것은?",
+    "choices": [
+      "세 행 모두",
+      "서울 70",
+      "서울 69",
+      "수원 95"
+    ],
+    "answer": 2,
+    "explanation": "지역과 경계 포함 조건을 함께 충족한다."
+  },
+  {
+    "id": "expansion-18-4",
+    "topic": "excel.theory",
+    "concept": "excel.filter-logic",
+    "difficulty": "reasoning",
+    "question": "서울 OR 매출 90 이상을 만들고 싶을 때 적절한 조건 배치는?",
+    "choices": [
+      "서울과 >=90을 서로 다른 조건 행에 배치",
+      "둘을 같은 조건 행에 배치",
+      "원본 값을 모두 90으로 수정",
+      "지역 머리글 삭제"
+    ],
+    "answer": 1,
+    "explanation": "서로 다른 행이 OR 조건을 나타낸다."
+  },
+  {
+    "id": "expansion-19-1",
+    "topic": "excel.theory",
+    "concept": "excel.pivot-aggregation",
+    "difficulty": "basic",
+    "question": "피벗 테이블에서 그룹별 금액 합계를 표시할 때 필요한 값 집계는?",
+    "choices": [
+      "숨기기",
+      "오름차순만",
+      "합계",
+      "텍스트 나누기"
+    ],
+    "answer": 3,
+    "explanation": "값 필드 집계를 SUM으로 지정한다."
+  },
+  {
+    "id": "expansion-19-2",
+    "topic": "excel.theory",
+    "concept": "excel.pivot-aggregation",
+    "difficulty": "basic",
+    "question": "같은 상품 범주별 레코드 수를 표시하려면?",
+    "choices": [
+      "셀 보호",
+      "개수 집계",
+      "합계만",
+      "인쇄 영역"
+    ],
+    "answer": 2,
+    "explanation": "개수는 레코드나 비어 있지 않은 값을 세는 집계다."
+  },
+  {
+    "id": "expansion-19-3",
+    "topic": "excel.theory",
+    "concept": "excel.pivot-aggregation",
+    "difficulty": "applied",
+    "question": "A지역 매출 10,20 및 B지역 40을 지역별 합계로 집계하면?",
+    "choices": [
+      "A 30, B 40",
+      "A 2, B 1",
+      "A 15, B 40",
+      "A 40, B 30"
+    ],
+    "answer": 1,
+    "explanation": "같은 지역의 수치를 합산한다."
+  },
+  {
+    "id": "expansion-19-4",
+    "topic": "excel.theory",
+    "concept": "excel.pivot-aggregation",
+    "difficulty": "reasoning",
+    "question": "피벗에 매출 합계 대신 개수가 표시되고 원본 매출이 숫자처럼 보일 때 우선 확인할 것은?",
+    "choices": [
+      "파일 확장자만",
+      "모니터 케이블",
+      "시트 탭 색",
+      "원본 데이터 유형과 값 필드 설정"
+    ],
+    "answer": 4,
+    "explanation": "텍스트로 저장된 수치와 집계 방식이 원인일 수 있다."
+  },
+  {
+    "id": "expansion-20-1",
+    "topic": "excel.theory",
+    "concept": "excel.chart-elements",
+    "difficulty": "basic",
+    "question": "시간 순서에 따른 값의 변화 추이를 나타내기 적절한 차트는?",
+    "choices": [
+      "관계도만",
+      "꺾은선형",
+      "파일 목록",
+      "입력 마스크"
+    ],
+    "answer": 2,
+    "explanation": "꺾은선형은 연속 순서의 변화를 표현한다."
+  },
+  {
+    "id": "expansion-20-2",
+    "topic": "excel.theory",
+    "concept": "excel.chart-elements",
+    "difficulty": "basic",
+    "question": "차트 범례의 역할은?",
+    "choices": [
+      "데이터 계열 식별",
+      "원본 숫자 수정",
+      "인쇄 암호 지정",
+      "기본 키 설정"
+    ],
+    "answer": 1,
+    "explanation": "범례는 색이나 기호와 계열 이름을 대응시킨다."
+  },
+  {
+    "id": "expansion-20-3",
+    "topic": "excel.theory",
+    "concept": "excel.chart-elements",
+    "difficulty": "applied",
+    "question": "월별 매출 차트에 월과 매출 두 열이 있다면 일반적인 범주는?",
+    "choices": [
+      "매출 금액 합계만",
+      "파일 이름",
+      "범례 위치",
+      "월"
+    ],
+    "answer": 4,
+    "explanation": "월이 관측 대상을 구분한다."
+  },
+  {
+    "id": "expansion-20-4",
+    "topic": "excel.theory",
+    "concept": "excel.chart-elements",
+    "difficulty": "reasoning",
+    "question": "한 개 계열 차트에서 범례만 제거하면?",
+    "choices": [
+      "가로축 값이 모두 0이 된다",
+      "통합 문서가 닫힌다",
+      "데이터 계열 자체는 남는다",
+      "원본 데이터가 삭제된다"
+    ],
+    "answer": 3,
+    "explanation": "범례 표시와 데이터 계열 존재는 별개다."
+  },
+  {
+    "id": "expansion-21-1",
+    "topic": "access.theory",
+    "concept": "access.relationships",
+    "difficulty": "basic",
+    "question": "학생 1명에 여러 과목 성적이 대응하는 관계는?",
+    "choices": [
+      "일대다",
+      "일대일만",
+      "관계 없음",
+      "모든 키가 동일"
+    ],
+    "answer": 1,
+    "explanation": "한 부모에 여러 자식 행이 연결된다."
+  },
+  {
+    "id": "expansion-21-2",
+    "topic": "access.theory",
+    "concept": "access.relationships",
+    "difficulty": "basic",
+    "question": "자식 외래 키의 일반적 역할은?",
+    "choices": [
+      "모든 행을 무조건 고유하게 만듦",
+      "보고서 글꼴 지정",
+      "폼 제목 설정",
+      "부모 행을 참조"
+    ],
+    "answer": 4,
+    "explanation": "외래 키는 다른 테이블의 키를 참조한다."
+  },
+  {
+    "id": "expansion-21-3",
+    "topic": "access.theory",
+    "concept": "access.relationships",
+    "difficulty": "applied",
+    "question": "학생 1의 성적이 두 건일 때 Results.StudentID에 필요한 특성은?",
+    "choices": [
+      "항상 Null",
+      "문자열만",
+      "같은 StudentID 반복 허용",
+      "반드시 고유"
+    ],
+    "answer": 3,
+    "explanation": "일대다 관계의 N쪽 외래 키는 반복될 수 있다."
+  },
+  {
+    "id": "expansion-21-4",
+    "topic": "access.theory",
+    "concept": "access.relationships",
+    "difficulty": "reasoning",
+    "question": "참조 무결성을 적용했고 부모 ID 99가 없다면 자식 ID 참조 99를 추가할 때?",
+    "choices": [
+      "테이블이 자동 삭제된다",
+      "참조 위반으로 제한된다",
+      "부모가 자동 생성되는 것이 일반 규칙이다",
+      "무조건 허용된다"
+    ],
+    "answer": 2,
+    "explanation": "존재하지 않는 부모 키 참조는 제한된다."
+  },
+  {
+    "id": "expansion-22-1",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "difficulty": "basic",
+    "question": "일치하는 행만 조회하는 조인은?",
+    "choices": [
+      "LEFT JOIN만",
+      "CROSS JOIN만",
+      "ORDER BY",
+      "INNER JOIN"
+    ],
+    "answer": 4,
+    "explanation": "내부 조인은 조인 조건을 만족하는 행만 남긴다."
+  },
+  {
+    "id": "expansion-22-2",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "difficulty": "basic",
+    "question": "왼쪽 테이블의 모든 행을 유지하는 조인은?",
+    "choices": [
+      "GROUP BY",
+      "HAVING",
+      "LEFT JOIN",
+      "INNER JOIN"
+    ],
+    "answer": 3,
+    "explanation": "왼쪽 외부 조인은 일치하지 않는 왼쪽 행도 남긴다."
+  },
+  {
+    "id": "expansion-22-3",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "difficulty": "applied",
+    "question": "학생 3명 중 2명만 점수가 있고 학생을 왼쪽으로 조인하면 학생 행 수는?",
+    "choices": [
+      "0",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "점수가 없는 학생도 유지된다(학생당 점수 최대 한 건 가정)."
+  },
+  {
+    "id": "expansion-22-4",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "difficulty": "reasoning",
+    "question": "LEFT JOIN 결과에 WHERE Score>=70을 추가하면 점수 없는 행은?",
+    "choices": [
+      "보통 제외된다",
+      "반드시 유지된다",
+      "Score가 70으로 변경된다",
+      "부모 행이 삭제된다"
+    ],
+    "answer": 1,
+    "explanation": "Null과 비교한 결과는 참이 아니므로 WHERE에서 제외된다."
+  },
+  {
+    "id": "expansion-23-1",
+    "topic": "access.theory",
+    "concept": "access.criteria",
+    "difficulty": "basic",
+    "question": "SELECT에서 개별 행 조건을 지정하는 절은?",
+    "choices": [
+      "SELECT 목록만",
+      "폼 캡션",
+      "WHERE",
+      "ORDER BY"
+    ],
+    "answer": 3,
+    "explanation": "WHERE는 그룹화 전 개별 행에 조건을 적용한다."
+  },
+  {
+    "id": "expansion-23-2",
+    "topic": "access.theory",
+    "concept": "access.criteria",
+    "difficulty": "basic",
+    "question": "70점 이상을 포함하는 조건은?",
+    "choices": [
+      "Score<>70",
+      "Score>=70",
+      "Score>70",
+      "Score<70"
+    ],
+    "answer": 2,
+    "explanation": ">=는 70을 포함한다."
+  },
+  {
+    "id": "expansion-23-3",
+    "topic": "access.theory",
+    "concept": "access.criteria",
+    "difficulty": "applied",
+    "question": "A반 69, A반 70, B반 90 중 ClassCode='A' AND Score>=70에 맞는 것은?",
+    "choices": [
+      "A반 70",
+      "A반 69",
+      "B반 90",
+      "세 건 모두"
+    ],
+    "answer": 1,
+    "explanation": "두 조건을 만족하는 행은 한 건이다."
+  },
+  {
+    "id": "expansion-23-4",
+    "topic": "access.theory",
+    "concept": "access.criteria",
+    "difficulty": "reasoning",
+    "question": "(반 A 또는 B)이고 점수 80 이상을 나타내는 식은?",
+    "choices": [
+      "ClassCode='A' OR (ClassCode='B' AND Score>=80)",
+      "ClassCode='A' AND ClassCode='B'",
+      "Score<80",
+      "(ClassCode='A' OR ClassCode='B') AND Score>=80"
+    ],
+    "answer": 4,
+    "explanation": "괄호 안 두 반을 먼저 하나의 대안으로 묶는다."
+  },
+  {
+    "id": "expansion-24-1",
+    "topic": "access.theory",
+    "concept": "access.aggregate",
+    "difficulty": "basic",
+    "question": "집계 결과 그룹 조건을 지정하는 절은?",
+    "choices": [
+      "SELECT DISTINCT만",
+      "HAVING",
+      "ORDER BY만",
+      "FROM만"
+    ],
+    "answer": 2,
+    "explanation": "HAVING은 그룹의 집계 결과에 조건을 적용한다."
+  },
+  {
+    "id": "expansion-24-2",
+    "topic": "access.theory",
+    "concept": "access.aggregate",
+    "difficulty": "basic",
+    "question": "반별 평균 계산에서 반을 기준으로 그룹화하는 절은?",
+    "choices": [
+      "GROUP BY ClassCode",
+      "WHERE ClassCode",
+      "ORDER BY Score만",
+      "DROP TABLE"
+    ],
+    "answer": 1,
+    "explanation": "GROUP BY는 반별 그룹을 만든다."
+  },
+  {
+    "id": "expansion-24-3",
+    "topic": "access.theory",
+    "concept": "access.aggregate",
+    "difficulty": "applied",
+    "question": "A반 점수 60,80, B반 50,60일 때 AVG>=70 그룹은?",
+    "choices": [
+      "B반",
+      "둘 다",
+      "둘 다 아님",
+      "A반"
+    ],
+    "answer": 4,
+    "explanation": "A 평균 70, B 평균 55다."
+  },
+  {
+    "id": "expansion-24-4",
+    "topic": "access.theory",
+    "concept": "access.aggregate",
+    "difficulty": "reasoning",
+    "question": "점수 60 이상인 행만 대상으로 평균 75 이상 반을 구하는 절의 조합은?",
+    "choices": [
+      "ORDER BY Score>=60만",
+      "WHERE AVG(Score)>=75만",
+      "WHERE Score>=60 후 GROUP BY, HAVING AVG(Score)>=75",
+      "HAVING Score>=60만"
+    ],
+    "answer": 3,
+    "explanation": "행 조건은 WHERE, 그룹 조건은 HAVING이다."
+  },
+  {
+    "id": "expansion-25-1",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "difficulty": "basic",
+    "question": "Null 값을 찾는 SQL 조건은?",
+    "choices": [
+      "Score IS NULL",
+      "Score = NULL",
+      "Score = 0",
+      "Score <> 0"
+    ],
+    "answer": 1,
+    "explanation": "IS NULL로 Null 여부를 검사한다."
+  },
+  {
+    "id": "expansion-25-2",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "difficulty": "basic",
+    "question": "COUNT(*)는 무엇을 세는가?",
+    "choices": [
+      "숫자 필드만",
+      "Null 필드만",
+      "문자열 길이",
+      "조건을 통과한 행 전체"
+    ],
+    "answer": 4,
+    "explanation": "필드의 Null 여부와 관계없이 행을 센다."
+  },
+  {
+    "id": "expansion-25-3",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "difficulty": "applied",
+    "question": "점수 0, Null, 80 세 행에서 COUNT(Score)는?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "0과 80은 Null이 아니다."
+  },
+  {
+    "id": "expansion-25-4",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "difficulty": "reasoning",
+    "question": "같은 세 행에서 AVG(Score)와 COUNT(*)는?",
+    "choices": [
+      "40과 2",
+      "40과 3",
+      "26.67과 2",
+      "80과 3"
+    ],
+    "answer": 2,
+    "explanation": "평균은 Null 제외, COUNT(*)는 세 행 모두 포함한다."
+  },
+  {
+    "id": "expansion-26-1",
+    "topic": "access.theory",
+    "concept": "access.field-rules",
+    "difficulty": "basic",
+    "question": "정해진 자릿수 입력 형식을 강제하는 Access 속성은?",
+    "choices": [
+      "보고서 레코드 원본",
+      "폼 캡션",
+      "정렬 순서",
+      "입력 마스크"
+    ],
+    "answer": 4,
+    "explanation": "입력 마스크는 입력 형태를 지정한다."
+  },
+  {
+    "id": "expansion-26-2",
+    "topic": "access.theory",
+    "concept": "access.field-rules",
+    "difficulty": "basic",
+    "question": "새 레코드의 초기 값을 지정하는 속성은?",
+    "choices": [
+      "보고서 여백",
+      "쿼리 정렬",
+      "기본값",
+      "필드 이름"
+    ],
+    "answer": 3,
+    "explanation": "기본값은 신규 레코드 초기 입력값이다."
+  },
+  {
+    "id": "expansion-26-3",
+    "topic": "access.theory",
+    "concept": "access.field-rules",
+    "difficulty": "applied",
+    "question": "회원 코드 001234의 앞자리 0을 저장하려면 적절한 유형은?",
+    "choices": [
+      "예/아니오",
+      "짧은 텍스트",
+      "일반 정수",
+      "자동 번호"
+    ],
+    "answer": 2,
+    "explanation": "코드는 계산용 수치가 아니고 앞자리 0 보존이 필요하다."
+  },
+  {
+    "id": "expansion-26-4",
+    "topic": "access.theory",
+    "concept": "access.field-rules",
+    "difficulty": "reasoning",
+    "question": "점수 기본값 0, 필수 예, 유효성 Between 0 And 100일 때 허용되는 입력은?",
+    "choices": [
+      "100",
+      "101",
+      "-1",
+      "Null"
+    ],
+    "answer": 1,
+    "explanation": "100은 경계 포함 범위 안에 있고 Null은 필수 속성 위반이다."
+  },
+  {
+    "id": "expansion-27-1",
+    "topic": "access.theory",
+    "concept": "access.form-links",
+    "difficulty": "basic",
+    "question": "폼 전체의 데이터 집합을 정하는 속성은?",
+    "choices": [
+      "Font Size",
+      "Page Header",
+      "Record Source",
+      "Caption"
+    ],
+    "answer": 3,
+    "explanation": "Record Source가 폼의 원본을 지정한다."
+  },
+  {
+    "id": "expansion-27-2",
+    "topic": "access.theory",
+    "concept": "access.form-links",
+    "difficulty": "basic",
+    "question": "하위 폼에서 부모와 자식 연결을 정하는 속성은?",
+    "choices": [
+      "Input Mask만",
+      "Link Master Fields와 Link Child Fields",
+      "Caption과 Font",
+      "Page Width와 Margin"
+    ],
+    "answer": 2,
+    "explanation": "연결 필드 속성으로 부모와 자식을 대응시킨다."
+  },
+  {
+    "id": "expansion-27-3",
+    "topic": "access.theory",
+    "concept": "access.form-links",
+    "difficulty": "applied",
+    "question": "학생 ID 1의 결과가 두 행이고 ID 2의 결과가 한 행이면 ID 2 선택 시 적절한 하위 폼 결과는?",
+    "choices": [
+      "한 행",
+      "세 행",
+      "두 행",
+      "항상 빈 폼"
+    ],
+    "answer": 1,
+    "explanation": "자식 레코드를 현재 부모 키로 제한한다."
+  },
+  {
+    "id": "expansion-27-4",
+    "topic": "access.theory",
+    "concept": "access.form-links",
+    "difficulty": "reasoning",
+    "question": "부모 ID를 숫자로, 자식 ID를 호환되지 않는 텍스트 형식으로 정의했을 때 점검할 것은?",
+    "choices": [
+      "보고서 페이지 번호",
+      "문서 확대 비율",
+      "텍스트 색",
+      "연결 필드의 데이터 형식과 값 일치"
+    ],
+    "answer": 4,
+    "explanation": "연결 키 값과 호환 형식이 맞아야 한다."
+  },
+  {
+    "id": "expansion-28-1",
+    "topic": "access.theory",
+    "concept": "access.combo-source",
+    "difficulty": "basic",
+    "question": "콤보 상자 목록의 데이터 출처를 정하는 속성은?",
+    "choices": [
+      "Page Footer",
+      "Row Source",
+      "Control Source만",
+      "Caption"
+    ],
+    "answer": 2,
+    "explanation": "Row Source가 목록을 공급한다."
+  },
+  {
+    "id": "expansion-28-2",
+    "topic": "access.theory",
+    "concept": "access.combo-source",
+    "difficulty": "basic",
+    "question": "콤보 상자에서 실제 선택 값을 결정하는 열 속성은?",
+    "choices": [
+      "Bound Column",
+      "Column Widths만",
+      "Font Size",
+      "Record Count"
+    ],
+    "answer": 1,
+    "explanation": "바운드 열이 선택 값으로 사용된다."
+  },
+  {
+    "id": "expansion-28-3",
+    "topic": "access.theory",
+    "concept": "access.combo-source",
+    "difficulty": "applied",
+    "question": "목록 첫 열 A, 둘째 열 기초반이고 Bound Column=1이면 저장되는 값은?",
+    "choices": [
+      "기초반",
+      "1만",
+      "Null만",
+      "A"
+    ],
+    "answer": 4,
+    "explanation": "첫 번째 열의 값 A를 저장한다."
+  },
+  {
+    "id": "expansion-28-4",
+    "topic": "access.theory",
+    "concept": "access.combo-source",
+    "difficulty": "reasoning",
+    "question": "첫 열을 숨기고 둘째 열을 표시하며 목록 외 값을 막으려면?",
+    "choices": [
+      "폼 레코드 삭제",
+      "Row Source 제거",
+      "첫 열 너비 0, Limit To List=Yes",
+      "Bound Column=0만"
+    ],
+    "answer": 3,
+    "explanation": "열 너비로 표시를 제어하고 목록 제한 속성으로 입력을 제한한다."
+  },
+  {
+    "id": "expansion-29-1",
+    "topic": "access.theory",
+    "concept": "access.form-criteria",
+    "difficulty": "basic",
+    "question": "검색 조건만 입력하는 비연결 텍스트 상자의 특징은?",
+    "choices": [
+      "테이블 필드에 직접 저장하지 않음",
+      "모든 행을 자동 수정",
+      "기본 키를 삭제",
+      "보고서 인쇄만 가능"
+    ],
+    "answer": 1,
+    "explanation": "비연결 컨트롤은 입력값을 직접 저장하는 필드에 연결되지 않는다."
+  },
+  {
+    "id": "expansion-29-2",
+    "topic": "access.theory",
+    "concept": "access.form-criteria",
+    "difficulty": "basic",
+    "question": "쿼리에서 폼 컨트롤을 참조하는 이유는?",
+    "choices": [
+      "모든 테이블을 복사",
+      "파일을 암호화",
+      "기본 키를 재생성",
+      "현재 입력된 조건을 조회에 사용"
+    ],
+    "answer": 4,
+    "explanation": "폼 입력을 조회 기준으로 사용할 수 있다."
+  },
+  {
+    "id": "expansion-29-3",
+    "topic": "access.theory",
+    "concept": "access.form-criteria",
+    "difficulty": "applied",
+    "question": "검색값 A에 해당하는 학생 ID가 1,3이면 조건을 B로 바꾸고 다시 조회할 때?",
+    "choices": [
+      "A 학생이 삭제된다",
+      "폼 파일이 자동 삭제된다",
+      "B 조건에 맞는 결과가 반환된다",
+      "항상 ID 1,3만 반환한다"
+    ],
+    "answer": 3,
+    "explanation": "다시 조회하면 현재 조건값을 사용한다."
+  },
+  {
+    "id": "expansion-29-4",
+    "topic": "access.theory",
+    "concept": "access.form-criteria",
+    "difficulty": "reasoning",
+    "question": "폼 참조 쿼리에서 예상치 못한 매개변수 창이 뜨면 먼저 확인할 것은?",
+    "choices": [
+      "파일 아이콘",
+      "폼 열림 상태 및 폼·컨트롤 이름",
+      "보고서 종이 크기",
+      "CPU 팬 속도"
+    ],
+    "answer": 2,
+    "explanation": "참조가 해석되지 않을 때 매개변수로 인식될 수 있다."
+  },
+  {
+    "id": "expansion-30-1",
+    "topic": "access.theory",
+    "concept": "access.action-types",
+    "difficulty": "basic",
+    "question": "기존 레코드의 값을 수정하는 쿼리 종류는?",
+    "choices": [
+      "선택 쿼리",
+      "크로스탭 조회만",
+      "매개변수 조회만",
+      "업데이트 쿼리"
+    ],
+    "answer": 4,
+    "explanation": "UPDATE는 기존 레코드의 값을 변경한다."
+  },
+  {
+    "id": "expansion-30-2",
+    "topic": "access.theory",
+    "concept": "access.action-types",
+    "difficulty": "basic",
+    "question": "새 레코드를 추가하는 문장은?",
+    "choices": [
+      "ORDER BY",
+      "GROUP BY",
+      "INSERT",
+      "SELECT만"
+    ],
+    "answer": 3,
+    "explanation": "INSERT는 새 행을 추가한다."
+  },
+  {
+    "id": "expansion-30-3",
+    "topic": "access.theory",
+    "concept": "access.action-types",
+    "difficulty": "applied",
+    "question": "복사된 연습 테이블에서 점수 60 미만 두 행을 수정하기 전 확인할 작업은?",
+    "choices": [
+      "보안 설정 해제",
+      "동일 조건 SELECT로 대상 두 행 확인",
+      "조건 없이 즉시 전체 수정",
+      "원본 삭제"
+    ],
+    "answer": 2,
+    "explanation": "대상과 조건을 검토하고 복사본에서만 학습자가 작업한다."
+  },
+  {
+    "id": "expansion-30-4",
+    "topic": "access.theory",
+    "concept": "access.action-types",
+    "difficulty": "reasoning",
+    "question": "WHERE 조건 없는 UPDATE의 일반적 위험은?",
+    "choices": [
+      "대상 테이블 전체 행이 수정될 수 있음",
+      "항상 한 행만 수정",
+      "반드시 아무 행도 수정되지 않음",
+      "SELECT로 자동 전환"
+    ],
+    "answer": 1,
+    "explanation": "조건을 생략하면 모든 대상 행에 적용될 수 있다."
+  }
+]

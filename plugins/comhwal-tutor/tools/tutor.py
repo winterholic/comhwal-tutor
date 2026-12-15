@@ -61,6 +61,15 @@ def edition_items(items,state):
     edition=state['profile']['edition']
     return [item for item in items if edition in item.get('editions',[edition])]
 
+def theory_cards():
+    return load_json(ROOT/"knowledge/concepts.json")+load_json(ROOT/"knowledge/theory-expansion-concepts.json")
+
+
+def study_questions():
+    return (load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json")
+            +load_json(ROOT/"knowledge/theory-expansion-quiz.json"))
+
+
 def eligible(state):
     profile = state["profile"]
     return [t for t in curriculum()["topics"] if profile["grade"] in t["grades"]
@@ -326,7 +335,7 @@ class Tutor:
         return self._concept_view(self.read())
 
     def _concept_view(self,s):
-        return summarize(s,edition_items(load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json"),s),edition_items(load_json(ROOT/"knowledge/concepts.json"),s),
+        return summarize(s,edition_items(study_questions(),s),edition_items(theory_cards(),s),
                          {t["id"] for t in eligible(s)})
 
     @locked
@@ -337,7 +346,7 @@ class Tutor:
             raise ValueError("Concept outside selected grade/phase")
         if s["pending"] and s["pending"]["kind"] in ("mock","practical-mock"):
             raise ValueError("Finish diagnostic before loading teaching material")
-        return next(c for c in load_json(ROOT/"knowledge/concepts.json") if c["id"]==concept)
+        return next(c for c in theory_cards() if c["id"]==concept)
 
     def public_task(self, task):
         if task["kind"]=="mock":
@@ -363,8 +372,7 @@ class Tutor:
             if concept is None:
                 raise ValueError("Auto difficulty requires a concept")
             difficulty=next((r["suggested_difficulty"] for r in self._concept_view(s) if r["id"]==concept and r["topic"]==topic),"basic")
-        source="quiz.json" if difficulty=="basic" else "application-quiz.json"
-        bank = [q for q in edition_items(load_json(ROOT/"knowledge"/source),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]
+        bank = [q for q in edition_items(study_questions(),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]
         if concept is not None:
             bank=[q for q in bank if q.get("concept")==concept]
         if not bank:

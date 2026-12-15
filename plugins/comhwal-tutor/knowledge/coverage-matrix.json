@@ -22,7 +22,7 @@
       "id": "computer-hardware",
       "topic": "computer.general",
       "status": "partial",
-      "note": "hardware/operating systems/data representation; more detail needed",
+      "note": "Expanded original theory: memory/cache, binary, units, paths, process; broad criteria mapping still incomplete",
       "grades": [
         1,
         2
@@ -33,7 +33,7 @@
       "id": "computer-network-security",
       "topic": "computer.general",
       "status": "partial",
-      "note": "network/security and AI supplements; exact edition rows unverified",
+      "note": "Expanded backup, authentication, network devices/protocols, multimedia; official edition rows unverified",
       "grades": [
         1,
         2
@@ -44,7 +44,7 @@
       "id": "excel-theory",
       "topic": "excel.theory",
       "status": "partial",
-      "note": "spreadsheet concepts, function and data handling",
+      "note": "Ten added detailed topics: references, operators, counting, rounding, logic, criteria, conditional rules, filters, pivot, charts",
       "grades": [
         1,
         2
@@ -55,7 +55,7 @@
       "id": "access-theory",
       "topic": "access.theory",
       "status": "partial",
-      "note": "relational theory, objects and queries",
+      "note": "Ten added detailed topics: relations, joins, criteria, aggregation, Null, field properties, forms, combo, search, action queries",
       "grades": [
         1
       ],

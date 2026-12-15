@@ -11,7 +11,11 @@ def load(name):
     return json.loads((ROOT/name).read_text(encoding="utf-8"))
 
 def run():
-    cards={c["id"]:c for c in load("concepts.json")}
+    baseline=load("concepts.json")
+    expansion=load("theory-expansion-concepts.json")
+    cards={c["id"]:c for c in baseline+expansion}
+    if len(cards)!=len(baseline)+len(expansion):
+        raise ValueError("Duplicate concept ID")
     curriculum=load("curriculum.json")
     editions={e["id"] for e in curriculum["editions"]}
     ids=set()
@@ -19,7 +23,8 @@ def run():
     pairs=defaultdict(list)
     counts={}
     application=defaultdict(set)
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json"):
+    expanded=defaultdict(Counter)
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json"):
         rows=load(name)
         counts[name]=len(rows)
         for q in rows:
@@ -43,13 +48,18 @@ def run():
                 if q.get("difficulty") not in ("applied","reasoning") or q["difficulty"] in application[q["concept"]]:
                     raise ValueError("Invalid application tier: "+q["id"])
                 application[q["concept"]].add(q["difficulty"])
+            if name=="theory-expansion-quiz.json":
+                expanded[q["concept"]][q.get("difficulty")]+=1
             if name=="pilot-assessment.json":
                 if q.get("form_version")!=2 or not q.get("pair_skill"):
                     raise ValueError("Pilot version/skill missing: "+q["id"])
                 pairs[q["concept"]].append(q)
-    if set(application)!=set(cards) or any(v!={"applied","reasoning"} for v in application.values()):
+    base_ids={c["id"] for c in baseline}
+    if set(expanded)!={c["id"] for c in expansion} or any(v!={"basic":2,"applied":1,"reasoning":1} for v in expanded.values()):
+        raise ValueError("Incomplete expansion tiers")
+    if set(application)!=base_ids or any(v!={"applied","reasoning"} for v in application.values()):
         raise ValueError("Incomplete application coverage")
-    if set(pairs)!=set(cards):
+    if set(pairs)!=base_ids:
         raise ValueError("Incomplete pilot concept coverage")
     for cid,rows in pairs.items():
         if len(rows)!=2 or {q["form"] for q in rows}!={"pilot-pre","pilot-post"} or len({q["pair_skill"] for q in rows})!=1:

@@ -60,4 +60,5 @@ def focus_rows(rows,budget):
     return [dict(r,suggested_difficulty="applied")
             if r.get("suggested_difficulty")=="reasoning" and not r.get("needs_review")
             and r.get("difficulty_evidence",{}).get("applied")=="independent-pass"
-            else r for r in rows]
+            else r for r in rows
+            if r.get("study_priority","core")!="extension" or r.get("ordinary_distinct_seen",0)>0 or r.get("needs_review")]

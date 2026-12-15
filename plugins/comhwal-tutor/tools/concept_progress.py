@@ -60,7 +60,7 @@ def summarize(state, bank, concepts, allowed_topics):
                 stage="basic" if recent and not recent[-1] else "applied"
         if stage=="reasoning" and evidence.get("reasoning") is False and recent and not recent[-1]:
             stage="applied"
-        result.append(dict(id=cid,topic=c["topic"],title=c["title"],**b,
+        result.append(dict(id=cid,topic=c["topic"],title=c["title"],study_priority=c.get("study_priority","core"),**b,
                            needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
                            recent_independent_failures=len(recent)-sum(recent),
                            last_ordinary_day=last_ordinary_day.get(cid),
