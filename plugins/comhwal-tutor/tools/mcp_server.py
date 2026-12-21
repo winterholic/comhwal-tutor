@@ -155,6 +155,11 @@ def create_server(workspace):
         return call(t.resume_guide,guide_id)
 
     @mcp.tool()
+    def guide_coach(guide_id:StrictStr,confirmed_checks:list[StrictInt]|None=None,check:StrictInt|None=None) -> dict:
+        """Resume checklist coaching, optionally replace confirmed indices with the learner's explicit current confirmations. No automatic grading; check defaults to first unconfirmed."""
+        return call(t.guide_coach,guide_id,confirmed_checks,check)
+
+    @mcp.tool()
     def report_guide(guide_id:StrictStr,outcome:StrictStr,confirmed_checks:list[StrictInt]) -> dict:
         """Record learner-confirmed guided practice only; indices are 1-based, no grading."""
         return call(t.report_guide,guide_id,outcome,confirmed_checks)

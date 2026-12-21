@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SERVER=ROOT/"plugins/comhwal-tutor/tools/mcp_server.py"
 EXPECTED={"environment","initialize","status","next_activity","concepts","lesson","quiz",
           "submit_quiz","hint","demo","practice","submit_excel","access_practice","submit_access_sql",
-          "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish","configure_study","study_plan","access_guide","excel_guide","report_guide","learning_report","assessment_review","resume_guide"}
+          "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish","configure_study","study_plan","access_guide","excel_guide","report_guide","learning_report","assessment_review","resume_guide","guide_coach"}
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"),"optional MCP SDK not installed")
 class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
@@ -55,6 +55,11 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("checks",exercise)
                 await invoke(c,"abandon",task_id=exercise["id"])
                 self.assertIsNone((await invoke(c,"status"))["pending"])
+                g=await invoke(c,"excel_guide",topic="excel.pivot")
+                checkpoint=await invoke(c,"guide_coach",guide_id=g["guide_id"],confirmed_checks=[1])
+                self.assertEqual(checkpoint["next_check"],2)
+                self.assertFalse(checkpoint["graded"])
+                self.assertEqual((await invoke(c,"resume_guide",guide_id=g["guide_id"]))["checkpoint"]["confirmed_checks"],[1])
 
     async def test_input_types_and_live_assessment_boundary(self):
         from mcp import Client,StdioServerParameters,stdio_client

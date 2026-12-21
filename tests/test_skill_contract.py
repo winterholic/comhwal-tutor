@@ -7,7 +7,7 @@ class SkillContractTests(unittest.TestCase):
     def test_tools_documented(self):
         tree=ast.parse((PLUGIN/"tools/mcp_server.py").read_text(encoding="utf-8"))
         names={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and any(isinstance(d,ast.Call) and isinstance(d.func,ast.Attribute) and d.func.attr=="tool" for d in n.decorator_list)}
-        self.assertEqual(len(names),29)
+        self.assertEqual(len(names),30)
         runtime=(PLUGIN/"knowledge/runtime.md").read_text(encoding="utf-8")
         for name in names:
             self.assertRegex(runtime,r"\b"+re.escape(name)+r"\b")

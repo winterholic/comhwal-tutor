@@ -249,9 +249,7 @@ class Tutor:
                                                    issued=today().isoformat(),card=card)
         save_json(self.state_path,state)
 
-    @locked
-    def resume_guide(self,guide_id):
-        s=self.read()
+    def _guide_context(self,s,guide_id):
         if not isinstance(guide_id,str) or not sb.ID.fullmatch(guide_id):
             raise ValueError("Invalid guide ID")
         g=s.get("guides",{}).get(guide_id)
@@ -267,8 +265,27 @@ class Tutor:
         path=self.inside(("access-guides/" if access else "excel-guides/")+guide_id+("" if access else ".xlsx"))
         if not (path.is_dir() if access else path.is_file()):
             raise ValueError("Guide artifact missing; generate a new guide")
+        return g,card,path
+
+    @locked
+    def resume_guide(self,guide_id):
+        from guide_coaching import checkpoint
+        s=self.read()
+        g,card,path=self._guide_context(s,guide_id)
         return dict(card,guide_id=guide_id,path=str(path),graded=False,
+                    checkpoint=checkpoint(g,card["checks"]),
                     native_office_verified=False,note="기존 수동 실습 재개. 자동 검증 및 숙련도 갱신 없음.")
+
+    @locked
+    def guide_coach(self,guide_id,confirmed_checks=None,check=None):
+        from guide_coaching import checkpoint
+        s=self.read()
+        g,card,_=self._guide_context(s,guide_id)
+        result=checkpoint(g,card["checks"],confirmed_checks,check)
+        if confirmed_checks is not None and g.get("checkpoint_checks",[])!=result["confirmed_checks"]:
+            g["checkpoint_checks"]=result["confirmed_checks"]
+            save_json(self.state_path,s)
+        return dict(result,guide_id=guide_id,topic=g["topic"])
 
     @locked
     def report_guide(self,guide_id,outcome,confirmed_checks):
@@ -781,6 +798,10 @@ def main():
     sub.add_parser("access-guide").add_argument("--topic",required=True)
     sub.add_parser("excel-guide").add_argument("--topic",required=True)
     sub.add_parser("resume-guide").add_argument("--id",required=True)
+    gc=sub.add_parser("guide-coach")
+    gc.add_argument("--id",required=True)
+    gc.add_argument("--checks",nargs="*",type=int,default=None)
+    gc.add_argument("--check",type=int)
     gr=sub.add_parser("report-guide")
     gr.add_argument("--id",required=True)
     gr.add_argument("--outcome",choices=("completed","needs-help","not-completed"),required=True)
@@ -841,6 +862,8 @@ def main():
             out=t.study_plan()
         elif a.command == "configure-study":
             out=t.configure_study(a.minutes,a.weekdays)
+        elif a.command == "guide-coach":
+            out=t.guide_coach(a.id,a.checks,a.check)
         elif a.command == "report-guide":
             out=t.report_guide(a.id,a.outcome,a.checks)
         elif a.command == "learning-report":

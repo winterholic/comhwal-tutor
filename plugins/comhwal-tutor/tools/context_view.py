@@ -19,6 +19,9 @@ def unreported_guides(state):
     for ident,g in state.get("guides",{}).items():
         if "outcome" not in g:
             recent[g["topic"]]=dict(id=ident,topic=g["topic"],issued=g.get("issued"))
+            if "checkpoint_checks" in g:
+                recent[g["topic"]]["confirmed_count"]=len(g["checkpoint_checks"])
+                recent[g["topic"]]["check_count"]=g["check_count"]
     return list(recent.values())
 
 def recent_history(state):
