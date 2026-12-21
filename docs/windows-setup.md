@@ -5,7 +5,7 @@ From trusted local checkout, review scripts, choose a dedicated directory, then 
 .\scripts\setup-windows.ps1 -Workspace "$HOME\comhwal-learning"
 .\scripts\start-windows.ps1 -Workspace "$HOME\comhwal-learning"
 ```
-Setup downloads the observed transitive version lock into a lock-specific local venv (artifact hash verification pending), runs tests and reads environment hints; no model calls. Launcher creates temporary explicit MCP configuration with absolute interpreter, server, workspace paths, starts Claude Code from workspace and removes config on exit. Enter /comhwal-tutor:start in Claude. Don't use multiple CLI/MCP sessions against one workspace. Normal Claude permission prompts remain enabled. Workspace is independent of plugin updates; back it up locally.
+Setup downloads the observed transitive version lock into a lock-specific local venv (online path is version-pinned, not independently hash-approved; offline Setup verifies an explicitly supplied manifest digest), runs tests and reads environment hints; no model calls. Launcher creates temporary explicit MCP configuration with absolute interpreter, server, workspace paths, starts Claude Code from workspace and removes config on exit. Enter /comhwal-tutor:start in Claude. Don't use multiple CLI/MCP sessions against one workspace. Normal Claude permission prompts remain enabled. Workspace is independent of plugin updates; back it up locally.
 Local MCP uses official Python SDK v2 (https://py.sdk.modelcontextprotocol.io/v2/). Plugin loader/CLI options: https://code.claude.com/docs/en/plugins/manifest-reference and https://code.claude.com/docs/en/cli-reference. No native Excel/Access/Computer Use tools configured automatically; upstream package provenance and Windows native testing still pending. MCP serves stdio only and exposes typed, fixed learner operations, not arbitrary paths/shell. The OS account and separate Claude tools are not sandboxed by this adapter. Do not grant blanket permissions.
 Validation gates: actual setup/launch in Korean Windows, MCP list/call round trip, plugin validation, Office version/license, native Excel and Access sample inspection, permission UX. Portable test registration alone is not an end-to-end test.
 
@@ -18,3 +18,5 @@ For the simplified student entry point see [student-start.md](student-start.md).
 See [dependency lock](dependency-lock.md). Start requires a current successful Setup marker and exact dependency versions.
 
 Optional hash-checked offline Setup: see [offline installation](offline-install.md). CI exercises the Setup and Check scripts without launching Claude or Office.
+
+Before the first real-machine trial, use [Windows acceptance checklist](windows-acceptance.md). The CI preflight inventory summarizes static coverage and instruction sizes, not actual model/native execution.

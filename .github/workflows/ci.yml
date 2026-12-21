@@ -60,6 +60,8 @@ jobs:
           $check = ./scripts/student-windows.ps1 -Action Check -Workspace $workspace | ConvertFrom-Json
           if (-not $check.setup_verified -or $check.native_office_verified) { throw 'Setup readiness mismatch' }
           if (Test-Path (Join-Path $workspace '.tutor/state.json')) { throw 'Setup created learner state' }
+      - name: Record static preflight inventory (not native verification)
+        run: python scripts/preflight_report.py --output preflight-report.json
       - name: Retain wheel manifest and license review evidence
         uses: actions/upload-artifact@v4
         with:
@@ -68,4 +70,5 @@ jobs:
             wheelhouse/manifest.json
             wheelhouse/requirements-hashed.txt
             license-evidence/
+            preflight-report.json
           retention-days: 14

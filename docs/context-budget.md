@@ -16,3 +16,6 @@ Core runtime (9793 → 4132 UTF-8 bytes), shared pedagogy unchanged, six skill i
 | mock-exam | 13175 | 6906 | 9469 |
 
 next_activity uses a single locked state snapshot for status and concept views; lesson and auto quiz reuse their snapshot. Public tool schema/outputs unchanged. Continuous sessions route with the latest known result rather than redundant status/concepts; refresh after uncertain mutation or restart. Actual Claude call count/latency not measured. Regression tests enforce entry byte budget and one state read for these paths.
+
+## Updated measured baseline (2026-12-22 KST)
+Windows CI 50910506430 at a61e861, synthetic 1,000 histories/1,000 guides: full 1,040,934 bytes, compact 7,545 bytes (~99.3% smaller). 10,000 synthetic attempts: 2,114,091 bytes on disk; median-of-three status 63.49 ms, recommendation 63.19 ms, report 24.23 ms, save 97.23 ms. CI runner timings are not student-machine guarantees. With new features, keep hard prompt gates 7,000/11,000 bytes and compact history gate 12,000 bytes; CI preflight inventory now records normalized per-skill instruction sizes and exact registered tools. Actual Claude token accounting remains unmeasured. No database migration justified by this fixture alone.

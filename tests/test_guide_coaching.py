@@ -59,11 +59,12 @@ class GuideCoachingTests(unittest.TestCase):
                     fresh.report_guide(ident,"completed",[1])
                 all_checks=list(range(1,len(g["checks"])+1))
                 self.assertIsNone(fresh.guide_coach(ident,all_checks)["next_check"])
-                self.assertNotIn(topic,fresh.status()["completed_guided_topics"])
+                self.assertNotIn(topic,fresh.status(compact=True)["completed_guided_topics"])
                 result=fresh.report_guide(ident,"completed",all_checks)
                 self.assertFalse(result["graded"])
                 self.assertFalse(result["mastery_updated"])
                 self.assertFalse(result["native_office_verified"])
+                self.assertIn(topic,fresh.status(compact=True)["completed_guided_topics"])
                 self.assertEqual(fresh.status()["attempts"],0)
                 with self.assertRaises(ValueError):
                     fresh.guide_coach(ident)

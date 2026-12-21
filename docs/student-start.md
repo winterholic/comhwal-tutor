@@ -14,3 +14,5 @@
 Setup은 고정 버전 가상환경을 사용하며 테스트 완료 표시를 남긴다. 코드·패키지가 달라지면 Start가 중단되므로 Setup을 다시 실행한다. 기존 학습 파일은 유지한다.
 
 개발자가 검토한 오프라인 wheel 묶음이 있다면 Setup에 -Wheelhouse 및 -ManifestSha256을 함께 지정할 수 있다. [오프라인 설치 안내](offline-install.md).
+
+개발자가 첫 실제 사용 전에 [Windows 검증 체크리스트](windows-acceptance.md)를 수행한다. 정식 배포나 Office 자동 채점을 보장하는 단계가 아니다.

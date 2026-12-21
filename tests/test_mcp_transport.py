@@ -61,6 +61,65 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(checkpoint["graded"])
                 self.assertEqual((await invoke(c,"resume_guide",guide_id=g["guide_id"]))["checkpoint"]["confirmed_checks"],[1])
 
+    async def test_combined_grade_one_workflow_across_restart(self):
+        from mcp import Client,StdioServerParameters,stdio_client
+        # Test-only synthetic fixture generation; never an operation offered to Claude.
+        sys.path.insert(0,str(ROOT/"plugins/comhwal-tutor/tools"))
+        import excel_practice as xp
+        with tempfile.TemporaryDirectory(prefix="comhwal 통합 ") as tmp:
+            workspace=Path(tmp).resolve()
+            params=StdioServerParameters(command=sys.executable,args=[str(SERVER),"--workspace",str(workspace)])
+            async def call(c,name,**args):
+                r=await c.call_tool(name,args)
+                self.assertFalse(r.is_error,name)
+                return r.structured_content if isinstance(r.structured_content,dict) else json.loads(r.content[0].text)
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
+                await call(c,"initialize",grade=1,phase="both",exam_date="2027-12-31")
+                q=await call(c,"quiz",topic="computer.general",concept="computer.hardware")
+                await call(c,"hint",task_id=q["id"],level=1)
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
+                r=await call(c,"next_activity")
+                self.assertEqual(r["pending"]["id"],q["id"])
+                self.assertEqual(r["pending"]["hint_level"],1)
+                r=await call(c,"submit_quiz",task_id=q["id"],answer=q["choices"].index("실행 중인 프로그램 데이터를 임시 저장")+1,hints=0)
+                self.assertTrue(r["passed"])
+                self.assertFalse(r["independent"])
+                # Known first generated reference variant: solve the synthetic
+                # fixture using its public task identity and deterministic seed.
+                q=await call(c,"practice",topic="excel.references")
+                xp.build("excel.references",1,int(q["id"],16),Path(q["path"]),solved=True)
+                r=await call(c,"submit_excel",task_id=q["id"],hints=0)
+                self.assertTrue(r["independent"])
+                q=await call(c,"access_practice",topic="access.query")
+                sql="SELECT Students.StudentID,StudentName,Score FROM Students INNER JOIN Scores ON Students.StudentID=Scores.StudentID WHERE Score>=70 ORDER BY Students.StudentID"
+                r=await call(c,"submit_access_sql",task_id=q["id"],sql=sql,hints=0)
+                self.assertTrue(r["passed"])
+                self.assertFalse(r["mastery_updated"])
+                g=await call(c,"access_guide",topic="access.form")
+                await call(c,"guide_coach",guide_id=g["guide_id"],confirmed_checks=[1,2])
+            async with Client(stdio_client(params),read_timeout_seconds=20) as c:
+                r=await call(c,"resume_guide",guide_id=g["guide_id"])
+                self.assertEqual(r["checkpoint"]["next_check"],3)
+                self.assertEqual(r["checkpoint"]["confirmed_checks"],[1,2])
+                r=await call(c,"report_guide",guide_id=g["guide_id"],outcome="completed",confirmed_checks=list(range(1,len(g["checks"])+1)))
+                self.assertFalse(r["mastery_updated"])
+                exam=await call(c,"mock_start",mode="mini")
+                for name,args in (("hint",{"task_id":exam["id"],"level":1}),
+                                  ("guide_coach",{"guide_id":g["guide_id"]})):
+                    self.assertTrue((await c.call_tool(name,args)).is_error)
+                r=await call(c,"mock_finish",task_id=exam["id"])
+                self.assertFalse(r["official_score"])
+                self.assertTrue(r["review_available"])
+                review=await call(c,"assessment_review",assessment_id=exam["id"],limit=1)
+                self.assertEqual(len(review["items"]),1)
+                report=await call(c,"learning_report")
+                self.assertEqual(report["totals"]["auto_attempts"],2)
+                self.assertEqual(report["totals"]["independent_correct"],1)
+                self.assertEqual(report["totals"]["portable_attempts"],1)
+                self.assertEqual(report["totals"]["guided_completed"],1)
+                self.assertFalse(report["native_office_verified"])
+                self.assertFalse(report["official_readiness"])
+
     async def test_input_types_and_live_assessment_boundary(self):
         from mcp import Client,StdioServerParameters,stdio_client
         with tempfile.TemporaryDirectory() as tmp:
