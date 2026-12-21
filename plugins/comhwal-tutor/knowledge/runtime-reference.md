@@ -12,3 +12,5 @@ Focused budget defers unseen extensions/reasoning after applied success, retains
 submit_quiz choice_feedback is selected-answer correction, not learner diagnosis; recent_choice_feedback is observed evidence. Explain correction then fresh question. Never reveal private feedback before submission.
 ## Setup/CLI
 Windows Python 3.11 x64 pinned; readiness failure→rerun Setup. Hyphenated CLI names except initialize→init, next_activity→next. report-guide --id --checks; resume-guide --id; status --compact; assessment-review --id --offset --limit. CLI finish full results; MCP summaries/recent 3 histories, aggregate guides, completed topics. Calendar 14 study days. No stored data removed.
+
+Both-phase learners: after observed theory error and later unhinted theory pass, next may recommend a related limited practical sample (source_concept/connection). Explain the relation; do not claim the whole concept tested. Exact practical diagnostic remediation takes priority; independent linked practice clears transfer. No additional mandatory exam.

@@ -14,6 +14,7 @@ from learning_plan import recommend,PREREQUISITES
 from study_budget import policy as budget_policy,restrict as budget_restrict,focus_rows as budget_focus_rows
 import practical_skills as ps
 import practical_review as pr
+import theory_practice as tp
 import access_lab as al
 import mock_exam as me
 import practical_exam as pe
@@ -132,9 +133,16 @@ class Tutor:
                     portable_independent_topics=sorted({a["topic"] for a in s["attempts"] if a["evidence"]=="portable-common-sql" and a["passed"] and a["hints"]==0}),
                     unreported_guides=cv.unreported_guides(s),
                     attempts=len(s["attempts"]))
-        review=pr.outstanding(s,{t["id"] for t in topics})
+        allowed={t["id"] for t in topics}
+        review=pr.outstanding(s,allowed)
         if review:
             result["practical_review_topics"]=sorted({r["topic"] for r in review})
+        if not pending:
+            bridge=tp.outstanding(s,allowed)
+            ready=[r for r in bridge if r["ready"]]
+            if ready:
+                result["theory_practice_topics"]=sorted({r["topic"] for r in ready})
+                result["next_theory_practice"]=ready[0]
         if compact:
             result.update(cv.recent_history(s))
         else:
@@ -332,8 +340,17 @@ class Tutor:
                             topic=r["topic"],reason="practical-diagnostic-review",
                             suggested_variant=r["variant"],assessment_id=r["assessment_id"],
                             manual_topics=result["manual_topics"])
+            elif status.get("next_theory_practice") and result.get("reason")!="coverage-diagnostic-review":
+                r=status["next_theory_practice"]
+                if r["topic"] in set(view["available_practice"])|set(view["available_access_sql"]):
+                    result=dict(action="practice" if r["topic"] in view["available_practice"] else "access-practice",
+                                topic=r["topic"],reason="theory-to-practice-transfer",
+                                source_concept=r["concept"],connection=r["connection"],
+                                suggested_variant=r["variant"],manual_topics=result["manual_topics"])
         if result["action"]=="practice":
             selected=pr.select(s,result["topic"])
+            if selected is None:
+                selected=tp.select(s,result["topic"],{t["id"] for t in eligible(s)})
             if selected is None:
                 selected=ps.select_variant(s,result["topic"],xp.variants(result["topic"]))
             card=ps.card_for(result["topic"],selected)
@@ -457,6 +474,8 @@ class Tutor:
             return f"ref-{n}" if topic=="excel.references" else xp.item_id(topic,n)
         variant=pr.select(s,topic)
         if variant is None:
+            variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
+        if variant is None:
             variant=ps.choose(s,topic,xp.variants(topic))
         if variant is None:
             variant=min(xp.variants(topic),key=lambda n:last.get(item(n),-1))
@@ -485,6 +504,8 @@ class Tutor:
         if path.exists():
             raise ValueError("Demo path already exists")
         variant=pr.select(s,topic)
+        if variant is None:
+            variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
         if variant is None:
             variant=ps.select_variant(s,topic,xp.variants(topic)) if ps.card_for(topic,1) else 1
         payload=xp.build(topic,variant,int(ident,16),path,solved=True)
@@ -526,6 +547,8 @@ class Tutor:
             raise ValueError("No portable SQL rubric for topic")
         last={a["item"]:i for i,a in enumerate(s["attempts"])}
         variant=pr.select(s,topic)
+        if variant is None:
+            variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
         if variant is None:
             variant=min(al.TOPIC_VARIANTS[topic],key=lambda n:last.get(f"access-sql-{n}",-1))
         ident=uuid.uuid4().hex
