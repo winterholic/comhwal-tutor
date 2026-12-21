@@ -1294,7 +1294,7 @@
     "topic": "access.theory",
     "concept": "access.join-types",
     "difficulty": "applied",
-    "question": "학생 3명 중 2명만 점수가 있고 학생을 왼쪽으로 조인하면 학생 행 수는?",
+    "question": "학생 3명 중 2명만 각각 점수 한 건이 있고 학생을 왼쪽으로 LEFT JOIN하면 결과 행 수는?",
     "choices": [
       "0",
       "3",
@@ -1302,7 +1302,7 @@
       "1"
     ],
     "answer": 2,
-    "explanation": "점수가 없는 학생도 유지된다(학생당 점수 최대 한 건 가정)."
+    "explanation": "일치하는 점수 행 두 건과 미일치 학생 행 한 건이 남아 총 3행이다."
   },
   {
     "id": "expansion-22-4",
@@ -1654,7 +1654,7 @@
     "topic": "access.theory",
     "concept": "access.combo-source",
     "difficulty": "applied",
-    "question": "목록 첫 열 A, 둘째 열 기초반이고 Bound Column=1이면 저장되는 값은?",
+    "question": "테이블 필드에 연결된 콤보 상자의 목록 첫 열 A, 둘째 열 기초반이고 Bound Column=1이면 선택 시 저장되는 값은?",
     "choices": [
       "기초반",
       "1만",

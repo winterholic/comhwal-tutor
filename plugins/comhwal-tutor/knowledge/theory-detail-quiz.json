@@ -575,13 +575,13 @@
     "concept": "access.indexes",
     "question": "StudentID와 SubjectID가 복합 기본 키이고 (1,A)가 존재하면 허용 가능한 새 키는?",
     "choices": [
-      "같은 (1,A)의 복제",
-      "전체 Null",
+      "(Null,B)",
+      "(1,Null)",
       "(1,B)",
       "(1,A)"
     ],
     "answer": 3,
-    "explanation": "개별 값은 반복되어도 조합은 고유해야 한다.",
+    "explanation": "기본 키 구성 필드는 Null을 허용하지 않으며, 개별 값은 반복되어도 조합 전체는 고유해야 한다.",
     "difficulty": "reasoning"
   },
   {

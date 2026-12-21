@@ -17,6 +17,12 @@ def run():
     cards={c["id"]:c for c in baseline+expansion+detail}
     if len(cards)!=len(baseline)+len(expansion)+len(detail):
         raise ValueError("Duplicate concept ID")
+    hints=load("concept-hints.json")["hints"]
+    if set(hints)!=set(cards):
+        raise ValueError("Incomplete concept hint coverage")
+    for cid,levels in hints.items():
+        if not isinstance(levels,list) or len(levels)!=3 or any(not isinstance(v,str) or not v.strip() or len(v)>240 for v in levels) or len({norm(v) for v in levels})!=3:
+            raise ValueError("Invalid concept hints: "+cid)
     curriculum=load("curriculum.json")
     editions={e["id"] for e in curriculum["editions"]}
     ids=set()
@@ -97,7 +103,7 @@ def run():
         if set(rows[0].get("editions",editions))!=set(rows[1].get("editions",editions)):
             raise ValueError("Pilot edition mismatch: "+cid)
     return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
-                structural_checks_passed=True,semantic_certification=False,
+                structural_checks_passed=True,concept_hint_count=sum(len(v) for v in hints.values()),semantic_certification=False,
                 difficulty_calibrated=False,official_scope_verified=False,model_calls=0)
 
 if __name__=="__main__":

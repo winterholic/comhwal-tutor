@@ -814,7 +814,7 @@
     "concept": "access.combo-source",
     "topic": "access.theory",
     "difficulty": "applied",
-    "question": "콤보 상자 행 원본의 첫 열에 B, 둘째 열에 응용반이 있고 Bound Column=1, 첫 열 너비=0이다. 저장되는 값은?",
+    "question": "필드에 연결된 콤보 상자 행 원본의 첫 열에 B, 둘째 열에 응용반이 있고 Bound Column=1, 첫 열 너비=0이다. 저장되는 값은?",
     "choices": [
       "Null",
       "B",
