@@ -63,13 +63,15 @@ def edition_items(items,state):
     return [item for item in items if edition in item.get('editions',[edition])]
 
 def theory_cards():
-    return load_json(ROOT/"knowledge/concepts.json")+load_json(ROOT/"knowledge/theory-expansion-concepts.json")
+    return (load_json(ROOT/"knowledge/concepts.json")+load_json(ROOT/"knowledge/theory-expansion-concepts.json")
+            +load_json(ROOT/"knowledge/theory-detail-concepts.json"))
 
 
 def study_questions():
     return (load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json")
             +load_json(ROOT/"knowledge/theory-expansion-quiz.json")
-            +load_json(ROOT/"knowledge/theory-contrast-quiz.json"))
+            +load_json(ROOT/"knowledge/theory-contrast-quiz.json")
+            +load_json(ROOT/"knowledge/theory-detail-quiz.json"))
 
 
 def eligible(state):
@@ -570,10 +572,12 @@ class Tutor:
             bank_file="pilot-assessment.json"
         elif mode in ("coverage","coverage-core"):
             bank_file="coverage-assessment.json"
+        elif mode=="coverage-detail":
+            bank_file="detail-assessment.json"
         else:
             bank_file="assessment.json" if mode=="independent" else "quiz.json"
         task=me.create(s["profile"]["grade"],edition_items(load_json(ROOT/"knowledge"/bank_file),s),uuid.uuid4().hex,me.now(),mode=mode)
-        if mode in ("coverage","coverage-core"):
+        if mode in ("coverage","coverage-core","coverage-detail"):
             task["attempts_at_start"]=len(s["attempts"])
         if mode in ("pilot-pre","pilot-post"):
             s.setdefault("pilot_started",{})[mode]=task["id"]
@@ -687,7 +691,7 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core"),default="mini")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core","coverage-detail"),default="mini")
     sub.add_parser("concepts")
     sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")

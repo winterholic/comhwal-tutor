@@ -11,10 +11,10 @@ def now():
     return datetime.now(timezone.utc)
 
 def create(grade, bank, ident, started, mode="mini"):
-    if mode not in ("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core"):
+    if mode not in ("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core","coverage-detail"):
         raise ValueError("Unsupported diagnostic mode")
     pilot=mode in ("pilot-pre","pilot-post")
-    coverage=mode in ("coverage","coverage-core")
+    coverage=mode in ("coverage","coverage-core","coverage-detail")
     per_subject=None if pilot or coverage else {"mini":PER_SUBJECT,"extended":20,"independent":10}[mode]
     rng=random.Random(int(ident,16))
     items=[]
@@ -99,10 +99,10 @@ def finish(task, at):
                 subjects=breakdown,missed=missed,concept_evidence=concept_evidence,answered=len(task["answers"]),
                 expired=at>=datetime.fromisoformat(task["deadline"]),
                 finished=at.isoformat(),official_score=False,
-                note=("학습 전후 비교용 공개 자체 제작 진단. 난이도 동등성 미검증; 공식 점수 아님." if task.get("mode") in ("pilot-pre","pilot-post") else "분리된 자체 평가 문제은행. 반복 응시 시 독립성 제한. 공식 점수·합격 판정 아님." if task.get("mode") in ("independent","coverage","coverage-core") else "자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님."))
-    if task.get("mode") in ("coverage","coverage-core"):
+                note=("학습 전후 비교용 공개 자체 제작 진단. 난이도 동등성 미검증; 공식 점수 아님." if task.get("mode") in ("pilot-pre","pilot-post") else "분리된 자체 평가 문제은행. 반복 응시 시 독립성 제한. 공식 점수·합격 판정 아님." if task.get("mode") in ("independent","coverage","coverage-core","coverage-detail") else "자체 제작 진단(학습 문제은행 공유). 공식 모의고사 점수·합격 판정 아님."))
+    if task.get("mode") in ("coverage","coverage-core","coverage-detail"):
         result.update(coverage_summary=dict(assessed=len(task["answers"]),scheduled=total,
                               correct=correct,unanswered=total-len(task["answers"]),
-                              official_readiness=False),assessment_bank="coverage-v1",
+                              official_readiness=False),assessment_bank="detail-v1" if task.get("mode")=="coverage-detail" else "coverage-v1",
                       attempts_at_start=task["attempts_at_start"])
     return result

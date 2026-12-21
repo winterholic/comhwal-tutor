@@ -1,6 +1,6 @@
 # Activity reference (read relevant section only)
 ## Assessments
-mock_start modes (grade 2/1): mini 8/12, extended 40/60, independent 20/30; coverage 34/50 (2024–26), 36/52 (2027–29); coverage-core 31/45 or 33/47. One minute/item; optional coverage. Mini/extended share baseline study bank; independent, coverage and pilot separate public samples. Repeat exposure limits independence.
+mock_start modes (grade 2/1): mini 8/12, extended 40/60, independent 20/30; coverage 34/50 (2024–26), 36/52 (2027–29); coverage-core 31/45 or 33/47. coverage-detail 12/18 for added concepts only; original coverage remains 52-concept baseline. One minute/item; optional coverage. Mini/extended share baseline study bank; independent, coverage and pilot separate public samples. Repeat exposure limits independence.
 Pilot pre/post grade 1/2: 20/14 (2024–26), 22/16 (2027–29). Agreement; pre before instruction, post after; each once/workspace. Abandoned pre blocks post; v1/v2 incompatible. Report full answers, no causal/calibrated claim.
 practical_start sample 5/25 or 6/30 min; full-excel 8/40 or 9/45 min, separate files. No native calculation/macros/pivot/what-if/array verification. full-access (1급) 6/45 min: shared CSV, 2 portable SELECT, 4 manual objects. practical_submit(sql=actual SELECT) or confirmed=True for actual manual completion only. No native execution; subjects separate; no official weights. Finish distinguishes pass/fail/unverified/unsubmitted. Never grade expired unsubmitted work.
 ## Routing

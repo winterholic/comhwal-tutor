@@ -53,7 +53,7 @@ def summarize(state, bank, concepts, allowed_topics):
             if item.get("concept") in by_concept and not item["unanswered"]:
                 recent_mock[item["concept"]]=bool(item["passed"])
                 marker=m.get("attempts_at_start")
-                if m.get("assessment_bank")=="coverage-v1" and type(marker) is int and 0<=marker<=len(state["attempts"]):
+                if m.get("assessment_bank") in ("coverage-v1","detail-v1") and type(marker) is int and 0<=marker<=len(state["attempts"]):
                     coverage_observations[item["concept"]]=(marker,bool(item["passed"]))
     result=[]
     for cid,c in by_concept.items():

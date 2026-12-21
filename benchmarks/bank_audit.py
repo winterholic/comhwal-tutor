@@ -13,8 +13,9 @@ def load(name):
 def run():
     baseline=load("concepts.json")
     expansion=load("theory-expansion-concepts.json")
-    cards={c["id"]:c for c in baseline+expansion}
-    if len(cards)!=len(baseline)+len(expansion):
+    detail=load("theory-detail-concepts.json")
+    cards={c["id"]:c for c in baseline+expansion+detail}
+    if len(cards)!=len(baseline)+len(expansion)+len(detail):
         raise ValueError("Duplicate concept ID")
     curriculum=load("curriculum.json")
     editions={e["id"] for e in curriculum["editions"]}
@@ -26,7 +27,9 @@ def run():
     expanded=defaultdict(Counter)
     contrast=defaultdict(Counter)
     coverage=Counter()
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json"):
+    detail_study=defaultdict(Counter)
+    detail_assessment=Counter()
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json"):
         rows=load(name)
         counts[name]=len(rows)
         for q in rows:
@@ -60,18 +63,26 @@ def run():
                 wrong=[v for i,v in enumerate(feedback,1) if i!=q["answer"]]
                 if any(not isinstance(v,dict) or set(v)!={"code","note"} or not v["code"].startswith(q["concept"]+".") or not v["note"].strip() for v in wrong) or len({v["code"] for v in wrong})!=3:
                     raise ValueError("Invalid contrast distractor: "+q["id"])
-            if name=="coverage-assessment.json":
-                coverage[q["concept"]]+=1
+            if name=="theory-detail-quiz.json":
+                detail_study[q["concept"]][q.get("difficulty")]+=1
+            if name in ("coverage-assessment.json","detail-assessment.json"):
+                (coverage if name=="coverage-assessment.json" else detail_assessment)[q["concept"]]+=1
                 if scope!=set(cards[q["concept"]].get("editions",editions)) or q.get("study_priority")!=cards[q["concept"]].get("study_priority","core"):
                     raise ValueError("Coverage scope/priority mismatch: "+q["id"])
             if name=="pilot-assessment.json":
                 if q.get("form_version")!=2 or not q.get("pair_skill"):
                     raise ValueError("Pilot version/skill missing: "+q["id"])
                 pairs[q["concept"]].append(q)
-    if set(coverage)!=set(cards) or any(n!=1 for n in coverage.values()):
+    detail_ids={c["id"] for c in detail}
+    original_ids={c["id"] for c in baseline+expansion}
+    if set(detail_study)!=detail_ids or any(v!={"basic":1,"applied":1,"reasoning":1} for v in detail_study.values()):
+        raise ValueError("Incomplete detail study tiers")
+    if set(detail_assessment)!=detail_ids or any(n!=1 for n in detail_assessment.values()):
+        raise ValueError("Incomplete detail assessment")
+    if set(coverage)!=original_ids or any(n!=1 for n in coverage.values()):
         raise ValueError("Incomplete coverage diagnostic")
     expanded_ids={c["id"] for c in expansion}
-    if set(contrast)!=set(cards) or any(v!=({"applied":1,"reasoning":1} if cid in expanded_ids else {"reasoning":1}) for cid,v in contrast.items()):
+    if set(contrast)!=original_ids or any(v!=({"applied":1,"reasoning":1} if cid in expanded_ids else {"reasoning":1}) for cid,v in contrast.items()):
         raise ValueError("Incomplete contrast coverage")
     base_ids={c["id"] for c in baseline}
     if set(expanded)!={c["id"] for c in expansion} or any(v!={"basic":2,"applied":1,"reasoning":1} for v in expanded.values()):

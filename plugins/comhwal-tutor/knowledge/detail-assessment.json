@@ -1,0 +1,272 @@
+[
+  {
+    "id": "detail-01-4",
+    "topic": "computer.general",
+    "concept": "computer.virtual-memory",
+    "question": "디스크 페이지 파일을 늘려 RAM 부족을 보완한다면?",
+    "choices": [
+      "디스크 접근이 사라진다",
+      "물리 RAM이 늘어나는 것은 아니다",
+      "RAM과 동일 속도를 보장한다",
+      "CPU 캐시도 늘어난다"
+    ],
+    "answer": 2,
+    "explanation": "저장장치 보조 공간과 RAM은 다르다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-02-4",
+    "topic": "computer.general",
+    "concept": "computer.storage",
+    "question": "대용량 파일만 저장 실패할 때 전체 용량 외에 확인할 사항은?",
+    "choices": [
+      "파일 시스템의 파일별 제한",
+      "모니터 색온도",
+      "메일 발송 포트",
+      "마우스 감도"
+    ],
+    "answer": 1,
+    "explanation": "파일별 제한이 전체 빈 공간과 별도로 존재할 수 있다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-03-4",
+    "topic": "computer.general",
+    "concept": "computer.windows-files",
+    "question": "문서를 이동하지 않고 바탕화면에서 접근할 아이콘을 만들려면?",
+    "choices": [
+      "원본 삭제",
+      "확장자를 exe로 변경",
+      "휴지통 비우기",
+      "문서 바로 가기 생성"
+    ],
+    "answer": 4,
+    "explanation": "바로 가기는 원본 위치를 참조한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-04-4",
+    "topic": "computer.general",
+    "concept": "computer.malware",
+    "question": "네트워크를 통해 스스로 전파하는 특성이 대표적인 악성코드는?",
+    "choices": [
+      "입력 마스크",
+      "파일 형식",
+      "웜",
+      "바로 가기"
+    ],
+    "answer": 3,
+    "explanation": "웜은 자기 전파가 가능하다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-05-4",
+    "topic": "computer.general",
+    "concept": "computer.crypto",
+    "question": "암호문을 키로 원문으로 복원하는 작업의 명칭은?",
+    "choices": [
+      "화면 캡처",
+      "복호화",
+      "해시 비교",
+      "파일 정렬"
+    ],
+    "answer": 2,
+    "explanation": "복호화는 암호문을 원문으로 복원하는 과정이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-06-4",
+    "topic": "computer.general",
+    "concept": "computer.ip-addressing",
+    "question": "192.168.1.5/24에서 192.168.2.8/24로 통신하려면 일반적으로 필요한 것은?",
+    "choices": [
+      "다른 서브넷으로 전달할 라우팅 경로",
+      "같은 IP로 변경",
+      "DNS 캐시만 삭제",
+      "확장자 수정"
+    ],
+    "answer": 1,
+    "explanation": "두 주소는 서로 다른 네트워크에 속한다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "detail-07-4",
+    "topic": "excel.theory",
+    "concept": "excel.rank-stat",
+    "question": "12,5,5,20에서 SMALL(범위,2)의 결과는?",
+    "choices": [
+      "12",
+      "20",
+      "10",
+      "5"
+    ],
+    "answer": 4,
+    "explanation": "오름차순 5,5,12,20의 두 번째 값이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-08-4",
+    "topic": "excel.theory",
+    "concept": "excel.lookup-modes",
+    "question": "오름차순 기준 0,60,80과 대응 등급 F,C,A에서 VLOOKUP(75,표,2,TRUE)의 결과는?",
+    "choices": [
+      "F",
+      "#N/A",
+      "C",
+      "A"
+    ],
+    "answer": 3,
+    "explanation": "근사 검색은 75 이하인 가장 큰 기준값 60을 선택한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-09-4",
+    "topic": "excel.theory",
+    "concept": "excel.text-search",
+    "question": "=SUBSTITUTE(\"A-A-A\",\"A\",\"B\",2)의 결과는?",
+    "choices": [
+      "A-A-B",
+      "A-B-A",
+      "B-B-B",
+      "B-A-A"
+    ],
+    "answer": 2,
+    "explanation": "네 번째 인수 2는 두 번째 등장만 바꾼다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-10-4",
+    "topic": "excel.theory",
+    "concept": "excel.date-serial",
+    "question": "A1이 실제 날짜 2027-01-10이고 B1이 2027-01-13이면 B1-A1의 일반 숫자 값은?",
+    "choices": [
+      "3",
+      "13",
+      "0.3",
+      "31"
+    ],
+    "answer": 1,
+    "explanation": "날짜 차이는 3일이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-11-4",
+    "topic": "excel.theory",
+    "concept": "excel.database-functions",
+    "question": "데이터베이스 함수 조건표의 지역 A와 금액>=100을 서로 다른 조건 행에 두면?",
+    "choices": [
+      "지역 A이며 금액 100 이상만",
+      "금액 정확히 100인 A만",
+      "원본 삭제",
+      "지역 A 또는 금액 100 이상"
+    ],
+    "answer": 4,
+    "explanation": "다른 조건 행은 OR다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-12-4",
+    "topic": "excel.theory",
+    "concept": "excel.what-if",
+    "question": "지역별 부분합을 넣기 전에 같은 지역이 흩어져 있다면?",
+    "choices": [
+      "값 전체 문자열 변환",
+      "차트 제목 수정",
+      "지역별 정렬로 그룹을 연속시킨다",
+      "지역 열 삭제"
+    ],
+    "answer": 3,
+    "explanation": "부분합은 그룹 변화 지점을 기준으로 삽입된다.",
+    "study_priority": "extension"
+  },
+  {
+    "id": "detail-13-4",
+    "topic": "access.theory",
+    "concept": "access.indexes",
+    "question": "수정이 빈번한 테이블에 불필요한 인덱스를 많이 추가할 때 단점은?",
+    "choices": [
+      "모든 필드 Null 변경",
+      "갱신 시 인덱스 유지 비용 증가",
+      "조회가 반드시 모두 느려짐",
+      "기본 키 자동 삭제"
+    ],
+    "answer": 2,
+    "explanation": "쓰기 비용과 저장 공간이 증가할 수 있다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-14-4",
+    "topic": "access.theory",
+    "concept": "access.wildcards",
+    "question": "ANSI-89에서 Like \"서울*\" 조건에 맞는 값은?",
+    "choices": [
+      "서울강남",
+      "경기서울",
+      "부산",
+      "서 울"
+    ],
+    "answer": 1,
+    "explanation": "서울로 시작하는 문자열이다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-15-4",
+    "topic": "access.theory",
+    "concept": "access.parameters",
+    "question": "점수 조회 기준을 실행마다 다른 숫자로 입력받으려면?",
+    "choices": [
+      "테이블 구조 삭제",
+      "보고서 여백 변경",
+      "기본 키 변경",
+      "숫자형 매개변수를 조건에 사용"
+    ],
+    "answer": 4,
+    "explanation": "매개변수를 사용해 조건값을 받는다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-16-4",
+    "topic": "access.theory",
+    "concept": "access.report-groups",
+    "question": "페이지 번호와 반별 합계를 각각 넣기 적절한 구역은?",
+    "choices": [
+      "둘 모두 테이블 기본값",
+      "둘 모두 폼 레이블",
+      "페이지 바닥글과 반 그룹 바닥글",
+      "둘 모두 상세 구역만"
+    ],
+    "answer": 3,
+    "explanation": "페이지별 표시와 그룹별 집계를 구분한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-17-4",
+    "topic": "access.theory",
+    "concept": "access.expressions",
+    "question": "점수가 70일 때 IIf([Score]>=70,\"통과\",\"재검\")은?",
+    "choices": [
+      "Null",
+      "통과",
+      "재검",
+      "70"
+    ],
+    "answer": 2,
+    "explanation": "이상 조건은 70을 포함한다.",
+    "study_priority": "core"
+  },
+  {
+    "id": "detail-18-4",
+    "topic": "access.theory",
+    "concept": "access.events",
+    "question": "입력 컨트롤의 값이 갱신된 후 동작을 실행할 대표 이벤트는?",
+    "choices": [
+      "After Update",
+      "Before Print만",
+      "On Click만",
+      "Caption"
+    ],
+    "answer": 1,
+    "explanation": "After Update는 값 갱신 이후의 이벤트다.",
+    "study_priority": "extension"
+  }
+]

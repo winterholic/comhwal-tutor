@@ -17,7 +17,9 @@ class CoverageAssessmentTests(unittest.TestCase):
                     items=t.read()["pending"]["items"]
                     self.assertEqual(len({i["concept"] for i in items}),n)
                     self.assertTrue(all(i["item"].startswith("coverage-") for i in items))
-                    eligible={r["id"] for r in t.concept_status() if mode=="coverage" or r["study_priority"]=="core"}
+                    from tutor import load_json
+                    original={x["concept"] for x in load_json(ROOT/"plugins/comhwal-tutor/knowledge/coverage-assessment.json")}
+                    eligible={r["id"] for r in t.concept_status() if r["id"] in original and (mode=="coverage" or r["study_priority"]=="core")}
                     self.assertEqual({i["concept"] for i in items},eligible)
                     self.assertNotIn("answer",q["current"])
                     self.assertEqual(Tutor(tmp).status()["pending"]["current"],q["current"])

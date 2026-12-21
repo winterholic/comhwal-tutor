@@ -1,0 +1,812 @@
+[
+  {
+    "id": "detail-01-1",
+    "topic": "computer.general",
+    "concept": "computer.virtual-memory",
+    "question": "가상 메모리 주소 변환의 대상은?",
+    "choices": [
+      "가상 주소와 물리 주소",
+      "파일 이름과 IP 주소",
+      "글꼴과 파일 형식",
+      "암호와 확장자"
+    ],
+    "answer": 1,
+    "explanation": "가상 주소를 물리 주소에 대응시킨다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-01-2",
+    "topic": "computer.general",
+    "concept": "computer.virtual-memory",
+    "question": "필요한 페이지가 RAM에 없는 경우의 대표적인 처리 과정은?",
+    "choices": [
+      "DNS 조회",
+      "프린터 스풀 삭제",
+      "파일 이름 변경",
+      "페이지 부재 처리"
+    ],
+    "answer": 4,
+    "explanation": "필요한 페이지를 메모리에 준비한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-01-3",
+    "topic": "computer.general",
+    "concept": "computer.virtual-memory",
+    "question": "페이지 교체와 저장장치 접근이 과도하게 반복되면?",
+    "choices": [
+      "RAM 물리 용량 증가",
+      "파일 형식 자동 변경",
+      "실행 성능 저하",
+      "CPU 클록 두 배 증가"
+    ],
+    "answer": 3,
+    "explanation": "작업 시간 대신 페이지 교체 시간이 커질 수 있다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-02-1",
+    "topic": "computer.general",
+    "concept": "computer.storage",
+    "question": "일반 SSD의 비휘발성 저장 매체는?",
+    "choices": [
+      "회전 자기 디스크만",
+      "CPU 레지스터",
+      "DRAM 캐시만",
+      "플래시 메모리"
+    ],
+    "answer": 4,
+    "explanation": "일반 SSD는 비휘발성 플래시를 사용한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-02-2",
+    "topic": "computer.general",
+    "concept": "computer.storage",
+    "question": "NTFS는 어떤 종류의 기술인가?",
+    "choices": [
+      "이미지 형식",
+      "CPU 명령어",
+      "파일 시스템",
+      "메일 프로토콜"
+    ],
+    "answer": 3,
+    "explanation": "파일 저장 구조와 속성 등을 관리한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-02-3",
+    "topic": "computer.general",
+    "concept": "computer.storage",
+    "question": "FAT32 USB에 빈 공간이 20 GiB인데 5 GiB 단일 파일을 넣을 수 없다. 이유는?",
+    "choices": [
+      "마우스 드라이버 문제",
+      "단일 파일 크기 제한",
+      "빈 공간이 반드시 0",
+      "파일 확장자 오류만"
+    ],
+    "answer": 2,
+    "explanation": "FAT32 단일 파일 크기는 4 GiB 미만이다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-03-1",
+    "topic": "computer.general",
+    "concept": "computer.windows-files",
+    "question": "일반적인 .lnk 파일이 하는 역할은?",
+    "choices": [
+      "RAM 용량 확장",
+      "원본 암호 제거",
+      "대상의 위치 참조",
+      "원본 전체 백업"
+    ],
+    "answer": 3,
+    "explanation": "바로 가기는 접근 경로를 제공한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-03-2",
+    "topic": "computer.general",
+    "concept": "computer.windows-files",
+    "question": "바탕화면의 일반 바로 가기만 삭제하면 대상 문서는 어떻게 되는가?",
+    "choices": [
+      "자동 읽기 전용이 된다",
+      "대개 유지된다",
+      "반드시 삭제된다",
+      "자동 압축된다"
+    ],
+    "answer": 2,
+    "explanation": "바로 가기와 원본은 별도 파일이다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-03-3",
+    "topic": "computer.general",
+    "concept": "computer.windows-files",
+    "question": "휴지통을 거치지 않고 삭제한 파일을 휴지통에서 찾을 수 없다면?",
+    "choices": [
+      "그 기능으로 복원할 수 없다",
+      "항상 복원된다",
+      "바로 가기 생성으로 복원된다",
+      "확장자 변경으로 복원된다"
+    ],
+    "answer": 1,
+    "explanation": "모든 삭제 항목이 휴지통에 들어가는 것은 아니다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-04-1",
+    "topic": "computer.general",
+    "concept": "computer.malware",
+    "question": "파일 접근을 차단하고 금전을 요구하는 악성코드의 대표 유형은?",
+    "choices": [
+      "디스크 드라이버",
+      "랜섬웨어",
+      "파일 시스템",
+      "DNS 캐시"
+    ],
+    "answer": 2,
+    "explanation": "랜섬웨어는 사용 가능한 데이터를 제한하고 금전을 요구할 수 있다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-04-2",
+    "topic": "computer.general",
+    "concept": "computer.malware",
+    "question": "정상 프로그램으로 위장해 설치를 유도하는 악성코드는?",
+    "choices": [
+      "트로이목마",
+      "스프레드시트 함수",
+      "라우팅 테이블",
+      "압축 형식"
+    ],
+    "answer": 1,
+    "explanation": "트로이목마는 정상 프로그램처럼 위장한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-04-3",
+    "topic": "computer.general",
+    "concept": "computer.malware",
+    "question": "업무 PC에서 랜섬웨어 감염이 의심되면 먼저 어떤 대응이 적절한가?",
+    "choices": [
+      "다른 PC에 의심 파일 복사",
+      "보안 경고 무시",
+      "의심 프로그램 반복 실행",
+      "네트워크 격리와 담당 보안팀 보고"
+    ],
+    "answer": 4,
+    "explanation": "확산 방지와 정해진 대응 절차가 중요하다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-05-1",
+    "topic": "computer.general",
+    "concept": "computer.crypto",
+    "question": "평문을 키를 이용해 암호문으로 변환하는 작업은?",
+    "choices": [
+      "암호화",
+      "정렬",
+      "압축률 측정",
+      "주소 해석"
+    ],
+    "answer": 1,
+    "explanation": "암호화는 기밀성 보호에 활용된다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-05-2",
+    "topic": "computer.general",
+    "concept": "computer.crypto",
+    "question": "신뢰 가능한 기준값과 파일 내용의 변경 여부를 대조하는 수단은?",
+    "choices": [
+      "화면 밝기",
+      "파일 이름 길이",
+      "마우스 속도",
+      "암호학적 해시"
+    ],
+    "answer": 4,
+    "explanation": "해시는 내용의 요약값을 제공한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-05-3",
+    "topic": "computer.general",
+    "concept": "computer.crypto",
+    "question": "전자서명 검증이 성공했다면 적절한 해석은?",
+    "choices": [
+      "문서 내용이 반드시 사실이다",
+      "문서를 읽을 수 없다는 뜻이다",
+      "신뢰한 공개키에 대응하는 서명과 데이터 무결성을 검증할 수 있다",
+      "악성코드가 없다는 보장이다"
+    ],
+    "answer": 3,
+    "explanation": "서명 검증과 내용의 안전성 및 진실성은 별개다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-06-1",
+    "topic": "computer.general",
+    "concept": "computer.ip-addressing",
+    "question": "IPv4 /26의 호스트 부분 길이는 몇 비트인가?",
+    "choices": [
+      "26비트",
+      "8비트",
+      "32비트",
+      "6비트"
+    ],
+    "answer": 4,
+    "explanation": "32-26=6이다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-06-2",
+    "topic": "computer.general",
+    "concept": "computer.ip-addressing",
+    "question": "IPv4에서 /24 접두사의 네트워크 부분 길이는?",
+    "choices": [
+      "8비트",
+      "32바이트",
+      "24비트",
+      "24바이트"
+    ],
+    "answer": 3,
+    "explanation": "접두사 숫자는 네트워크 비트 수다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-06-3",
+    "topic": "computer.general",
+    "concept": "computer.ip-addressing",
+    "question": "192.168.10.5/24와 192.168.10.99/24의 네트워크 주소는?",
+    "choices": [
+      "둘 모두 192.168.10.255",
+      "둘 모두 192.168.10.0",
+      "각 호스트 주소 그대로",
+      "둘 모두 192.168.0.0"
+    ],
+    "answer": 2,
+    "explanation": "앞 24비트를 유지하고 호스트 비트를 0으로 둔다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-07-1",
+    "topic": "excel.theory",
+    "concept": "excel.rank-stat",
+    "question": "범위에서 두 번째로 큰 값을 구하려면 어떤 함수가 적합한가?",
+    "choices": [
+      "COUNTBLANK",
+      "LEFT",
+      "LARGE",
+      "MIN"
+    ],
+    "answer": 3,
+    "explanation": "LARGE(범위,2)는 두 번째 큰 값이다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-07-2",
+    "topic": "excel.theory",
+    "concept": "excel.rank-stat",
+    "question": "80,80,60의 내림차순 RANK.EQ 순위는?",
+    "choices": [
+      "3,3,1",
+      "1,1,3",
+      "1,2,3",
+      "1,1,2"
+    ],
+    "answer": 2,
+    "explanation": "동점에 같은 순위를 부여한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-07-3",
+    "topic": "excel.theory",
+    "concept": "excel.rank-stat",
+    "question": "A1:A5가 9,9,7,3,1일 때 LARGE(A1:A5,2)의 값은?",
+    "choices": [
+      "9",
+      "7",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "동점도 각각의 값으로 포함한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-08-1",
+    "topic": "excel.theory",
+    "concept": "excel.lookup-modes",
+    "question": "MATCH에서 정확 일치를 지정하는 match_type은?",
+    "choices": [
+      "10",
+      "0",
+      "1만",
+      "-1만"
+    ],
+    "answer": 2,
+    "explanation": "0은 정확 일치다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-08-2",
+    "topic": "excel.theory",
+    "concept": "excel.lookup-modes",
+    "question": "INDEX 함수가 범위와 위치를 받아 반환하는 것은?",
+    "choices": [
+      "지정 위치의 값 또는 참조",
+      "모든 값 개수",
+      "문자 길이",
+      "파일 확장자"
+    ],
+    "answer": 1,
+    "explanation": "INDEX는 지정한 위치를 읽는다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-08-3",
+    "topic": "excel.theory",
+    "concept": "excel.lookup-modes",
+    "question": "A1:A3이 X,Y,Z이고 B1:B3이 10,30,50이면 INDEX(B1:B3,MATCH(\"Y\",A1:A3,0))의 결과는?",
+    "choices": [
+      "2",
+      "Y",
+      "50",
+      "30"
+    ],
+    "answer": 4,
+    "explanation": "MATCH가 반환한 2번째 위치의 B열 값이다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-09-1",
+    "topic": "excel.theory",
+    "concept": "excel.text-search",
+    "question": "대소문자를 구분하는 문자 위치 검색 함수는?",
+    "choices": [
+      "FIND",
+      "SEARCH",
+      "SUM",
+      "ROUND"
+    ],
+    "answer": 1,
+    "explanation": "FIND는 대소문자를 구분한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-09-2",
+    "topic": "excel.theory",
+    "concept": "excel.text-search",
+    "question": "특정 문자열을 다른 문자열로 치환하는 함수는?",
+    "choices": [
+      "COUNT",
+      "RANK.EQ",
+      "DATE",
+      "SUBSTITUTE"
+    ],
+    "answer": 4,
+    "explanation": "SUBSTITUTE는 일치 텍스트를 바꾼다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-09-3",
+    "topic": "excel.theory",
+    "concept": "excel.text-search",
+    "question": "=SEARCH(\"b\",\"ABcB\")의 결과는?",
+    "choices": [
+      "1",
+      "#VALUE!",
+      "2",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "SEARCH는 대소문자를 구분하지 않아 첫 B의 위치를 반환한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-10-1",
+    "topic": "excel.theory",
+    "concept": "excel.date-serial",
+    "question": "Excel의 실제 날짜 일련번호에 1을 더하면?",
+    "choices": [
+      "한 달 뒤 날짜",
+      "한 시간 뒤",
+      "한 분 뒤",
+      "하루 뒤 날짜"
+    ],
+    "answer": 4,
+    "explanation": "날짜 일련번호는 일 단위다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-10-2",
+    "topic": "excel.theory",
+    "concept": "excel.date-serial",
+    "question": "WEEKDAY의 return_type 2에서 월요일 값은?",
+    "choices": [
+      "0",
+      "7",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "월요일부터 1로 센다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-10-3",
+    "topic": "excel.theory",
+    "concept": "excel.date-serial",
+    "question": "일반적인 Excel 시간 값 0.5를 시간으로 표시하면?",
+    "choices": [
+      "00:05",
+      "12:00",
+      "00:30",
+      "05:00"
+    ],
+    "answer": 2,
+    "explanation": "하루의 절반은 12시간이다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-11-1",
+    "topic": "excel.theory",
+    "concept": "excel.database-functions",
+    "question": "데이터베이스 조건 범위에 맞는 수치 합계를 구하는 함수는?",
+    "choices": [
+      "LEFT",
+      "WEEKDAY",
+      "DSUM",
+      "DCOUNT"
+    ],
+    "answer": 3,
+    "explanation": "DSUM은 지정 필드를 합산한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-11-2",
+    "topic": "excel.theory",
+    "concept": "excel.database-functions",
+    "question": "DCOUNT가 지정 필드에서 계산하는 대상은?",
+    "choices": [
+      "고유 텍스트만",
+      "조건에 맞는 숫자 값 개수",
+      "빈 셀만",
+      "모든 문자 수"
+    ],
+    "answer": 2,
+    "explanation": "숫자 값 개수를 센다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-11-3",
+    "topic": "excel.theory",
+    "concept": "excel.database-functions",
+    "question": "A지역 조건에 맞는 점수가 0, 빈 셀, 80이면 해당 점수 필드 DCOUNT는?",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "0과 80은 숫자다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-12-1",
+    "topic": "excel.theory",
+    "concept": "excel.what-if",
+    "question": "하나의 입력값을 바꿔 수식의 목표 결과를 찾는 기능은?",
+    "choices": [
+      "셀 테두리",
+      "목표값 찾기",
+      "중복 제거",
+      "인쇄 영역"
+    ],
+    "answer": 2,
+    "explanation": "하나의 변경 셀을 조정한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-12-2",
+    "topic": "excel.theory",
+    "concept": "excel.what-if",
+    "question": "여러 입력값 조합을 저장하고 비교하는 가상 분석 기능은?",
+    "choices": [
+      "시나리오 관리자",
+      "맞춤 정렬만",
+      "텍스트 나누기",
+      "입력 마스크"
+    ],
+    "answer": 1,
+    "explanation": "시나리오는 입력값 조합을 관리한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-12-3",
+    "topic": "excel.theory",
+    "concept": "excel.what-if",
+    "question": "단가 고정 상태에서 수량 1~10별 매출 결과를 한 번에 비교하려면?",
+    "choices": [
+      "셀 잠금",
+      "중복 제거",
+      "파일 이름 변경",
+      "한 변수 데이터 표"
+    ],
+    "answer": 4,
+    "explanation": "입력 변수의 여러 값에 대한 수식 결과를 표시한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-13-1",
+    "topic": "access.theory",
+    "concept": "access.indexes",
+    "question": "데이터베이스 인덱스의 주된 목적은?",
+    "choices": [
+      "필드 탐색 효율 개선",
+      "모든 데이터 삭제",
+      "보고서 글꼴 지정",
+      "파일 이름 변경"
+    ],
+    "answer": 1,
+    "explanation": "조회 경로를 제공할 수 있다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-13-2",
+    "topic": "access.theory",
+    "concept": "access.indexes",
+    "question": "두 필드 조합으로 행을 고유하게 식별하는 기본 키는?",
+    "choices": [
+      "폼 레이블",
+      "입력 마스크",
+      "보고서 제목",
+      "복합 기본 키"
+    ],
+    "answer": 4,
+    "explanation": "둘 이상의 필드 조합으로 식별한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-13-3",
+    "topic": "access.theory",
+    "concept": "access.indexes",
+    "question": "StudentID와 SubjectID가 복합 기본 키이고 (1,A)가 존재하면 허용 가능한 새 키는?",
+    "choices": [
+      "같은 (1,A)의 복제",
+      "전체 Null",
+      "(1,B)",
+      "(1,A)"
+    ],
+    "answer": 3,
+    "explanation": "개별 값은 반복되어도 조합은 고유해야 한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-14-1",
+    "topic": "access.theory",
+    "concept": "access.wildcards",
+    "question": "Access ANSI-89에서 임의 길이 문자열에 대응하는 문자는?",
+    "choices": [
+      "?",
+      "$",
+      "#만",
+      "*"
+    ],
+    "answer": 4,
+    "explanation": "*는 0개 이상 문자에 대응한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-14-2",
+    "topic": "access.theory",
+    "concept": "access.wildcards",
+    "question": "Access ANSI-89에서 한 문자에 대응하는 와일드카드는?",
+    "choices": [
+      "%만",
+      "&",
+      "?",
+      "*"
+    ],
+    "answer": 3,
+    "explanation": "?는 한 문자에 대응한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-14-3",
+    "topic": "access.theory",
+    "concept": "access.wildcards",
+    "question": "ANSI-89의 Like \"A?\"와 일치하는 값은?",
+    "choices": [
+      "BA",
+      "AB",
+      "A",
+      "ABC"
+    ],
+    "answer": 2,
+    "explanation": "A 뒤에 정확히 한 문자가 있어야 한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-15-1",
+    "topic": "access.theory",
+    "concept": "access.parameters",
+    "question": "실행할 때 조회 조건값을 입력받는 쿼리는?",
+    "choices": [
+      "보고서 디자인",
+      "폼 레이블",
+      "매개변수 쿼리",
+      "삭제 쿼리"
+    ],
+    "answer": 3,
+    "explanation": "매개변수로 실행 시 조건을 받는다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-15-2",
+    "topic": "access.theory",
+    "concept": "access.parameters",
+    "question": "행과 열 머리글별로 집계값을 배열하는 Access 쿼리는?",
+    "choices": [
+      "추가 쿼리",
+      "크로스탭 쿼리",
+      "업데이트 쿼리",
+      "삭제 쿼리"
+    ],
+    "answer": 2,
+    "explanation": "크로스탭은 교차 집계를 표현한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-15-3",
+    "topic": "access.theory",
+    "concept": "access.parameters",
+    "question": "반별·과목별 평균 표를 만들 때 행·열·값 구성은?",
+    "choices": [
+      "반·과목·평균 점수",
+      "점수·평균·반 이름만",
+      "반·과목·레코드 삭제",
+      "과목·점수·폼 캡션"
+    ],
+    "answer": 1,
+    "explanation": "반과 과목별 점수를 평균 집계한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-16-1",
+    "topic": "access.theory",
+    "concept": "access.report-groups",
+    "question": "보고서에서 각 레코드 정보를 반복 표시하는 구역은?",
+    "choices": [
+      "폼 캡션",
+      "상세 구역",
+      "보고서 바닥글만",
+      "페이지 여백"
+    ],
+    "answer": 2,
+    "explanation": "상세 구역은 레코드별로 반복된다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-16-2",
+    "topic": "access.theory",
+    "concept": "access.report-groups",
+    "question": "그룹 끝에 그룹별 합계를 표시하는 구역은?",
+    "choices": [
+      "그룹 바닥글",
+      "모든 페이지 머리글만",
+      "테이블 기본값",
+      "관계 창"
+    ],
+    "answer": 1,
+    "explanation": "그룹별 집계를 표시한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-16-3",
+    "topic": "access.theory",
+    "concept": "access.report-groups",
+    "question": "A반 점수 10,20, B반 40인 보고서의 반별 합계와 전체 합계는?",
+    "choices": [
+      "A 15, B 40, 전체 55",
+      "A 2, B 1, 전체 3",
+      "A 70, B 70, 전체 70",
+      "A 30, B 40, 전체 70"
+    ],
+    "answer": 4,
+    "explanation": "그룹별 합계와 전체 합계의 범위가 다르다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-17-1",
+    "topic": "access.theory",
+    "concept": "access.expressions",
+    "question": "Access에서 조건에 따라 두 결과 중 하나를 반환하는 함수는?",
+    "choices": [
+      "IIf",
+      "COUNT만",
+      "LEFT JOIN",
+      "ORDER BY"
+    ],
+    "answer": 1,
+    "explanation": "IIf는 조건에 따른 값을 반환한다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-17-2",
+    "topic": "access.theory",
+    "concept": "access.expressions",
+    "question": "Access에서 Null을 지정한 대체값으로 처리하는 함수는?",
+    "choices": [
+      "SUM만",
+      "DESC",
+      "DISTINCT",
+      "Nz"
+    ],
+    "answer": 4,
+    "explanation": "Nz는 Null 대체값을 지정한다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-17-3",
+    "topic": "access.theory",
+    "concept": "access.expressions",
+    "question": "Score가 Null일 때 Nz([Score],5)+2는?",
+    "choices": [
+      "Null만",
+      "5",
+      "7",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "5로 대체한 다음 2를 더한다.",
+    "difficulty": "reasoning"
+  },
+  {
+    "id": "detail-18-1",
+    "topic": "access.theory",
+    "concept": "access.events",
+    "question": "명령 단추 클릭에 대응하는 대표 Access 이벤트는?",
+    "choices": [
+      "Page Footer",
+      "Bound Column",
+      "Input Mask",
+      "On Click"
+    ],
+    "answer": 4,
+    "explanation": "On Click은 클릭 이벤트다.",
+    "difficulty": "basic"
+  },
+  {
+    "id": "detail-18-2",
+    "topic": "access.theory",
+    "concept": "access.events",
+    "question": "폼에서 현재 레코드가 바뀔 때 관련된 이벤트는?",
+    "choices": [
+      "Record Source만",
+      "Print Area",
+      "On Current",
+      "Column Widths"
+    ],
+    "answer": 3,
+    "explanation": "On Current는 현재 레코드와 관련된다.",
+    "difficulty": "applied"
+  },
+  {
+    "id": "detail-18-3",
+    "topic": "access.theory",
+    "concept": "access.events",
+    "question": "검색 버튼을 눌렀을 때만 조회 동작을 실행하려면 고려할 이벤트는?",
+    "choices": [
+      "폼 글꼴 변경",
+      "버튼 클릭 이벤트",
+      "보고서 그룹 바닥글",
+      "테이블 필드 크기"
+    ],
+    "answer": 2,
+    "explanation": "버튼 클릭에 동작을 연결한다.",
+    "difficulty": "reasoning"
+  }
+]

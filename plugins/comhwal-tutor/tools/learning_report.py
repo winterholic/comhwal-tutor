@@ -60,5 +60,6 @@ def build_report(state,topics,day):
                 practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished","mode","planned_minutes","sections","portable_counts","manual_summary") if k in m} for m in state.get("practical_history",[])[-5:]],
                 pilot_comparison=compare(state),
                 latest_coverage=next(({k:m[k] for k in ("id","kind","correct","total","coverage_summary","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="coverage-v1"),None),
+                latest_detail_coverage=next(({k:m[k] for k in ("id","kind","correct","total","coverage_summary","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="detail-v1"),None),
                 official_readiness=False,native_office_verified=False,
                 note="자동 샘플 검사, 공통 SQL 검사, 학생 자기보고를 별도 집계. 공식 합격 가능성 또는 실제 Office 숙련도를 뜻하지 않음.")

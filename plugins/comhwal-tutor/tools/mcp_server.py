@@ -96,7 +96,7 @@ def create_server(workspace):
 
     @mcp.tool()
     def mock_start(mode:StrictStr="mini") -> dict:
-        """Start mini, extended, independent, coverage, coverage-core, pilot-pre or pilot-post theory diagnostic."""
+        """Start mini, extended, independent, coverage, coverage-core, coverage-detail, pilot-pre or pilot-post theory diagnostic."""
         return call(t.mock_start,mode)
 
     @mcp.tool()
