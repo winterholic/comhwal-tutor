@@ -898,5 +898,1571 @@
       },
       null
     ]
+  },
+  {
+    "id": "transfer-01",
+    "concept": "computer.hardware",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "작업 중인 문서가 RAM에 있고 저장한 복사본은 SSD에 있다. 전원을 끄면 일반적으로 무엇이 유지되는가?",
+    "choices": [
+      "RAM의 미저장 변경만",
+      "두 내용 모두 반드시 유지",
+      "CPU 레지스터에 문서가 영구 보관",
+      "SSD에 저장한 복사본"
+    ],
+    "answer": 4,
+    "explanation": "SSD는 비휘발성 저장장치다.",
+    "choice_feedback": [
+      {
+        "code": "computer.hardware.transfer-1",
+        "note": "RAM은 일반적으로 휘발성이다."
+      },
+      {
+        "code": "computer.hardware.transfer-2",
+        "note": "미저장 변경은 전원이 끊기면 사라질 수 있다."
+      },
+      {
+        "code": "computer.hardware.transfer-3",
+        "note": "CPU 레지스터는 영구 파일 저장 공간이 아니다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-02",
+    "concept": "computer.os",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "동시에 실행되는 여러 프로그램이 각각 필요한 메모리를 할당받도록 관리하는 주요 소프트웨어는?",
+    "choices": [
+      "파일 확장자",
+      "DNS 서버",
+      "운영체제",
+      "문서 편집기"
+    ],
+    "answer": 3,
+    "explanation": "운영체제가 프로세스와 메모리 자원을 관리한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.os.transfer-2",
+        "note": "확장자는 파일 이름의 형식 단서다."
+      },
+      {
+        "code": "computer.os.transfer-3",
+        "note": "DNS는 네트워크 이름 해석 기능이다."
+      },
+      null,
+      {
+        "code": "computer.os.transfer-1",
+        "note": "편집기는 응용 프로그램이지 시스템 전체 메모리 관리 주체가 아니다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-03",
+    "concept": "computer.network",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "브라우저가 도메인 이름에 대응하는 IP 주소를 알아낸 뒤 TLS로 보호된 웹 연결을 만든다. 두 기능의 순서는?",
+    "choices": [
+      "IMAP → FTP",
+      "DNS → HTTPS",
+      "DHCP → SMTP",
+      "HTTPS → DNS만"
+    ],
+    "answer": 2,
+    "explanation": "이름 해석 후 보호된 HTTP 연결을 사용한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.network.transfer-3",
+        "note": "메일함 접근과 파일 전송은 이 상황의 기능이 아니다."
+      },
+      null,
+      {
+        "code": "computer.network.transfer-1",
+        "note": "DHCP는 IP 설정, SMTP는 메일 전송이다."
+      },
+      {
+        "code": "computer.network.transfer-2",
+        "note": "제시된 상황에서는 주소 해석이 먼저다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-04",
+    "concept": "computer.security",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "원본 폴더와 동기화 폴더에서 같은 파일이 실수로 삭제됐다. 삭제 이전 버전 복구를 위해 필요한 대비는?",
+    "choices": [
+      "삭제 전 상태로 복원 가능한 별도 백업",
+      "동기화 횟수 증가만",
+      "파일 이름 변경만",
+      "모든 권한을 쓰기 허용"
+    ],
+    "answer": 1,
+    "explanation": "변경 전 복사본이 보존되어야 한다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.security.transfer-1",
+        "note": "삭제도 동기화될 수 있다."
+      },
+      {
+        "code": "computer.security.transfer-2",
+        "note": "삭제된 원본 내용을 복구하지 못한다."
+      },
+      {
+        "code": "computer.security.transfer-3",
+        "note": "접근 권한 확대는 복구 보장이 아니다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-05",
+    "concept": "computer.data",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "원본 자료 8000비트의 크기를 바이트로 표현하면?",
+    "choices": [
+      "8000바이트",
+      "64000바이트",
+      "125바이트",
+      "1000바이트"
+    ],
+    "answer": 4,
+    "explanation": "8비트가 1바이트다.",
+    "choice_feedback": [
+      {
+        "code": "computer.data.transfer-1",
+        "note": "비트와 바이트의 크기는 다르다."
+      },
+      {
+        "code": "computer.data.transfer-2",
+        "note": "비트에서 바이트로 바꿀 때는 8로 나눈다."
+      },
+      {
+        "code": "computer.data.transfer-3",
+        "note": "8000을 8로 한 번만 나눈다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-06",
+    "concept": "excel.reference",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "C4에서 =A4*$B$2를 E7로 복사한다. 결과는?",
+    "choices": [
+      "=C7*$D$5",
+      "=C4*$B$2",
+      "=C7*$B$2",
+      "=A4*$B$2"
+    ],
+    "answer": 3,
+    "explanation": "상대 참조는 열 2개·행 3개 이동, 절대 참조는 유지된다.",
+    "choice_feedback": [
+      {
+        "code": "excel.reference.transfer-2",
+        "note": "절대 참조는 복사해도 이동하지 않는다."
+      },
+      {
+        "code": "excel.reference.transfer-3",
+        "note": "행도 3칸 이동한다."
+      },
+      null,
+      {
+        "code": "excel.reference.transfer-1",
+        "note": "상대 참조가 이동해야 한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-07",
+    "concept": "excel.function",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "A1:A4에 3, 빈 셀, 0, 9가 있다. SUM과 COUNT의 결과는?",
+    "choices": [
+      "3과 12",
+      "12와 3",
+      "12와 2",
+      "12와 4"
+    ],
+    "answer": 2,
+    "explanation": "합계는 12, 숫자 셀은 3개다.",
+    "choice_feedback": [
+      {
+        "code": "excel.function.transfer-3",
+        "note": "SUM은 합계, COUNT는 숫자 개수다."
+      },
+      null,
+      {
+        "code": "excel.function.transfer-1",
+        "note": "0도 숫자 셀이다."
+      },
+      {
+        "code": "excel.function.transfer-2",
+        "note": "빈 셀은 COUNT에 포함되지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-08",
+    "concept": "excel.errors",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "삭제한 열을 참조하던 기존 수식에서 참조가 유효하지 않게 되었다. 대표 오류는?",
+    "choices": [
+      "#REF!",
+      "#DIV/0!",
+      "#NAME?",
+      "#N/A"
+    ],
+    "answer": 1,
+    "explanation": "유효하지 않은 셀 참조 오류다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.errors.transfer-1",
+        "note": "0으로 나눌 때의 오류다."
+      },
+      {
+        "code": "excel.errors.transfer-2",
+        "note": "인식할 수 없는 함수나 이름과 관련된다."
+      },
+      {
+        "code": "excel.errors.transfer-3",
+        "note": "찾을 수 없는 값 등과 관련된다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-09",
+    "concept": "excel.presentation",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "셀의 실제 숫자 1250은 유지하고 표시만 1,250원으로 바꾸려면?",
+    "choices": [
+      "숫자 대신 1,250원 문자열 입력",
+      "셀 삭제 후 차트 제목만 입력",
+      "데이터 유효성 검사만 설정",
+      "사용자 지정 숫자 서식"
+    ],
+    "answer": 4,
+    "explanation": "서식은 원본 숫자를 유지하면서 표시를 바꾼다.",
+    "choice_feedback": [
+      {
+        "code": "excel.presentation.transfer-1",
+        "note": "텍스트가 되면 계산 동작이 달라질 수 있다."
+      },
+      {
+        "code": "excel.presentation.transfer-2",
+        "note": "원래 숫자가 유지되지 않는다."
+      },
+      {
+        "code": "excel.presentation.transfer-3",
+        "note": "입력 제한과 표시 형식은 별개다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-10",
+    "concept": "excel.data",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "표를 매출 내림차순으로 정렬한 뒤 지역 필터를 적용했다. 일반적인 동작은?",
+    "choices": [
+      "정렬은 표시 형식만 바꾼다",
+      "원본의 모든 매출이 같은 값이 된다",
+      "행 순서가 바뀌고 조건 외 행은 숨겨진다",
+      "조건 외 행이 영구 삭제된다"
+    ],
+    "answer": 3,
+    "explanation": "정렬은 순서, 필터는 표시를 변경한다.",
+    "choice_feedback": [
+      {
+        "code": "excel.data.transfer-2",
+        "note": "정렬은 데이터 순서를 바꾼다."
+      },
+      {
+        "code": "excel.data.transfer-3",
+        "note": "정렬과 필터는 원본 수치를 일괄 수정하지 않는다."
+      },
+      null,
+      {
+        "code": "excel.data.transfer-1",
+        "note": "필터는 보통 행 삭제를 하지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-11",
+    "concept": "access.keys",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "상품 테이블의 상품번호가 기본 키인데 같은 상품번호의 행을 추가하면?",
+    "choices": [
+      "자동으로 외래 키가 제거",
+      "고유성 위반으로 제한된다",
+      "항상 새 상품으로 허용",
+      "기존 상품명이 자동 삭제"
+    ],
+    "answer": 2,
+    "explanation": "기본 키는 고유해야 한다.",
+    "choice_feedback": [
+      {
+        "code": "access.keys.transfer-3",
+        "note": "기본 키 위반과 관계 삭제는 별개다."
+      },
+      null,
+      {
+        "code": "access.keys.transfer-1",
+        "note": "동일 기본 키는 중복 허용되지 않는다."
+      },
+      {
+        "code": "access.keys.transfer-2",
+        "note": "중복 키 제한이 데이터 삭제를 뜻하지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-12",
+    "concept": "access.sql",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "반별 평균을 계산한 뒤 평균 80 이상인 반만 조회하고 싶다. 어떤 절이 필요한가?",
+    "choices": [
+      "GROUP BY와 HAVING",
+      "WHERE Score>=80만",
+      "ORDER BY만",
+      "SELECT DISTINCT만"
+    ],
+    "answer": 1,
+    "explanation": "반별 그룹을 만들고 집계 결과를 제한한다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "access.sql.transfer-1",
+        "note": "개별 행을 먼저 거르는 조건이다."
+      },
+      {
+        "code": "access.sql.transfer-2",
+        "note": "정렬은 그룹 조건을 제한하지 않는다."
+      },
+      {
+        "code": "access.sql.transfer-3",
+        "note": "중복 제거는 평균 계산과 다르다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-13",
+    "concept": "access.objects",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "고객 레코드를 입력하기 쉬운 화면과 인쇄할 주문 집계가 각각 필요하다. 적절한 개체 조합은?",
+    "choices": [
+      "보고서와 폼",
+      "테이블과 입력 마스크만",
+      "관계 창과 인덱스",
+      "폼과 보고서"
+    ],
+    "answer": 4,
+    "explanation": "폼은 입력/표시, 보고서는 출력에 적합하다.",
+    "choice_feedback": [
+      {
+        "code": "access.objects.transfer-1",
+        "note": "두 개체의 주된 역할을 반대로 연결했다."
+      },
+      {
+        "code": "access.objects.transfer-2",
+        "note": "입력 화면과 인쇄 배치라는 요구를 충족하기 어렵다."
+      },
+      {
+        "code": "access.objects.transfer-3",
+        "note": "관계 및 조회 성능 설정은 화면과 보고서 구성과 다르다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-14",
+    "concept": "access.types",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "점수 필드에 0과 Null이 들어 있다. 둘의 차이를 옳게 설명한 것은?",
+    "choices": [
+      "둘 모두 빈 문자열",
+      "Null은 항상 100점",
+      "0은 값이고 Null은 값 없음 또는 미상이다",
+      "둘 모두 항상 0점"
+    ],
+    "answer": 3,
+    "explanation": "숫자 0과 Null은 서로 다르다.",
+    "choice_feedback": [
+      {
+        "code": "access.types.transfer-2",
+        "note": "숫자와 Null은 문자열과 다른 값이다."
+      },
+      {
+        "code": "access.types.transfer-3",
+        "note": "Null에는 특정 수치가 지정되어 있지 않다."
+      },
+      null,
+      {
+        "code": "access.types.transfer-1",
+        "note": "Null은 숫자 0으로 확정할 수 없다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-15",
+    "concept": "computer.windows",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "파일 복사 작업 중 디스크 사용률과 실행 중 프로세스를 함께 확인할 기본 Windows 도구는?",
+    "choices": [
+      "파일 이름 바꾸기",
+      "작업 관리자",
+      "휴지통",
+      "그림판"
+    ],
+    "answer": 2,
+    "explanation": "프로세스와 시스템 자원 상태를 볼 수 있다.",
+    "choice_feedback": [
+      {
+        "code": "computer.windows.transfer-3",
+        "note": "파일 이름 변경은 자원 사용률 표시 기능이 아니다."
+      },
+      null,
+      {
+        "code": "computer.windows.transfer-1",
+        "note": "삭제된 항목 관리 기능이다."
+      },
+      {
+        "code": "computer.windows.transfer-2",
+        "note": "이미지 편집 도구다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-16",
+    "concept": "computer.ai",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "AI가 계산 결과와 함께 존재하지 않는 출처를 제시했다. 적절한 검증 방법은?",
+    "choices": [
+      "계산을 독립적으로 재검산하고 출처 원문을 확인한다",
+      "답변의 문장 길이만 확인",
+      "같은 답변을 복사해 저장",
+      "AI가 확신하면 그대로 채택"
+    ],
+    "answer": 1,
+    "explanation": "생성 결과의 자연스러움은 정확성 근거가 아니다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.ai.transfer-1",
+        "note": "길이는 계산이나 출처의 사실성을 보장하지 않는다."
+      },
+      {
+        "code": "computer.ai.transfer-2",
+        "note": "복사는 독립 검증이 아니다."
+      },
+      {
+        "code": "computer.ai.transfer-3",
+        "note": "확신 표현과 사실성은 다르다."
+      }
+    ],
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "transfer-17",
+    "concept": "computer.ai-ethics",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "외부 AI에 고객 명단을 보내지 않고 통계 분석을 하고 싶다. 적절한 첫 조치는?",
+    "choices": [
+      "전체 고객 정보를 무조건 전송",
+      "파일 이름만 익명으로 변경",
+      "AI 출력만 삭제하고 입력은 무시",
+      "권한과 정책을 확인하고 필요한 최소 정보만 처리한다"
+    ],
+    "answer": 4,
+    "explanation": "개인정보의 처리 범위와 권한을 먼저 확인한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.ai-ethics.transfer-1",
+        "note": "불필요한 개인정보 전송은 최소화 원칙과 다르다."
+      },
+      {
+        "code": "computer.ai-ethics.transfer-2",
+        "note": "본문의 개인정보는 그대로일 수 있다."
+      },
+      {
+        "code": "computer.ai-ethics.transfer-3",
+        "note": "입력 데이터의 처리 역시 검토해야 한다."
+      },
+      null
+    ],
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "transfer-18",
+    "concept": "excel.lookup",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "상품 코드가 첫 열에 있고 정확히 일치하는 코드의 세 번째 열 값을 반환하려면?",
+    "choices": [
+      "=VLOOKUP(E2,A2:C10,3,TRUE)",
+      "=VLOOKUP(E2,B2:C10,3,FALSE)",
+      "=VLOOKUP(E2,A2:C10,3,FALSE)",
+      "=VLOOKUP(E2,A2:C10,1,FALSE)"
+    ],
+    "answer": 3,
+    "explanation": "검색값 E2, 첫 열 검색, 3열 반환, 정확 일치다.",
+    "choice_feedback": [
+      {
+        "code": "excel.lookup.transfer-2",
+        "note": "TRUE는 근사 검색을 허용한다."
+      },
+      {
+        "code": "excel.lookup.transfer-3",
+        "note": "검색 열이 다르고 2열 범위에서 3열 반환도 불가능하다."
+      },
+      null,
+      {
+        "code": "excel.lookup.transfer-1",
+        "note": "첫 열을 반환하면 코드 자체를 돌려준다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-19",
+    "concept": "excel.text-date",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "문자열 A1이 AB-1234일 때 RIGHT(A1,4)의 결과는?",
+    "choices": [
+      "문자열 -1234",
+      "문자열 1234",
+      "문자열 AB-1",
+      "숫자 1234로 자동 변환"
+    ],
+    "answer": 2,
+    "explanation": "오른쪽 네 문자를 반환한다.",
+    "choice_feedback": [
+      {
+        "code": "excel.text-date.transfer-3",
+        "note": "오른쪽 다섯 문자에 해당한다."
+      },
+      null,
+      {
+        "code": "excel.text-date.transfer-1",
+        "note": "LEFT 계열의 방향이다."
+      },
+      {
+        "code": "excel.text-date.transfer-2",
+        "note": "RIGHT의 결과는 텍스트다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-20",
+    "concept": "excel.validation",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "단가와 수량의 곱이 매출이고, 매출 목표에 필요한 수량 하나를 찾으려 한다. 적합한 기능은?",
+    "choices": [
+      "목표값 찾기",
+      "데이터 유효성 검사",
+      "조건부 서식",
+      "차트 범례"
+    ],
+    "answer": 1,
+    "explanation": "한 입력 셀을 조정해 수식의 목표 결과를 탐색한다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.validation.transfer-1",
+        "note": "허용 입력값 제한 기능이다."
+      },
+      {
+        "code": "excel.validation.transfer-2",
+        "note": "표시 형식을 조건에 따라 변경한다."
+      },
+      {
+        "code": "excel.validation.transfer-3",
+        "note": "데이터 계열 표시 요소다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-21",
+    "concept": "access.normalization",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "주문마다 상품명이 반복 저장되어 이름 변경 시 수백 행을 수정해야 한다. 적절한 구조는?",
+    "choices": [
+      "모든 주문에 상품명 열을 추가한다",
+      "상품 키를 없애고 이름만 복사한다",
+      "주문 전체를 단일 텍스트로 합친다",
+      "상품 테이블에 이름을 저장하고 주문 품목에는 상품 키를 참조한다"
+    ],
+    "answer": 4,
+    "explanation": "중복을 줄이고 갱신 이상을 완화한다.",
+    "choice_feedback": [
+      {
+        "code": "access.normalization.transfer-1",
+        "note": "같은 정보의 중복이 늘어난다."
+      },
+      {
+        "code": "access.normalization.transfer-2",
+        "note": "고유 참조가 어려워질 수 있다."
+      },
+      {
+        "code": "access.normalization.transfer-3",
+        "note": "관계와 개별 레코드 관리가 어려워진다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-22",
+    "concept": "access.properties",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "폼의 텍스트 상자가 잘못된 필드 값을 표시한다. 어떤 속성을 우선 확인해야 하는가?",
+    "choices": [
+      "Font Size",
+      "Page Footer",
+      "Control Source",
+      "Caption만"
+    ],
+    "answer": 3,
+    "explanation": "컨트롤에 표시되거나 연결되는 값의 출처다.",
+    "choice_feedback": [
+      {
+        "code": "access.properties.transfer-2",
+        "note": "글꼴 크기는 값의 출처를 바꾸지 않는다."
+      },
+      {
+        "code": "access.properties.transfer-3",
+        "note": "인쇄 영역은 컨트롤 필드 연결과 다르다."
+      },
+      null,
+      {
+        "code": "access.properties.transfer-1",
+        "note": "레이블 표시 문구와 데이터 원본은 다르다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-23",
+    "concept": "computer.binary",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "두 비트열 11001과 10101의 XOR 결과는?",
+    "choices": [
+      "00000",
+      "01100",
+      "11101",
+      "10001"
+    ],
+    "answer": 2,
+    "explanation": "서로 다른 비트 위치만 1이 된다.",
+    "choice_feedback": [
+      {
+        "code": "computer.binary.transfer-3",
+        "note": "두 비트열이 동일하지 않다."
+      },
+      null,
+      {
+        "code": "computer.binary.transfer-1",
+        "note": "OR 연산 결과다."
+      },
+      {
+        "code": "computer.binary.transfer-2",
+        "note": "AND 연산 결과다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-24",
+    "concept": "computer.units",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "오버헤드 없는 32 Mb/s 전송로로 20 MB 파일을 전송하는 데 걸리는 시간은?",
+    "choices": [
+      "5초",
+      "0.625초",
+      "40초",
+      "80초"
+    ],
+    "answer": 1,
+    "explanation": "32 Mb/s는 4 MB/s이므로 20/4=5초다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.units.transfer-1",
+        "note": "비트와 바이트 단위를 맞추지 않았다."
+      },
+      {
+        "code": "computer.units.transfer-2",
+        "note": "8을 중복 적용하지 않는다."
+      },
+      {
+        "code": "computer.units.transfer-3",
+        "note": "전송 시간은 파일 크기/속도다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-25",
+    "concept": "computer.cache",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "작은 데이터에 반복 접근했더니 첫 접근보다 이후 접근이 빠르다. 가장 관련 있는 캐시 특성은?",
+    "choices": [
+      "저장장치 비휘발성",
+      "파일 확장자",
+      "DNS 레코드만",
+      "시간적 지역성"
+    ],
+    "answer": 4,
+    "explanation": "최근 접근한 데이터를 다시 사용할 가능성이 높다.",
+    "choice_feedback": [
+      {
+        "code": "computer.cache.transfer-1",
+        "note": "전원 차단 후 보존 특성과 반복 접근은 다르다."
+      },
+      {
+        "code": "computer.cache.transfer-2",
+        "note": "파일 형식 표기는 캐시 적중 원리가 아니다."
+      },
+      {
+        "code": "computer.cache.transfer-3",
+        "note": "CPU 데이터 재사용 상황을 설명하지 않는다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-26",
+    "concept": "computer.file-paths",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "C:\\A\\B\\C에서 ..\\..\\D\\x.csv를 참조할 때 절대 경로는?",
+    "choices": [
+      "C:\\A\\B\\D\\x.csv",
+      "C:\\A\\B\\C\\D\\x.csv",
+      "C:\\A\\D\\x.csv",
+      "C:\\D\\x.csv"
+    ],
+    "answer": 3,
+    "explanation": "두 번 상위 폴더로 올라가 A에서 D로 이동한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.file-paths.transfer-2",
+        "note": "한 단계가 아니라 두 단계 올라가야 한다."
+      },
+      {
+        "code": "computer.file-paths.transfer-3",
+        "note": "..를 무시한 경로다."
+      },
+      null,
+      {
+        "code": "computer.file-paths.transfer-1",
+        "note": "상위 이동은 두 단계뿐이다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-27",
+    "concept": "computer.backup",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "월 전체, 화 증분, 수 증분, 목 증분 중 수요일 증분이 손상됐다. 목요일 복구에 대한 판단은?",
+    "choices": [
+      "전체 백업은 필요 없다",
+      "증분 체인이 끊겨 완전 복구가 제한될 수 있다",
+      "목요일 증분만으로 항상 복구",
+      "화요일 증분만으로 목요일 복구"
+    ],
+    "answer": 2,
+    "explanation": "증분은 직전 백업 이후 변경분에 의존한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.backup.transfer-3",
+        "note": "기준 전체 백업의 변경되지 않은 데이터도 필요하다."
+      },
+      null,
+      {
+        "code": "computer.backup.transfer-1",
+        "note": "목요일 증분이 이전 변경 전체를 포함하지 않는다."
+      },
+      {
+        "code": "computer.backup.transfer-2",
+        "note": "수·목 변경분이 누락된다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-28",
+    "concept": "computer.auth",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "사용자 비밀번호를 확인한 뒤 별도 보안키를 요구하고, 로그인 후 읽기 권한만 부여한다. 구분은?",
+    "choices": [
+      "다중 요소 인증과 최소 권한 인가",
+      "두 단계 모두 압축",
+      "읽기 권한이 인증 요소",
+      "보안키가 파일 접근 범위를 직접 결정"
+    ],
+    "answer": 1,
+    "explanation": "신원 확인 요소와 접근 정책을 분리한다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.auth.transfer-1",
+        "note": "압축은 인증·인가와 관련 없다."
+      },
+      {
+        "code": "computer.auth.transfer-2",
+        "note": "읽기 권한은 인가 결과다."
+      },
+      {
+        "code": "computer.auth.transfer-3",
+        "note": "보안키는 인증 요소이고 권한 정책은 별개다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-29",
+    "concept": "computer.network-devices",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "서로 다른 IP 서브넷의 두 PC가 통신하려면 일반적으로 필요한 기능은?",
+    "choices": [
+      "파일 이름 해석만",
+      "이미지 압축",
+      "2계층 MAC 학습만",
+      "네트워크 간 라우팅"
+    ],
+    "answer": 4,
+    "explanation": "서브넷 사이 패킷을 전달해야 한다.",
+    "choice_feedback": [
+      {
+        "code": "computer.network-devices.transfer-1",
+        "note": "이름 해석만으로 네트워크 간 경로가 생기지는 않는다."
+      },
+      {
+        "code": "computer.network-devices.transfer-2",
+        "note": "전송할 데이터의 형식과 라우팅은 별개다."
+      },
+      {
+        "code": "computer.network-devices.transfer-3",
+        "note": "일반적인 2계층 전달만으로 IP 서브넷 간 라우팅을 대신할 수 없다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-30",
+    "concept": "computer.protocols",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "메일 발송은 되지만 서버 받은편지함을 동기화하는 기능만 고장났다. 먼저 확인할 프로토콜은?",
+    "choices": [
+      "DHCP",
+      "NTP",
+      "IMAP",
+      "SMTP"
+    ],
+    "answer": 3,
+    "explanation": "서버 메일함 접근·동기화에 관련된다.",
+    "choice_feedback": [
+      {
+        "code": "computer.protocols.transfer-2",
+        "note": "IP 설정 할당에 관련된다."
+      },
+      {
+        "code": "computer.protocols.transfer-3",
+        "note": "시간 동기화 프로토콜이다."
+      },
+      null,
+      {
+        "code": "computer.protocols.transfer-1",
+        "note": "발송 기능과 관련된다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-31",
+    "concept": "computer.multimedia",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "400×200픽셀의 32비트 비압축 이미지에서 헤더와 패딩을 제외한 크기는?",
+    "choices": [
+      "240000바이트",
+      "320000바이트",
+      "80000바이트",
+      "2560000바이트"
+    ],
+    "answer": 2,
+    "explanation": "픽셀당 4바이트이므로 400×200×4다.",
+    "choice_feedback": [
+      {
+        "code": "computer.multimedia.transfer-3",
+        "note": "24비트 이미지의 크기에 해당한다."
+      },
+      null,
+      {
+        "code": "computer.multimedia.transfer-1",
+        "note": "픽셀당 1바이트로 계산했다."
+      },
+      {
+        "code": "computer.multimedia.transfer-2",
+        "note": "32비트를 바이트로 환산하지 않았다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-32",
+    "concept": "computer.os-process",
+    "topic": "computer.general",
+    "difficulty": "reasoning",
+    "question": "같은 프로세스의 두 스레드가 공유 변수 값을 수정할 때 결과가 실행 순서에 따라 달라진다. 적절한 설명은?",
+    "choices": [
+      "공유 데이터 접근의 경쟁 상태 가능성",
+      "스레드가 항상 별도 주소 공간을 쓴다",
+      "파일 확장자가 변경된다",
+      "스레드의 스택이 반드시 하나뿐이다"
+    ],
+    "answer": 1,
+    "explanation": "동기화되지 않은 공유 접근은 순서에 영향을 받는다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.os-process.transfer-1",
+        "note": "같은 프로세스의 스레드는 주소 공간을 공유한다."
+      },
+      {
+        "code": "computer.os-process.transfer-2",
+        "note": "실행 순서 문제는 파일 형식과 다르다."
+      },
+      {
+        "code": "computer.os-process.transfer-3",
+        "note": "각 스레드에는 개별 호출 스택이 있다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-33",
+    "concept": "excel.mixed-reference",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "C3의 =$B3*C$2를 E6으로 복사하면?",
+    "choices": [
+      "=$D6*E$5",
+      "=$B3*C$2",
+      "=B6*E2",
+      "=$B6*E$2"
+    ],
+    "answer": 4,
+    "explanation": "B열과 2행만 고정된다.",
+    "choice_feedback": [
+      {
+        "code": "excel.mixed-reference.transfer-1",
+        "note": "고정된 부분까지 이동했다."
+      },
+      {
+        "code": "excel.mixed-reference.transfer-2",
+        "note": "상대 부분이 이동하지 않았다."
+      },
+      {
+        "code": "excel.mixed-reference.transfer-3",
+        "note": "혼합 참조의 $가 사라지지 않는다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-34",
+    "concept": "excel.operator",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "=24/(2*3)+5의 결과는?",
+    "choices": [
+      "4",
+      "12",
+      "9",
+      "41"
+    ],
+    "answer": 3,
+    "explanation": "괄호 안 6, 나눗셈 4, 덧셈 9다.",
+    "choice_feedback": [
+      {
+        "code": "excel.operator.transfer-2",
+        "note": "마지막 덧셈을 누락했다."
+      },
+      {
+        "code": "excel.operator.transfer-3",
+        "note": "24/2가 아니라 24/6이다."
+      },
+      null,
+      {
+        "code": "excel.operator.transfer-1",
+        "note": "나눗셈 전에 괄호를 계산한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-35",
+    "concept": "excel.counting",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "A1:A5가 숫자 0, 숫자 6, 실제 빈 셀, 텍스트 X, 숫자 12일 때 AVERAGE는?",
+    "choices": [
+      "18",
+      "6",
+      "9",
+      "3.6"
+    ],
+    "answer": 2,
+    "explanation": "숫자 세 개의 합 18을 3으로 나눈다.",
+    "choice_feedback": [
+      {
+        "code": "excel.counting.transfer-3",
+        "note": "합계와 평균을 구분한다."
+      },
+      null,
+      {
+        "code": "excel.counting.transfer-1",
+        "note": "0도 평균에 포함된다."
+      },
+      {
+        "code": "excel.counting.transfer-2",
+        "note": "빈 셀과 텍스트는 범위 평균 분모에서 제외한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-36",
+    "concept": "excel.rounding",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "=ROUND(-12.56,1)과 =INT(-12.56)의 결과는?",
+    "choices": [
+      "-12.6과 -13",
+      "-12.5와 -12",
+      "-12.6과 -12",
+      "12.6과 13"
+    ],
+    "answer": 1,
+    "explanation": "반올림과 입력 이하 정수 계산은 다르다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.rounding.transfer-1",
+        "note": "반올림 자리와 INT의 음수 방향을 확인한다."
+      },
+      {
+        "code": "excel.rounding.transfer-2",
+        "note": "INT는 음수에서 0 방향 절삭이 아니다."
+      },
+      {
+        "code": "excel.rounding.transfer-3",
+        "note": "부호가 유지된다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-37",
+    "concept": "excel.logical",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "A1=65, B1=85일 때 =IF(AND(A1>=60,B1>=90),\"상\",\"하\")는?",
+    "choices": [
+      "상",
+      "85",
+      "FALSE",
+      "하"
+    ],
+    "answer": 4,
+    "explanation": "첫 조건은 참, 두 번째는 거짓이므로 AND가 거짓이다.",
+    "choice_feedback": [
+      {
+        "code": "excel.logical.transfer-1",
+        "note": "둘 중 하나만 참인 것은 OR 조건에 해당한다."
+      },
+      {
+        "code": "excel.logical.transfer-2",
+        "note": "IF는 지정된 문자열 중 하나를 반환한다."
+      },
+      {
+        "code": "excel.logical.transfer-3",
+        "note": "논리 검사는 FALSE이나 IF의 결과는 하다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-38",
+    "concept": "excel.criteria",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "지역이 A,B,A,A이고 매출이 5,50,0,20일 때 A지역 매출의 SUMIF 결과는?",
+    "choices": [
+      "3",
+      "20",
+      "25",
+      "75"
+    ],
+    "answer": 3,
+    "explanation": "A지역의 5+0+20이다.",
+    "choice_feedback": [
+      {
+        "code": "excel.criteria.transfer-2",
+        "note": "A지역 개수는 합계와 다르다."
+      },
+      {
+        "code": "excel.criteria.transfer-3",
+        "note": "A지역 첫 번째 5도 포함한다."
+      },
+      null,
+      {
+        "code": "excel.criteria.transfer-1",
+        "note": "B지역 50은 제외한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-39",
+    "concept": "excel.conditional-rules",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "C3:E9에서 각 행 B열의 값이 F1보다 클 때 전체 행을 강조하려면?",
+    "choices": [
+      "=$B3>F1",
+      "=$B3>$F$1",
+      "=$B$3>$F$1",
+      "=B3>$F$1"
+    ],
+    "answer": 2,
+    "explanation": "검사 열 고정, 행 상대, 기준 셀 절대 참조다.",
+    "choice_feedback": [
+      {
+        "code": "excel.conditional-rules.transfer-3",
+        "note": "기준 셀이 적용 위치에 따라 이동한다."
+      },
+      null,
+      {
+        "code": "excel.conditional-rules.transfer-1",
+        "note": "모든 행에서 B3만 검사하게 된다."
+      },
+      {
+        "code": "excel.conditional-rules.transfer-2",
+        "note": "열 방향으로 적용할 때 검사 열이 이동한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-40",
+    "concept": "excel.filter-logic",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "고급 필터 조건표에 첫 행은 지역 A·점수>=80, 둘째 행은 지역 B·점수>=90이다. 선택될 레코드는?",
+    "choices": [
+      "A 85점과 B 95점",
+      "A 75점과 B 95점",
+      "A 85점과 B 85점",
+      "A 75점과 B 85점"
+    ],
+    "answer": 1,
+    "explanation": "각 조건 행 내 AND, 조건 행 사이는 OR다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.filter-logic.transfer-1",
+        "note": "A 75는 A행 점수 기준 미달이다."
+      },
+      {
+        "code": "excel.filter-logic.transfer-2",
+        "note": "B 85는 B행 점수 기준 미달이다."
+      },
+      {
+        "code": "excel.filter-logic.transfer-3",
+        "note": "두 점수 모두 해당 반의 기준 미달이다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-41",
+    "concept": "excel.pivot-aggregation",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "피벗 원본의 A반 점수가 30,60,90이다. 원본 90을 120으로 수정한 뒤 요약 값을 갱신하여 합계를 표시하면?",
+    "choices": [
+      "180",
+      "70",
+      "3",
+      "210"
+    ],
+    "answer": 4,
+    "explanation": "갱신된 값 30+60+120이다.",
+    "choice_feedback": [
+      {
+        "code": "excel.pivot-aggregation.transfer-1",
+        "note": "변경 전 합계다."
+      },
+      {
+        "code": "excel.pivot-aggregation.transfer-2",
+        "note": "갱신 후 평균이다."
+      },
+      {
+        "code": "excel.pivot-aggregation.transfer-3",
+        "note": "값의 개수다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-42",
+    "concept": "excel.chart-elements",
+    "topic": "excel.theory",
+    "difficulty": "reasoning",
+    "question": "가로축에 월, 세로축에 판매량이 있고 제품 A·B 두 선이 있는 차트다. A·B가 무엇인지 보여 주는 요소는?",
+    "choices": [
+      "세로축 제목",
+      "페이지 여백",
+      "범례",
+      "가로축 제목"
+    ],
+    "answer": 3,
+    "explanation": "범례가 선과 제품 계열 이름을 대응시킨다.",
+    "choice_feedback": [
+      {
+        "code": "excel.chart-elements.transfer-2",
+        "note": "세로축은 판매량의 단위를 설명한다."
+      },
+      {
+        "code": "excel.chart-elements.transfer-3",
+        "note": "인쇄 배치 설정이지 계열 식별 요소가 아니다."
+      },
+      null,
+      {
+        "code": "excel.chart-elements.transfer-1",
+        "note": "가로축은 월의 의미를 나타낸다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-43",
+    "concept": "access.relationships",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "부모 Customers에는 ID 1,2만 있고 Orders의 외래 키에 3을 추가하려 한다. 참조 무결성이 설정되어 있다면?",
+    "choices": [
+      "외래 키가 자동으로 2가 된다",
+      "없는 부모 참조이므로 제한된다",
+      "고객 3이 항상 자동 추가된다",
+      "고객 1이 자동 삭제된다"
+    ],
+    "answer": 2,
+    "explanation": "외래 키는 존재하는 부모를 참조해야 한다.",
+    "choice_feedback": [
+      {
+        "code": "access.relationships.transfer-3",
+        "note": "잘못된 외래 키를 임의로 수정하지 않는다."
+      },
+      null,
+      {
+        "code": "access.relationships.transfer-1",
+        "note": "참조 무결성은 부모 자동 생성 기능이 아니다."
+      },
+      {
+        "code": "access.relationships.transfer-2",
+        "note": "잘못된 참조가 기존 부모 삭제를 의미하지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-44",
+    "concept": "access.join-types",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "고객 1은 주문 2건, 고객 2는 주문 없음이다. 고객을 왼쪽으로 LEFT JOIN한 결과 행 수는?",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "고객 1의 두 주문과 고객 2의 Null 포함 한 행이다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "access.join-types.transfer-1",
+        "note": "고객당 행 수가 한 개로 고정되지 않는다."
+      },
+      {
+        "code": "access.join-types.transfer-2",
+        "note": "주문 없는 고객도 유지된다."
+      },
+      {
+        "code": "access.join-types.transfer-3",
+        "note": "일치 주문 두 건에 미일치 고객 한 건을 더한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-45",
+    "concept": "access.criteria",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "A반 80, B반 70, C반 90 중 Score>=80 AND ClassCode<>'C'를 만족하는 행은?",
+    "choices": [
+      "A반 80과 C반 90",
+      "A반 80과 B반 70",
+      "세 행 모두",
+      "A반 80"
+    ],
+    "answer": 4,
+    "explanation": "80 이상이면서 C반이 아닌 행이다.",
+    "choice_feedback": [
+      {
+        "code": "access.criteria.transfer-1",
+        "note": "C반 제외 조건을 적용해야 한다."
+      },
+      {
+        "code": "access.criteria.transfer-2",
+        "note": "B반은 점수 기준 미달이다."
+      },
+      {
+        "code": "access.criteria.transfer-3",
+        "note": "두 조건을 동시에 충족해야 한다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-46",
+    "concept": "access.aggregate",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "A반 점수 50,90, B반 70,80에서 WHERE Score>=60 적용 후 반별 평균을 구한다. 결과는?",
+    "choices": [
+      "A 140, B 150",
+      "A 1, B 2",
+      "A 90, B 75",
+      "A 70, B 75"
+    ],
+    "answer": 3,
+    "explanation": "A의 50은 집계 전에 제외된다.",
+    "choice_feedback": [
+      {
+        "code": "access.aggregate.transfer-2",
+        "note": "평균이 아닌 변경 전 합계다."
+      },
+      {
+        "code": "access.aggregate.transfer-3",
+        "note": "평균이 아닌 조건 충족 개수다."
+      },
+      null,
+      {
+        "code": "access.aggregate.transfer-1",
+        "note": "WHERE 조건을 적용하지 않았다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-47",
+    "concept": "access.null",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "점수 0, Null, 100, 50의 SUM(Score)와 COUNT(Score)는?",
+    "choices": [
+      "50과 3",
+      "150과 3",
+      "150과 4",
+      "150과 2"
+    ],
+    "answer": 2,
+    "explanation": "Null을 제외하고 숫자 0을 포함한다.",
+    "choice_feedback": [
+      {
+        "code": "access.null.transfer-3",
+        "note": "50은 평균이고 SUM은 150이다."
+      },
+      null,
+      {
+        "code": "access.null.transfer-1",
+        "note": "COUNT(Score)는 Null을 제외한다."
+      },
+      {
+        "code": "access.null.transfer-2",
+        "note": "0도 Null이 아닌 숫자다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-48",
+    "concept": "access.field-rules",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "회원 코드 6자리 입력 형식과 점수 0~100 범위를 각각 제어하려면?",
+    "choices": [
+      "입력 마스크와 유효성 검사 규칙",
+      "둘 모두 기본값",
+      "유효성 검사와 폼 캡션만",
+      "둘 모두 글꼴 크기"
+    ],
+    "answer": 1,
+    "explanation": "형식 제한과 허용값 조건은 서로 다른 속성이다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "access.field-rules.transfer-1",
+        "note": "기본값은 새 레코드의 초기값이다."
+      },
+      {
+        "code": "access.field-rules.transfer-2",
+        "note": "폼 캡션은 점수 범위를 제한하지 않는다."
+      },
+      {
+        "code": "access.field-rules.transfer-3",
+        "note": "글꼴은 표시 속성이다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-49",
+    "concept": "access.form-links",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "학생 폼의 현재 ID를 변경해도 하위 폼 결과가 바뀌지 않는다. 먼저 검사할 설정은?",
+    "choices": [
+      "폼 제목의 일치",
+      "보고서 그룹 바닥글",
+      "모든 자식 행 삭제",
+      "부모·자식 연결 필드와 원본 필드의 일치"
+    ],
+    "answer": 4,
+    "explanation": "연결 필드는 현재 부모 레코드에 해당하는 자식을 결정한다.",
+    "choice_feedback": [
+      {
+        "code": "access.form-links.transfer-1",
+        "note": "제목은 연결 필드를 정하지 않는다."
+      },
+      {
+        "code": "access.form-links.transfer-2",
+        "note": "보고서 속성과 하위 폼 연결은 다르다."
+      },
+      {
+        "code": "access.form-links.transfer-3",
+        "note": "데이터 삭제 없이 연결 설정을 확인해야 한다."
+      },
+      null
+    ]
+  },
+  {
+    "id": "transfer-50",
+    "concept": "access.combo-source",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "반 이름을 표시하고 반 코드를 저장하는 연결 콤보 상자에서 이름만 보이게 하려면?",
+    "choices": [
+      "행 원본을 비운다",
+      "Control Source를 삭제한다",
+      "코드를 바운드 열로 두고 코드 열 너비를 0으로 설정",
+      "바운드 열을 이름 열로 변경"
+    ],
+    "answer": 3,
+    "explanation": "표시 열과 저장 열은 독립적으로 설정할 수 있다.",
+    "choice_feedback": [
+      {
+        "code": "access.combo-source.transfer-2",
+        "note": "목록 값이 없어질 수 있다."
+      },
+      {
+        "code": "access.combo-source.transfer-3",
+        "note": "연결 필드에 저장하는 요구와 맞지 않는다."
+      },
+      null,
+      {
+        "code": "access.combo-source.transfer-1",
+        "note": "이름이 저장되어 코드 저장 요구와 다르다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-51",
+    "concept": "access.form-criteria",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "검색 폼의 입력 컨트롤에서 값을 바꾸었는데 기존 열린 쿼리 결과가 그대로다. 적절한 동작은?",
+    "choices": [
+      "검색 컨트롤 이름을 항상 바꾼다",
+      "새 조건으로 쿼리를 다시 조회한다",
+      "원본 테이블의 모든 값을 바꾼다",
+      "입력값을 무조건 삭제한다"
+    ],
+    "answer": 2,
+    "explanation": "조회 결과는 조건 변경 후 다시 실행 또는 갱신해야 할 수 있다.",
+    "choice_feedback": [
+      {
+        "code": "access.form-criteria.transfer-3",
+        "note": "참조 이름이 바뀌면 기존 쿼리 참조가 깨질 수 있다."
+      },
+      null,
+      {
+        "code": "access.form-criteria.transfer-1",
+        "note": "검색 조건 변경은 원본 값 수정이 아니다."
+      },
+      {
+        "code": "access.form-criteria.transfer-2",
+        "note": "검색 목적에 맞는 조건값을 유지한다."
+      }
+    ]
+  },
+  {
+    "id": "transfer-52",
+    "concept": "access.action-types",
+    "topic": "access.theory",
+    "difficulty": "reasoning",
+    "question": "연습용 복사 테이블의 일부 점수를 수정하려고 한다. 변경 대상 행을 확인한 후 선택할 실행 쿼리는?",
+    "choices": [
+      "조건이 지정된 UPDATE",
+      "INSERT",
+      "DELETE",
+      "SELECT만"
+    ],
+    "answer": 1,
+    "explanation": "UPDATE는 기존 레코드 값을 변경한다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "access.action-types.transfer-1",
+        "note": "새 레코드 추가다."
+      },
+      {
+        "code": "access.action-types.transfer-2",
+        "note": "행 삭제다."
+      },
+      {
+        "code": "access.action-types.transfer-3",
+        "note": "조회 결과만 반환하는 일반 SELECT는 기존 값을 수정하지 않는다."
+      }
+    ]
   }
 ]

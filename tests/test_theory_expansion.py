@@ -12,7 +12,7 @@ from bank_audit import run
 class TheoryExpansionTests(unittest.TestCase):
     def test_counts_and_all_concepts_have_three_tiers(self):
         audit=run()
-        self.assertEqual(audit["total"],404)
+        self.assertEqual(audit["total"],456)
         self.assertEqual(audit["concepts"],52)
         self.assertEqual(audit["pilot_pairs"],22)
         for grade,count in ((1,52),(2,36)):
