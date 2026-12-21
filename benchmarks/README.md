@@ -19,3 +19,6 @@ Baseline Linux CI 50839981868: novice 192, skilled 144, short-prep 43 ordinary +
 
 ## Practical and combined first-pass replay
 Run `python benchmarks/practical_flow.py` for four temporary-workspace scripted profiles: grade 2 practical, grade 1 practical, grade 1 both, and grade 2 persistent reference failure. Calls real Tutor methods, solves only generated workbook fixtures using the matching seed, submits common SQL, and simulates checklist reports. Hard cap 420 actions; checks unvisited/unfinished topics, family coverage and theory tiers. Fixed day; no Office, model or human execution, and no elapsed learner time or readiness inference. Test assertions in `tests/test_practical_flow.py`; inspect CI logs before reporting measured counts.
+
+## Longitudinal theory replay
+`python benchmarks/longitudinal_flow.py`: 7-day cram (18 questions/day), 14-day weekdays (20/study day), 30-day lapse (24/day). Real Tutor APIs, temporary workspace reopened daily; deterministic correct answers except one scripted lapse for three named concepts. Reports backlog, review count, unvisited/weak concepts and daily allowance. These are synthetic question caps, not measured learner minutes or forgetting rates. Inspect CI before reporting results.

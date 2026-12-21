@@ -134,8 +134,17 @@ class Tutor:
                     portable_independent_topics=sorted({a["topic"] for a in s["attempts"] if a["evidence"]=="portable-common-sql" and a["passed"] and a["hints"]==0}),
                     unreported_guides=cv.unreported_guides(s),
                     attempts=len(s["attempts"]))
-        if s["profile"].get("study_preferences") and result["available_quiz"]:
-            result["theory_work"]=theory_work(self._concept_view(s) if concept_rows is None else concept_rows)
+        if result["available_quiz"] and (not pending or s["profile"].get("study_preferences")):
+            concepts=self._concept_view(s) if concept_rows is None else concept_rows
+            current=today().isoformat()
+            dated=[r for r in concepts if r.get("review_due")]
+            due_concepts=[r for r in dated if r["review_due"]<=current]
+            result["due"]=[t for t in result["due"] if t not in result["available_quiz"]]
+            result["due"]=sorted(set(result["due"])|{r["topic"] for r in due_concepts})
+            result["concept_review"]=dict(scheduled=len(dated),due=len(due_concepts),
+                next_due=min((r["review_due"] for r in dated),default=None))
+            if s["profile"].get("study_preferences"):
+                result["theory_work"]=theory_work(concepts)
         if result["available_practice"]:
             families=ps.evidence(s,set(result["available_practice"]))
             focused_families=ps.retained(families,True)
@@ -374,7 +383,7 @@ class Tutor:
                             topic=r["topic"],reason="practical-diagnostic-review",
                             suggested_variant=r["variant"],assessment_id=r["assessment_id"],
                             manual_topics=result["manual_topics"])
-            elif status.get("next_theory_practice") and result.get("reason")!="coverage-diagnostic-review":
+            elif status.get("next_theory_practice") and result.get("reason") not in ("coverage-diagnostic-review","concept-due-review"):
                 r=status["next_theory_practice"]
                 if r["topic"] in set(view["available_practice"])|set(view["available_access_sql"]):
                     result=dict(action="practice" if r["topic"] in view["available_practice"] else "access-practice",

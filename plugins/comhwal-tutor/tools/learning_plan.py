@@ -70,7 +70,19 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
         return "practice" if t in status["available_practice"] else "quiz"
     def auto(t,reason):
         return {"action":kind(t),"topic":t,"reason":reason,"manual_topics":unsupported}
-    due=[t for t in status["due"] if t in supported and unlocked(t) and can_auto(t)]
+    # Theory spacing is per concept, not per subject. Legacy/manual callers
+    # without dated concept rows retain the original topic-level route.
+    scheduled_topics={r["topic"] for r in concept_rows+paused if "review_due" in r}
+    concept_due=[r for r in concept_rows if r["topic"] in status["available_quiz"]
+                 and r.get("review_due") and r["review_due"]<=day and unlocked(r["topic"])]
+    if concept_due:
+        row=min(concept_due,key=lambda r:(r["review_due"],not r.get("needs_review",False),r["id"]))
+        tier=row["suggested_difficulty"]
+        if not row.get("needs_review") and row.get("difficulty_evidence",{}).get("applied")=="independent-pass":
+            tier="applied"
+        return dict(auto(row["topic"],"concept-due-review"),suggested_concept=row["id"],
+                    suggested_difficulty=tier,review_due=row["review_due"])
+    due=[t for t in status["due"] if t in supported and t not in scheduled_topics and unlocked(t) and can_auto(t)]
     if due:
         return auto(min(due,key=lambda t:(progress[t].get("due",""),progress[t].get("mastered",False),t)),"due-review")
     diagnostic_weak=[r for r in concept_rows if r.get("coverage_review_needed") and r["topic"] in status["available_quiz"] and unlocked(r["topic"])]
@@ -123,7 +135,8 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
     blocked=[t["id"] for t in topics if not unlocked(t["id"]) and
              (not progress[t["id"]].get("mastered",False) if t["id"] in supported else t["id"] not in exposed)]
     # Include blocked structural topics, not just manual guides.
-    dates=[p["due"] for p in progress.values() if p.get("due") and p["due"]>day]
+    dates=[p["due"] for t,p in progress.items() if t not in scheduled_topics and p.get("due") and p["due"]>day]
+    dates.extend(r["review_due"] for r in concept_rows if r.get("review_due") and r["review_due"]>day)
     if paused:
         return {"action":"rest","reason":"concept-retry-paused",
                 "next_review":(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
