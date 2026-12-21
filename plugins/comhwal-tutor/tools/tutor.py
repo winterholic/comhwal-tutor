@@ -11,7 +11,7 @@ from pathlib import Path
 
 import excel_practice as xp
 from learning_plan import recommend,PREREQUISITES
-from study_budget import focus_row as budget_focus_row
+from study_budget import focus_row as budget_focus_row,theory_work
 from study_budget import policy as budget_policy,restrict as budget_restrict,focus_rows as budget_focus_rows
 import practical_skills as ps
 import practical_review as pr
@@ -118,7 +118,7 @@ class Tutor:
     def status(self,compact=False):
         return self._status_view(self.read(),compact)
 
-    def _status_view(self,s,compact=False):
+    def _status_view(self,s,compact=False,concept_rows=None):
         topics = eligible(s)
         progress = s["progress"]
         pending = s["pending"]
@@ -134,6 +134,8 @@ class Tutor:
                     portable_independent_topics=sorted({a["topic"] for a in s["attempts"] if a["evidence"]=="portable-common-sql" and a["passed"] and a["hints"]==0}),
                     unreported_guides=cv.unreported_guides(s),
                     attempts=len(s["attempts"]))
+        if s["profile"].get("study_preferences") and result["available_quiz"]:
+            result["theory_work"]=theory_work(self._concept_view(s) if concept_rows is None else concept_rows)
         allowed={t["id"] for t in topics}
         review=pr.outstanding(s,allowed)
         if review:
@@ -323,8 +325,9 @@ class Tutor:
     @locked
     def next_activity(self):
         s=self.read()
-        status=self._status_view(s,compact=True)
-        rows=self._concept_view(s) if not status["pending"] and status["available_quiz"] else []
+        raw_rows=self._concept_view(s) if s["profile"]["phase"]!="practical" and (not s["pending"] or s["profile"].get("study_preferences")) else []
+        status=self._status_view(s,compact=True,concept_rows=raw_rows)
+        rows=raw_rows if not status["pending"] else []
         day=today().isoformat()
         budget=budget_policy(status,day,PREREQUISITES)
         rows=budget_focus_rows(rows,budget)
@@ -413,11 +416,12 @@ class Tutor:
         if difficulty=="auto":
             if concept is None:
                 raise ValueError("Auto difficulty requires a concept")
-            row=next((r for r in self._concept_view(s) if r["id"]==concept and r["topic"]==topic),None)
+            rows=self._concept_view(s)
+            row=next((r for r in rows if r["id"]==concept and r["topic"]==topic),None)
             if row is None:
                 raise ValueError("No verified sample for topic/concept")
             if s["profile"].get("study_preferences"):
-                budget=budget_policy(self._status_view(s,compact=True),today().isoformat(),PREREQUISITES)
+                budget=budget_policy(self._status_view(s,compact=True,concept_rows=rows),today().isoformat(),PREREQUISITES)
                 row=budget_focus_row(row,budget)
             difficulty=row["suggested_difficulty"]
         bank = [q for q in edition_items(study_questions(),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]

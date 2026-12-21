@@ -1,5 +1,6 @@
 """Provisional time-budget policy; no measured frequency or readiness claim."""
 from datetime import date,timedelta
+from collections import defaultdict
 import json
 from pathlib import Path
 
@@ -8,6 +9,29 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def priorities():
     return json.loads((ROOT/"knowledge/study-priorities.json").read_text(encoding="utf-8"))["topics"]
+
+
+def theory_work(rows):
+    """Bounded per-subject counts, not a learned proficiency model."""
+    totals=defaultdict(lambda:dict(total=0,remaining=0))
+    for row in rows:
+        group=totals[row["topic"]]
+        evidence=row.get("difficulty_evidence",{})
+        group["total"]+=3
+        missing=sum(evidence.get(t)!="independent-pass" for t in ("basic","applied","reasoning"))
+        group["remaining"]+=max(missing,int(bool(row.get("needs_review"))))
+    return dict(totals)
+
+
+def remaining_minutes(status,topic,metadata):
+    estimate=metadata.get(topic,{"estimated_minutes":20})["estimated_minutes"]
+    work=status.get("theory_work",{}).get(topic)
+    if work and work["total"]>0:
+        # Ceiling, using the provisional full first-pass estimate as scale.
+        return (estimate*work["remaining"]+work["total"]-1)//work["total"]
+    progress=next((t.get("progress",{}) for t in status["topics"] if t["id"]==topic),{})
+    completed=set(status.get("completed_guided_topics",[]))|set(status.get("portable_independent_topics",[]))
+    return 0 if progress.get("mastered",False) or topic in completed else estimate
 
 
 def policy(status,day,prerequisites=None):
@@ -20,11 +44,11 @@ def policy(status,day,prerequisites=None):
     exam=date.fromisoformat(status["profile"]["exam_date"])
     days=max(0,(exam-current).days)
     available=sum((current+timedelta(days=i)).isoweekday() in prefs["weekdays"] for i in range(days))*prefs["daily_minutes"]
-    completed=set(status.get("completed_guided_topics",[]))|set(status.get("portable_independent_topics",[]))
     due=set(status.get("due",[]))
     topics={t["id"]:t for t in status["topics"]}
+    remaining={t:remaining_minutes(status,t,metadata) for t in topics}
     def done(t):
-        return topics[t].get("progress",{}).get("mastered",False) or t in completed
+        return remaining[t]==0
     def rank(t):
         return metadata.get(t,{"priority":"core","estimated_minutes":20})
     core={t for t in topics if rank(t)["priority"]=="core"}
@@ -35,14 +59,14 @@ def policy(status,day,prerequisites=None):
         if more<=retain:
             break
         retain|=more
-    needed=sum(rank(t)["estimated_minutes"] for t in retain if t in topics and not done(t))
-    all_needed=sum(rank(t)["estimated_minutes"] for t in topics if not done(t))
+    needed=sum(remaining[t] for t in retain if t in topics)
+    all_needed=sum(remaining.values())
     constrained=available<all_needed
     deferred=sorted(t for t in topics if constrained and t not in retain and not done(t))
     return {"mode":"focused" if constrained else "standard","available_minutes":available,
             "estimated_core_minutes":needed,"estimated_all_minutes":all_needed,
             "deferred_topics":deferred,"official_readiness":False,
-            "basis":"unvalidated-first-pass-estimates-not-exam-frequency"}
+            "basis":"unvalidated-remaining-first-pass-estimates-not-exam-frequency"}
 
 
 def restrict(status,budget):

@@ -1,6 +1,6 @@
 """Calendar budget planning; suggestions, never official readiness or verified attendance."""
 from datetime import date,timedelta
-from study_budget import policy as budget_policy,restrict as budget_restrict,priorities
+from study_budget import policy as budget_policy,restrict as budget_restrict,priorities,remaining_minutes
 from learning_plan import PREREQUISITES
 
 MAX_DAYS=14
@@ -44,6 +44,12 @@ def make_plan(status,day,preferences):
             continue
         priority=0 if is_urgent else (1 if not p.get("mastered",False) else 2)
         estimate=metadata.get(tid,{"estimated_minutes":20})["estimated_minutes"]
+        if tid in status.get("theory_work",{}):
+            estimate=remaining_minutes(status,tid,metadata)
+            if is_urgent:
+                estimate=max(estimate,10)
+            if not estimate:
+                continue
         topics.append(dict(topic=tid,title=t["title"],phase=t["phase"],mode=mode,priority=priority,
                            remaining_minutes=estimate))
     topics.sort(key=lambda t:t["priority"])
