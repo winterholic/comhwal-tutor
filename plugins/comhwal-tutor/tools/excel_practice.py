@@ -17,13 +17,13 @@ def variants(topic):
     if topic in ("excel.basic-layout","excel.data-cleaning","excel.presentation-advanced"):
         return (1,2,3,4)
     if topic == "excel.function-library":
-        return tuple(range(1,17))
+        return tuple(range(1,23))
     if topic == "excel.calculation-toolbox":
         return tuple(range(1,9))
     if topic == "excel.lookup-text":
         return (1,2,3,4)
     if topic=="excel.advanced":
-        return tuple(range(1,10))
+        return tuple(range(1,16))
     return (1,2,3,4,5,6) if topic=="excel.functions" else (1,2)
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
@@ -280,11 +280,13 @@ def build(topic, variant, seed, path, solved=False):
             rng.shuffle(values)
             for v in values:
                 ws.append([v])
-            ws["D1"],ws["D2"],ws["D3"],ws["D4"]="등급명","기초","중급","고급"
+            ws["D1"]="등급명"
+            for i,name in enumerate(rng.sample(("기초","중급","고급","입문","심화","실전"),3),2):
+                ws[f"D{i}"]=name
             question="B2:B6에 CHOOSE를 사용하여 A열의 1, 2, 3에 각각 D2, D3, D4의 등급명을 대응시키세요. D2:D4 참조는 절대 참조로 고정하세요."
             for i in range(2,7):
                 formula(f"B{i}",f"=CHOOSE(A{i},$D$2,$D$3,$D$4)")
-        else:
+        elif variant==16:
             ws.append(["시작 날짜 일련번호","종료 날짜 일련번호","개월 수","일수 차이","이동 후 날짜","이동 후 월말"])
             start=46023+rng.randint(0,300)
             for i in range(5):
@@ -294,6 +296,64 @@ def build(topic, variant, seed, path, solved=False):
                 formula(f"D{i}",f"=DAYS(B{i},A{i})")
                 formula(f"E{i}",f"=EDATE(A{i},C{i})")
                 formula(f"F{i}",f"=EOMONTH(A{i},C{i})")
+        elif variant==17:
+            ws.append(["측정값"])
+            repeated=rng.randint(20,39)
+            values=[repeated,repeated,rng.randint(1,19),rng.randint(40,59),rng.randint(60,79)]
+            rng.shuffle(values)
+            for value in values:
+                ws.append([value])
+            question="D2:D5에 각각 MEDIAN, MODE.SNGL, STDEV.S, VAR.S로 A2:A6의 중앙값, 최빈값, 표본 표준편차, 표본 분산을 계산하세요."
+            for i,fn in enumerate(("MEDIAN","MODE.SNGL","STDEV.S","VAR.S"),2):
+                ws[f"C{i}"]=fn
+                args="A2:A6"
+                forms=[f"={fn}({args})",f"={fn}($A$2:$A$6)"]
+                if "." in fn:
+                    forms.extend([f"=_xlfn.{fn}({args})",f"=_xlfn.{fn}($A$2:$A$6)"])
+                formula(f"D{i}",*forms)
+        elif variant==18:
+            ws.append(["혼합 값"])
+            for v in (rng.randint(2,9),-2,0,True,"문자",None):
+                ws.append([v])
+            question="D2:D5에 COUNTBLANK, AVERAGEA, MAXA, MINA를 각각 사용해 A2:A7의 빈 셀 수, 논리값과 텍스트도 고려한 평균·최대·최소를 구하세요. 원본 혼합 값과 빈 셀을 유지하세요."
+            for i,fn in enumerate(("COUNTBLANK","AVERAGEA","MAXA","MINA"),2):
+                ws[f"C{i}"]=fn
+                formula(f"D{i}",f"={fn}(A2:A7)",f"={fn}($A$2:$A$7)")
+        elif variant==19:
+            ws.append(["원본","공백 정리","소문자","대문자","단어 첫 글자"])
+            for prefix in ("  aB  cD ","eF  Gh  ","  IJ  kl ","mN op"," QR  st "):
+                ws.append([f"{prefix}{rng.randint(10,99)}  "])
+            question="B2:B6에 TRIM으로 A열 공백을 정리하고, C2:E6에는 B열 결과를 LOWER, UPPER, PROPER로 각각 변환하세요."
+            for i in range(2,7):
+                for out,fn,source in (("B","TRIM","A"),("C","LOWER","B"),("D","UPPER","B"),("E","PROPER","B")):
+                    formula(f"{out}{i}",f"={fn}({source}{i})")
+        elif variant==20:
+            ws.append(["수","지수","절댓값","거듭제곱","소수 첫 자리까지 버림"])
+            for i in range(5):
+                v=rng.randint(11,99)/8
+                ws.append([-v if i%2==0 else v,rng.randint(2,3)])
+            question="C2:C6에 ABS로 A열 절댓값, D2:D6에 POWER로 A열을 B열 지수만큼 거듭제곱, E2:E6에 TRUNC로 A열을 소수 첫 자리까지 남기세요."
+            for i in range(2,7):
+                formula(f"C{i}",f"=ABS(A{i})")
+                formula(f"D{i}",f"=POWER(A{i},B{i})")
+                formula(f"E{i}",f"=TRUNC(A{i},1)")
+        elif variant==21:
+            ws.append(["시","분","초","시간 값","시 추출","분 추출","초 추출"])
+            for i in range(5):
+                ws.append([rng.randint(0,23),rng.randint(0,59),rng.randint(0,59)])
+            question="D2:D6에 TIME으로 A·B·C열을 시간 값으로 결합하고, E2:G6에 D열에서 HOUR, MINUTE, SECOND로 각 요소를 추출하세요. 시간 값의 표시 형식은 자유입니다."
+            for i in range(2,7):
+                formula(f"D{i}",f"=TIME(A{i},B{i},C{i})")
+                for col,fn in (("E","HOUR"),("F","MINUTE"),("G","SECOND")):
+                    formula(f"{col}{i}",f"={fn}(D{i})")
+        else:
+            ws.append(["코드","수량","금액"])
+            for i in range(5):
+                ws.append([rng.randint(101,999),rng.randint(1,9),rng.randint(10,99)*100])
+            question="E2:E5에 ROW로 B4의 행 번호, COLUMN으로 C2의 열 번호, ROWS와 COLUMNS로 A2:C6의 행 수와 열 수를 각각 구하세요."
+            for i,fn,arg in ((2,"ROW","B4"),(3,"COLUMN","C2"),(4,"ROWS","A2:C6"),(5,"COLUMNS","A2:C6")):
+                ws[f"D{i}"]=fn
+                formula(f"E{i}",f"={fn}({arg})")
     elif topic == "excel.basic-layout":
         from openpyxl.styles import Alignment, Border, Side, Protection
         ws.append(["상품","수량","금액"])
@@ -504,7 +564,7 @@ def build(topic, variant, seed, path, solved=False):
             question='I2:I5에 SEARCH, ISNUMBER, IF를 조합해 H열 설명에 K2 검색어가 있으면 "대상", 없으면 "제외"를 표시하세요. K2는 절대 참조로 고정하세요.'
             for i in range(2,6):
                 formula(f"I{i}",f'=IF(ISNUMBER(SEARCH($K$2,H{i})),"대상","제외")')
-        else:
+        elif variant==9:
             ws["H1"],ws["I1"],ws["J1"],ws["K1"]="대출 원금","월 이자율","개월 수","월 상환액(유출)"
             for i in range(2,6):
                 ws[f"H{i}"]=rng.randint(10,50)*100000
@@ -513,6 +573,81 @@ def build(topic, variant, seed, path, solved=False):
             question="K2:K5에 PMT를 사용해 H열 원금, I열 월 이자율, J열 개월 수로 매월 말 동일 금액을 상환할 때의 현금 유출액(음수)을 계산하세요. 잔존 원금은 0이며 월 이자율을 다시 12로 나누지 마세요."
             for i in range(2,6):
                 formula(f"K{i}",f"=PMT(I{i},J{i},H{i})",f"=PMT(I{i},J{i},H{i},0)",f"=PMT(I{i},J{i},H{i},0,0)")
+        elif variant==10:
+            ws["H1"]="검사 값"
+            for i,v in enumerate((None,"문자",True,rng.randint(1,99),0),2):
+                ws[f"H{i}"]=v
+            for col,fn in zip("IJKLM",("ISBLANK","ISTEXT","ISLOGICAL","ISNONTEXT","TYPE")):
+                ws[f"{col}1"]=fn
+                for i in range(2,7):
+                    formula(f"{col}{i}",f"={fn}(H{i})")
+            question="I2:M6에 H열 값을 ISBLANK, ISTEXT, ISLOGICAL, ISNONTEXT, TYPE 순서로 검사하세요. 빈 셀과 숫자 0을 바꾸지 마세요."
+        elif variant==11:
+            ws["H1"],ws["I1"]="정수","분자"
+            for i,v in enumerate((0,2,3,-4,5),2):
+                ws[f"H{i}"]=v
+                ws[f"I{i}"]=rng.randint(1,99)
+            for col,fn in (("J","ISEVEN"),("K","ISODD"),("L","ISERR"),("M","ISERROR")):
+                ws[f"{col}1"]=fn
+                for i in range(2,7):
+                    arg=f"H{i}" if col in ("J","K") else f"I{i}/H{i}"
+                    formula(f"{col}{i}",f"={fn}({arg})")
+            question="J2:K6에 H열 정수의 짝수·홀수 여부를 ISEVEN, ISODD로 검사하세요. L2:M6에는 I열을 H열로 나눈 식의 오류 여부를 ISERR, ISERROR로 각각 검사하세요. 0으로 나누는 행도 유지하세요."
+        elif variant==12:
+            for col,title in zip("HIJKLMNOP",("코드","비교 코드","숫자 텍스트","반복 횟수","대소문자 포함 일치","앞 두 문자 교체","반복","숫자 변환","결합")):
+                ws[f"{col}1"]=title
+            for i,prefix in enumerate(("AB","cd","EF","gh"),2):
+                code=f"{prefix}{rng.randint(10,99)}"
+                ws[f"H{i}"]=code
+                ws[f"I{i}"]=code.swapcase() if i%2 else code
+                ws[f"J{i}"]=str(rng.randint(100,999))
+                ws[f"K{i}"]=rng.randint(1,3)
+                formula(f"L{i}",f"=EXACT(H{i},I{i})")
+                formula(f"M{i}",f'=REPLACE(H{i},1,2,"ZZ")')
+                formula(f"N{i}",f'=REPT("*",K{i})')
+                formula(f"O{i}",f"=VALUE(J{i})")
+                formula(f"P{i}",f'=CONCAT(H{i},"-",J{i})',f'=_xlfn.CONCAT(H{i},"-",J{i})')
+            question='L2:P5에 EXACT로 H·I열의 대소문자 포함 일치, REPLACE로 H열 첫 두 문자를 ZZ로 교체, REPT로 "*"를 K열 횟수만큼 반복, VALUE로 J열을 숫자로 변환, CONCAT으로 H열과 "-"와 J열을 결합하세요.'
+        elif variant==13:
+            for col,title in zip("HIJKLMNO",("기간 이자율","기간 수","기간말 납입액(유출)","미래 가치","현재 가치","1기 유입","2기 유입","3기 유입")):
+                ws[f"{col}1"]=title
+            for i in range(2,6):
+                ws[f"H{i}"]=rng.choice((0.01,0.02,0.04))
+                ws[f"I{i}"]=rng.choice((6,12,24))
+                ws[f"J{i}"]=-rng.randint(10,99)*1000
+                for col in "MNO":
+                    ws[f"{col}{i}"]=rng.randint(10,99)*1000
+                formula(f"K{i}",f"=FV(H{i},I{i},J{i})",f"=FV(H{i},I{i},J{i},0)",f"=FV(H{i},I{i},J{i},0,0)")
+                formula(f"L{i}",f"=PV(H{i},I{i},J{i})",f"=PV(H{i},I{i},J{i},0)",f"=PV(H{i},I{i},J{i},0,0)")
+                formula(f"P{i}",f"=NPV(H{i},M{i}:O{i})")
+            ws["P1"]="3기 유입 현재가치"
+            question="K2:K5에 FV, L2:L5에 PV로 H열 기간 이자율, I열 기간 수, J열 기간말 납입액(음수)의 미래가치와 현재가치를 각각 구하세요. FV의 초기 금액 및 PV의 최종 잔액은 0입니다. P2:P5에는 NPV로 H열 이자율과 M:O의 세 기간말 유입의 현재가치를 구하세요(0기 투자금 없음)."
+        elif variant==14:
+            for col,title in zip("HIJKLM",("취득가","잔존가","내용연수","경과 연도","정액법","연수합계법")):
+                ws[f"{col}1"]=title
+            for i in range(2,6):
+                life=rng.randint(4,8)
+                ws[f"H{i}"]=rng.randint(10,30)*100000
+                ws[f"I{i}"]=rng.randint(1,5)*100000
+                ws[f"J{i}"]=life
+                ws[f"K{i}"]=rng.randint(1,life)
+                formula(f"L{i}",f"=SLN(H{i},I{i},J{i})")
+                formula(f"M{i}",f"=SYD(H{i},I{i},J{i},K{i})")
+            question="L2:L5에 SLN으로 연간 정액법 감가상각비, M2:M5에 SYD로 K열의 경과 연도에 해당하는 연수합계법 감가상각비를 구하세요. 취득가·잔존가·내용연수는 H:I:J열입니다."
+        else:
+            for col,title in zip("HIJ",("거래ID","지역","수량")):
+                ws[f"{col}1"]=title
+            for i,region in enumerate(("서울","수원","서울","서울","수원"),2):
+                ws[f"H{i}"]=100+i
+                ws[f"I{i}"]=region
+                ws[f"J{i}"]=rng.randint(1,20)
+            ws["L1"],ws["L2"]="거래ID",103
+            ws["M1"],ws["M2"]="지역","서울"
+            for i,fn in enumerate(("DGET","DPRODUCT","DSTDEV","DVAR"),2):
+                ws[f"O{i}"]=fn
+                criteria="L1:L2" if fn=="DGET" else "M1:M2"
+                formula(f"P{i}",f'={fn}(H1:J6,"수량",{criteria})',f'={fn}(H1:J6,3,{criteria})')
+            question="P2에 DGET으로 거래ID 조건 L1:L2에 유일하게 맞는 수량을 조회하세요. P3:P5에 DPRODUCT, DSTDEV, DVAR로 지역 조건 M1:M2에 맞는 수량의 곱, 표본 표준편차, 표본 분산을 구하세요. 데이터베이스는 H1:J6입니다."
     elif topic == "excel.format":
         ws.append(["상품","값"])
         for i in range(3):
@@ -693,6 +828,14 @@ def build(topic, variant, seed, path, solved=False):
     # Blank numeric source cells are meaningful in COUNT/COUNTA/DCOUNT.
     if topic=="excel.function-library" and variant in (1,10,11,14):
         for row in ws["A2:A6" if variant==1 else "A2:B6"]:
+            for cell in row:
+                inputs[cell.coordinate]=cell.value
+    if topic=="excel.function-library" and variant==18:
+        for row in ws["A2:A7"]:
+            for cell in row:
+                inputs[cell.coordinate]=cell.value
+    if topic=="excel.advanced" and variant==10:
+        for row in ws["H2:H6"]:
             for cell in row:
                 inputs[cell.coordinate]=cell.value
     # Blank criteria cells are part of the original AND/OR contract.

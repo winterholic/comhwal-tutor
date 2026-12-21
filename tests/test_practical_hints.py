@@ -15,7 +15,7 @@ class PracticalHintTests(unittest.TestCase):
         expected={t:set(map(str,xp.variants(t))) for t in xp.TOPICS}
         expected.update({t:set(map(str,v)) for t,v in al.TOPIC_VARIANTS.items()})
         self.assertEqual({t:set(v) for t,v in registry.items()},expected)
-        self.assertEqual(sum(len(v) for v in registry.values()),84)
+        self.assertEqual(sum(len(v) for v in registry.values()),96)
         for topic,variants in registry.items():
             kind="excel" if topic.startswith("excel.") else "access-sql"
             for variant,levels in variants.items():

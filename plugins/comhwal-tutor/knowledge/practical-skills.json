@@ -406,6 +406,114 @@
       "principle": "PMT는 일정 기간, 일정 금리의 상환액을 계산한다.",
       "example": "별도 월 금리와 상환 개월 수로 기간별 현금흐름을 생각한다.",
       "mistake": "월 금리를 다시 12로 나누거나 유출의 부호를 바꾸지 않는다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 17,
+      "id": "distribution-summary",
+      "title": "분포와 표본 통계",
+      "principle": "MEDIAN은 중앙값, MODE.SNGL은 최빈값, STDEV.S와 VAR.S는 표본의 산포를 계산한다.",
+      "example": "별도 동점이 있는 수치 목록의 중앙값과 최빈값을 비교한다.",
+      "mistake": "표본과 모집단 통계 함수 및 표준편차와 분산을 구분한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 18,
+      "id": "mixed-statistics",
+      "title": "혼합 값 통계",
+      "principle": "AVERAGEA, MAXA, MINA는 논리값과 텍스트의 처리 방식이 일반 수치 집계와 다르다. COUNTBLANK는 빈 셀을 센다.",
+      "example": "별도 숫자 0, 참, 문자, 빈 셀을 구분한다.",
+      "mistake": "실제 빈 셀을 0으로 채우지 않는다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 19,
+      "id": "text-cleanup",
+      "title": "문자열 공백과 대소문자",
+      "principle": "TRIM은 일반 공백을 정리하고 LOWER, UPPER, PROPER는 문자열의 대소문자를 변환한다.",
+      "example": "다른 공백이 섞인 영문 이름을 정리한 뒤 대문자로 변환한다.",
+      "mistake": "원본 문자열과 정리 결과를 구분한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 20,
+      "id": "numeric-transform",
+      "title": "절댓값·거듭제곱·버림",
+      "principle": "ABS는 절댓값, POWER는 거듭제곱, TRUNC는 지정 자릿수 이후를 버린다.",
+      "example": "별도 음수와 양수에서 절댓값 및 소수 자리 버림을 비교한다.",
+      "mistake": "음수에서 TRUNC와 INT의 방향을 혼동하지 않는다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 21,
+      "id": "time-components",
+      "title": "시간 조립과 분해",
+      "principle": "TIME은 시·분·초를 시간 값으로 결합하고 HOUR, MINUTE, SECOND는 구성 요소를 구한다.",
+      "example": "다른 시간 9시 20분 15초를 결합하고 다시 분해한다.",
+      "mistake": "시간의 표시 문자열을 저장값과 혼동하지 않는다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 22,
+      "id": "reference-dimensions",
+      "title": "셀 위치와 범위 크기",
+      "principle": "ROW와 COLUMN은 위치 번호, ROWS와 COLUMNS는 범위의 크기를 반환한다.",
+      "example": "별도 D5 셀의 위치와 B2:D5 범위의 크기를 비교한다.",
+      "mistake": "행 번호와 행 수를 혼동하지 않는다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 10,
+      "id": "value-type",
+      "title": "값의 유형 검사",
+      "principle": "ISBLANK, ISTEXT, ISLOGICAL, ISNONTEXT는 조건에 맞는지 확인하고 TYPE은 유형 번호를 반환한다.",
+      "example": "다른 문자·논리·수치·빈 셀을 구분한다.",
+      "mistake": "빈 셀을 숫자 0이나 빈 문자열과 동일시하지 않는다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 11,
+      "id": "parity-and-error",
+      "title": "짝홀수와 오류 검사",
+      "principle": "ISEVEN·ISODD는 정수의 짝홀수, ISERR·ISERROR는 오류를 검사한다. ISERR는 #N/A를 제외한다.",
+      "example": "다른 정수와 0으로 나누는 경우를 분리해서 생각한다.",
+      "mistake": "0도 짝수이며 오류 검사 결과와 오류 자체를 혼동하지 않는다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 12,
+      "id": "text-composition",
+      "title": "문자 비교·교체·반복·변환",
+      "principle": "EXACT는 대소문자까지 비교하며 REPLACE는 위치로 교체한다. REPT, VALUE, CONCAT은 반복·변환·결합에 쓰인다.",
+      "example": "별도 코드에서 앞부분 교체와 숫자 텍스트 변환을 수행한다.",
+      "mistake": "위치 기반 교체와 전체 문자열 치환을 구분한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 13,
+      "id": "financial-values",
+      "title": "현금흐름 현재·미래가치",
+      "principle": "FV와 PV는 일정 금리 및 납입액의 미래·현재가치를, NPV는 미래 기간말 현금흐름의 현재가치를 구한다.",
+      "example": "다른 가상 납입 일정과 세 기간 유입을 비교한다.",
+      "mistake": "기간 금리와 현금흐름 부호, NPV의 첫 현금흐름 시점을 확인한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 14,
+      "id": "depreciation",
+      "title": "감가상각비",
+      "principle": "SLN은 내용연수에 균등 배분하고 SYD는 연수합계법으로 경과 기간에 따른 감가상각비를 구한다.",
+      "example": "다른 취득가와 잔존가에서 첫해와 마지막 해의 차이를 비교한다.",
+      "mistake": "잔존가를 제외하고 경과 연도가 내용연수 내에 있는지 확인한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 15,
+      "id": "database-advanced",
+      "title": "데이터베이스 조회와 표본 집계",
+      "principle": "DGET은 유일한 조건 일치 레코드를 조회한다. DPRODUCT, DSTDEV, DVAR는 조건 필드값의 곱과 표본 산포를 계산한다.",
+      "example": "별도 거래 목록에서 유일한 ID 조회와 지역별 집계를 구분한다.",
+      "mistake": "DGET 조건은 유일해야 하며 표본 분산에는 충분한 수치가 필요하다."
     }
   ]
 }

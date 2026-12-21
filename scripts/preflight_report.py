@@ -11,6 +11,7 @@ PLUGIN=ROOT/"plugins/comhwal-tutor"
 sys.path[:0]=[str(PLUGIN/"tools"),str(ROOT/"benchmarks")]
 from runtime_guard import fingerprint,verify
 from bank_audit import run as audit_bank
+from function_scope_audit import run as audit_functions
 from teaching_support import concept_hints,practical_hints
 from guide_coaching import registry as coaching
 import excel_practice as xp
@@ -20,6 +21,9 @@ import access_lab as al
 def report():
     versions=verify()
     bank=audit_bank()
+    functions=audit_functions()
+    function_summary={g:{k:v for k,v in row.items() if k!="sample_evidence"}
+                      for g,row in functions["grades"].items()}
     knowledge=PLUGIN/"knowledge"
     guides=[c for name in ("excel-guides.json","access-guides.json")
             for c in json.loads((knowledge/name).read_text(encoding="utf-8"))]
@@ -67,6 +71,8 @@ def report():
                     practical_hints=sum(len(levels) for v in practical.values() for levels in v.values()),
                     guide_coaching=sum(map(len,guide_map.values()))),
                 prompt_bytes=prompt,static_inventory_passed=True,
+                candidate_function_inventory=dict(source=functions["source"],official_pdf_byte_match=False,
+                    edition_2027_verified=False,grades=function_summary),
                 actual_model_calls=0,actual_tokens_measured=False,
                 actual_learner_data_used=False,
                 native_office_verified=False,claude_verified=False,

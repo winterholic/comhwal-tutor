@@ -21,11 +21,18 @@ class FunctionScopeTests(unittest.TestCase):
             self.assertIn(fn,r["grades"]["1"]["sample_evidence"])
             self.assertNotIn(fn,r["grades"]["2"]["sample_evidence"])
         self.assertEqual(names('=IF(A1=1,"SUM(A1)",_xlfn.XMATCH(A1,B1:B3))'),{"IF","XMATCH"})
+        shared="MEDIAN MODE.SNGL STDEV.S VAR.S COUNTBLANK AVERAGEA MAXA MINA TRIM LOWER UPPER PROPER ABS POWER TRUNC TIME HOUR MINUTE SECOND ROW COLUMN ROWS COLUMNS".split()
+        advanced="ISBLANK ISTEXT ISLOGICAL ISNONTEXT TYPE ISEVEN ISODD ISERR ISERROR EXACT REPLACE REPT VALUE CONCAT FV PV NPV SLN SYD DGET DPRODUCT DSTDEV DVAR".split()
+        for grade in ("1","2"):
+            self.assertTrue(set(shared)<=r["grades"][grade]["sample_evidence"].keys())
+        self.assertTrue(set(advanced)<=r["grades"]["1"]["sample_evidence"].keys())
+        self.assertFalse(set(advanced)&r["grades"]["2"]["sample_evidence"].keys())
+        print("function-scope:",{g:{k:v for k,v in r["grades"][g].items() if k!="sample_evidence"} for g in ("1","2")})
 
     def test_new_formulas_and_wrong_structure(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"fixture.xlsx"
-            for topic,variants in (("excel.function-library",range(13,17)),("excel.advanced",range(7,10))):
+            for topic,variants in (("excel.function-library",range(13,23)),("excel.advanced",range(7,16))):
                 for v in variants:
                     with self.subTest(topic=topic,variant=v):
                         r=xp.build(topic,v,42,path,solved=True)
@@ -33,6 +40,11 @@ class FunctionScopeTests(unittest.TestCase):
                         c=r["checks"][0]
                         wb=load_workbook(path)
                         wb.active[c["cell"]]="=1"
+                        wb.save(path)
+                        wb.close()
+                        self.assertEqual(xp.inspect(path,r)[0]["status"],"unverified")
+                        wb=load_workbook(path)
+                        wb.active[c["cell"]]=1
                         wb.save(path)
                         wb.close()
                         self.assertEqual(xp.inspect(path,r)[0]["status"],"fail")
@@ -45,6 +57,18 @@ class FunctionScopeTests(unittest.TestCase):
             wb.close()
             with self.assertRaises(ValueError):
                 xp.inspect(path,r)
+            for topic,variant,cell in (("excel.function-library",18,"A7"),("excel.advanced",10,"H2")):
+                r=xp.build(topic,variant,42,path,solved=True)
+                self.assertIsNone(r["inputs"][cell])
+                wb=load_workbook(path)
+                wb.active[cell]=0
+                wb.save(path)
+                wb.close()
+                with self.assertRaises(ValueError):
+                    xp.inspect(path,r)
+        self.assertTrue(equivalent("=_xlfn.STDEV.S(A2:A6)",["=STDEV.S(A2:A6)"]))
+        self.assertTrue(equivalent('=_xlfn.CONCAT(H2,"-",J2)',['=CONCAT(H2,"-",J2)']))
+        self.assertFalse(equivalent("=VAR.S(A2:A5)",["=VAR.S(A2:A6)"]))
         self.assertTrue(equivalent("=_xlfn.XMATCH(E3,$A$2:$A$5,0)",["=XMATCH(E3,$A$2:$A$5,0)"]))
         self.assertFalse(equivalent("=XMATCH(E3,$A$2:$A$5,1)",["=XMATCH(E3,$A$2:$A$5,0)"]))
 

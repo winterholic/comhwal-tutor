@@ -37,6 +37,19 @@ FUNCTIONS = {
     "CHOOSE": (4,), "DAYS": (2,), "_XLFN.DAYS": (2,), "EDATE": (2,), "EOMONTH": (2,),
     "XLOOKUP": (4,5), "_XLFN.XLOOKUP": (4,5), "XMATCH": (2,3), "_XLFN.XMATCH": (2,3),
     "ISNUMBER": (1,), "PMT": (3,4,5),
+    "MEDIAN": (1,), "MODE.SNGL": (1,), "STDEV.S": (1,), "VAR.S": (1,),
+    "_XLFN.MODE.SNGL": (1,), "_XLFN.STDEV.S": (1,), "_XLFN.VAR.S": (1,),
+    "COUNTBLANK": (1,), "AVERAGEA": (1,), "MAXA": (1,), "MINA": (1,),
+    "TRIM": (1,), "LOWER": (1,), "UPPER": (1,), "PROPER": (1,),
+    "ABS": (1,), "POWER": (2,), "TRUNC": (2,),
+    "TIME": (3,), "HOUR": (1,), "MINUTE": (1,), "SECOND": (1,),
+    "ROW": (1,), "COLUMN": (1,), "ROWS": (1,), "COLUMNS": (1,),
+    "ISBLANK": (1,), "ISTEXT": (1,), "ISLOGICAL": (1,), "ISNONTEXT": (1,), "TYPE": (1,),
+    "ISEVEN": (1,), "ISODD": (1,), "ISERR": (1,), "ISERROR": (1,),
+    "EXACT": (2,), "REPLACE": (4,), "REPT": (2,), "VALUE": (1,),
+    "CONCAT": (3,), "_XLFN.CONCAT": (3,),
+    "FV": (3,4,5), "PV": (3,4,5), "NPV": (2,), "SLN": (3,), "SYD": (4,),
+    "DGET": (3,), "DPRODUCT": (3,), "DSTDEV": (3,), "DVAR": (3,),
 }
 PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
               "&":2,"+":3,"-":3,"*":4,"/":4}
@@ -93,7 +106,8 @@ def call_signature(name,args):
         args=(*args[:3],("number","0"))
     elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
         args=args[:2]
-    elif name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS"):
+    elif name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS",
+                    "_XLFN.MODE.SNGL","_XLFN.STDEV.S","_XLFN.VAR.S","_XLFN.CONCAT"):
         name=name.removeprefix("_XLFN.")
     return ("call",name,args)
 
