@@ -1,4 +1,6 @@
 """Deterministic recommendation; guided progression is not automatic mastery."""
+from datetime import date,timedelta
+from concept_progress import available_rows,retry_paused
 PREREQUISITES = {
     "access.event-procedure": ("access.search-form",),
     "access.search-form": ("access.form",),
@@ -47,6 +49,12 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     if status["pending"]:
         return {"action":"resume","topic":status["pending"]["topic"],
                 "pending":status["pending"],"manual_topics":unsupported}
+    concept_topics={r["topic"] for r in concept_rows}
+    paused=[r for r in concept_rows if retry_paused(r,day)]
+    concept_rows=available_rows(concept_rows,day)
+    active_concept_topics={r["topic"] for r in concept_rows}
+    def can_auto(t):
+        return t not in concept_topics or t in active_concept_topics
     completed=set(status.get("completed_guided_topics",[])) | {r["topic"] for r in status.get("guided_reports",[]) if r["outcome"]=="completed"}
     portable_done=set(status.get("portable_independent_topics",[]))
     exposed=completed|portable_done
@@ -60,14 +68,14 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
         return "practice" if t in status["available_practice"] else "quiz"
     def auto(t,reason):
         return {"action":kind(t),"topic":t,"reason":reason,"manual_topics":unsupported}
-    due=[t for t in status["due"] if t in supported and unlocked(t)]
+    due=[t for t in status["due"] if t in supported and unlocked(t) and can_auto(t)]
     if due:
         return auto(min(due,key=lambda t:(progress[t].get("due",""),progress[t].get("mastered",False),t)),"due-review")
     diagnostic_weak=[r for r in concept_rows if r.get("coverage_review_needed") and r["topic"] in status["available_quiz"] and unlocked(r["topic"])]
     if diagnostic_weak:
         row=diagnostic_weak[0]
         return dict(auto(row["topic"],"coverage-diagnostic-review"),suggested_concept=row["id"],suggested_difficulty="basic")
-    new=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]] and unlocked(t["id"])]
+    new=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]] and unlocked(t["id"]) and can_auto(t["id"])]
     if new:
         return auto(new[0],"new-topic")
     ready=[t for t in unsupported if t not in exposed and unlocked(t)]
@@ -99,13 +107,18 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
             return dict(auto(row["topic"],"practical-subskill-practice"),suggested_practical_skill=row["skill"])
     # Concept routes are already checked above. Avoid a second topic-level quiz
     # loop after every retained concept has met its current study target.
-    concept_topics={r["topic"] for r in concept_rows}
     weak=[t["id"] for t in topics if t["id"] in supported and t["id"] not in concept_topics
           and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")
     blocked=[t for t in unsupported if t not in exposed and not unlocked(t)]
     dates=[p["due"] for p in progress.values() if p.get("due") and p["due"]>day]
+    if paused:
+        return {"action":"rest","reason":"concept-retry-paused",
+                "next_review":(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
+                "manual_topics":unsupported,"blocked_topics":blocked,
+                "paused_concept_count":len(paused),"paused_concepts":[r["id"] for r in paused[:10]],
+                "official_completion":False}
     return {"action":"rest","reason":"guided-prerequisites-blocked" if blocked else "sample-review-not-due",
             "next_review":min(dates) if dates else None,"manual_topics":unsupported,
             "blocked_topics":blocked,"official_completion":False}

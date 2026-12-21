@@ -25,7 +25,7 @@ from review_schedule import update as update_review
 from learning_report import build_report
 from workspace_lock import WorkspaceLock, locked
 import state_backup as sb
-from concept_progress import summarize, focus
+from concept_progress import summarize, focus, available_rows, retry_paused
 import context_view as cv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,10 +362,10 @@ class Tutor:
                 result["suggested_practical_skill"]=card["id"]
         if budget["mode"]!="unconfigured":
             result["study_budget"]=budget
-            if result["action"]=="rest" and budget["deferred_topics"]:
+            if result["action"]=="rest" and budget["deferred_topics"] and result.get("reason")!="concept-retry-paused":
                 result["reason"]="budget-limited-review"
         if result["action"]=="quiz" and "suggested_concept" not in result:
-            result["suggested_concept"]=focus(rows,result["topic"],due_review=result.get("reason")=="due-review")
+            result["suggested_concept"]=focus(available_rows(rows,day),result["topic"],due_review=result.get("reason")=="due-review")
         if result["action"]=="quiz" and result.get("suggested_concept"):
             selected_row=next(r for r in rows if r["id"]==result["suggested_concept"])
             result.setdefault("suggested_difficulty",selected_row["suggested_difficulty"])
@@ -373,6 +373,10 @@ class Tutor:
                 result["basic_deferred_by_coverage"]=True
             if selected_row.get("recent_choice_feedback"):
                 result["recent_choice_feedback"]=selected_row["recent_choice_feedback"]
+        if not status["pending"]:
+            paused=[r["id"] for r in rows if retry_paused(r,day)]
+            if paused:
+                result.update(paused_concept_count=len(paused),paused_concepts=paused[:10])
         return result
 
     @locked

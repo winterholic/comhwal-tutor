@@ -24,9 +24,13 @@ class LearnerFlowTests(unittest.TestCase):
         self.assertEqual(results["short-prep"]["tiers"].get("reasoning",0),0)
         self.assertGreater(results["retake"]["tiers"].get("basic",0),0)
         r=results["persistent"]
-        self.assertFalse(r["rest"])
-        self.assertEqual(r["ordinary_questions"],LIMIT)
-        self.assertIn("computer.binary",r["targets_pending"])
+        self.assertTrue(r["rest"],r)
+        self.assertEqual(r["final_reason"],"concept-retry-paused")
+        self.assertEqual(r["targets_pending"],["computer.binary"])
+        self.assertEqual(r["paused_concept_count"],1)
+        self.assertEqual(r["unresolved_failure_attempts"],3)
+        self.assertLess(r["ordinary_questions"],LIMIT)
+        self.assertLessEqual(r["max_consecutive_concept"],3)
         print("learner-flow:",results)
 
     def test_two_sample_passes_do_not_zero_theory_budget(self):

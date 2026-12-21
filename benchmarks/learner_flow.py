@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"plugins/comhwal-tutor/tools"))
 from tutor import study_questions,theory_cards,edition_items,eligible
-from concept_progress import summarize,focus
+from concept_progress import summarize,focus,available_rows
 from study_budget import policy,restrict,focus_rows,theory_work
 from learning_plan import recommend,PREREQUISITES
 from review_schedule import update
@@ -80,7 +80,7 @@ def run(name):
         if r["action"]!="quiz":
             raise AssertionError(r)
         reasons[r["reason"]]+=1
-        cid=r.get("suggested_concept") or focus(rows,r["topic"],due_review=r["reason"]=="due-review")
+        cid=r.get("suggested_concept") or focus(available_rows(rows,day),r["topic"],due_review=r["reason"]=="due-review")
         if cid not in by_concept:
             raise AssertionError("Missing or out-of-scope concept: "+str(cid))
         row=next(x for x in rows if x["id"]==cid)
@@ -107,6 +107,8 @@ def run(name):
     return dict(scenario=name,grade=cfg["grade"],rest=rest,final_reason=final_reason,
                 ordinary_questions=len(state["attempts"]),diagnostic_questions=sum(len(m["concept_evidence"]) for m in state.get("mock_history",[])),
                 distinct_items=len({a["item"] for a in state["attempts"]}),tiers=dict(tiers),budget_modes=dict(modes),
+                paused_concept_count=r.get("paused_concept_count",0),
+                unresolved_failure_attempts=sum(n for (cid,tier),n in seen.items() if cid in targets_pending),
                 reasons=dict(reasons),concepts=len(cards),retained_concepts=len(remaining),
                 targets_pending=targets_pending,coverage_weak=sum(r["coverage_review_needed"] for r in raw),
                 max_consecutive_concept=max_same_concept,

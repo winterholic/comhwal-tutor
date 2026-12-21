@@ -1,6 +1,17 @@
 """Concept-level evidence from ordinary quiz and completed mock; no inferred mastery."""
 from collections import defaultdict
 
+DAILY_FAILURE_LIMIT=3
+
+
+def retry_paused(row,day):
+    return (row.get("needs_review",False) and row.get("last_ordinary_day")==day
+            and row.get("last_day_nonindependent",0)>=DAILY_FAILURE_LIMIT)
+
+
+def available_rows(rows,day):
+    return [r for r in rows if not retry_paused(r,day)]
+
 def summarize(state, bank, concepts, allowed_topics):
     by_item={q["id"]:q for q in bank}
     by_concept={c["id"]:c for c in concepts if c["topic"] in allowed_topics}
@@ -8,6 +19,7 @@ def summarize(state, bank, concepts, allowed_topics):
     recent_quiz=defaultdict(list)
     recent_mock={}
     last_ordinary_day={}
+    last_day_nonindependent=defaultdict(int)
     levels=defaultdict(dict)
     last_choice_feedback={}
     last_independent_index={}
@@ -35,7 +47,11 @@ def summarize(state, bank, concepts, allowed_topics):
                     last_independent_index[cid]=index
                 day=a.get("day")
                 if isinstance(day,str):
+                    if last_ordinary_day.get(cid)!=day:
+                        last_day_nonindependent[cid]=0
                     last_ordinary_day[cid]=day
+                    if not a["passed"] or a["hints"]>0:
+                        last_day_nonindependent[cid]+=1
                 if not a["passed"]:
                     # A new unannotated wrong answer supersedes an old annotation.
                     last_choice_feedback[cid]=a.get("choice_feedback")
@@ -83,6 +99,7 @@ def summarize(state, bank, concepts, allowed_topics):
                            needs_review=needs_review,recent_distinct_independent=sum(recent),ordinary_distinct_seen=len(recent),
                            recent_independent_failures=len(recent)-sum(recent),
                            last_ordinary_day=last_ordinary_day.get(cid),
+                           last_day_nonindependent=last_day_nonindependent[cid],
                            difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
                            suggested_difficulty=stage,
                            recent_choice_feedback=last_choice_feedback.get(cid),
