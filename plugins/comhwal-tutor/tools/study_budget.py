@@ -25,7 +25,7 @@ def policy(status,day,prerequisites=None):
         return metadata.get(t,{"priority":"core","estimated_minutes":20})
     core={t for t in topics if rank(t)["priority"]=="core"}
     # Never defer a prerequisite of a retained topic or an already due review.
-    retain=core|due
+    retain=core|due|set(status.get("practical_review_topics",[]))
     while True:
         more={p for t in retain for p in (prerequisites or {}).get(t,()) if p in topics}
         if more<=retain:

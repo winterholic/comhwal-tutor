@@ -32,7 +32,7 @@ def make_plan(status,day,preferences):
     for t in eligible:
         p=t.get("progress",{})
         mode="automatic-sample" if t["id"] in auto else ("portable-sql" if t["id"] in portable else "guided-manual")
-        priority=0 if t["id"] in status["due"] else (1 if not p.get("mastered",False) else 2)
+        priority=0 if t["id"] in status["due"] or t["id"] in status.get("practical_review_topics",[]) else (1 if not p.get("mastered",False) else 2)
         topics.append(dict(topic=t["id"],title=t["title"],phase=t["phase"],mode=mode,priority=priority))
     topics.sort(key=lambda t:t["priority"])
     # Interleave theory/practical within priority to avoid postponing one subject indefinitely.

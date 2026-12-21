@@ -2,6 +2,7 @@
 from collections import Counter,defaultdict
 from pilot_comparison import compare
 from practical_skills import evidence as practical_evidence
+from practical_review import outstanding
 
 def build_report(state,topics,day):
     rows=[]
@@ -50,7 +51,9 @@ def build_report(state,topics,day):
     for row in rows:
         for k in ("auto_attempts","auto_correct","independent_correct","portable_attempts","portable_correct","guided_reports","guided_completed","guided_needs_help"):
             totals[k]+=row[k]
+    review=outstanding(state,{t["id"] for t in topics})
     return dict(as_of=day,profile=state["profile"],topics=rows,totals=dict(totals),
+                practical_review=dict(total=len(review),items=review[:10],native_verified=False),
                 sample_mastered_topics=sum(r["sample_mastered"] for r in rows),
                 topic_count=len(rows),pending=state["pending"] is not None,
                 theory_assessments=[{k:m[k] for k in ("id","kind","correct","total","finished") if k in m} for m in state.get("mock_history",[])[-5:]],

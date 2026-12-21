@@ -188,6 +188,11 @@ def finish(task,at):
         rows.append(dict(number=item["number"],topic=item["topic"],
                          verdict=result["verdict"] if result else "unsubmitted",
                          checks=result["checks"] if result else []))
+    for row,item in zip(rows,task["items"]):
+        if type(item.get("variant")) is int:
+            row["variant"]=item["variant"]
+        if task.get("mode")!="full-access":
+            row["evidence"]="limited-workbook-structure" if row["verdict"] in ("pass","fail") else None
     counts={status:sum(r["verdict"]==status for r in rows)
             for status in ("pass","fail","unverified","unsubmitted")}
     report=dict(id=task["id"],grade=task["grade"],kind="excel-practical-diagnostic",
