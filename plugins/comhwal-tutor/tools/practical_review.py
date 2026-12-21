@@ -47,3 +47,31 @@ def outstanding(state,eligible_topics=None):
 
 def select(state,topic):
     return next((r["variant"] for r in outstanding(state,{topic})),None)
+
+
+DAILY_TOPIC_FAILURE_LIMIT=3
+PRACTICAL_EVIDENCE={"limited-workbook-structure","portable-common-sql"}
+
+
+def paused_topics(state,day,eligible_topics):
+    """Conservative topic-level automatic retry guard; not mastery or a ban.
+
+    Count recorded wrong/hinted attempts today. Unverified submissions and
+    self-reports are not graded evidence. A later independent success allows
+    the topic back into automatic routing without clearing other review flags.
+    """
+    allowed=set(eligible_topics)
+    failures={}
+    latest={}
+    for a in state["attempts"]:
+        topic=a.get("topic")
+        if topic not in allowed or a.get("day")!=day or a.get("evidence") not in PRACTICAL_EVIDENCE:
+            continue
+        if type(a.get("passed")) is not bool:
+            continue
+        independent=a["passed"] and a.get("hints")==0
+        latest[topic]=independent
+        if not independent:
+            failures[topic]=failures.get(topic,0)+1
+    return sorted(t for t,n in failures.items()
+                  if n>=DAILY_TOPIC_FAILURE_LIMIT and not latest[t])

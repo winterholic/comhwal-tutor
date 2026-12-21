@@ -53,8 +53,9 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     paused=[r for r in concept_rows if retry_paused(r,day)]
     concept_rows=available_rows(concept_rows,day)
     active_concept_topics={r["topic"] for r in concept_rows}
+    practical_paused=set(status.get("paused_practical_topics",[]))
     def can_auto(t):
-        return t not in concept_topics or t in active_concept_topics
+        return t not in practical_paused and (t not in concept_topics or t in active_concept_topics)
     completed=set(status.get("completed_guided_topics",[])) | {r["topic"] for r in status.get("guided_reports",[]) if r["outcome"]=="completed"}
     portable_done=set(status.get("portable_independent_topics",[]))
     exposed=completed|portable_done
@@ -78,7 +79,7 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     new=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]] and unlocked(t["id"]) and can_auto(t["id"])]
     if new:
         return auto(new[0],"new-topic")
-    ready=[t for t in unsupported if t not in exposed and unlocked(t)]
+    ready=[t for t in unsupported if t not in exposed and unlocked(t) and can_auto(t)]
     if ready:
         t=ready[0]
         result={"action":"access-practice" if t in portable else "manual","topic":t,
@@ -103,12 +104,12 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
         return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
     # Sample mastery at topic level must not hide an unobserved or weak family.
     for row in practical_rows:
-        if row["topic"] in status["available_practice"] and unlocked(row["topic"]) and not row["independent_pass"]:
+        if row["topic"] in status["available_practice"] and unlocked(row["topic"]) and can_auto(row["topic"]) and not row["independent_pass"]:
             return dict(auto(row["topic"],"practical-subskill-practice"),suggested_practical_skill=row["skill"])
     # Concept routes are already checked above. Avoid a second topic-level quiz
     # loop after every retained concept has met its current study target.
     weak=[t["id"] for t in topics if t["id"] in supported and t["id"] not in concept_topics
-          and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
+          and not progress[t["id"]].get("mastered") and unlocked(t["id"]) and can_auto(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")
     blocked=[t for t in unsupported if t not in exposed and not unlocked(t)]
@@ -118,6 +119,12 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
                 "next_review":(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
                 "manual_topics":unsupported,"blocked_topics":blocked,
                 "paused_concept_count":len(paused),"paused_concepts":[r["id"] for r in paused[:10]],
+                "official_completion":False}
+    if practical_paused:
+        return {"action":"rest","reason":"practical-retry-paused",
+                "next_review":(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
+                "manual_topics":unsupported,"blocked_topics":blocked,
+                "paused_practical_topics":sorted(practical_paused),
                 "official_completion":False}
     return {"action":"rest","reason":"guided-prerequisites-blocked" if blocked else "sample-review-not-due",
             "next_review":min(dates) if dates else None,"manual_topics":unsupported,

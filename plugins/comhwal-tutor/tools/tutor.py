@@ -137,6 +137,9 @@ class Tutor:
         if s["profile"].get("study_preferences") and result["available_quiz"]:
             result["theory_work"]=theory_work(self._concept_view(s) if concept_rows is None else concept_rows)
         allowed={t["id"] for t in topics}
+        paused=pr.paused_topics(s,today().isoformat(),allowed)
+        if paused:
+            result["paused_practical_topics"]=paused
         review=pr.outstanding(s,allowed)
         if review:
             result["practical_review_topics"]=sorted({r["topic"] for r in review})
@@ -145,7 +148,9 @@ class Tutor:
             ready=[r for r in bridge if r["ready"]]
             if ready:
                 result["theory_practice_topics"]=sorted({r["topic"] for r in ready})
-                result["next_theory_practice"]=ready[0]
+                active=[r for r in ready if r["topic"] not in paused]
+                if active:
+                    result["next_theory_practice"]=active[0]
         if compact:
             result.update(cv.recent_history(s))
         else:
@@ -337,7 +342,8 @@ class Tutor:
         # A completed assessment is explicit exposure to the failed template.
         # Offer targeted review without requiring all normal prerequisites first.
         if not status["pending"]:
-            review=pr.outstanding(s,set(view["available_practice"])|set(view["available_access_sql"]))
+            paused=set(status.get("paused_practical_topics",[]))
+            review=pr.outstanding(s,(set(view["available_practice"])|set(view["available_access_sql"]))-paused)
             if review:
                 r=review[0]
                 result=dict(action="practice" if r["topic"] in view["available_practice"] else "access-practice",
@@ -362,7 +368,7 @@ class Tutor:
                 result["suggested_practical_skill"]=card["id"]
         if budget["mode"]!="unconfigured":
             result["study_budget"]=budget
-            if result["action"]=="rest" and budget["deferred_topics"] and result.get("reason")!="concept-retry-paused":
+            if result["action"]=="rest" and budget["deferred_topics"] and result.get("reason") not in ("concept-retry-paused","practical-retry-paused"):
                 result["reason"]="budget-limited-review"
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(available_rows(rows,day),result["topic"],due_review=result.get("reason")=="due-review")
@@ -374,6 +380,8 @@ class Tutor:
             if selected_row.get("recent_choice_feedback"):
                 result["recent_choice_feedback"]=selected_row["recent_choice_feedback"]
         if not status["pending"]:
+            if status.get("paused_practical_topics"):
+                result["paused_practical_topics"]=status["paused_practical_topics"]
             paused=[r["id"] for r in rows if retry_paused(r,day)]
             if paused:
                 result.update(paused_concept_count=len(paused),paused_concepts=paused[:10])

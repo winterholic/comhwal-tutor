@@ -2,7 +2,7 @@
 from collections import Counter,defaultdict
 from pilot_comparison import compare
 from practical_skills import evidence as practical_evidence
-from practical_review import outstanding
+from practical_review import outstanding,paused_topics
 from theory_practice import outstanding as theory_transfer
 
 def build_report(state,topics,day):
@@ -55,7 +55,8 @@ def build_report(state,topics,day):
     review=outstanding(state,{t["id"] for t in topics})
     transfer=theory_transfer(state,{t["id"] for t in topics})
     return dict(as_of=day,profile=state["profile"],topics=rows,totals=dict(totals),
-                practical_review=dict(total=len(review),items=review[:10],native_verified=False),
+                practical_review=dict(total=len(review),items=review[:10],native_verified=False,
+                                      paused_topics=paused_topics(state,day,{t["id"] for t in topics})),
                 theory_practice_review=dict(total=len(transfer),ready=sum(r["ready"] for r in transfer),
                                             items=transfer[:10],native_verified=False),
                 sample_mastered_topics=sum(r["sample_mastered"] for r in rows),
