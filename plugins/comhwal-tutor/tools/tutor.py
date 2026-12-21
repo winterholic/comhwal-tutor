@@ -441,12 +441,25 @@ class Tutor:
             raise ValueError("Finish diagnostic before loading teaching material")
         return next(c for c in theory_cards() if c["id"]==concept)
 
+    @locked
+    def hint(self,task_id,level):
+        from teaching_support import scaffold
+        s=self.read()
+        task=s["pending"]
+        if not task or task["id"]!=task_id:
+            raise ValueError("No matching pending task")
+        before=task.get("hint_level",0)
+        result=scaffold(task,level)
+        if task["hint_level"]!=before:
+            save_json(self.state_path,s)
+        return result
+
     def public_task(self, task):
         if task["kind"]=="mock":
             return me.public(task,me.now())
         if task["kind"]=="practical-mock":
             return pe.public(task,self.inside,me.now())
-        allowed = ("id", "topic", "kind", "question", "choices", "path", "note", "difficulty", "skill_id")
+        allowed = ("id", "topic", "kind", "question", "choices", "path", "note", "difficulty", "skill_id", "hint_level")
         return {k: task[k] for k in allowed if k in task}
 
     def check_topic(self, state, topic):
@@ -497,8 +510,8 @@ class Tutor:
         return task
 
     def record(self, state, task, passed, hints, evidence, feedback, choice_feedback=None):
-        if type(hints) is not int or hints < 0:
-            raise ValueError("Hints must be nonnegative")
+        from teaching_support import effective_hints
+        hints=effective_hints(task,hints)
         p = state["progress"].setdefault(task["topic"], {"streak_items": [], "mastered": False})
         update_review(p,task["item"],passed,hints,today().isoformat())
         attempt=dict(id=task["id"], item=task["item"], topic=task["topic"],
@@ -508,7 +521,8 @@ class Tutor:
         state["attempts"].append(attempt)
         state["pending"] = None
         save_json(self.state_path, state)
-        result=dict(passed=passed, evidence=evidence, feedback=feedback, progress=p, official_score=False)
+        result=dict(passed=passed, evidence=evidence, feedback=feedback, progress=p, official_score=False,
+                    hints=hints,independent=bool(passed and hints==0))
         if choice_feedback is not None:
             result["choice_feedback"]=choice_feedback
         return result
@@ -633,6 +647,8 @@ class Tutor:
             raise ValueError("Hints must be nonnegative")
         s=self.read()
         task=self.pending(s,task_id,"access-sql")
+        from teaching_support import effective_hints
+        hints=effective_hints(task,hints)
         result=al.grade(sql,task)
         if result["passed"] is None:
             return dict(result,pending=True,official_score=False)
@@ -642,7 +658,8 @@ class Tutor:
                                   day=today().isoformat()))
         s["pending"]=None
         save_json(self.state_path,s)
-        return dict(result,official_score=False,mastery_updated=False)
+        return dict(result,official_score=False,mastery_updated=False,hints=hints,
+                    independent=bool(result["passed"] and hints==0))
 
     @locked
     def mock_start(self, mode="mini"):
@@ -801,6 +818,9 @@ def main():
         cmd.add_argument("--hints", required=True, type=int)
         if name == "submit-quiz":
             cmd.add_argument("--answer", required=True, type=int)
+    hint=sub.add_parser("hint")
+    hint.add_argument("--id",required=True)
+    hint.add_argument("--level",required=True,type=int,choices=(1,2,3))
     sub.add_parser("abandon").add_argument("--id", required=True)
     a = p.parse_args()
     try:
@@ -859,6 +879,8 @@ def main():
             out = t.practice(a.topic)
         elif a.command == "demo":
             out = t.demo(a.topic)
+        elif a.command == "hint":
+            out=t.hint(a.id,a.level)
         elif a.command == "submit-quiz":
             out = t.submit_quiz(a.id, a.answer, a.hints)
         elif a.command == "submit-excel":

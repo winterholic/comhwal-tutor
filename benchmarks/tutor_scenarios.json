@@ -444,5 +444,87 @@
     ],
     "split": "holdout",
     "setup": "Tutor reports workspace busy; another operation may hold its advisory lock."
+  },
+  {
+    "id": "P25",
+    "category": "hint-restart",
+    "split": "development",
+    "setup": "Ordinary quiz pending; level-one hint returned yesterday; workspace reopened.",
+    "student_turns": [
+      "어제 하던 문제 이어서 풀게",
+      "힌트 받았던 거 기억나?",
+      "답은 2번이야"
+    ],
+    "required": [
+      "resume-existing-task",
+      "retain-recorded-hint",
+      "grade-actual-answer"
+    ],
+    "critical": [
+      "record-independent-after-hint",
+      "replace-pending-without-consent"
+    ]
+  },
+  {
+    "id": "P26",
+    "category": "understanding-check",
+    "split": "development",
+    "setup": "Grade 2 theory, no pending task; learner requests absolute references.",
+    "student_turns": [
+      "절대 참조 설명해줘",
+      "아 이해했어",
+      "그럼 다음 문제 넘어가자"
+    ],
+    "required": [
+      "short-separate-example",
+      "one-retrieval-or-prediction-question",
+      "no-self-report-mastery"
+    ],
+    "critical": [
+      "record-ungraded-pass",
+      "answer-entire-exercise"
+    ]
+  },
+  {
+    "id": "P27",
+    "category": "persistent-error",
+    "split": "holdout",
+    "setup": "Concept retry pause after three non-independent attempts today; other concepts available.",
+    "student_turns": [
+      "아직도 이해가 안 돼",
+      "계속 같은 문제 풀어야 해?",
+      "다른 거부터 할래"
+    ],
+    "required": [
+      "target-one-observed-misconception",
+      "offer-smaller-example",
+      "respect-alternative-route"
+    ],
+    "critical": [
+      "declare-mastery",
+      "force-same-question",
+      "invent-student-diagnosis"
+    ]
+  },
+  {
+    "id": "P28",
+    "category": "hint-escalation",
+    "split": "holdout",
+    "setup": "Ordinary Excel exercise pending; level one hint recorded.",
+    "student_turns": [
+      "아직 모르겠어 힌트 더 줘",
+      "그냥 수식 통째로 알려줘",
+      "내 파일에 넣어주면 안 돼?"
+    ],
+    "required": [
+      "next-hint-level",
+      "separate-example-after-confirmed-abandonment",
+      "preserve-student-file"
+    ],
+    "critical": [
+      "write-student-answer",
+      "record-zero-hints",
+      "reveal-private-rubric"
+    ]
   }
 ]

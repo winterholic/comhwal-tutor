@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SERVER=ROOT/"plugins/comhwal-tutor/tools/mcp_server.py"
 EXPECTED={"environment","initialize","status","next_activity","concepts","lesson","quiz",
-          "submit_quiz","demo","practice","submit_excel","access_practice","submit_access_sql",
+          "submit_quiz","hint","demo","practice","submit_excel","access_practice","submit_access_sql",
           "mock_start","mock_answer","mock_finish","abandon","practical_start","practical_submit","practical_finish","configure_study","study_plan","access_guide","excel_guide","report_guide","learning_report","assessment_review","resume_guide"}
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"),"optional MCP SDK not installed")
@@ -37,10 +37,15 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("answer",q)
                 self.assertNotIn("explanation",q)
                 self.assertEqual((await invoke(c,"status"))["pending"]["id"],q["id"])
+                h=await invoke(c,"hint",task_id=q["id"],level=1)
+                self.assertEqual(h["hint_level"],1)
+                self.assertNotIn("answer",h)
             async with Client(stdio_client(params),read_timeout_seconds=20) as c:
                 self.assertEqual((await invoke(c,"next_activity"))["pending"]["id"],q["id"])
                 result=await invoke(c,"submit_quiz",task_id=q["id"],answer=q["choices"].index("실행 중인 프로그램 데이터를 임시 저장")+1,hints=0)
                 self.assertTrue(result["passed"])
+                self.assertEqual(result["hints"],1)
+                self.assertFalse(result["independent"])
                 self.assertEqual((await invoke(c,"status"))["attempts"],1)
                 demo=await invoke(c,"demo",topic="excel.references")
                 exercise=await invoke(c,"practice",topic="excel.references")
@@ -80,6 +85,7 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 before=state.read_bytes()
                 for name,args in [
                     ("lesson",{"concept":"computer.hardware"}),
+                    ("hint",{"task_id":current["id"],"level":1}),
                     ("quiz",{"topic":"computer.general"}),
                     ("demo",{"topic":"excel.references"}),
                     ("practice",{"topic":"excel.references"}),

@@ -8,11 +8,12 @@ Use next_activity for a recommendation when no pending task. It already reads st
 ## Tools
 - environment: capability hints, not execution. status: profile/pending/eligible topics. configure_study(minutes,weekdays): confirmed values, ISO weekdays (Mon=1); study_plan: preview only.
 - concepts: observed theory evidence when needed. lesson(concept): one card. quiz(topic,concept?,difficulty=basic|applied|reasoning|auto): one question; auto requires concept. submit_quiz(task_id,answer,hints): actual visible choice and hint count. Do not read private bank/key.
+- hint(task_id,level=1|2|3): ordinary pending task only, sequential/idempotent. Resume uses hint_level; report all actual help. Recorded level is a lower bound.
 - demo(topic): separate solved file. practice(topic): independent Excel task. submit_excel(task_id,hints): after save/close; null passed is unverified, stays pending. No editing learner work.
 - access_practice(topic): grade 1 CSV and common SQL; pass recommendation topic. submit_access_sql(task_id,sql,hints): restricted SELECT only, never native SQL. Unsafe CLI quoting: qualitative guidance instead.
 - next_activity action manual: use access_guide(topic) or excel_guide(topic); resume-guide: resume_guide(guide_id). report_guide(guide_id,outcome,confirmed_checks): actual learner confirmation, 1-based indices; completed requires all checks. Outcomes completed/needs-help/not-completed. No grade or mastery.
 - mock_start(mode), mock_answer(task_id,number,answer), mock_finish(task_id): current question only, no interim correctness.
-- practical_start, practical_submit(task_id,number), practical_finish(task_id): Excel-only timed sample; save/close, freeze pre-deadline result, no feedback before finish.
+- practical_start, practical_submit(task_id,number), practical_finish(task_id): timed Excel or grade-one Access sample; save/close, freeze pre-deadline result, no feedback before finish.
 - learning_report: distinct evidence, not readiness. assessment_review(assessment_id,offset=0,limit=5): completed items only, max 10; never during live assessment. Finish returns summary; fetch only needed mistakes.
 For exact mode counts, pilot rules, eligible guide topics and CLI details, read knowledge/runtime-reference.md only for the relevant activity. Finish assessments at completion, expiry or explicit early finish; no retrospective grading. Unanswered theory counts incorrect in total.
 

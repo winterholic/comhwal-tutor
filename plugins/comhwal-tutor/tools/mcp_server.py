@@ -60,6 +60,11 @@ def create_server(workspace):
         return call(t.quiz,topic,concept,difficulty)
 
     @mcp.tool()
+    def hint(task_id:StrictStr,level:StrictInt) -> dict:
+        """Record and return a staged scaffold for a pending ordinary task, never an assessment. Levels 1–3 in order; repeated requests are safe."""
+        return call(t.hint,task_id,level)
+
+    @mcp.tool()
     def submit_quiz(task_id:StrictStr,answer:StrictInt,hints:StrictInt) -> dict:
         """Grade the learner's answer to the pending quiz."""
         result=call(t.submit_quiz,task_id,answer,hints)

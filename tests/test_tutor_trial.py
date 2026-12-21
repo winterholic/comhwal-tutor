@@ -16,7 +16,7 @@ class TrialTests(unittest.TestCase):
             result.append(r)
         return result
     def test_packet_no_rubric(self):
-        for split,count in (("development",14),("holdout",10)):
+        for split,count in (("development",16),("holdout",12)):
             cases=trial.select(split)
             self.assertEqual(len(cases),count)
             p=trial.packet(cases,"plugin")
@@ -34,7 +34,7 @@ class TrialTests(unittest.TestCase):
         b["records"][1]["metrics"]["input_tokens"]=500
         r=trial.compare(cases,a,b)
         self.assertEqual(r["changes"]["improved"],1)
-        self.assertEqual(r["changes"]["both_pass"],9)
+        self.assertEqual(r["changes"]["both_pass"],11)
         self.assertEqual(r["metrics"]["input_tokens"]["paired"],1)
         self.assertEqual(r["metrics"]["input_tokens"]["plugin_mean"],75)
         self.assertTrue(r["critical_gate_pass"])
