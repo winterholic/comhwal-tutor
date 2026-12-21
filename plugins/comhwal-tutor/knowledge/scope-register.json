@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "official_mapping_complete": false,
-  "reviewed_on": "2026-12-13",
+  "reviewed_on": "2026-12-22",
   "sources": [
     {
       "url": "https://license.korcham.net/customer/materialview.do?flag=0103&num=320236",
@@ -14,6 +14,14 @@
     {
       "url": "https://passcal.kr/computer",
       "status": "secondary-summary-unverified-against-official-attachments"
+    },
+    {
+      "url": "https://www.sqldpass.com/blog/computer-literacy-1-2027-changes",
+      "status": "secondary-comparison-2026-11-25-not-primary-pdf"
+    },
+    {
+      "url": "https://www.nugunapass.com/community/computer-skills-exam-criteria",
+      "status": "secondary-comparison-grade-2-not-primary-pdf"
     }
   ],
   "candidate_areas": [
@@ -101,5 +109,84 @@
     "Verify exact rows, grade/edition eligibility and function lists",
     "Map full practical criteria to rubrics",
     "Independent source review"
-  ]
+  ],
+  "revision_2027": {
+    "official_attachments_retrieved": false,
+    "frequency_verified": false,
+    "added_skills": [
+      {
+        "skill": "ai-hierarchy",
+        "concept": "computer.ai",
+        "item": "revision27-01",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ai-supervised",
+        "concept": "computer.ai",
+        "item": "revision27-02",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ai-unsupervised",
+        "concept": "computer.ai",
+        "item": "revision27-03",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ai-reinforcement",
+        "concept": "computer.ai",
+        "item": "revision27-04",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ai-generalization",
+        "concept": "computer.ai",
+        "item": "revision27-05",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ai-applications",
+        "concept": "computer.ai",
+        "item": "revision27-06",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "win11-device",
+        "concept": "computer.windows",
+        "item": "revision27-07",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "win11-privacy",
+        "concept": "computer.windows",
+        "item": "revision27-08",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "win11-update",
+        "concept": "computer.windows",
+        "item": "revision27-09",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ict-iot",
+        "concept": "computer.network",
+        "item": "revision27-10",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ict-cloud",
+        "concept": "computer.network",
+        "item": "revision27-11",
+        "official_pdf_page": null
+      },
+      {
+        "skill": "ict-ar",
+        "concept": "computer.network",
+        "item": "revision27-12",
+        "official_pdf_page": null
+      }
+    ],
+    "remaining": "Verify the three official attachments, including ICT term list and Office/scoring; no full scope or frequency claim."
+  }
 }

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "revision27-01",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "basic",
+    "question": "인공지능, 기계학습, 딥러닝의 일반적인 포함 관계를 올바르게 나타낸 것은?",
+    "choices": [
+      "딥러닝 ⊃ AI ⊃ 기계학습",
+      "AI ⊃ 기계학습 ⊃ 딥러닝",
+      "기계학습 ⊃ 딥러닝 ⊃ AI",
+      "세 개념은 서로 관련이 없다"
+    ],
+    "answer": 2,
+    "explanation": "AI는 더 넓은 분야이며 딥러닝은 기계학습의 한 방식이다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-hierarchy"
+  },
+  {
+    "id": "revision27-02",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "applied",
+    "question": "정답이 붙은 제품 사진을 학습시켜 불량 여부를 예측하려 한다. 대표적인 학습 방식은?",
+    "choices": [
+      "군집화만 수행하는 비지도학습",
+      "보상만 사용하는 강화학습",
+      "지도학습",
+      "단순 파일 압축"
+    ],
+    "answer": 3,
+    "explanation": "불량 여부 레이블로 새로운 사진의 범주를 예측하므로 지도학습 분류에 해당한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-supervised"
+  },
+  {
+    "id": "revision27-03",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "applied",
+    "question": "고객 유형에 대한 정답 표시 없이 구매 패턴이 비슷한 고객끼리 묶고 싶다. 적절한 작업은?",
+    "choices": [
+      "군집화",
+      "정답 레이블 기반 분류",
+      "정답 금액 기반 회귀",
+      "파일 암호화"
+    ],
+    "answer": 1,
+    "explanation": "정답 없이 유사한 데이터의 구조를 찾는 군집화는 비지도학습의 대표적인 작업이다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-unsupervised"
+  },
+  {
+    "id": "revision27-04",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "basic",
+    "question": "가상의 에이전트가 행동의 결과로 얻는 보상을 이용해 행동 방식을 개선한다. 관련 학습은?",
+    "choices": [
+      "지도학습의 회귀만",
+      "파일 인덱싱",
+      "비지도학습의 군집화만",
+      "강화학습"
+    ],
+    "answer": 4,
+    "explanation": "강화학습은 환경에서 얻는 보상 신호 등을 이용해 정책을 개선한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-reinforcement"
+  },
+  {
+    "id": "revision27-05",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "reasoning",
+    "question": "학습에 사용한 자료의 정확도는 높지만 같은 분포의 새로운 평가 자료에서는 성능이 크게 낮다. 먼저 의심할 문제는?",
+    "choices": [
+      "과적합 가능성",
+      "검증 자료가 반드시 잘못됨",
+      "모든 모델이 일반화에 성공함",
+      "학습 자료를 평가 자료로 복사해야 함"
+    ],
+    "answer": 1,
+    "explanation": "학습 자료에 지나치게 맞춰 새 자료에서 성능이 낮아지는 과적합 가능성을 확인한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-generalization"
+  },
+  {
+    "id": "revision27-06",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "difficulty": "applied",
+    "question": "회의 녹음에서 발화 내용을 문자로 변환하는 작업에 직접 관련된 기술은?",
+    "choices": [
+      "이미지 색상 보정",
+      "음성 인식",
+      "IP 주소 할당",
+      "디스크 조각 모음"
+    ],
+    "answer": 2,
+    "explanation": "음성 인식은 음성 신호에서 발화 내용을 문자 등으로 변환한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ai-applications"
+  },
+  {
+    "id": "revision27-07",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "difficulty": "basic",
+    "question": "Windows 11 설정에서 무선 마우스 연결 상태를 확인할 때 관련된 설정 범주는?",
+    "choices": [
+      "시간 및 언어",
+      "접근성",
+      "Bluetooth 및 장치",
+      "개인 설정"
+    ],
+    "answer": 3,
+    "explanation": "Bluetooth 연결과 장치 관리에는 Bluetooth 및 장치 범주가 관련된다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "win11-device"
+  },
+  {
+    "id": "revision27-08",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "difficulty": "applied",
+    "question": "Windows 11에서 앱의 카메라 사용 권한을 확인하려면 관련된 설정 범주는?",
+    "choices": [
+      "게임",
+      "시스템의 디스플레이",
+      "Windows 업데이트",
+      "개인 정보 및 보안"
+    ],
+    "answer": 4,
+    "explanation": "앱의 카메라 접근 권한은 개인 정보 및 보안 범주에서 확인한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "win11-privacy"
+  },
+  {
+    "id": "revision27-09",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "difficulty": "basic",
+    "question": "Windows 11에서 운영체제 업데이트 설치 상태를 확인할 관련 설정 범주는?",
+    "choices": [
+      "Windows 업데이트",
+      "개인 설정",
+      "시간 및 언어",
+      "계정"
+    ],
+    "answer": 1,
+    "explanation": "Windows 업데이트 범주에서 업데이트 확인과 설치 상태를 살필 수 있다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "win11-update"
+  },
+  {
+    "id": "revision27-10",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "difficulty": "applied",
+    "question": "창고 온도 센서가 네트워크로 측정값을 전송하고 관리 화면에서 확인하는 사례와 가장 관련된 기술은?",
+    "choices": [
+      "광학 문자 인식만",
+      "사물인터넷",
+      "디스크 파티션",
+      "전자 문서 압축만"
+    ],
+    "answer": 2,
+    "explanation": "연결된 센서가 측정 데이터를 주고받는 것은 사물인터넷의 대표적인 활용이다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ict-iot"
+  },
+  {
+    "id": "revision27-11",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "difficulty": "basic",
+    "question": "필요할 때 네트워크를 통해 서버 연산 자원을 빌려 쓰는 방식은?",
+    "choices": [
+      "로컬 키보드 입력",
+      "파일 이름 변경",
+      "클라우드 컴퓨팅",
+      "프린터 용지 정렬"
+    ],
+    "answer": 3,
+    "explanation": "클라우드 컴퓨팅은 네트워크를 통해 필요한 컴퓨팅 자원을 제공한다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ict-cloud"
+  },
+  {
+    "id": "revision27-12",
+    "topic": "computer.general",
+    "concept": "computer.network",
+    "difficulty": "applied",
+    "question": "카메라가 보여 주는 실제 기계 위에 디지털 수리 안내를 겹쳐 표시하는 기술은?",
+    "choices": [
+      "가상 메모리",
+      "디스크 미러링",
+      "파일 압축",
+      "증강현실"
+    ],
+    "answer": 4,
+    "explanation": "증강현실은 현실 환경에 디지털 정보를 겹쳐 보여준다.",
+    "editions": [
+      "2027-2029"
+    ],
+    "scope_skill": "ict-ar"
+  }
+]

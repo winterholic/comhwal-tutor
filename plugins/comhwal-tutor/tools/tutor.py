@@ -73,7 +73,8 @@ def study_questions():
     return (load_json(ROOT/"knowledge/quiz.json")+load_json(ROOT/"knowledge/application-quiz.json")
             +load_json(ROOT/"knowledge/theory-expansion-quiz.json")
             +load_json(ROOT/"knowledge/theory-contrast-quiz.json")
-            +load_json(ROOT/"knowledge/theory-detail-quiz.json"))
+            +load_json(ROOT/"knowledge/theory-detail-quiz.json")
+            +load_json(ROOT/"knowledge/revision-2027-quiz.json"))
 
 
 def eligible(state):
@@ -456,7 +457,14 @@ class Tutor:
             raise ValueError("Concept outside selected grade/phase")
         if s["pending"] and s["pending"]["kind"] in ("mock","practical-mock"):
             raise ValueError("Finish diagnostic before loading teaching material")
-        return next(c for c in theory_cards() if c["id"]==concept)
+        card=next(c for c in theory_cards() if c["id"]==concept)
+        if s["profile"]["edition"]=="2027-2029":
+            supplement=load_json(ROOT/"knowledge/revision-2027-lessons.json")
+            sections=supplement["lessons"].get(concept)
+            if sections:
+                card=dict(card,edition_supplement=sections,
+                          supplement_scope_status=supplement["scope_status"])
+        return card
 
     @locked
     def hint(self,task_id,level):

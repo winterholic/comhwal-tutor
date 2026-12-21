@@ -36,7 +36,7 @@ def run():
     coverage=Counter()
     detail_study=defaultdict(Counter)
     detail_assessment=Counter()
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json"):
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json","revision-2027-quiz.json"):
         rows=load(name)
         counts[name]=len(rows)
         items.extend(rows)
@@ -104,6 +104,15 @@ def run():
             raise ValueError("Invalid pilot pair: "+cid)
         if set(rows[0].get("editions",editions))!=set(rows[1].get("editions",editions)):
             raise ValueError("Pilot edition mismatch: "+cid)
+    supplement=load("revision-2027-lessons.json")
+    expected={section["id"]:cid for cid,sections in supplement["lessons"].items()
+              for section in sections}
+    new_rows=[q for q in items if q["id"].startswith("revision27-")]
+    if (supplement["edition"]!="2027-2029" or len(expected)!=sum(map(len,supplement["lessons"].values()))
+            or len(new_rows)!=len(expected)
+            or {q["scope_skill"]:q["concept"] for q in new_rows}!=expected
+            or any(q.get("editions")!=["2027-2029"] or q.get("difficulty") not in ("basic","applied","reasoning") for q in new_rows)):
+        raise ValueError("2027 supplemental scope mismatch")
     from answer_oracles import verify_answers
     calculated=verify_answers(items)
     # Validate internal curriculum coverage, never claim official mapping.
@@ -124,7 +133,7 @@ def run():
     if dict(mapped)!=topics:
         raise ValueError("Missing curriculum topic/grade coverage")
     return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
-                calculated_answer_checks=calculated,internal_matrix_rows=len(matrix_ids),
+                calculated_answer_checks=calculated,revision_2027_skills=len(expected),internal_matrix_rows=len(matrix_ids),
                 internal_matrix_topics=len(mapped),
                 structural_checks_passed=True,concept_hint_count=sum(len(v) for v in hints.values()),semantic_certification=False,
                 difficulty_calibrated=False,official_scope_verified=False,model_calls=0)
