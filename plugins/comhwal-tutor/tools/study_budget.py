@@ -25,7 +25,7 @@ def theory_work(rows):
 
 def remaining_minutes(status,topic,metadata):
     estimate=metadata.get(topic,{"estimated_minutes":20})["estimated_minutes"]
-    work=status.get("theory_work",{}).get(topic)
+    work=status.get("theory_work",{}).get(topic) or status.get("portable_work",{}).get(topic)
     if work and work["total"]>0:
         # Ceiling, using the provisional full first-pass estimate as scale.
         return (estimate*work["remaining"]+work["total"]-1)//work["total"]
@@ -53,7 +53,7 @@ def policy(status,day,prerequisites=None):
         return metadata.get(t,{"priority":"core","estimated_minutes":20})
     core={t for t in topics if rank(t)["priority"]=="core"}
     # Never defer a prerequisite of a retained topic or an already due review.
-    retain=core|due|set(status.get("practical_review_topics",[]))|set(status.get("theory_practice_topics",[]))
+    retain=core|due|set(status.get("practical_review_topics",[]))|set(status.get("theory_practice_topics",[]))|set(status.get("portable_weak_topics",[]))
     while True:
         more={p for t in retain for p in (prerequisites or {}).get(t,()) if p in topics}
         if more<=retain:

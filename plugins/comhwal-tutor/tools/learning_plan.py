@@ -28,7 +28,8 @@ PREREQUISITES = {
     "excel.advanced": ("excel.functions",),
     "excel.conditional": ("excel.format",),
     "excel.sort": ("excel.analysis",),
-    "excel.chart": ("excel.references",),
+    # The basic chart tasks use existing literal data, not formulas.
+    "excel.chart": ("excel.analysis",),
     "excel.pivot": ("excel.analysis",),
     "excel.macro": ("excel.references",),
     "excel.vba": ("excel.macro",),
@@ -40,7 +41,7 @@ PREREQUISITES = {
     "access.integrated": ("access.query","access.form","access.report"),
 }
 
-def recommend(status, day, concept_rows=(), practical_rows=()):
+def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=()):
     topics=status["topics"]
     progress={t["id"]:t.get("progress",{}) for t in topics}
     supported=set(status["available_practice"])|set(status["available_quiz"])
@@ -102,6 +103,13 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     if deeper:
         row=deeper[0]
         return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
+    # A single portable pass can unlock dependent guides but cannot finish
+    # all distinct SQL skills. Focused mode retains attempted weak variants.
+    for row in sorted(portable_rows,key=lambda r:(not r["observed"],r["last_index"],r["variant"])):
+        t=row["topic"]
+        if t in portable and unlocked(t) and can_auto(t) and not row["independent_pass"]:
+            return {"action":"access-practice","topic":t,"reason":"portable-subskill-practice",
+                    "suggested_variant":row["variant"],"manual_topics":unsupported}
     # Sample mastery at topic level must not hide an unobserved or weak family.
     for row in practical_rows:
         if row["topic"] in status["available_practice"] and unlocked(row["topic"]) and can_auto(row["topic"]) and not row["independent_pass"]:
@@ -112,7 +120,9 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
           and not progress[t["id"]].get("mastered") and unlocked(t["id"]) and can_auto(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")
-    blocked=[t for t in unsupported if t not in exposed and not unlocked(t)]
+    blocked=[t["id"] for t in topics if not unlocked(t["id"]) and
+             (not progress[t["id"]].get("mastered",False) if t["id"] in supported else t["id"] not in exposed)]
+    # Include blocked structural topics, not just manual guides.
     dates=[p["due"] for p in progress.values() if p.get("due") and p["due"]>day]
     if paused:
         return {"action":"rest","reason":"concept-retry-paused",

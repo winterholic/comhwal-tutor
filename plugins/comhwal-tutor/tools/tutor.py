@@ -136,6 +136,14 @@ class Tutor:
                     attempts=len(s["attempts"]))
         if s["profile"].get("study_preferences") and result["available_quiz"]:
             result["theory_work"]=theory_work(self._concept_view(s) if concept_rows is None else concept_rows)
+        if result["available_access_sql"]:
+            portable_rows=al.variant_evidence(s,set(result["available_access_sql"]))
+            result["portable_work"]={t:dict(total=sum(r["topic"]==t for r in portable_rows),
+                remaining=sum(r["topic"]==t and not r["independent_pass"] for r in portable_rows))
+                for t in result["available_access_sql"]}
+            weak=sorted({r["topic"] for r in portable_rows if r["observed"] and not r["independent_pass"]})
+            if weak:
+                result["portable_weak_topics"]=weak
         allowed={t["id"] for t in topics}
         paused=pr.paused_topics(s,today().isoformat(),allowed)
         if paused:
@@ -338,7 +346,10 @@ class Tutor:
         rows=budget_focus_rows(rows,budget)
         view=budget_restrict(status,budget)
         practical_rows=ps.evidence(s,set(view["available_practice"])) if not status["pending"] else []
-        result=recommend(view,day,rows,practical_rows)
+        portable_rows=al.variant_evidence(s,set(view["available_access_sql"])) if not status["pending"] else []
+        if budget["mode"]=="focused":
+            portable_rows=[r for r in portable_rows if r["core"] or r["observed"]]
+        result=recommend(view,day,rows,practical_rows,portable_rows)
         # A completed assessment is explicit exposure to the failed template.
         # Offer targeted review without requiring all normal prerequisites first.
         if not status["pending"]:
@@ -366,6 +377,8 @@ class Tutor:
             card=ps.card_for(result["topic"],selected)
             if card:
                 result["suggested_practical_skill"]=card["id"]
+        if result["action"]=="access-practice" and "suggested_variant" not in result:
+            result["suggested_variant"]=al.select_variant(s,result["topic"],budget["mode"]=="focused")
         if budget["mode"]!="unconfigured":
             result["study_budget"]=budget
             if result["action"]=="rest" and budget["deferred_topics"] and result.get("reason") not in ("concept-retry-paused","practical-retry-paused"):
@@ -575,7 +588,8 @@ class Tutor:
         if variant is None:
             variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
         if variant is None:
-            variant=min(al.TOPIC_VARIANTS[topic],key=lambda n:last.get(f"access-sql-{n}",-1))
+            budget=budget_policy(self._status_view(s,compact=True),today().isoformat(),PREREQUISITES) if s["profile"].get("study_preferences") else {"mode":"unconfigured"}
+            variant=al.select_variant(s,topic,budget["mode"]=="focused")
         ident=uuid.uuid4().hex
         path=self.inside("access-exercises/"+ident)
         payload=al.build(path,variant,int(ident,16))

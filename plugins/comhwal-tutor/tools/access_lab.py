@@ -11,6 +11,32 @@ TOPIC="access.query"
 INTEGRATED_TOPIC="access.integrated"
 TOPIC_VARIANTS={TOPIC:(1,2,3,4,5,6),INTEGRATED_TOPIC:(7,8,9)}
 VARIANTS=tuple(n for variants in TOPIC_VARIANTS.values() for n in variants)
+CORE_VARIANTS={TOPIC:(1,3,4),INTEGRATED_TOPIC:(7,)}
+
+
+def variant_evidence(state,topics):
+    """Latest ordinary portable evidence, distinct from native mastery."""
+    latest={}
+    for index,a in enumerate(state["attempts"]):
+        topic=a.get("topic")
+        if topic not in topics or topic not in TOPIC_VARIANTS or a.get("evidence")!="portable-common-sql":
+            continue
+        for n in TOPIC_VARIANTS[topic]:
+            if a.get("item")==f"access-sql-{n}" and type(a.get("passed")) is bool:
+                latest[topic,n]=(index,a["passed"] and a.get("hints")==0)
+    return [dict(topic=t,variant=n,core=n in CORE_VARIANTS[t],
+                 observed=(t,n) in latest,independent_pass=latest.get((t,n),(-1,False))[1],
+                 last_index=latest.get((t,n),(-1,False))[0])
+            for t,variants in TOPIC_VARIANTS.items() if t in topics for n in variants]
+
+
+def select_variant(state,topic,focused=False):
+    rows=variant_evidence(state,{topic})
+    weak=[r for r in rows if r["observed"] and not r["independent_pass"]]
+    unseen=[r for r in rows if not r["observed"] and (not focused or r["core"])]
+    if weak or unseen:
+        return min(weak or unseen,key=lambda r:(r["last_index"],r["variant"]))["variant"]
+    return min(rows,key=lambda r:(r["last_index"],r["variant"]))["variant"]
 
 def fixture(seed):
     rng=random.Random(seed)

@@ -31,7 +31,7 @@ def make_plan(status,day,preferences):
     topics=[]
     completed=set(status.get("completed_guided_topics",[]))|{r["topic"] for r in status.get("guided_reports",[]) if r.get("outcome")=="completed"}
     portable_done=set(status.get("portable_independent_topics",[]))
-    urgent=set(status.get("due",[]))|set(status.get("practical_review_topics",[]))|set(status.get("theory_practice_topics",[]))
+    urgent=set(status.get("due",[]))|set(status.get("practical_review_topics",[]))|set(status.get("theory_practice_topics",[]))|set(status.get("portable_weak_topics",[]))
     metadata=priorities()
     for t in eligible:
         p=t.get("progress",{})
@@ -40,11 +40,11 @@ def make_plan(status,day,preferences):
         is_urgent=tid in urgent
         # Theory topic mastery is not concept coverage; leave it in the first-pass
         # plan. Structural topics may still have unobserved families, too.
-        if not is_urgent and (tid in completed or tid in portable_done):
+        if not is_urgent and (tid in completed or (tid in portable_done and not status.get("portable_work",{}).get(tid,{}).get("remaining",0))):
             continue
         priority=0 if is_urgent else (1 if not p.get("mastered",False) else 2)
         estimate=metadata.get(tid,{"estimated_minutes":20})["estimated_minutes"]
-        if tid in status.get("theory_work",{}):
+        if tid in status.get("theory_work",{}) or tid in status.get("portable_work",{}):
             estimate=remaining_minutes(status,tid,metadata)
             if is_urgent:
                 estimate=max(estimate,10)

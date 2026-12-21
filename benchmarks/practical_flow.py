@@ -110,6 +110,7 @@ def run(name):
         guided=practical-structural-portable
         by_topic={x["topic"]:x for x in report["topics"]}
         families=[x["practical_family_evidence"] for x in report["topics"] if "practical_family_evidence" in x]
+        sql=[x["portable_variant_evidence"] for x in report["topics"] if "portable_variant_evidence" in x]
         concepts=t.concept_status() if phase=="both" else []
         missing_tiers=[x["id"] for x in concepts if x["needs_review"] or
                        any(x["difficulty_evidence"].get(level)!="independent-pass"
@@ -122,6 +123,8 @@ def run(name):
                     unfinished_structural=sorted(x for x in structural if not by_topic[x]["sample_mastered"]),
                     unfinished_portable=sorted(x for x in portable if x not in status["portable_independent_topics"]),
                     unfinished_guides=sorted(guided-set(status["completed_guided_topics"])),
+                    portable_variant_total=sum(x["total"] for x in sql),
+                    portable_variant_independent=sum(x["independent_pass"] for x in sql),
                     family_total=sum(x["total"] for x in families),
                     family_independent=sum(x["independent_pass"] for x in families),
                     missing_theory_targets=missing_tiers,failed_attempts=dict(failed),

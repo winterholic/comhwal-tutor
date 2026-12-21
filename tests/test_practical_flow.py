@@ -23,7 +23,8 @@ class PracticalFlowTests(unittest.TestCase):
                 if name=="grade1-both":
                     self.assertGreater(r["action_counts"].get("quiz",0),0)
                 if r["grade"]==1:
-                    self.assertGreaterEqual(r["action_counts"].get("access-practice",0),2)
+                    self.assertEqual(r["action_counts"].get("access-practice",0),9)
+                    self.assertEqual(r["portable_variant_independent"],9)
                 else:
                     self.assertNotIn("access-practice",r["action_counts"])
 
@@ -37,6 +38,10 @@ class PracticalFlowTests(unittest.TestCase):
         self.assertIn("excel.references",r["paused_topics"])
         self.assertIn("excel.references",r["unfinished_structural"])
         self.assertIn("excel.functions",r["unvisited_practical"])
+        self.assertIn("excel.functions",r["blocked_topics"])
+        self.assertNotIn("excel.chart",r["unvisited_practical"])
+        self.assertNotIn("excel.presentation-advanced",r["unvisited_practical"])
+        self.assertLessEqual(len(r["unvisited_practical"]),9)
         self.assertGreater(r["visited_practical"],1,r)
         self.assertFalse(r["official_readiness"])
 

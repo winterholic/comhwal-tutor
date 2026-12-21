@@ -4,6 +4,7 @@ from pilot_comparison import compare
 from practical_skills import evidence as practical_evidence
 from practical_review import outstanding,paused_topics
 from theory_practice import outstanding as theory_transfer
+from access_lab import variant_evidence
 
 def build_report(state,topics,day):
     rows=[]
@@ -29,6 +30,13 @@ def build_report(state,topics,day):
                          guided_needs_help=sum(x["outcome"]=="needs-help" for x in g),
                          sample_mastered=p.get("mastered",False),due=p.get("due")))
     skills=practical_evidence(state,{t["id"] for t in topics})
+    sql_rows=variant_evidence(state,{t["id"] for t in topics})
+    for row in rows:
+        sql=[r for r in sql_rows if r["topic"]==row["topic"]]
+        if sql:
+            row["portable_variant_evidence"]=dict(total=len(sql),observed=sum(r["observed"] for r in sql),
+                independent_pass=sum(r["independent_pass"] for r in sql),
+                remaining_variants=[r["variant"] for r in sql if not r["independent_pass"]],native_verified=False)
     for row in rows:
         observed=[s for s in skills if s["topic"]==row["topic"]]
         if observed:
