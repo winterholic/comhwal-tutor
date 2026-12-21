@@ -8,6 +8,11 @@ def concept_hints():
     path=Path(__file__).resolve().parents[1]/"knowledge/concept-hints.json"
     return json.loads(path.read_text(encoding="utf-8"))["hints"]
 
+@lru_cache(maxsize=1)
+def practical_hints():
+    path=Path(__file__).resolve().parents[1]/"knowledge/practical-hints.json"
+    return json.loads(path.read_text(encoding="utf-8"))["hints"]
+
 HINTS={
     "quiz":(
         "문제의 대상과 조건을 구분하세요. 어떤 원리를 확인해야 할까요?",
@@ -43,9 +48,22 @@ def scaffold(task,level):
         raise ValueError("Request the next hint level only")
     task["hint_level"]=max(previous,level)
     # Concept identity only; never inspect private answer, choices or rubric.
-    specific=concept_hints().get(task.get("concept")) if task["kind"]=="quiz" else None
+    source="generic"
+    specific=None
+    if task["kind"]=="quiz":
+        specific=concept_hints().get(task.get("concept"))
+        if specific:
+            source="concept"
+    elif task["kind"] in ("excel","access-sql"):
+        topic=task.get("topic","")
+        prefix="excel." if task["kind"]=="excel" else "access."
+        variant=task.get("variant")
+        if isinstance(topic,str) and topic.startswith(prefix) and type(variant) is int:
+            specific=practical_hints().get(topic,{}).get(str(variant))
+        if specific:
+            source="practical-variant"
     return dict(task_id=task["id"],level=level,hint_level=task["hint_level"],
                 hint=(specific or HINTS[task["kind"]])[level-1],independent=False,
-                hint_source="concept" if specific else "generic",
+                hint_source=source,
                 next_level=task["hint_level"]+1 if task["hint_level"]<3 else None,
                 note="단계별 도움입니다. 정답이나 파일 수정이 아닙니다.")
