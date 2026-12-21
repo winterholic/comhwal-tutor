@@ -1309,15 +1309,15 @@
     "topic": "access.theory",
     "concept": "access.join-types",
     "difficulty": "reasoning",
-    "question": "LEFT JOIN 결과에 WHERE Score>=70을 추가하면 점수 없는 행은?",
+    "question": "LEFT JOIN 결과에서 오른쪽 테이블의 Score가 Null인 행에 WHERE Score>=70 조건을 적용하면?",
     "choices": [
-      "보통 제외된다",
+      "제외된다",
       "반드시 유지된다",
       "Score가 70으로 변경된다",
       "부모 행이 삭제된다"
     ],
     "answer": 1,
-    "explanation": "Null과 비교한 결과는 참이 아니므로 WHERE에서 제외된다."
+    "explanation": "Null과 수치의 비교는 참이 아니므로 WHERE 조건을 만족하지 않는다."
   },
   {
     "id": "expansion-23-1",

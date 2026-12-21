@@ -2,7 +2,7 @@
 import hashlib
 import json
 import re
-from datetime import datetime,timezone
+from datetime import date,datetime,timezone
 from pathlib import Path
 from uuid import uuid4
 
@@ -12,16 +12,30 @@ ID=re.compile(r"[0-9a-f]{32}")
 def canonical(value):
     return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")
 
+def valid_day(value):
+    if not isinstance(value,str):
+        return False
+    try:
+        return date.fromisoformat(value).isoformat()==value
+    except ValueError:
+        return False
+
+
+def indices(value,count):
+    return (isinstance(value,list) and all(type(n) is int and 1<=n<=count for n in value)
+            and len(set(value))==len(value))
+
+
 def validate_state(state):
-    if not isinstance(state,dict) or state.get("schema")!=1:
+    if not isinstance(state,dict) or type(state.get("schema")) is not int or state["schema"]!=1:
         raise ValueError("Unsupported snapshot state schema")
     p=state.get("profile")
     if not isinstance(p,dict) or type(p.get("grade")) is not int or p["grade"] not in (1,2) or p.get("phase") not in ("theory","practical","both"):
         raise ValueError("Invalid snapshot profile")
     if not all(isinstance(p.get(k),str) for k in ("exam_date","edition")):
         raise ValueError("Invalid snapshot profile dates")
-    from datetime import date
-    date.fromisoformat(p["exam_date"])
+    if not valid_day(p["exam_date"]):
+        raise ValueError("Invalid snapshot exam date")
     for key,typ in (("attempts",list),("progress",dict)):
         if not isinstance(state.get(key),typ):
             raise ValueError("Invalid snapshot state collection")
@@ -32,8 +46,41 @@ def validate_state(state):
         raise ValueError("Snapshots must not contain pending tasks")
     if any(not isinstance(a,dict) or not {"id","item","topic","passed","hints","evidence","day"}<=a.keys() for a in state["attempts"]):
         raise ValueError("Invalid attempt record")
-    if any(not isinstance(v,dict) for v in state["progress"].values()):
-        raise ValueError("Invalid progress record")
+    for a in state["attempts"]:
+        if any(not isinstance(a[k],str) or not a[k] for k in ("id","item","topic","evidence")) or type(a["passed"]) is not bool or type(a["hints"]) is not int or a["hints"]<0 or not valid_day(a["day"]):
+            raise ValueError("Invalid attempt values")
+    for topic,v in state["progress"].items():
+        if not isinstance(v,dict) or not isinstance(topic,str):
+            raise ValueError("Invalid progress record")
+        if "mastered" in v and type(v["mastered"]) is not bool:
+            raise ValueError("Invalid mastery flag")
+        if any(k in v and not valid_day(v[k]) for k in ("due","last_review_day")):
+            raise ValueError("Invalid review date")
+        if "review_level" in v and (type(v["review_level"]) is not int or not 0<=v["review_level"]<=4):
+            raise ValueError("Invalid review level")
+        if "interval_days" in v and (type(v["interval_days"]) is not int or v["interval_days"] not in (1,3,7,14,30)):
+            raise ValueError("Invalid review interval")
+        if "streak_items" in v and (not isinstance(v["streak_items"],list) or any(not isinstance(x,str) for x in v["streak_items"])):
+            raise ValueError("Invalid review streak")
+    for g in state.get("guides",{}).values():
+        if not isinstance(g,dict) or not isinstance(g.get("topic"),str):
+            raise ValueError("Invalid guide record")
+        if "outcome" in g and g["outcome"] not in ("completed","needs-help","not-completed"):
+            raise ValueError("Invalid guide outcome")
+        if "check_count" in g:
+            count=g["check_count"]
+            if type(count) is not int or count<1:
+                raise ValueError("Invalid guide check count")
+            for k in ("checkpoint_checks","confirmed_checks"):
+                if k in g and not indices(g[k],count):
+                    raise ValueError("Invalid guide checklist")
+            if g.get("outcome")=="completed" and len(g.get("confirmed_checks",[]))!=count:
+                raise ValueError("Incomplete completed guide")
+        elif "checkpoint_checks" in g or "confirmed_checks" in g:
+            raise ValueError("Missing guide check count")
+    for key in ("mock_history","practical_history"):
+        if any(not isinstance(row,dict) for row in state.get(key,[])):
+            raise ValueError("Invalid assessment history")
     return state
 
 def snapshot(state):

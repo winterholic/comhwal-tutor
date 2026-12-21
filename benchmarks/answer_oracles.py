@@ -1,0 +1,128 @@
+"""Independent calculations for selected original items, not an Excel emulator.
+
+The inputs here are deliberately authored apart from the bank's stored answer.
+No evaluation of question text, workbook formulas, or arbitrary code.
+Edits to the question require reviewing the matching oracle as well.
+"""
+from decimal import Decimal, ROUND_HALF_UP, ROUND_UP, ROUND_DOWN
+from math import floor
+from datetime import date
+from ipaddress import ip_interface
+
+
+def round_decimal(value,places,mode):
+    return str(Decimal(value).quantize(Decimal(1).scaleb(-places),rounding=mode))
+
+
+def expected_answers():
+    # Each expression represents the independently transcribed question data.
+    # Strings denote the exact expected public choice, not its position.
+    return {
+        "excel-04":"합격" if 8>=10 else "재시험",
+        "excel-11":str(sum([2,4,6])//3),
+        "excel-12":str(max(3,9,5)),
+        "excel-14":str(sum(x is not None for x in [5,"가",None])),
+        "excel-17":f"{Decimal('0.25')*100:.0f}%",
+        "db-13":str(len(range(5))),
+        "scope-11":str([10,20,30].index(20)+1),
+        "scope-13":"ABC123"[:3],
+        "scope-14":str(len("AB12")),
+        "applied-10":str(sum(x for x in [10,20,30,40] if x>=20)),
+        "reasoning-10":"통과" if sum(x>=80 for x in [65,80,90,70])>=2 else "재시험",
+        "applied-12":f"{Decimal('0.086')*100:.1f}%",
+        "applied-14":str(dict([(101,2000),(102,3500),(103,4200)])[102]),
+        "reasoning-14":["가","나","다"][[30,10,20].index(10)],
+        "applied-15":"AB-007"[-3:],
+        "reasoning-15":"KOR-2027"[:3]+"KOR-2027"[4:8],
+        "applied-18":str(sum(x>=70 for x in [50,70,90])),
+        "reasoning-20":f"{sum(x is not None for x in [0,None,80])}와 {len([0,None,80])}",
+        "expansion-01-1":str(int("1101",2)),
+        "expansion-01-2":format(9,"b"),
+        "expansion-01-3":format(int("1010",2)&int("1100",2),"04b"),
+        "expansion-01-4":f"0~{2**8-1}",
+        "expansion-02-1":str(24//8),
+        "expansion-02-2":str(2*1024),
+        "expansion-02-3":str(80//8),
+        "expansion-02-4":str(4*1024),
+        "expansion-12-1":str(10+2*3),
+        "expansion-12-2":str((10+2)*3),
+        "expansion-12-3":str(8//2+3),
+        "expansion-12-4":str(int(1000*3*(1-Decimal("0.10")))),
+        "expansion-13-2":str(sum(x is not None for x in [0,"X",None])),
+        "expansion-13-3":str(sum([0,10])//2),
+        "expansion-13-4":f"{sum(type(x) is int for x in [0,5,None,'5'])}와 {sum(x is not None for x in [0,5,None,'5'])}",
+        "expansion-14-1":round_decimal("12.36",1,ROUND_HALF_UP),
+        "expansion-14-2":round_decimal("18.9",0,ROUND_DOWN),
+        "expansion-14-3":str(floor(-3.2)),
+        "expansion-14-4":round_decimal("-3.21",1,ROUND_UP)+"과 "+round_decimal("-3.21",1,ROUND_DOWN),
+        "expansion-15-1":str(False or True).upper(),
+        "expansion-15-2":str(all([True,True,False])).upper(),
+        "expansion-15-3":str(int(70>=70 and 69>=70)),
+        "expansion-15-4":"Y" if 70>=70 or 69>=70 else "N",
+        "expansion-16-3":str(sum(x>=50 for x in [49,50,51,80])),
+        "expansion-16-4":str(sum(v for k,v in zip(["A","B","A"],[10,20,30]) if k=="A")),
+        "expansion-19-3":f"A {sum([10,20])}, B {40}",
+        "expansion-22-3":str(sum(max(1,n) for n in [1,1,0])),
+        "expansion-25-3":str(sum(x is not None for x in [0,None,80])),
+        "contrast-01":str(int("10110",2)),
+        "contrast-02":f"{48//8} MB",
+        "contrast-12":str(20-4*3),
+        "contrast-13":str(sum(type(x) is int for x in [0,8,"X",None])),
+        "contrast-14":str(floor(-5.7)),
+        "contrast-15":"합격" if 80>=70 and 60>=70 else "재시험",
+        "contrast-16":str(sum(x>=70 for x in [69,70,70,71,0])),
+        "contrast-19":str(sum([0,10,20])//3),
+        "contrast-25":f"{len([None,0,90])}과 {sum(x is not None for x in [None,0,90])}",
+        "transfer-07":f"{sum([3,0,9])}와 {len([3,0,9])}",
+        "transfer-19":"문자열 "+"AB-1234"[-4:],
+        "transfer-23":format(int("11001",2)^int("10101",2),"05b"),
+        "transfer-24":f"{20//(32//8)}초",
+        "transfer-34":str(24//(2*3)+5),
+        "transfer-35":str(sum([0,6,12])//3),
+        "transfer-36":round_decimal("-12.56",1,ROUND_HALF_UP)+"과 "+str(floor(-12.56)),
+        "transfer-37":"상" if 65>=60 and 85>=90 else "하",
+        "transfer-38":str(sum(v for k,v in zip(["A","B","A","A"],[5,50,0,20]) if k=="A")),
+        "transfer-41":str(sum([30,60,120])),
+        "transfer-44":str(sum(max(1,n) for n in [2,0])),
+        "transfer-46":f"A {90}, B {sum([70,80])//2}",
+        "transfer-47":f"{sum([0,100,50])}과 {len([0,100,50])}",
+        "coverage-07":str(sum([2,4,6,8])-len([2,4,6,8])),
+        "coverage-09":str(Decimal("0.25")),
+        "coverage-19":"ABC-567"[4:7],
+        "coverage-23":format(int("10011",2)|int("00101",2),"05b"),
+        "coverage-24":str(4*1024*8),
+        "coverage-34":str(18//(2+4)*2),
+        "coverage-35":str([0,None,12,"X"].count(None)),
+        "coverage-36":round_decimal("-8.01",0,ROUND_UP),
+        "coverage-37":"T" if 55>=80 or 90>=80 else "F",
+        "coverage-38":str(sum(x>20 for x in [10,20,20,30])),
+        "coverage-41":str(sum([5,15,40])//3),
+        "coverage-44":str(sum(max(1,n) for n in [1,1,1,0,0])),
+        "coverage-47":str(sum([40,80,0])//3),
+        "detail-06-1":f"{32-26}비트",
+        "detail-06-2":f"{ip_interface('192.168.1.1/24').network.prefixlen}비트",
+        "detail-06-3":"둘 모두 "+str(ip_interface("192.168.10.5/24").network.network_address),
+        "detail-07-2":",".join(str(1+sum(y>x for y in [80,80,60])) for x in [80,80,60]),
+        "detail-07-3":str(sorted([9,9,7,3,1],reverse=True)[1]),
+        "detail-07-4":str(sorted([12,5,5,20])[1]),
+        "detail-08-3":str([10,30,50][["X","Y","Z"].index("Y")]),
+        "detail-08-4":dict(zip([0,60,80],["F","C","A"]))[max(x for x in [0,60,80] if x<=75)],
+        "detail-09-3":str("ABcB".lower().index("b")+1),
+        "detail-09-4":"-".join("B" if i==2 else "A" for i in range(1,4)),
+        "detail-10-3":f"{int(0.5*24):02d}:00",
+        "detail-10-4":str((date(2027,1,13)-date(2027,1,10)).days),
+        "detail-11-3":str(sum(type(x) is int for x in [0,None,80])),
+        "detail-16-3":f"A {sum([10,20])}, B 40, 전체 {sum([10,20,40])}",
+        "detail-17-3":str((5 if None is None else 0)+2),
+        "detail-17-4":"통과" if 70>=70 else "재검",
+    }
+
+
+def verify_answers(items):
+    expected=expected_answers()
+    by_id={q["id"]:q for q in items}
+    for ident,want in expected.items():
+        q=by_id.get(ident)
+        if q is None or q["choices"][q["answer"]-1]!=want:
+            raise ValueError("Calculated answer mismatch: "+ident)
+    return len(expected)

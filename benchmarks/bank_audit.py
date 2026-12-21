@@ -29,6 +29,7 @@ def run():
     prompts=set()
     pairs=defaultdict(list)
     counts={}
+    items=[]
     application=defaultdict(set)
     expanded=defaultdict(Counter)
     contrast=defaultdict(Counter)
@@ -38,6 +39,7 @@ def run():
     for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json"):
         rows=load(name)
         counts[name]=len(rows)
+        items.extend(rows)
         for q in rows:
             if q["id"] in ids or norm(q["question"]) in prompts:
                 raise ValueError("Duplicate ID or normalized question: "+q["id"])
@@ -102,7 +104,28 @@ def run():
             raise ValueError("Invalid pilot pair: "+cid)
         if set(rows[0].get("editions",editions))!=set(rows[1].get("editions",editions)):
             raise ValueError("Pilot edition mismatch: "+cid)
+    from answer_oracles import verify_answers
+    calculated=verify_answers(items)
+    # Validate internal curriculum coverage, never claim official mapping.
+    matrix=load("coverage-matrix.json")
+    topics={t["id"]:set(t["grades"]) for t in curriculum["topics"]}
+    mapped=defaultdict(set)
+    matrix_ids=set()
+    for row in matrix["rows"]:
+        if row["id"] in matrix_ids:
+            raise ValueError("Duplicate coverage row: "+row["id"])
+        matrix_ids.add(row["id"])
+        topic=row["topic"]
+        if topic is None:
+            continue
+        if topic not in topics or not set(row["grades"])<=topics[topic]:
+            raise ValueError("Invalid coverage row: "+row["id"])
+        mapped[topic].update(row["grades"])
+    if dict(mapped)!=topics:
+        raise ValueError("Missing curriculum topic/grade coverage")
     return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
+                calculated_answer_checks=calculated,internal_matrix_rows=len(matrix_ids),
+                internal_matrix_topics=len(mapped),
                 structural_checks_passed=True,concept_hint_count=sum(len(v) for v in hints.values()),semantic_certification=False,
                 difficulty_calibrated=False,official_scope_verified=False,model_calls=0)
 

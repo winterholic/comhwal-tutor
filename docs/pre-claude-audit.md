@@ -22,3 +22,5 @@ Reviewed all 158 question/choice/key/explanation records in the three banks. No 
 Dependency follow-up: pinned exact observed transitive versions from successful b6f55db CI, separated platform marker, added strict runtime verification and readiness marker. License metadata and local installed file hashes are evidence only, not legal clearance. Artifact hash lock and release review remain blocked.
 
 Offline installation follow-up: platform wheelhouse seal/verify and pip hash check, actual Windows CI Setup/Check test, installed license-file evidence artifact. Manifest trust, vulnerability review and license approval remain external release gates.
+
+2026-12-22 follow-up: 97 selected calculation/logic questions are independently cross-checked via fixed Python operations (no arbitrary formula evaluation), with mutation regression. Internal 51-row coverage matrix checks topic and grade consistency against curriculum, not official exam criteria. Snapshot validates attempt values, dates, review levels and guide checkpoint indices even with a matching checksum. No claim of complete semantic validation of all 528 items or official coverage.
