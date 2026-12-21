@@ -50,6 +50,16 @@ class PreflightRegressionTests(unittest.TestCase):
                 self.assertEqual(fresh.next_activity()["topic"],topic)
                 g=fresh.access_guide(topic) if topic.startswith("access.") else fresh.excel_guide(topic)
                 fresh.report_guide(g["guide_id"],"completed",list(range(1,len(g["checks"])+1)))
+            # One SQL pass enables guides, but does not finish the distinct SQL bank.
+            sys.path.insert(0,str(ROOT/"benchmarks"))
+            from practical_flow import SQL
+            for _ in range(7):
+                r=fresh.next_activity()
+                self.assertEqual(r["reason"],"portable-subskill-practice")
+                q=fresh.access_practice(r["topic"])
+                n=fresh.read()["pending"]["variant"]
+                self.assertEqual(n,r["suggested_variant"])
+                self.assertTrue(fresh.submit_access_sql(q["id"],SQL[n],0)["passed"])
             self.assertEqual(fresh.next_activity()["action"],"rest")
             self.assertFalse(fresh.next_activity()["official_completion"])
             self.assertFalse(any(x["sample_mastered"] for x in fresh.learning_report()["topics"] if x["topic"].startswith("access.")))

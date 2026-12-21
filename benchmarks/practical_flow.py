@@ -38,6 +38,8 @@ SCENARIOS={
     "grade1-practical":(1,"practical",None),
     "grade1-both":(1,"both",None),
     "persistent-reference":(2,"practical","excel.references"),
+    "grade2-focused":(2,"practical",None),
+    "grade1-focused":(1,"practical",None),
 }
 
 
@@ -45,7 +47,9 @@ def run(name):
     grade,phase,failed_topic=SCENARIOS[name]
     with tempfile.TemporaryDirectory() as tmp,patch("tutor.today",return_value=DAY):
         t=Tutor(tmp)
-        initial=t.init(grade,phase,"2027-12-31")
+        focused=name.endswith("-focused")
+        initial=t.init(grade,phase,"2027-01-03" if focused else "2027-12-31")
+        initial_budget=t.configure_study(10,list(range(1,8)))["study_budget"] if focused else None
         counts=Counter()
         reasons=Counter()
         visits=Counter()
@@ -112,6 +116,13 @@ def run(name):
         families=[x["practical_family_evidence"] for x in report["topics"] if "practical_family_evidence" in x]
         sql=[x["portable_variant_evidence"] for x in report["topics"] if "portable_variant_evidence" in x]
         concepts=t.concept_status() if phase=="both" else []
+        from practical_skills import evidence,retained
+        from access_lab import variant_evidence
+        final_budget=last.get("study_budget",{})
+        deferred=set(final_budget.get("deferred_topics",[]))
+        pending_families=[r["skill"] for r in retained(evidence(t.read(),structural-deferred),focused) if not r["independent_pass"]]
+        pending_sql=[r["variant"] for r in variant_evidence(t.read(),portable-deferred)
+                     if not r["independent_pass"] and (not focused or r["core"] or r["observed"])]
         missing_tiers=[x["id"] for x in concepts if x["needs_review"] or
                        any(x["difficulty_evidence"].get(level)!="independent-pass"
                            for level in ("basic","applied","reasoning"))]
@@ -123,6 +134,8 @@ def run(name):
                     unfinished_structural=sorted(x for x in structural if not by_topic[x]["sample_mastered"]),
                     unfinished_portable=sorted(x for x in portable if x not in status["portable_independent_topics"]),
                     unfinished_guides=sorted(guided-set(status["completed_guided_topics"])),
+                    initial_budget=initial_budget,final_budget=final_budget,
+                    pending_retained_families=pending_families,pending_retained_sql=pending_sql,
                     portable_variant_total=sum(x["total"] for x in sql),
                     portable_variant_independent=sum(x["independent_pass"] for x in sql),
                     family_total=sum(x["total"] for x in families),

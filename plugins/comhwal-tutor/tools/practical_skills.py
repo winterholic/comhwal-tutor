@@ -34,9 +34,24 @@ def evidence(state,eligible_topics,registry=None):
     return result
 
 
-def choose(state,topic,variants,registry=None):
+# Initial teaching priorities, not observed exam frequency.
+# Preserve all layout/filter/chart families. Defer selected additional functions.
+FOCUSED_VARIANTS={
+    "excel.calculation-toolbox":(1,4,5,8),
+    "excel.function-library":(1,2,3,5,7,10),
+}
+
+
+def retained(rows,focused=False):
+    if not focused:
+        return rows
+    return [r for r in rows if r["observed"] or r["topic"] not in FOCUSED_VARIANTS
+            or set(r["variants"])&set(FOCUSED_VARIANTS[r["topic"]])]
+
+
+def choose(state,topic,variants,registry=None,focused=False):
     registry=cards() if registry is None else registry
-    rows=evidence(state,{topic},registry)
+    rows=retained(evidence(state,{topic},registry),focused)
     if not rows:
         return None
     # Recent weak family first; otherwise a single representative of each unseen
@@ -51,9 +66,9 @@ def choose(state,topic,variants,registry=None):
     return min((v for v in row["variants"] if v in variants),key=lambda v:last.get(f"{topic}-{v}",-1))
 
 
-def select_variant(state,topic,variants):
+def select_variant(state,topic,variants,focused=False):
     """Managed families get weak/unseen first, then least recently used review."""
-    selected=choose(state,topic,variants)
+    selected=choose(state,topic,variants,focused=focused)
     if selected is not None:
         return selected
     last={a["item"]:i for i,a in enumerate(state["attempts"])}

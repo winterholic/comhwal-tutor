@@ -136,10 +136,22 @@ class Tutor:
                     attempts=len(s["attempts"]))
         if s["profile"].get("study_preferences") and result["available_quiz"]:
             result["theory_work"]=theory_work(self._concept_view(s) if concept_rows is None else concept_rows)
+        if result["available_practice"]:
+            families=ps.evidence(s,set(result["available_practice"]))
+            focused_families=ps.retained(families,True)
+            result["workbook_work"]={t:dict(total=sum(r["topic"]==t for r in families),
+                remaining=sum(r["topic"]==t and not r["independent_pass"] for r in families),
+                focused_remaining=sum(r["topic"]==t and not r["independent_pass"] for r in focused_families))
+                for t in sorted({r["topic"] for r in families})}
+            weak=sorted({r["topic"] for r in families if r["observed"] and not r["independent_pass"]})
+            if weak:
+                result["workbook_weak_topics"]=weak
         if result["available_access_sql"]:
             portable_rows=al.variant_evidence(s,set(result["available_access_sql"]))
             result["portable_work"]={t:dict(total=sum(r["topic"]==t for r in portable_rows),
                 remaining=sum(r["topic"]==t and not r["independent_pass"] for r in portable_rows))
+                for t in result["available_access_sql"]}
+            result["portable_focused_remaining"]={t:sum(r["topic"]==t and not r["independent_pass"] and (r["core"] or r["observed"]) for r in portable_rows)
                 for t in result["available_access_sql"]}
             weak=sorted({r["topic"] for r in portable_rows if r["observed"] and not r["independent_pass"]})
             if weak:
@@ -349,6 +361,7 @@ class Tutor:
         portable_rows=al.variant_evidence(s,set(view["available_access_sql"])) if not status["pending"] else []
         if budget["mode"]=="focused":
             portable_rows=[r for r in portable_rows if r["core"] or r["observed"]]
+            practical_rows=ps.retained(practical_rows,True)
         result=recommend(view,day,rows,practical_rows,portable_rows)
         # A completed assessment is explicit exposure to the failed template.
         # Offer targeted review without requiring all normal prerequisites first.
@@ -373,7 +386,7 @@ class Tutor:
             if selected is None:
                 selected=tp.select(s,result["topic"],{t["id"] for t in eligible(s)})
             if selected is None:
-                selected=ps.select_variant(s,result["topic"],xp.variants(result["topic"]))
+                selected=ps.select_variant(s,result["topic"],xp.variants(result["topic"]),focused=budget["mode"]=="focused")
             card=ps.card_for(result["topic"],selected)
             if card:
                 result["suggested_practical_skill"]=card["id"]
@@ -381,7 +394,7 @@ class Tutor:
             result["suggested_variant"]=al.select_variant(s,result["topic"],budget["mode"]=="focused")
         if budget["mode"]!="unconfigured":
             result["study_budget"]=budget
-            if result["action"]=="rest" and budget["deferred_topics"] and result.get("reason") not in ("concept-retry-paused","practical-retry-paused"):
+            if result["action"]=="rest" and (budget["deferred_topics"] or budget.get("deferred_practical_units",0)) and result.get("reason") not in ("concept-retry-paused","practical-retry-paused"):
                 result["reason"]="budget-limited-review"
         if result["action"]=="quiz" and "suggested_concept" not in result:
             result["suggested_concept"]=focus(available_rows(rows,day),result["topic"],due_review=result.get("reason")=="due-review")
@@ -500,6 +513,10 @@ class Tutor:
         choice_feedback=None if passed else task.get("choice_feedback",[None]*len(task["choices"]))[answer-1]
         return self.record(s,task,passed,hints,"original-quiz-key",task["explanation"],choice_feedback)
 
+    def _focused_practice(self,s):
+        return bool(s["profile"].get("study_preferences") and
+            budget_policy(self._status_view(s,compact=True),today().isoformat(),PREREQUISITES)["mode"]=="focused")
+
     @locked
     def practice(self, topic):
         s = self.read()
@@ -514,7 +531,8 @@ class Tutor:
         if variant is None:
             variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
         if variant is None:
-            variant=ps.choose(s,topic,xp.variants(topic))
+            focused=self._focused_practice(s)
+            variant=ps.choose(s,topic,xp.variants(topic),focused=focused)
         if variant is None:
             variant=min(xp.variants(topic),key=lambda n:last.get(item(n),-1))
         task_id = uuid.uuid4().hex
@@ -545,7 +563,7 @@ class Tutor:
         if variant is None:
             variant=tp.select(s,topic,{t["id"] for t in eligible(s)})
         if variant is None:
-            variant=ps.select_variant(s,topic,xp.variants(topic)) if ps.card_for(topic,1) else 1
+            variant=ps.select_variant(s,topic,xp.variants(topic),focused=self._focused_practice(s)) if ps.card_for(topic,1) else 1
         payload=xp.build(topic,variant,int(ident,16),path,solved=True)
         result=dict(kind="demo",topic=topic,path=str(path),question=payload["question"],
                     graded=False,note="시연용 예시. 학생 제출 파일 아님.")
