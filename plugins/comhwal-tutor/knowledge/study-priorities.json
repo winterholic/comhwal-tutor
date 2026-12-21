@@ -41,7 +41,7 @@
     },
     "excel.advanced": {
       "priority": "core",
-      "estimated_minutes": 60
+      "estimated_minutes": 90
     },
     "excel.vba": {
       "priority": "core",
@@ -125,7 +125,7 @@
     },
     "excel.function-library": {
       "priority": "extension",
-      "estimated_minutes": 90
+      "estimated_minutes": 120
     },
     "excel.basic-layout": {
       "priority": "core",

@@ -17,12 +17,14 @@ def variants(topic):
     if topic in ("excel.basic-layout","excel.data-cleaning","excel.presentation-advanced"):
         return (1,2,3,4)
     if topic == "excel.function-library":
-        return tuple(range(1,13))
+        return tuple(range(1,17))
     if topic == "excel.calculation-toolbox":
         return tuple(range(1,9))
     if topic == "excel.lookup-text":
         return (1,2,3,4)
-    return (1,2,3,4,5,6) if topic in ("excel.functions","excel.advanced") else (1,2)
+    if topic=="excel.advanced":
+        return tuple(range(1,10))
+    return (1,2,3,4,5,6) if topic=="excel.functions" else (1,2)
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
 
@@ -247,13 +249,51 @@ def build(topic, variant, seed, path, solved=False):
             question=f"F2에 {fn}으로 A1:B6 데이터베이스의 매출 필드에 대해 D1:D2 조건을 적용하세요. {'합계' if variant==10 else '숫자 개수'}를 구하세요."
             formula("F2",f'={fn}(A1:B6,"매출",D1:D2)',f"={fn}(A1:B6,2,D1:D2)",
                     f'={fn}($A$1:$B$6,"매출",$D$1:$D$2)',f"={fn}($A$1:$B$6,2,$D$1:$D$2)")
-        else:
+        elif variant==12:
             ws.append(["상품 코드","변환 코드"])
             for prefix in ("AB","C-D","EF","GH","I-J"):
                 ws.append([f"{prefix}-{rng.randint(0,999):03d}"])
             question='B2:B6에 SUBSTITUTE로 A열 코드에 있는 모든 "-"를 "/"로 바꾸세요.'
             for i in range(2,7):
                 formula(f"B{i}",f'=SUBSTITUTE(A{i},"-","/")')
+        elif variant==13:
+            ws.append(["반","점수","출석"])
+            for group,score,attendance in (("A",70,90),("A",69,95),("B",90,95),("A",rng.randint(71,99),95),("A",rng.randint(71,99),89)):
+                ws.append([group,score,attendance])
+            ws["E1"],ws["E2"],ws["F1"],ws["F2"]="대상 반","A","최소 출석",90
+            question="H2에 AVERAGEIFS로 E2의 반에 속하고 출석률이 F2 이상인 학생의 점수 평균을 구하세요. 출석률은 0~100의 숫자입니다."
+            formula("H2",'=AVERAGEIFS(B2:B6,A2:A6,E2,C2:C6,">="&F2)',
+                    '=AVERAGEIFS($B$2:$B$6,$A$2:$A$6,$E$2,$C$2:$C$6,">="&$F$2)')
+        elif variant==14:
+            ws.append(["지역","매출"])
+            for group,value in (("서울",rng.randint(100,199)),("서울",0),("서울",None),("수원",rng.randint(200,299)),("서울",rng.randint(50,99))):
+                ws.append([group,value])
+            ws["D1"],ws["D2"]="지역","서울"
+            ws["F1"],ws["F2"],ws["F3"],ws["F4"]="평균","최대","최소","비어 있지 않은 개수"
+            question="G1:G4에 각각 DAVERAGE, DMAX, DMIN, DCOUNTA를 사용하여 A1:B6의 매출 필드를 D1:D2 조건으로 집계하세요. 숫자 0과 빈 셀을 구분하세요."
+            for i,fn in enumerate(("DAVERAGE","DMAX","DMIN","DCOUNTA"),1):
+                formula(f"G{i}",f'={fn}(A1:B6,"매출",D1:D2)',f'={fn}(A1:B6,2,D1:D2)',
+                        f'={fn}($A$1:$B$6,"매출",$D$1:$D$2)',f'={fn}($A$1:$B$6,2,$D$1:$D$2)')
+        elif variant==15:
+            ws.append(["등급 번호","등급 이름"])
+            values=[1,2,3,1,3]
+            rng.shuffle(values)
+            for v in values:
+                ws.append([v])
+            ws["D1"],ws["D2"],ws["D3"],ws["D4"]="등급명","기초","중급","고급"
+            question="B2:B6에 CHOOSE를 사용하여 A열의 1, 2, 3에 각각 D2, D3, D4의 등급명을 대응시키세요. D2:D4 참조는 절대 참조로 고정하세요."
+            for i in range(2,7):
+                formula(f"B{i}",f"=CHOOSE(A{i},$D$2,$D$3,$D$4)")
+        else:
+            ws.append(["시작 날짜 일련번호","종료 날짜 일련번호","개월 수","일수 차이","이동 후 날짜","이동 후 월말"])
+            start=46023+rng.randint(0,300)
+            for i in range(5):
+                ws.append([start+i*13,start+i*13+rng.randint(5,40),rng.randint(1,6)])
+            question="A·B열은 Excel 날짜 일련번호입니다. D2:D6에 DAYS로 종료일-시작일, E2:E6에 EDATE로 시작일에서 C열 개월 수 이후 날짜, F2:F6에 EOMONTH로 같은 이동 개월의 말일을 계산하세요. 날짜 결과는 일련번호로 두어도 됩니다."
+            for i in range(2,7):
+                formula(f"D{i}",f"=DAYS(B{i},A{i})")
+                formula(f"E{i}",f"=EDATE(A{i},C{i})")
+                formula(f"F{i}",f"=EOMONTH(A{i},C{i})")
     elif topic == "excel.basic-layout":
         from openpyxl.styles import Alignment, Border, Side, Protection
         ws.append(["상품","수량","금액"])
@@ -437,13 +477,42 @@ def build(topic, variant, seed, path, solved=False):
             question="F2:F5에 RANK.EQ로 각 행의 가격(C2:C5)을 내림차순 순위로 계산하세요. 비교 범위는 절대 참조로 고정하세요."
             for i in range(2,6):
                 formula(f"F{i}",f"=RANK.EQ(C{i},$C$2:$C$5,0)",f"=_xlfn.RANK.EQ(C{i},$C$2:$C$5,0)")
-        else:
+        elif variant==6:
             ws["E4"]="기준 가격"
             ws["E5"]=5000
             ws["F1"]="합계"
             question="F2에 SUMIFS로 코드가 E2 이상이고 가격이 E5 이상인 상품의 가격 합계를 구하세요."
             formula("F2",'=SUMIFS(C2:C5,A2:A5,">="&E2,C2:C5,">="&E5)',
                     '=SUMIFS($C$2:$C$5,$A$2:$A$5,">="&$E$2,$C$2:$C$5,">="&$E$5)')
+        elif variant==7:
+            ws["E2"]=999
+            ws["E3"]=rng.randint(101,104)
+            ws["F1"],ws["G1"]="조회 가격","정확 일치 위치"
+            question='F2:F3에 XLOOKUP으로 E열 코드의 가격을 정확 일치 조회하고 없으면 "없음"을 표시하세요. G3에 XMATCH로 E3의 A2:A5 내 정확 일치 위치를 구하세요. 검색·반환 범위는 절대 참조로 고정하세요.'
+            for i in (2,3):
+                formula(f"F{i}",f'=XLOOKUP(E{i},$A$2:$A$5,$C$2:$C$5,"없음",0)',
+                        f'=_xlfn.XLOOKUP(E{i},$A$2:$A$5,$C$2:$C$5,"없음",0)',
+                        f'=XLOOKUP(E{i},$A$2:$A$5,$C$2:$C$5,"없음")',
+                        f'=_xlfn.XLOOKUP(E{i},$A$2:$A$5,$C$2:$C$5,"없음")')
+            formula("G3","=XMATCH(E3,$A$2:$A$5,0)","=_xlfn.XMATCH(E3,$A$2:$A$5,0)",
+                    "=XMATCH(E3,$A$2:$A$5)","=_xlfn.XMATCH(E3,$A$2:$A$5)")
+        elif variant==8:
+            ws["H1"],ws["I1"]="상품 설명","판정"
+            for i,prefix in enumerate(("특가","일반","특가","일반"),2):
+                ws[f"H{i}"]=f"{prefix} 상품 {rng.randint(10,99)}"
+            ws["K1"],ws["K2"]="검색어","특가"
+            question='I2:I5에 SEARCH, ISNUMBER, IF를 조합해 H열 설명에 K2 검색어가 있으면 "대상", 없으면 "제외"를 표시하세요. K2는 절대 참조로 고정하세요.'
+            for i in range(2,6):
+                formula(f"I{i}",f'=IF(ISNUMBER(SEARCH($K$2,H{i})),"대상","제외")')
+        else:
+            ws["H1"],ws["I1"],ws["J1"],ws["K1"]="대출 원금","월 이자율","개월 수","월 상환액(유출)"
+            for i in range(2,6):
+                ws[f"H{i}"]=rng.randint(10,50)*100000
+                ws[f"I{i}"]=rng.choice((0.003,0.004,0.005))
+                ws[f"J{i}"]=rng.choice((12,24,36))
+            question="K2:K5에 PMT를 사용해 H열 원금, I열 월 이자율, J열 개월 수로 매월 말 동일 금액을 상환할 때의 현금 유출액(음수)을 계산하세요. 잔존 원금은 0이며 월 이자율을 다시 12로 나누지 마세요."
+            for i in range(2,6):
+                formula(f"K{i}",f"=PMT(I{i},J{i},H{i})",f"=PMT(I{i},J{i},H{i},0)",f"=PMT(I{i},J{i},H{i},0,0)")
     elif topic == "excel.format":
         ws.append(["상품","값"])
         for i in range(3):
@@ -622,7 +691,7 @@ def build(topic, variant, seed, path, solved=False):
               if c.value is not None and c.coordinate not in formula_cells and c.coordinate not in output_cells
               and not (topic=="excel.sort" and 2<=c.row<=7 and c.column<=3)}
     # Blank numeric source cells are meaningful in COUNT/COUNTA/DCOUNT.
-    if topic=="excel.function-library" and variant in (1,10,11):
+    if topic=="excel.function-library" and variant in (1,10,11,14):
         for row in ws["A2:A6" if variant==1 else "A2:B6"]:
             for cell in row:
                 inputs[cell.coordinate]=cell.value

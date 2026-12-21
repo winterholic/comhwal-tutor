@@ -33,6 +33,10 @@ FUNCTIONS = {
     "AVERAGEIF": (3,), "SUMPRODUCT": (2,), "HLOOKUP": (4,), "YEAR": (1,), "MONTH": (1,),
     "DAY": (1,), "WEEKDAY": (2,), "TEXT": (2,), "FIND": (2,), "SEARCH": (2,),
     "DSUM": (3,), "DCOUNT": (3,), "SUBSTITUTE": (3,),
+    "AVERAGEIFS": (5,), "DAVERAGE": (3,), "DMAX": (3,), "DMIN": (3,), "DCOUNTA": (3,),
+    "CHOOSE": (4,), "DAYS": (2,), "_XLFN.DAYS": (2,), "EDATE": (2,), "EOMONTH": (2,),
+    "XLOOKUP": (4,5), "_XLFN.XLOOKUP": (4,5), "XMATCH": (2,3), "_XLFN.XMATCH": (2,3),
+    "ISNUMBER": (1,), "PMT": (3,4,5),
 }
 PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
               "&":2,"+":3,"-":3,"*":4,"/":4}
@@ -89,8 +93,8 @@ def call_signature(name,args):
         args=(*args[:3],("number","0"))
     elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
         args=args[:2]
-    elif name=="_XLFN.RANK.EQ":
-        name="RANK.EQ"
+    elif name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS"):
+        name=name.removeprefix("_XLFN.")
     return ("call",name,args)
 
 

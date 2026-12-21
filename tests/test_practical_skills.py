@@ -15,9 +15,9 @@ import excel_practice as xp
 class PracticalSkillTests(unittest.TestCase):
     def test_registry_and_all_new_templates(self):
         registry=cards()
-        self.assertEqual(len(registry),32)
+        self.assertEqual(len(registry),45)
         self.assertEqual(len({(c["topic"],c["variant"]) for c in registry}),len(registry))
-        for topic in ("excel.calculation-toolbox","excel.function-library"):
+        for topic in ("excel.calculation-toolbox","excel.function-library","excel.advanced"):
             self.assertEqual({c["variant"] for c in registry if c["topic"]==topic},set(xp.variants(topic)))
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"sample.xlsx"
@@ -73,12 +73,12 @@ class PracticalSkillTests(unittest.TestCase):
                                      for c in reversed(registry))
             save_json(t.state_path,state)
             summary=next(r for r in t.learning_report()["topics"] if r["topic"]==topic)
-            self.assertEqual(summary["practical_family_evidence"]["independent_pass"],12)
+            self.assertEqual(summary["practical_family_evidence"]["independent_pass"],16)
             self.assertFalse(summary["practical_family_evidence"]["native_verified"])
             demo=t.demo(topic)
             q=t.practice(topic)
             self.assertEqual(demo["teaching"]["id"],q["skill_id"])
-            self.assertEqual(q["skill_id"],"substitute")
+            self.assertEqual(q["skill_id"],"date-offset")
 
     def test_seeded_data_variants(self):
         with tempfile.TemporaryDirectory() as tmp:

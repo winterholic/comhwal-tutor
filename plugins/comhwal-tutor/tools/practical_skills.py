@@ -38,7 +38,8 @@ def evidence(state,eligible_topics,registry=None):
 # Preserve all layout/filter/chart families. Defer selected additional functions.
 FOCUSED_VARIANTS={
     "excel.calculation-toolbox":(1,4,5,8),
-    "excel.function-library":(1,2,3,5,7,10),
+    "excel.function-library":(1,2,3,5,7,10,13,15),
+    "excel.advanced":(1,2,3,4,5,6),
 }
 
 
