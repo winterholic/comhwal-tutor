@@ -583,13 +583,13 @@ class Tutor:
         return result
 
     @locked
-    def practical_start(self):
+    def practical_start(self,mode="sample"):
         s=self.read()
         if s["profile"]["phase"]=="theory":
             raise ValueError("Practical diagnostic outside selected phase")
         if s["pending"]:
             raise ValueError("Finish or abandon current task first")
-        task=pe.create(s["profile"]["grade"],uuid.uuid4().hex,self.inside,me.now)
+        task=pe.create(s["profile"]["grade"],uuid.uuid4().hex,self.inside,me.now,mode)
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
@@ -652,7 +652,7 @@ def main():
     gr.add_argument("--outcome",choices=("completed","needs-help","not-completed"),required=True)
     gr.add_argument("--checks",nargs="*",type=int,default=[])
     sub.add_parser("learning-report")
-    sub.add_parser("practical-start")
+    sub.add_parser("practical-start").add_argument("--mode",choices=("sample","full-excel"),default="sample")
     ps=sub.add_parser("practical-submit")
     ps.add_argument("--id",required=True)
     ps.add_argument("--number",required=True,type=int)
@@ -715,7 +715,7 @@ def main():
         elif a.command == "next":
             out = t.next_activity()
         elif a.command == "practical-start":
-            out=t.practical_start()
+            out=t.practical_start(a.mode)
         elif a.command == "practical-submit":
             out=t.practical_submit(a.id,a.number)
         elif a.command == "practical-finish":

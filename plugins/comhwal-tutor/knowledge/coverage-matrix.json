@@ -489,8 +489,8 @@
     {
       "id": "exam-format",
       "topic": null,
-      "status": "missing",
-      "note": "full-duration complete grade-specific practical assessment",
+      "status": "partial",
+      "note": "Full-duration Excel structural diagnostic: grade 2 40 min/8 tasks, grade 1 45 min/9 tasks; separate files, no official weights, native calculation, macros, pivot, array, or Access verification. Complete grade-one exam still absent.",
       "grades": [
         1,
         2

@@ -110,9 +110,9 @@ def create_server(workspace):
         return finish_summary(call(t.mock_finish,task_id))
 
     @mcp.tool()
-    def practical_start() -> dict:
-        """Start timed Excel-only structural diagnostic, not a full official exam."""
-        return call(t.practical_start)
+    def practical_start(mode:StrictStr="sample") -> dict:
+        """Start sample or full-excel (40/45 min) structural diagnostic, not official scoring."""
+        return call(t.practical_start,mode)
 
     @mcp.tool()
     def practical_submit(task_id:StrictStr,number:StrictInt) -> dict:
