@@ -27,12 +27,17 @@ class FunctionScopeTests(unittest.TestCase):
             self.assertTrue(set(shared)<=r["grades"][grade]["sample_evidence"].keys())
         self.assertTrue(set(advanced)<=r["grades"]["1"]["sample_evidence"].keys())
         self.assertFalse(set(advanced)&r["grades"]["2"]["sample_evidence"].keys())
+        self.assertEqual(r["grades"]["2"]["missing_candidate_names"],[])
+        self.assertEqual(r["grades"]["1"]["missing_candidate_names"],["FREQUENCY","MINVERSE","MMULT","TRANSPOSE"])
+        self.assertTrue(equivalent("=RAND()",["=RAND()"]))
+        self.assertFalse(equivalent("=RAND(1)",["=RAND()"]))
+        self.assertFalse(equivalent("=SUM()",["=SUM(A1)"]))
         print("function-scope:",{g:{k:v for k,v in r["grades"][g].items() if k!="sample_evidence"} for g in ("1","2")})
 
     def test_new_formulas_and_wrong_structure(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"fixture.xlsx"
-            for topic,variants in (("excel.function-library",range(13,23)),("excel.advanced",range(7,16))):
+            for topic,variants in (("excel.function-library",range(13,27)),("excel.advanced",range(7,23))):
                 for v in variants:
                     with self.subTest(topic=topic,variant=v):
                         r=xp.build(topic,v,42,path,solved=True)

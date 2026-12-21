@@ -12,7 +12,7 @@ class GuideCoachingTests(unittest.TestCase):
                for c in json.loads((PLUGIN/"knowledge"/name).read_text(encoding="utf-8"))]
         self.assertEqual(len(cards),21)
         self.assertEqual(set(registry()),{c["id"] for c in cards})
-        self.assertEqual(sum(len(x) for x in registry().values()),85)
+        self.assertEqual(sum(len(x) for x in registry().values()),90)
         for card in cards:
             checks=card["checks"]
             self.assertEqual([r["check"] for r in registry()[card["id"]]],checks)

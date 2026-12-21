@@ -514,6 +514,105 @@
       "principle": "DGET은 유일한 조건 일치 레코드를 조회한다. DPRODUCT, DSTDEV, DVAR는 조건 필드값의 곱과 표본 산포를 계산한다.",
       "example": "별도 거래 목록에서 유일한 ID 조회와 지역별 집계를 구분한다.",
       "mistake": "DGET 조건은 유일해야 하며 표본 분산에는 충분한 수치가 필요하다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 23,
+      "id": "shared-conditional-summary",
+      "title": "조건 집계와 순위",
+      "principle": "COUNTIFS와 SUMIFS는 여러 조건을 동시에 적용하고 RANK.EQ는 순위를 반환한다. IFERROR는 오류 시 대체값을 반환한다.",
+      "example": "다른 반별 점수표에서 순위·조건 합계·평균을 계산한다.",
+      "mistake": "조건 범위의 크기, 비교 범위 고정, 오류 대체값을 점검한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 24,
+      "id": "multi-branch",
+      "title": "다중 분기와 논리값",
+      "principle": "IFS는 처음 참인 조건을 선택하고 SWITCH는 값과 일치하는 분기를 선택한다. NOT은 논리값을 뒤집는다.",
+      "example": "다른 점수 경계와 번호 목록의 분기 결과를 비교한다.",
+      "mistake": "IFS 조건의 순서와 TRUE/FALSE의 논리값을 확인한다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 25,
+      "id": "volatile-values",
+      "title": "재계산과 현재 값",
+      "principle": "RAND/RANDBETWEEN은 임의값을, TODAY/NOW는 현재 날짜·시간을 반환한다.",
+      "example": "별도 임의 정수의 허용 범위와 현재 날짜의 표시를 비교한다.",
+      "mistake": "재계산 후 값이 달라지는 것은 오류가 아니다."
+    },
+    {
+      "topic": "excel.function-library",
+      "variant": 26,
+      "id": "workday",
+      "title": "근무일 이후 날짜",
+      "principle": "WORKDAY는 주말과 지정 휴일을 제외한 근무일 이후 날짜를 계산한다.",
+      "example": "별도 월요일에서 주말을 넘는 근무일 계산을 해 본다.",
+      "mistake": "휴일 범위와 날짜 일련번호를 확인한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 16,
+      "id": "business-calendar",
+      "title": "날짜 변환과 근무일·주 번호",
+      "principle": "DATEVALUE는 날짜 문자열을 일련번호로 변환하고 NETWORKDAYS는 양끝을 포함한 근무일 수, WEEKNUM은 주 번호를 반환한다.",
+      "example": "다른 날짜 구간에서 평일과 휴일을 세어 본다.",
+      "mistake": "날짜 문자열의 언어별 인식, 주 번호 유형을 구분한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 17,
+      "id": "advanced-statistics",
+      "title": "기하·조화평균과 백분위수",
+      "principle": "GEOMEAN과 HARMEAN은 양수 자료의 서로 다른 평균이며 PERCENTILE.INC는 포함 방식 백분위수다.",
+      "example": "다른 양수 자료에서 작은 값의 영향과 백분위 위치를 비교한다.",
+      "mistake": "산술평균과 혼동하지 않고 백분위 입력값의 범위를 확인한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 18,
+      "id": "advanced-math",
+      "title": "수학 함수 조합",
+      "principle": "EXP, FACT, SQRT, SIGN, QUOTIENT, PRODUCT, PI는 각각 지수·계승·제곱근·부호·몫·곱·상수를 다룬다.",
+      "example": "별도 양수와 정수를 사용해 계승·제곱근·몫을 비교한다.",
+      "mistake": "지수 함수와 거듭제곱, 몫과 나머지를 구분한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 19,
+      "id": "address-inspection",
+      "title": "주소 생성과 참조 정보",
+      "principle": "ADDRESS는 셀 주소 문자열, CELL은 지정 정보, AREAS는 참조 영역 수를 반환한다.",
+      "example": "다른 행·열 번호의 주소와 연속 범위 영역 수를 구한다.",
+      "mistake": "주소 문자열과 셀의 실제 값을 구분한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 20,
+      "id": "reference-lookup",
+      "title": "근사 조회와 간접·이동 참조",
+      "principle": "LOOKUP은 정렬된 기준의 근사 조회, INDIRECT는 주소 문자열, OFFSET은 기준에서 이동한 참조를 이용한다.",
+      "example": "다른 오름차순 기준표에서 조회하고 한 셀 아래로 이동한다.",
+      "mistake": "로컬 연습 시트만 참조하고 정렬 및 이동 방향을 확인한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 21,
+      "id": "fixed-format",
+      "title": "숫자 표시 문자열",
+      "principle": "FIXED는 지정 소수 자릿수로 반올림하고 구분 기호 옵션에 따른 텍스트를 반환한다.",
+      "example": "다른 금액을 소수 두 자리 문자열로 바꿔 본다.",
+      "mistake": "숫자 서식 변경과 텍스트 결과를 구분한다."
+    },
+    {
+      "topic": "excel.advanced",
+      "variant": 22,
+      "id": "determinant",
+      "title": "행렬식",
+      "principle": "MDETERM은 정사각 행렬의 행렬식을 하나의 수로 반환한다.",
+      "example": "별도 2×2 행렬에서 대각 곱의 차를 계산한다.",
+      "mistake": "역행렬의 여러 셀 결과와 혼동하지 않는다."
     }
   ]
 }

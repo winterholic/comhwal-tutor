@@ -17,13 +17,13 @@ def variants(topic):
     if topic in ("excel.basic-layout","excel.data-cleaning","excel.presentation-advanced"):
         return (1,2,3,4)
     if topic == "excel.function-library":
-        return tuple(range(1,23))
+        return tuple(range(1,27))
     if topic == "excel.calculation-toolbox":
         return tuple(range(1,9))
     if topic == "excel.lookup-text":
         return (1,2,3,4)
     if topic=="excel.advanced":
-        return tuple(range(1,16))
+        return tuple(range(1,23))
     return (1,2,3,4,5,6) if topic=="excel.functions" else (1,2)
 MAX_BYTES = 16 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
@@ -346,7 +346,7 @@ def build(topic, variant, seed, path, solved=False):
                 formula(f"D{i}",f"=TIME(A{i},B{i},C{i})")
                 for col,fn in (("E","HOUR"),("F","MINUTE"),("G","SECOND")):
                     formula(f"{col}{i}",f"={fn}(D{i})")
-        else:
+        elif variant==22:
             ws.append(["코드","수량","금액"])
             for i in range(5):
                 ws.append([rng.randint(101,999),rng.randint(1,9),rng.randint(10,99)*100])
@@ -354,6 +354,49 @@ def build(topic, variant, seed, path, solved=False):
             for i,fn,arg in ((2,"ROW","B4"),(3,"COLUMN","C2"),(4,"ROWS","A2:C6"),(5,"COLUMNS","A2:C6")):
                 ws[f"D{i}"]=fn
                 formula(f"E{i}",f"={fn}({arg})")
+        elif variant==23:
+            ws.append(["반","점수","순위"])
+            for group,score in (("A",70),("A",rng.randint(71,99)),("B",95),("A",69),("B",70)):
+                ws.append([group,score])
+            ws["E1"],ws["E2"],ws["F1"],ws["F2"]="대상 반","A","기준",70
+            ws["H1"],ws["H2"],ws["H3"],ws["H4"]="요약","조건 개수","조건 합계","오류 대체"
+            question="C2:C6에 RANK.EQ로 B열의 내림차순 순위를 구하고 비교 범위를 절대 참조하세요. I2에 COUNTIFS, I3에 SUMIFS로 E2 반이고 F2 이상인 점수의 개수와 합계를 구하세요. I4에는 IFERROR로 I3/I2를 계산하되 오류 시 숫자 0을 반환하세요."
+            for i in range(2,7):
+                formula(f"C{i}",f"=RANK.EQ(B{i},$B$2:$B$6,0)",f"=_xlfn.RANK.EQ(B{i},$B$2:$B$6,0)")
+            formula("I2",'=COUNTIFS(A2:A6,E2,B2:B6,">="&F2)')
+            formula("I3",'=SUMIFS(B2:B6,A2:A6,E2,B2:B6,">="&F2)')
+            formula("I4","=IFERROR(I3/I2,0)")
+        elif variant==24:
+            ws.append(["점수","등급 번호","단계","등급 이름","미달 여부","참","거짓"])
+            for score in (59,60,79,80,rng.randint(81,99)):
+                ws.append([score,rng.randint(1,3)])
+            question='C2:C6에 IFS로 점수 80 이상은 "상", 60 이상은 "중", 나머지는 "하"로 판정하세요(마지막 조건 TRUE()). D2:D6에 SWITCH로 B열 1, 2, 3을 "기초", "중급", "고급"으로 대응하세요. E열은 NOT으로 A열이 60 이상이라는 조건을 뒤집고 F·G열에는 TRUE(), FALSE()를 각각 입력하세요.'
+            for i in range(2,7):
+                expr=f'IFS(A{i}>=80,"상",A{i}>=60,"중",TRUE(),"하")'
+                formula(f"C{i}","="+expr,"=_xlfn."+expr)
+                expr=f'SWITCH(B{i},1,"기초",2,"중급",3,"고급")'
+                formula(f"D{i}","="+expr,"=_xlfn."+expr)
+                formula(f"E{i}",f"=NOT(A{i}>=60)")
+                formula(f"F{i}","=TRUE()")
+                formula(f"G{i}","=FALSE()")
+        elif variant==25:
+            ws.append(["최솟값","최댓값","임의 정수","임의 실수","현재 날짜","현재 날짜와 시간"])
+            low=rng.randint(1,30)
+            ws.append([low,low+rng.randint(5,30)])
+            question="C2에 RANDBETWEEN으로 A2~B2 사이 임의 정수, D2에 RAND로 0 이상 1 미만 실수를 생성하세요. E2에 TODAY, F2에 NOW를 사용하세요. 계산값은 재계산 시 변할 수 있으며 구조만 검사합니다."
+            formula("C2","=RANDBETWEEN(A2,B2)")
+            formula("D2","=RAND()")
+            formula("E2","=TODAY()")
+            formula("F2","=NOW()")
+        else:
+            ws.append(["시작일 일련번호","근무일 수","완료일 일련번호"])
+            start=46023+rng.randint(0,300)
+            for i in range(5):
+                ws.append([start+7*i,rng.randint(1,12)])
+            ws["E1"],ws["E2"],ws["E3"]="추가 휴일",start+3,start+10
+            question="C2:C6에 WORKDAY로 A열 시작일에서 B열 근무일 수 이후 날짜를 구하세요. 토·일요일과 E2:E3의 추가 휴일을 제외하고 휴일 범위는 절대 참조로 고정하세요. 날짜는 Excel 일련번호입니다."
+            for i in range(2,7):
+                formula(f"C{i}",f"=WORKDAY(A{i},B{i},$E$2:$E$3)")
     elif topic == "excel.basic-layout":
         from openpyxl.styles import Alignment, Border, Side, Protection
         ws.append(["상품","수량","금액"])
@@ -634,7 +677,7 @@ def build(topic, variant, seed, path, solved=False):
                 formula(f"L{i}",f"=SLN(H{i},I{i},J{i})")
                 formula(f"M{i}",f"=SYD(H{i},I{i},J{i},K{i})")
             question="L2:L5에 SLN으로 연간 정액법 감가상각비, M2:M5에 SYD로 K열의 경과 연도에 해당하는 연수합계법 감가상각비를 구하세요. 취득가·잔존가·내용연수는 H:I:J열입니다."
-        else:
+        elif variant==15:
             for col,title in zip("HIJ",("거래ID","지역","수량")):
                 ws[f"{col}1"]=title
             for i,region in enumerate(("서울","수원","서울","서울","수원"),2):
@@ -648,6 +691,75 @@ def build(topic, variant, seed, path, solved=False):
                 criteria="L1:L2" if fn=="DGET" else "M1:M2"
                 formula(f"P{i}",f'={fn}(H1:J6,"수량",{criteria})',f'={fn}(H1:J6,3,{criteria})')
             question="P2에 DGET으로 거래ID 조건 L1:L2에 유일하게 맞는 수량을 조회하세요. P3:P5에 DPRODUCT, DSTDEV, DVAR로 지역 조건 M1:M2에 맞는 수량의 곱, 표본 표준편차, 표본 분산을 구하세요. 데이터베이스는 H1:J6입니다."
+        elif variant==16:
+            from datetime import date,timedelta
+            start=date(2027,1,1)+timedelta(days=rng.randint(0,200))
+            for col,title in zip("HIJKLM",("날짜 문자열","종료일 일련번호","변환 날짜","근무일 수","주 번호","휴일 일련번호")):
+                ws[f"{col}1"]=title
+            epoch=date(1899,12,30)
+            ws["M2"]=(start+timedelta(days=3)-epoch).days
+            for i in range(2,6):
+                d=start+timedelta(days=7*(i-2))
+                ws[f"H{i}"]=d.isoformat()
+                ws[f"I{i}"]=(d+timedelta(days=rng.randint(7,14))-epoch).days
+                formula(f"J{i}",f"=DATEVALUE(H{i})")
+                formula(f"K{i}",f"=NETWORKDAYS(J{i},I{i},$M$2)")
+                formula(f"L{i}",f"=WEEKNUM(J{i},2)")
+            question="J2:J5에 DATEVALUE로 ISO 날짜 문자열을 날짜 일련번호로 변환하세요. K2:K5에 NETWORKDAYS로 J열 시작일부터 I열 종료일까지 토·일요일과 M2 휴일을 제외한 근무일 수를 구하세요. L2:L5에 WEEKNUM으로 월요일 시작(유형 2) 주 번호를 구하세요. 날짜 문자열 인식은 Office 언어 설정에 따라 달라질 수 있습니다."
+        elif variant==17:
+            ws["H1"]="양수 측정값"
+            for i in range(2,7):
+                ws[f"H{i}"]=rng.randint(10,99)
+            question="J2에 GEOMEAN, J3에 HARMEAN으로 H2:H6의 기하·조화평균을 구하고 J4에는 PERCENTILE.INC로 포함 방식 75번째 백분위수를 구하세요."
+            formula("J2","=GEOMEAN(H2:H6)")
+            formula("J3","=HARMEAN(H2:H6)")
+            formula("J4","=PERCENTILE.INC(H2:H6,0.75)","=_xlfn.PERCENTILE.INC(H2:H6,0.75)")
+        elif variant==18:
+            for col,title in zip("HIJKLMNOPQ",("양수","작은 정수","부호 있는 수","지수함수","계승","제곱근","부호","몫","곱","원주율 배수")):
+                ws[f"{col}1"]=title
+            for i in range(2,6):
+                ws[f"H{i}"]=rng.randint(1,9)
+                ws[f"I{i}"]=rng.randint(2,5)
+                ws[f"J{i}"]=rng.choice((-1,0,1))*rng.randint(1,9)
+                for col,fn,arg in (("K","EXP",f"H{i}"),("L","FACT",f"I{i}"),("M","SQRT",f"H{i}"),("N","SIGN",f"J{i}"),("O","QUOTIENT",f"H{i},I{i}"),("P","PRODUCT",f"H{i},I{i}")):
+                    formula(f"{col}{i}",f"={fn}({arg})")
+                formula(f"Q{i}",f"=PI()*H{i}")
+            question="K:Q열 2~5행에 EXP(H열), FACT(I열), SQRT(H열), SIGN(J열), QUOTIENT(H열,I열), PRODUCT(H열,I열), PI()와 H열의 곱을 각각 계산하세요."
+        elif variant==19:
+            ws["H1"],ws["I1"]="행 번호","열 번호"
+            for i in range(2,6):
+                ws[f"H{i}"]=rng.randint(2,20)
+                ws[f"I{i}"]=rng.randint(1,8)
+                formula(f"J{i}",f"=ADDRESS(H{i},I{i},1)")
+                formula(f"K{i}",f'=CELL("row",H{i})')
+            formula("L2","=AREAS(H2:I5)")
+            question='J2:J5에 ADDRESS로 H열 행·I열 열의 절대 주소 문자열을 구하세요. K2:K5에 CELL의 영문 정보 유형 "row"로 H열 각 셀의 행 번호를 구하고 L2에는 AREAS로 연속 범위 H2:I5의 영역 개수를 구하세요. CELL의 언어별 동작은 실제 Excel에서 별도 확인합니다.'
+        elif variant==20:
+            for col,title in zip("HIJKLM",("구간 하한","반환값","조회 기준","주소 문자열","이동 행 수","조회 결과")):
+                ws[f"{col}1"]=title
+            for i,bound in enumerate((0,50,70,90),2):
+                ws[f"H{i}"]=bound
+                ws[f"I{i}"]=rng.randint(10,99)
+                ws[f"J{i}"]=rng.randint(bound,min(99,bound+8))
+                ws[f"K{i}"]=f"I{i}"
+                ws[f"L{i}"]=i-2
+                formula(f"M{i}",f"=LOOKUP(J{i},$H$2:$H$5,$I$2:$I$5)")
+                formula(f"N{i}",f"=INDIRECT(K{i})")
+                formula(f"O{i}",f"=OFFSET($I$2,L{i},0)")
+            ws["N1"],ws["O1"]="주소의 값","이동 후 값"
+            question="M2:M5에 LOOKUP으로 J열 기준에 대응하는 오름차순 구간표 H2:I5의 값을 구하세요. N2:N5는 INDIRECT로 K열의 같은 시트 주소를 참조하고 O2:O5는 OFFSET으로 I2에서 L열만큼 아래로 이동한 셀 값을 가져오세요. 외부 파일이나 다른 시트는 참조하지 마세요."
+        elif variant==21:
+            ws["H1"],ws["I1"]="수치","두 자리 표시 문자"
+            for i in range(2,6):
+                ws[f"H{i}"]=rng.randint(100000,999999)/80
+                formula(f"I{i}",f"=FIXED(H{i},2,FALSE)",f"=FIXED(H{i},2,0)")
+            question="I2:I5에 FIXED로 H열 수치를 소수 두 자리와 천 단위 구분 기호가 있는 텍스트로 변환하세요. 숫자 표시 형식만 바꾸는 작업은 아닙니다."
+        else:
+            ws["H1"]="2×2 행렬"
+            ws["H2"],ws["I2"],ws["H3"],ws["I3"]=rng.randint(2,5),rng.randint(1,4),0,rng.randint(2,5)
+            ws["K1"]="행렬식"
+            formula("K2","=MDETERM(H2:I3)")
+            question="K2에 MDETERM으로 H2:I3의 2×2 행렬식을 구하세요. 역행렬이나 행렬 전체 결과를 반환하는 것이 아닙니다."
     elif topic == "excel.format":
         ws.append(["상품","값"])
         for i in range(3):

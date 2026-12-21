@@ -50,6 +50,13 @@ FUNCTIONS = {
     "CONCAT": (3,), "_XLFN.CONCAT": (3,),
     "FV": (3,4,5), "PV": (3,4,5), "NPV": (2,), "SLN": (3,), "SYD": (4,),
     "DGET": (3,), "DPRODUCT": (3,), "DSTDEV": (3,), "DVAR": (3,),
+    "IFS": (6,), "_XLFN.IFS": (6,), "SWITCH": (7,), "_XLFN.SWITCH": (7,), "NOT": (1,),
+    "TRUE": (0,), "FALSE": (0,), "RAND": (0,), "RANDBETWEEN": (2,), "TODAY": (0,), "NOW": (0,),
+    "WORKDAY": (3,), "DATEVALUE": (1,), "NETWORKDAYS": (3,), "WEEKNUM": (2,),
+    "GEOMEAN": (1,), "HARMEAN": (1,), "PERCENTILE.INC": (2,), "_XLFN.PERCENTILE.INC": (2,),
+    "EXP": (1,), "FACT": (1,), "SQRT": (1,), "SIGN": (1,), "QUOTIENT": (2,), "PRODUCT": (2,), "PI": (0,),
+    "ADDRESS": (3,), "CELL": (2,), "AREAS": (1,), "LOOKUP": (3,), "INDIRECT": (1,), "OFFSET": (3,),
+    "FIXED": (3,), "MDETERM": (1,),
 }
 PRECEDENCE = {"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,
               "&":2,"+":3,"-":3,"*":4,"/":4}
@@ -107,7 +114,8 @@ def call_signature(name,args):
     elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
         args=args[:2]
     elif name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS",
-                    "_XLFN.MODE.SNGL","_XLFN.STDEV.S","_XLFN.VAR.S","_XLFN.CONCAT"):
+                    "_XLFN.MODE.SNGL","_XLFN.STDEV.S","_XLFN.VAR.S","_XLFN.CONCAT",
+                    "_XLFN.IFS","_XLFN.SWITCH","_XLFN.PERCENTILE.INC"):
         name=name.removeprefix("_XLFN.")
     return ("call",name,args)
 
@@ -151,15 +159,19 @@ class Parser:
             self.expect(")")
             return node
         if kind=="name":
-            if value in ("TRUE","FALSE"):
+            if value in ("TRUE","FALSE") and self.peek()!="(":
                 return ("bool",value)
             if value not in FUNCTIONS or self.peek()!="(" or self.tokens[self.i][2]!=end:
                 raise ValueError("unsupported function or name")
             self.take()
-            args=[self.expression(depth=depth+1)]
-            while self.peek()==",":
-                self.take()
+            args=[]
+            if self.peek()!=")":
                 args.append(self.expression(depth=depth+1))
+                while self.peek()==",":
+                    self.take()
+                    args.append(self.expression(depth=depth+1))
+            elif FUNCTIONS[value]!=(0,):
+                raise ValueError("unsupported empty call")
             self.expect(")")
             allowed=FUNCTIONS[value]
             if allowed is not None and len(args) not in allowed:
