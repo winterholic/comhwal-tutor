@@ -77,6 +77,10 @@ def run(name):
                     due_at_exam=sum(bool(r.get("review_due") and r["review_due"]<=exam.isoformat()) for r in rows),
                     never_seen=[r["id"] for r in rows if not r["ordinary_distinct_seen"]],
                     weak_at_exam=[r["id"] for r in rows if r["needs_review"]],
+                    independent_applied=sum(r["difficulty_evidence"].get("applied")=="independent-pass" for r in rows),
+                    independent_reasoning=sum(r["difficulty_evidence"].get("reasoning")=="independent-pass" for r in rows),
+                    first_pass_unfinished=[r["id"] for r in rows if r["study_priority"]=="core" and
+                        r["difficulty_evidence"].get("applied")!="independent-pass"],
                     lapse_concepts=sorted(lapses),max_overdue_days=max_overdue,ledger=ledger,
                     synthetic=True,official_readiness=False,actual_minutes_measured=False)
 

@@ -23,6 +23,7 @@ def summarize(state, bank, concepts, allowed_topics):
     last_ordinary_day={}
     last_day_nonindependent=defaultdict(int)
     schedules=defaultdict(dict)
+    day_counts=defaultdict(lambda:dict(day=None,attempts=0,due_attempts=0))
     levels=defaultdict(dict)
     last_choice_feedback={}
     last_independent_index={}
@@ -64,6 +65,12 @@ def summarize(state, bank, concepts, allowed_topics):
                         valid=False
                     schedule=schedules[cid]
                     if valid and day>=schedule.get("last_review_day",""):
+                        counter=day_counts[cid]
+                        if counter["day"]!=day:
+                            counter.update(day=day,attempts=0,due_attempts=0)
+                        counter["attempts"]+=1
+                        if schedule.get("due") and schedule["due"]<=day:
+                            counter["due_attempts"]+=1
                         update_review(schedule,a["item"],a["passed"],a["hints"],day)
                 if not a["passed"]:
                     # A new unannotated wrong answer supersedes an old annotation.
@@ -115,6 +122,7 @@ def summarize(state, bank, concepts, allowed_topics):
                            last_day_nonindependent=last_day_nonindependent[cid],
                            review_due=schedules[cid].get("due"),
                            review_interval_days=schedules[cid].get("interval_days"),
+                           review_activity=dict(day_counts[cid]),
                            difficulty_evidence={k:("independent-pass" if v else "needs-practice") for k,v in evidence.items()},
                            suggested_difficulty=stage,
                            recent_choice_feedback=last_choice_feedback.get(cid),
@@ -123,6 +131,14 @@ def summarize(state, bank, concepts, allowed_topics):
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result
+
+def daily_review_activity(rows,day):
+    """Classify ordinary dated attempts by whether that concept was due."""
+    activity=[r.get("review_activity",{}) for r in rows]
+    today=[r for r in activity if r.get("day")==day]
+    return dict(attempts=sum(r.get("attempts",0) for r in today),
+                due_attempts=sum(r.get("due_attempts",0) for r in today))
+
 
 def focus(rows,topic,due_review=False):
     eligible=[r for r in rows if r["topic"]==topic]

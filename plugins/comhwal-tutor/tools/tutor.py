@@ -25,7 +25,7 @@ from review_schedule import update as update_review
 from learning_report import build_report
 from workspace_lock import WorkspaceLock, locked
 import state_backup as sb
-from concept_progress import summarize, focus, available_rows, retry_paused
+from concept_progress import summarize, focus, available_rows, retry_paused, daily_review_activity
 import context_view as cv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -142,7 +142,8 @@ class Tutor:
             result["due"]=[t for t in result["due"] if t not in result["available_quiz"]]
             result["due"]=sorted(set(result["due"])|{r["topic"] for r in due_concepts})
             result["concept_review"]=dict(scheduled=len(dated),due=len(due_concepts),
-                next_due=min((r["review_due"] for r in dated),default=None))
+                next_due=min((r["review_due"] for r in dated),default=None),
+                today=daily_review_activity(concepts,current))
             if s["profile"].get("study_preferences"):
                 result["theory_work"]=theory_work(concepts)
         if result["available_practice"]:

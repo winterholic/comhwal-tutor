@@ -47,6 +47,14 @@ class LongitudinalTests(unittest.TestCase):
                 self.assertTrue(all(x["questions"]==0 for x in r["ledger"] if not x["study_day"]))
                 self.assertFalse(r["official_readiness"])
                 self.assertFalse(r["actual_minutes_measured"])
+                self.assertGreater(r["independent_applied"],0)
+                self.assertGreaterEqual(r["independent_applied"],r["independent_reasoning"])
+                if name=="7d-cram":
+                    self.assertGreaterEqual(r["seen_concepts"],46)
+                    self.assertLessEqual(r["review_questions"],72)
+                    self.assertEqual(r["weak_at_exam"],[])
+                if name=="14d-weekdays":
+                    self.assertEqual(r["never_seen"],[])
                 if name=="30d-lapse":
                     self.assertEqual(len(r["lapse_concepts"]),3)
                     self.assertGreaterEqual(r["reviewed_concepts"],30)

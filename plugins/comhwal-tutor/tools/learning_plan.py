@@ -1,6 +1,6 @@
 """Deterministic recommendation; guided progression is not automatic mastery."""
 from datetime import date,timedelta
-from concept_progress import available_rows,retry_paused
+from concept_progress import available_rows,retry_paused,daily_review_activity
 PREREQUISITES = {
     "access.event-procedure": ("access.search-form",),
     "access.search-form": ("access.form",),
@@ -75,13 +75,24 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
     scheduled_topics={r["topic"] for r in concept_rows+paused if "review_due" in r}
     concept_due=[r for r in concept_rows if r["topic"] in status["available_quiz"]
                  and r.get("review_due") and r["review_due"]<=day and unlocked(r["topic"])]
-    if concept_due:
+    def concept_review():
         row=min(concept_due,key=lambda r:(r["review_due"],not r.get("needs_review",False),r["id"]))
         tier=row["suggested_difficulty"]
-        if not row.get("needs_review") and row.get("difficulty_evidence",{}).get("applied")=="independent-pass":
+        evidence=row.get("difficulty_evidence",{})
+        # A due check can simultaneously cover an unfinished tier. Only use
+        # an already passed applied tier when no tier advancement is offered.
+        if not row.get("needs_review") and evidence.get(tier)=="independent-pass" and evidence.get("applied")=="independent-pass":
             tier="applied"
         return dict(auto(row["topic"],"concept-due-review"),suggested_concept=row["id"],
                     suggested_difficulty=tier,review_due=row["review_due"])
+    activity=daily_review_activity(concept_rows+paused,day)
+    # With a configured study plan, alternate due checks with available
+    # first-pass work. Never drop due dates or pretend the backlog is cleared.
+    balance=bool(status.get("profile",{}).get("study_preferences"))
+    review_share_reached=(balance and activity["due_attempts"]>0
+                          and 2*activity["due_attempts"]>=activity["attempts"]+1)
+    if concept_due and not review_share_reached:
+        return concept_review()
     due=[t for t in status["due"] if t in supported and t not in scheduled_topics and unlocked(t) and can_auto(t)]
     if due:
         return auto(min(due,key=lambda t:(progress[t].get("due",""),progress[t].get("mastered",False),t)),"due-review")
@@ -113,8 +124,17 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
             and r.get("suggested_difficulty") in ("basic","applied","reasoning")
             and (r.get("needs_review") or r.get("difficulty_evidence",{}).get(r["suggested_difficulty"])!="independent-pass")]
     if deeper:
-        row=deeper[0]
-        return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
+        # Do not spend the balanced first-pass slot on a concept already due
+        # when other eligible concepts still need their first-pass tiers.
+        due_ids={r["id"] for r in concept_due}
+        non_due=[r for r in deeper if r["id"] not in due_ids]
+        if non_due or not concept_due:
+            row=(non_due or deeper)[0]
+            return dict(auto(row["topic"],"deeper-concept-practice"),suggested_concept=row["id"],suggested_difficulty=row["suggested_difficulty"])
+    # No further non-due theory work: use the remaining capacity for review,
+    # even if the soft daily share was reached. Never return a false rest.
+    if concept_due:
+        return concept_review()
     # A single portable pass can unlock dependent guides but cannot finish
     # all distinct SQL skills. Focused mode retains attempted weak variants.
     for row in sorted(portable_rows,key=lambda r:(not r["observed"],r["last_index"],r["variant"])):
