@@ -1,6 +1,6 @@
 """Calendar budget planning; suggestions, never official readiness or verified attendance."""
 from datetime import date,timedelta
-from study_budget import policy as budget_policy,restrict as budget_restrict
+from study_budget import policy as budget_policy,restrict as budget_restrict,priorities
 from learning_plan import PREREQUISITES
 
 MAX_DAYS=14
@@ -29,11 +29,23 @@ def make_plan(status,day,preferences):
     auto=set(status["available_practice"])|set(status["available_quiz"])
     portable=set(status.get("available_access_sql",[]))
     topics=[]
+    completed=set(status.get("completed_guided_topics",[]))|{r["topic"] for r in status.get("guided_reports",[]) if r.get("outcome")=="completed"}
+    portable_done=set(status.get("portable_independent_topics",[]))
+    urgent=set(status.get("due",[]))|set(status.get("practical_review_topics",[]))|set(status.get("theory_practice_topics",[]))
+    metadata=priorities()
     for t in eligible:
         p=t.get("progress",{})
         mode="automatic-sample" if t["id"] in auto else ("portable-sql" if t["id"] in portable else "guided-manual")
-        priority=0 if t["id"] in status["due"] or t["id"] in status.get("practical_review_topics",[]) or t["id"] in status.get("theory_practice_topics",[]) else (1 if not p.get("mastered",False) else 2)
-        topics.append(dict(topic=t["id"],title=t["title"],phase=t["phase"],mode=mode,priority=priority))
+        tid=t["id"]
+        is_urgent=tid in urgent
+        # Theory topic mastery is not concept coverage; leave it in the first-pass
+        # plan. Structural topics may still have unobserved families, too.
+        if not is_urgent and (tid in completed or tid in portable_done):
+            continue
+        priority=0 if is_urgent else (1 if not p.get("mastered",False) else 2)
+        estimate=metadata.get(tid,{"estimated_minutes":20})["estimated_minutes"]
+        topics.append(dict(topic=tid,title=t["title"],phase=t["phase"],mode=mode,priority=priority,
+                           remaining_minutes=estimate))
     topics.sort(key=lambda t:t["priority"])
     # Interleave theory/practical within priority to avoid postponing one subject indefinitely.
     ordered=[]
@@ -49,20 +61,27 @@ def make_plan(status,day,preferences):
     for day_date in dates[:MAX_DAYS]:
         budget=cfg["daily_minutes"]
         blocks=[]
-        # 20-minute default blocks, last remainder folded into last block if under 10.
+        # Rotate between unfinished allocations only. A short final block is
+        # allowed instead of inventing extra work to fill the calendar.
         while budget and ordered:
-            duration=min(20,budget)
-            if 0<budget-duration<10:
+            cursor%=len(ordered)
+            item=ordered[cursor]
+            duration=min(20,budget,item["remaining_minutes"])
+            if 0<budget-duration<10 and item["remaining_minutes"]>=budget:
                 duration=budget
-            item=ordered[cursor%len(ordered)]
-            cursor+=1
             blocks.append(dict(topic=item["topic"],title=item["title"],mode=item["mode"],minutes=duration))
             budget-=duration
-        days.append(dict(date=day_date.isoformat(),minutes=cfg["daily_minutes"]-budget,blocks=blocks))
+            item["remaining_minutes"]-=duration
+            if item["remaining_minutes"]==0:
+                ordered.pop(cursor)
+            else:
+                cursor+=1
+        days.append(dict(date=day_date.isoformat(),minutes=cfg["daily_minutes"]-budget,blocks=blocks,
+                         unallocated_minutes=budget))
     scheduled={b["topic"] for d in days for b in d["blocks"]}
     return dict(configured=True,study_budget=budget_policy_result,days_until_exam=remaining,study_days_until_exam=len(dates),
                 available_minutes=len(dates)*cfg["daily_minutes"],days=days,horizon_study_days=MAX_DAYS,
                 not_in_preview=[t["topic"] for t in topics if t["topic"] not in scheduled],
                 pending=status.get("pending") is not None,
-                note="예상 학습 일정. 실제 출석·숙련도·시험 합격을 보장하지 않음. 진행 중 과제부터 재개하고 선수 지식은 next 추천으로 조정.",
+                note="예상 첫 학습량의 상한을 적용한 일정. 남는 시간은 추가 과제로 채우지 않음. 실제 소요 시간·숙련도·합격 미검증. 진행 중 과제와 선수 지식은 next로 조정.",
                 official_readiness=False)

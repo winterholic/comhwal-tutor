@@ -97,7 +97,11 @@ def recommend(status, day, concept_rows=(), practical_rows=()):
     for row in practical_rows:
         if row["topic"] in status["available_practice"] and unlocked(row["topic"]) and not row["independent_pass"]:
             return dict(auto(row["topic"],"practical-subskill-practice"),suggested_practical_skill=row["skill"])
-    weak=[t["id"] for t in topics if t["id"] in supported and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
+    # Concept routes are already checked above. Avoid a second topic-level quiz
+    # loop after every retained concept has met its current study target.
+    concept_topics={r["topic"] for r in concept_rows}
+    weak=[t["id"] for t in topics if t["id"] in supported and t["id"] not in concept_topics
+          and not progress[t["id"]].get("mastered") and unlocked(t["id"])]
     if weak:
         return auto(min(weak,key=lambda t:(progress[t].get("due",""),t)),"independent-practice")
     blocked=[t for t in unsupported if t not in exposed and not unlocked(t)]

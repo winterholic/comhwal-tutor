@@ -11,6 +11,7 @@ from pathlib import Path
 
 import excel_practice as xp
 from learning_plan import recommend,PREREQUISITES
+from study_budget import focus_row as budget_focus_row
 from study_budget import policy as budget_policy,restrict as budget_restrict,focus_rows as budget_focus_rows
 import practical_skills as ps
 import practical_review as pr
@@ -365,6 +366,8 @@ class Tutor:
         if result["action"]=="quiz" and result.get("suggested_concept"):
             selected_row=next(r for r in rows if r["id"]==result["suggested_concept"])
             result.setdefault("suggested_difficulty",selected_row["suggested_difficulty"])
+            if selected_row.get("basic_deferred_by_coverage"):
+                result["basic_deferred_by_coverage"]=True
             if selected_row.get("recent_choice_feedback"):
                 result["recent_choice_feedback"]=selected_row["recent_choice_feedback"]
         return result
@@ -410,7 +413,13 @@ class Tutor:
         if difficulty=="auto":
             if concept is None:
                 raise ValueError("Auto difficulty requires a concept")
-            difficulty=next((r["suggested_difficulty"] for r in self._concept_view(s) if r["id"]==concept and r["topic"]==topic),"basic")
+            row=next((r for r in self._concept_view(s) if r["id"]==concept and r["topic"]==topic),None)
+            if row is None:
+                raise ValueError("No verified sample for topic/concept")
+            if s["profile"].get("study_preferences"):
+                budget=budget_policy(self._status_view(s,compact=True),today().isoformat(),PREREQUISITES)
+                row=budget_focus_row(row,budget)
+            difficulty=row["suggested_difficulty"]
         bank = [q for q in edition_items(study_questions(),s) if q["topic"] == topic and q.get("difficulty","basic")==difficulty]
         if concept is not None:
             bank=[q for q in bank if q.get("concept")==concept]

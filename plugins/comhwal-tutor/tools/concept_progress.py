@@ -87,6 +87,7 @@ def summarize(state, bank, concepts, allowed_topics):
                            suggested_difficulty=stage,
                            recent_choice_feedback=last_choice_feedback.get(cid),
                            coverage_review_needed=coverage_weak,
+                           coverage_sample_correct=bool(observation and observation[1]),
                            independent_successes=None,
                            note="정답/오답 횟수는 관찰 증거이며 개념 숙련도 아님"))
     return result

@@ -6,12 +6,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def priorities():
+    return json.loads((ROOT/"knowledge/study-priorities.json").read_text(encoding="utf-8"))["topics"]
+
+
 def policy(status,day,prerequisites=None):
     prefs=status.get("profile",{}).get("study_preferences")
     if not prefs:
         return {"mode":"unconfigured","deferred_topics":[],"available_minutes":None,
                 "estimated_core_minutes":None,"official_readiness":False}
-    metadata=json.loads((ROOT/"knowledge/study-priorities.json").read_text(encoding="utf-8"))["topics"]
+    metadata=priorities()
     current=date.fromisoformat(day)
     exam=date.fromisoformat(status["profile"]["exam_date"])
     days=max(0,(exam-current).days)
@@ -52,13 +56,22 @@ def restrict(status,budget):
     return view
 
 
+def focus_row(row,budget):
+    """A correct separate coverage sample permits an applied check, not mastery."""
+    if budget["mode"]!="focused" or row.get("needs_review"):
+        return row
+    evidence=row.get("difficulty_evidence",{})
+    if row.get("coverage_sample_correct") and "basic" not in evidence:
+        # If applied is wrong/hinted, the normal weak route remains in effect.
+        # Do not forge basic evidence or persist a skipped tier as a pass.
+        return dict(row,suggested_difficulty="applied",basic_deferred_by_coverage=True)
+    if row.get("suggested_difficulty")=="reasoning" and evidence.get("applied")=="independent-pass":
+        return dict(row,suggested_difficulty="applied")
+    return row
+
+
 def focus_rows(rows,budget):
-    # Under a tight budget, independently solved applied work need not trigger
-    # reasoning solely for curriculum completion. Recent errors still require practice.
     if budget["mode"]!="focused":
         return rows
-    return [dict(r,suggested_difficulty="applied")
-            if r.get("suggested_difficulty")=="reasoning" and not r.get("needs_review")
-            and r.get("difficulty_evidence",{}).get("applied")=="independent-pass"
-            else r for r in rows
+    return [focus_row(r,budget) for r in rows
             if r.get("study_priority","core")!="extension" or r.get("ordinary_distinct_seen",0)>0 or r.get("needs_review")]
