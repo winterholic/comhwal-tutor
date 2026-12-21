@@ -595,10 +595,10 @@ class Tutor:
         return self.public_task(task)
 
     @locked
-    def practical_submit(self,task_id,number):
+    def practical_submit(self,task_id,number,sql=None,confirmed=None):
         s=self.read()
         task=self.pending(s,task_id,"practical-mock")
-        result=pe.submit(task,number,self.inside,me.now)
+        result=pe.submit(task,number,self.inside,me.now,sql,confirmed)
         save_json(self.state_path,s)
         return result
 
@@ -652,10 +652,12 @@ def main():
     gr.add_argument("--outcome",choices=("completed","needs-help","not-completed"),required=True)
     gr.add_argument("--checks",nargs="*",type=int,default=[])
     sub.add_parser("learning-report")
-    sub.add_parser("practical-start").add_argument("--mode",choices=("sample","full-excel"),default="sample")
+    sub.add_parser("practical-start").add_argument("--mode",choices=("sample","full-excel","full-access"),default="sample")
     ps=sub.add_parser("practical-submit")
     ps.add_argument("--id",required=True)
     ps.add_argument("--number",required=True,type=int)
+    ps.add_argument("--sql")
+    ps.add_argument("--confirmed",action="store_true",default=None)
     sub.add_parser("practical-finish").add_argument("--id",required=True)
     sub.add_parser("access-practice").add_argument("--topic",default=al.TOPIC)
     ac=sub.add_parser("submit-access-sql")
@@ -717,7 +719,7 @@ def main():
         elif a.command == "practical-start":
             out=t.practical_start(a.mode)
         elif a.command == "practical-submit":
-            out=t.practical_submit(a.id,a.number)
+            out=t.practical_submit(a.id,a.number,a.sql,a.confirmed)
         elif a.command == "practical-finish":
             out=t.practical_finish(a.id)
         elif a.command == "access-practice":

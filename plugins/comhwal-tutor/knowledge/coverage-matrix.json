@@ -490,7 +490,7 @@
       "id": "exam-format",
       "topic": null,
       "status": "partial",
-      "note": "Full-duration Excel structural diagnostic: grade 2 40 min/8 tasks, grade 1 45 min/9 tasks; separate files, no official weights, native calculation, macros, pivot, array, or Access verification. Complete grade-one exam still absent.",
+      "note": "Excel full-duration 40/45 min structural sample and grade-one Access 45 min portable/manual sample, separate subject sessions. No native ACCDB, actual Office execution, integrated official files or official scoring.",
       "grades": [
         1,
         2

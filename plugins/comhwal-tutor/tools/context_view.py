@@ -1,8 +1,8 @@
 """Bounded model-facing views. Full history remains in local state and CLI."""
 RECENT=3
 MAX_PAGE=10
-THEORY_FIELDS=("id","grade","kind","correct","total","percent","subjects","answered","expired","finished","official_score","note")
-PRACTICAL_FIELDS=("id","grade","kind","coverage","total","counts","expired","finished","official_score","native_office_verified","mastery_updated","note")
+THEORY_FIELDS=("id","grade","kind","correct","total","percent","subjects","answered","expired","finished","official_score","note","coverage_summary","assessment_bank")
+PRACTICAL_FIELDS=("id","grade","kind","coverage","total","counts","expired","finished","official_score","native_office_verified","mastery_updated","note","mode","planned_minutes","sections","limitations","portable_counts","manual_summary")
 
 def select(row,fields):
     return {k:row[k] for k in fields if k in row}

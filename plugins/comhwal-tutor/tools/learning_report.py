@@ -54,7 +54,7 @@ def build_report(state,topics,day):
                 sample_mastered_topics=sum(r["sample_mastered"] for r in rows),
                 topic_count=len(rows),pending=state["pending"] is not None,
                 theory_assessments=[{k:m[k] for k in ("id","kind","correct","total","finished") if k in m} for m in state.get("mock_history",[])[-5:]],
-                practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished","mode","planned_minutes","sections") if k in m} for m in state.get("practical_history",[])[-5:]],
+                practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished","mode","planned_minutes","sections","portable_counts","manual_summary") if k in m} for m in state.get("practical_history",[])[-5:]],
                 pilot_comparison=compare(state),
                 latest_coverage=next(({k:m[k] for k in ("id","kind","correct","total","coverage_summary","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="coverage-v1"),None),
                 official_readiness=False,native_office_verified=False,

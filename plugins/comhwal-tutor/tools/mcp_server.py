@@ -3,7 +3,7 @@ import argparse
 import threading
 from pathlib import Path
 from mcp.server import MCPServer
-from pydantic import StrictInt, StrictStr
+from pydantic import StrictBool, StrictInt, StrictStr
 from tutor import Tutor
 from office_probe import probe
 from context_view import finish_summary,progress_view
@@ -111,17 +111,17 @@ def create_server(workspace):
 
     @mcp.tool()
     def practical_start(mode:StrictStr="sample") -> dict:
-        """Start sample or full-excel (40/45 min) structural diagnostic, not official scoring."""
+        """Start sample, full-excel (40/45 min), or grade-one full-access (45 min portable/manual)."""
         return call(t.practical_start,mode)
 
     @mcp.tool()
-    def practical_submit(task_id:StrictStr,number:StrictInt) -> dict:
-        """Freeze structural result for one numbered task before expiry without feedback."""
-        return call(t.practical_submit,task_id,number)
+    def practical_submit(task_id:StrictStr,number:StrictInt,sql:StrictStr|None=None,confirmed:StrictBool|None=None) -> dict:
+        """Freeze one numbered task before expiry; SQL only for portable Access, confirmed=True only for actual manual completion."""
+        return call(t.practical_submit,task_id,number,sql,confirmed)
 
     @mcp.tool()
     def practical_finish(task_id:StrictStr) -> dict:
-        """Finalize Excel diagnostic and reveal per-task results, including unsubmitted tasks."""
+        """Finalize practical diagnostic with distinct structural, portable, manual and unsubmitted evidence."""
         return finish_summary(call(t.practical_finish,task_id))
 
     @mcp.tool()
