@@ -23,6 +23,14 @@ def expected_answers():
     # Each expression represents the independently transcribed question data.
     # Strings denote the exact expected public choice, not its position.
     return {
+        "full-assessment-05":format(int("1110",2)&int("0011",2),"04b"),
+        "full-assessment-06":f"{12*8//24}초",
+        "full-assessment-07":"=F$2+$B7",
+        "full-assessment-08":round_decimal("-2.55",1,ROUND_HALF_UP)+"과 "+str(floor(-2.55)),
+        "full-assessment-09":str(sum(x for x in [4,8,12,16,20] if x>=12)),
+        "full-assessment-10":f"{int((Decimal('2.25')+Decimal('0.5'))%1*24):02d}:00",
+        "full-assessment-11":str(sum(max(1,n) for n in [2,0,3])),
+        "full-assessment-12":f"{len([0,8,12])},{sum([0,8,12])},{sum([0,8,12])}/{len([0,8,12])}",
         "computer-20":str(int("1010",2)),
         "excel-09":shift_ref("A",2,0,1),
         "excel-10":shift_ref("A",3,1,1,fixed_col=True),

@@ -36,7 +36,7 @@ def run():
     coverage=Counter()
     detail_study=defaultdict(Counter)
     detail_assessment=Counter()
-    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json","revision-2027-quiz.json"):
+    for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json","revision-2027-quiz.json","full-assessment-extra.json"):
         rows=load(name)
         counts[name]=len(rows)
         items.extend(rows)
@@ -120,6 +120,7 @@ def run():
     study_names=["quiz.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","theory-detail-quiz.json","revision-2027-quiz.json"]
     study=[q for name in study_names for q in load(name)]
     independent=load("assessment.json")
+    full_independent=independent+load("coverage-assessment.json")+load("detail-assessment.json")+load("full-assessment-extra.json")
     diagnostic_scope={}
     topic_grades={t["id"]:set(t["grades"]) for t in curriculum["topics"]}
     for edition in sorted(editions):
@@ -133,9 +134,12 @@ def run():
             if sampled!=eligible:
                 raise ValueError("Incomplete shared diagnostic pool")
             separate=available(independent)
+            full=available(full_independent)
+            if full!=eligible:
+                raise ValueError("Incomplete full independent diagnostic pool")
             diagnostic_scope[f"{edition}/grade-{grade}"]=dict(
                 eligible_concepts=len(eligible),shared_pool_concepts=len(sampled),
-                independent_bank_concepts=len(separate),
+                independent_bank_concepts=len(separate),full_independent_pool_concepts=len(full),
                 independent_bank_missing=sorted(eligible-separate))
     # Validate internal curriculum coverage, never claim official mapping.
     matrix=load("coverage-matrix.json")

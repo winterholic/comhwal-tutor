@@ -55,8 +55,8 @@ class DiagnosticDiversityTests(unittest.TestCase):
     def test_new_independent_and_pilot_oracles(self):
         from bank_audit import load
         rows=[q for name in run()["bank_counts"] for q in load(name)]
-        self.assertEqual(verify_answers(rows),119)
-        self.assertEqual(len(expected_answers()),119)
+        self.assertEqual(verify_answers(rows),127)
+        self.assertEqual(len(expected_answers()),127)
         for ident in ("assessment-11","pilot-post-12","computer-20"):
             changed=deepcopy(rows)
             q=next(q for q in changed if q["id"]==ident)

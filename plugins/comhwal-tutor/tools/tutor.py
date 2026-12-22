@@ -711,9 +711,13 @@ class Tutor:
             bank_file="detail-assessment.json"
         else:
             bank_file="assessment.json" if mode=="independent" else "quiz.json"
-        bank=study_questions() if mode in ("mini","extended") else load_json(ROOT/"knowledge"/bank_file)
+        if mode=="independent-full":
+            bank=[q for name in ("assessment.json","coverage-assessment.json","detail-assessment.json","full-assessment-extra.json")
+                  for q in load_json(ROOT/"knowledge"/name)]
+        else:
+            bank=study_questions() if mode in ("mini","extended") else load_json(ROOT/"knowledge"/bank_file)
         task=me.create(s["profile"]["grade"],edition_items(bank,s),uuid.uuid4().hex,me.now(),mode=mode)
-        if mode in ("coverage","coverage-core","coverage-detail"):
+        if mode in ("coverage","coverage-core","coverage-detail","independent-full"):
             task["attempts_at_start"]=len(s["attempts"])
         if mode in ("pilot-pre","pilot-post"):
             s.setdefault("pilot_started",{})[mode]=task["id"]
@@ -831,7 +835,7 @@ def main():
     ac.add_argument("--id",required=True)
     ac.add_argument("--sql",required=True)
     ac.add_argument("--hints",required=True,type=int)
-    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core","coverage-detail"),default="mini")
+    sub.add_parser("mock-start").add_argument("--mode",choices=("mini","extended","independent","independent-full","pilot-pre","pilot-post","coverage","coverage-core","coverage-detail"),default="mini")
     sub.add_parser("concepts")
     sub.add_parser("lesson").add_argument("--concept",required=True)
     ma=sub.add_parser("mock-answer")

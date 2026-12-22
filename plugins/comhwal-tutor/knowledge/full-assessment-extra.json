@@ -1,0 +1,182 @@
+[
+  {
+    "id": "full-assessment-01",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "배송 기록과 실제 배송 소요 시간으로 새 주문의 소요 시간을 예측하는 모델에서 연속적인 시간을 출력한다면 가장 적절한 작업 유형은?",
+    "choices": [
+      "군집화",
+      "회귀",
+      "분류",
+      "암호화"
+    ],
+    "answer": 2,
+    "explanation": "분 단위의 연속 수치를 예측하는 회귀 문제다. 분류는 범주를, 군집화는 유사 집단을 찾는다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "full-assessment-02",
+    "topic": "computer.general",
+    "concept": "computer.ai",
+    "question": "라벨을 붙이지 않은 구매 기록을 유사한 행동 패턴별로 묶는 대표적인 방법은?",
+    "choices": [
+      "군집화",
+      "지도 분류",
+      "지도 회귀",
+      "파일 압축"
+    ],
+    "answer": 1,
+    "explanation": "정답 라벨 없이 유사한 관측치를 묶는 군집화는 비지도학습의 대표 예다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "full-assessment-03",
+    "topic": "computer.general",
+    "concept": "computer.ai-ethics",
+    "question": "채용 지원자 추천 AI가 특정 집단을 체계적으로 불리하게 평가한다는 증거가 발견되었다. 적절한 조치는?",
+    "choices": [
+      "결과를 즉시 자동 확정",
+      "평균 정확도만 확인",
+      "집단별 오류와 데이터 편향을 검토하고 사람의 검토 절차를 마련",
+      "지원자 식별정보를 공개"
+    ],
+    "answer": 3,
+    "explanation": "집단별 성능과 학습 데이터의 편향을 점검하고 사람이 불이익을 검토할 수 있어야 한다. 평균 정확도만으로 공정성을 판단할 수 없다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "full-assessment-04",
+    "topic": "computer.general",
+    "concept": "computer.windows",
+    "question": "Windows 11에서 새로 설치한 앱이 기본 웹 브라우저로 지정되어 있는지 확인할 때 관련 설정은?",
+    "choices": [
+      "시스템 > 디스플레이",
+      "앱 > 기본 앱",
+      "시간 및 언어 > 날짜 및 시간",
+      "네트워크 및 인터넷 > 데이터 사용량"
+    ],
+    "answer": 2,
+    "explanation": "기본 앱 설정에서 파일 형식이나 링크 유형에 연결된 기본 프로그램을 확인한다.",
+    "editions": [
+      "2027-2029"
+    ]
+  },
+  {
+    "id": "full-assessment-05",
+    "topic": "computer.general",
+    "concept": "computer.binary",
+    "question": "이진수 11101에서 오른쪽 끝 비트를 제외한 상위 네 비트와 0011을 AND 연산하면?",
+    "choices": [
+      "1101",
+      "0001",
+      "0011",
+      "0010"
+    ],
+    "answer": 4,
+    "explanation": "상위 네 비트는 1110이다. 1110 AND 0011은 0010이다."
+  },
+  {
+    "id": "full-assessment-06",
+    "topic": "computer.general",
+    "concept": "computer.units",
+    "question": "전송 오버헤드를 무시할 때 12 MiB를 초당 24 Mib(메비비트) 속도로 전송하는 데 몇 초가 필요한가?",
+    "choices": [
+      "0.5초",
+      "2초",
+      "4초",
+      "8초"
+    ],
+    "answer": 3,
+    "explanation": "1바이트는 8비트이므로 12 MiB는 96 Mib이다. 96/24=4초다."
+  },
+  {
+    "id": "full-assessment-07",
+    "topic": "excel.theory",
+    "concept": "excel.mixed-reference",
+    "question": "E4의 수식 =D$2+$B4를 G7로 복사하면?",
+    "choices": [
+      "=F$2+$B7",
+      "=D$2+$B4",
+      "=F$5+$D7",
+      "=D$2+$B7"
+    ],
+    "answer": 1,
+    "explanation": "열은 두 칸, 행은 세 칸 이동한다. D열은 상대 참조이고 2행과 B열은 고정되어 있다."
+  },
+  {
+    "id": "full-assessment-08",
+    "topic": "excel.theory",
+    "concept": "excel.rounding",
+    "question": "=ROUND(-2.55,1)의 결과와 =INT(-2.55)의 결과를 순서대로 적은 것은?",
+    "choices": [
+      "-2.5와 -2",
+      "-2.6과 -2",
+      "-2.5와 -3",
+      "-2.6과 -3"
+    ],
+    "answer": 4,
+    "explanation": "ROUND는 이 경우 0에서 멀어지는 방향으로 반올림하고 INT는 입력 이하인 가장 큰 정수를 구한다."
+  },
+  {
+    "id": "full-assessment-09",
+    "topic": "excel.theory",
+    "concept": "excel.criteria",
+    "question": "A1:A5의 값이 4,8,12,16,20이다. =SUMIF(A1:A5,\">=12\")의 결과는?",
+    "choices": [
+      "28",
+      "36",
+      "48",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "조건을 만족하는 12,16,20을 합하면 48이다. 합계 범위를 생략하면 조건 범위를 합한다."
+  },
+  {
+    "id": "full-assessment-10",
+    "topic": "excel.theory",
+    "concept": "excel.date-serial",
+    "question": "일반 날짜/시간 숫자 값으로 2.25일에 0.5일을 더한 결과의 소수 부분이 나타내는 시간은?",
+    "choices": [
+      "06:00",
+      "12:00",
+      "18:00",
+      "24:00"
+    ],
+    "answer": 3,
+    "explanation": "2.25+0.5=2.75일이다. 소수 부분 0.75일은 18시간을 뜻한다."
+  },
+  {
+    "id": "full-assessment-11",
+    "topic": "access.theory",
+    "concept": "access.join-types",
+    "question": "고객 A,B,C에 주문 건수가 각각 2,0,3건이다. 고객을 왼쪽으로 주문을 LEFT JOIN하면 전체 결과 행은 몇 개인가?",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "주문이 있는 고객은 일치 건수만큼, 주문이 없는 B는 Null로 채워진 한 행이 남는다. 2+1+3=6이다."
+  },
+  {
+    "id": "full-assessment-12",
+    "topic": "access.theory",
+    "concept": "access.null",
+    "question": "숫자 필드 값이 Null,0,8,12일 때 SELECT COUNT(Score), SUM(Score), AVG(Score)의 결과를 순서대로 적은 것은?",
+    "choices": [
+      "4,20,5",
+      "3,20,20/3",
+      "2,20,10",
+      "3,20,5"
+    ],
+    "answer": 2,
+    "explanation": "COUNT(필드)와 AVG는 Null을 제외하지만 숫자 0은 포함한다. 합계는 20, 개수는 3, 평균은 20/3이다."
+  }
+]
