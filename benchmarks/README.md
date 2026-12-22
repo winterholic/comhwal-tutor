@@ -25,4 +25,7 @@ Run `python benchmarks/practical_flow.py` for four temporary-workspace scripted 
 
 Baseline Linux CI 50845967845: 7d 126 questions/72 due checks, 46/48 concepts; 14d 200/108, 48/48; 30d 403/263, 70/70, all three scripted lapses resolved. Revised replay measures independent applied/reasoning evidence, pending core applied targets and due backlog after soft review balancing. Compare CI results before claiming improvement.
 
-Practical hint coverage is checked by `tests/test_practical_hints.py`: 77 variant identities / 231 stages, seed and private-rubric invariance, synthetic file integrity and assisted submissions. These tests validate routing and accounting, not instructional effectiveness. Native guide coaching still uses existing ungraded steps.
+Practical hint coverage is checked by `tests/test_practical_hints.py`: 107 variant identities / 321 stages, seed and private-rubric invariance, synthetic file integrity and assisted submissions. These tests validate routing and accounting, not instructional effectiveness. Native guide coaching still uses existing ungraded steps.
+
+## Latest portable checkpoint
+99a2598 / CI 50939752799: Windows and Linux each passed 251 tests. Synthetic grade 2 standard/focused practical routes: 76/39 actions; grade 1: 122/57 actions (focused leaves deferred work); grade 1 both: 332 actions. These are scripted action counts, not hours or real learner results. 68/46 managed practical families reached independent sample evidence in standard grade 1/2 replays respectively. No actual model or native Office evaluation. See [preview handoff](../docs/preview-handoff.md) for next real tests.

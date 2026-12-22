@@ -2,6 +2,12 @@
 
 2026-12-22 KST. 이 문서는 실행 양식이지 통과 보고서가 아니다. 현재 모든 실환경 항목은 **not-run**이다. 최신 portable CI는 별도 증거다. 진행 단위는 2급 학습 프리뷰 → 1급 실습 → 교육 비교/파일럿으로 나누되, 정식 배포 보류를 해제하지 않는다.
 
+## Portable CI 기준점 (실기기 검증과 별도)
+
+2026-12-22, [99a2598 CI](https://github.com/winterholic/comhwal-tutor/actions/runs/50939752799): Windows/Linux 각 251개 통과, Windows 오프라인 Setup/Check와 모의 launcher 계약 통과. 기존 105e462 CI도 양쪽 통과. 552개 필기 문항, 127개 독립 계산/논리 정답 검증. 실제 모델 호출 0; 아래 A/B/C/D 상태는 이 증거로 갱신하지 않는다.
+
+첫 개발자 실기기 진행 순서는 [preview handoff](preview-handoff.md)를 따른다.
+
 ## 공통 기록
 
 개인 문서와 분리된 합성 작업공간을 사용한다. 각 실행은 다음 필드를 로컬 기록으로 남긴다.
