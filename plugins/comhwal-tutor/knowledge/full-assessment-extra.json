@@ -14,6 +14,21 @@
     "explanation": "분 단위의 연속 수치를 예측하는 회귀 문제다. 분류는 범주를, 군집화는 유사 집단을 찾는다.",
     "editions": [
       "2027-2029"
+    ],
+    "choice_feedback": [
+      {
+        "code": "computer.ai.full-assessment-01-1",
+        "note": "군집화는 유사한 관측치를 그룹으로 묶는다."
+      },
+      null,
+      {
+        "code": "computer.ai.full-assessment-01-3",
+        "note": "분류는 범주를 출력한다. 여기서는 연속 시간이 목표다."
+      },
+      {
+        "code": "computer.ai.full-assessment-01-4",
+        "note": "암호화는 데이터를 보호하는 기술이지 예측 유형이 아니다."
+      }
     ]
   },
   {
@@ -31,6 +46,21 @@
     "explanation": "정답 라벨 없이 유사한 관측치를 묶는 군집화는 비지도학습의 대표 예다.",
     "editions": [
       "2027-2029"
+    ],
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.ai.full-assessment-02-2",
+        "note": "지도 분류에는 분류 학습을 위한 정답 범주가 필요하다."
+      },
+      {
+        "code": "computer.ai.full-assessment-02-3",
+        "note": "지도 회귀는 수치 목표값을 예측한다."
+      },
+      {
+        "code": "computer.ai.full-assessment-02-4",
+        "note": "압축은 저장량을 줄이는 기술이다."
+      }
     ]
   },
   {
@@ -48,6 +78,21 @@
     "explanation": "집단별 성능과 학습 데이터의 편향을 점검하고 사람이 불이익을 검토할 수 있어야 한다. 평균 정확도만으로 공정성을 판단할 수 없다.",
     "editions": [
       "2027-2029"
+    ],
+    "choice_feedback": [
+      {
+        "code": "computer.ai-ethics.full-assessment-03-1",
+        "note": "문제가 확인된 결과를 자동 확정하면 불이익을 반복할 수 있다."
+      },
+      {
+        "code": "computer.ai-ethics.full-assessment-03-2",
+        "note": "전체 평균은 집단별 차이를 숨길 수 있다."
+      },
+      null,
+      {
+        "code": "computer.ai-ethics.full-assessment-03-4",
+        "note": "식별정보 공개는 편향 검토에 필요한 조치가 아니다."
+      }
     ]
   },
   {
@@ -65,6 +110,21 @@
     "explanation": "기본 앱 설정에서 파일 형식이나 링크 유형에 연결된 기본 프로그램을 확인한다.",
     "editions": [
       "2027-2029"
+    ],
+    "choice_feedback": [
+      {
+        "code": "computer.windows.full-assessment-04-1",
+        "note": "디스플레이 설정은 화면 표시와 관련된다."
+      },
+      null,
+      {
+        "code": "computer.windows.full-assessment-04-3",
+        "note": "날짜 및 시간 설정은 기본 앱 연결을 바꾸지 않는다."
+      },
+      {
+        "code": "computer.windows.full-assessment-04-4",
+        "note": "데이터 사용량은 네트워크 사용량과 관련된다."
+      }
     ]
   },
   {
@@ -79,7 +139,22 @@
       "0010"
     ],
     "answer": 4,
-    "explanation": "상위 네 비트는 1110이다. 1110 AND 0011은 0010이다."
+    "explanation": "상위 네 비트는 1110이다. 1110 AND 0011은 0010이다.",
+    "choice_feedback": [
+      {
+        "code": "computer.binary.full-assessment-05-1",
+        "note": "제외할 마지막 비트와 AND 조건을 다시 확인한다."
+      },
+      {
+        "code": "computer.binary.full-assessment-05-2",
+        "note": "1110의 오른쪽 끝 비트는 0이므로 0011과 AND한 결과의 끝도 0이다."
+      },
+      {
+        "code": "computer.binary.full-assessment-05-3",
+        "note": "두 입력 모두 1인 자리만 결과가 1이다."
+      },
+      null
+    ]
   },
   {
     "id": "full-assessment-06",
@@ -93,7 +168,22 @@
       "8초"
     ],
     "answer": 3,
-    "explanation": "1바이트는 8비트이므로 12 MiB는 96 Mib이다. 96/24=4초다."
+    "explanation": "1바이트는 8비트이므로 12 MiB는 96 Mib이다. 96/24=4초다.",
+    "choice_feedback": [
+      {
+        "code": "computer.units.full-assessment-06-1",
+        "note": "12 MiB를 12 Mib로 그대로 취급하면 바이트와 비트가 혼동된다."
+      },
+      {
+        "code": "computer.units.full-assessment-06-2",
+        "note": "전송량 96 Mib를 초당 24 Mib로 나누어야 한다."
+      },
+      null,
+      {
+        "code": "computer.units.full-assessment-06-4",
+        "note": "8은 바이트를 비트로 바꾸는 배수이지 전송 시간 자체가 아니다."
+      }
+    ]
   },
   {
     "id": "full-assessment-07",
@@ -107,7 +197,22 @@
       "=D$2+$B7"
     ],
     "answer": 1,
-    "explanation": "열은 두 칸, 행은 세 칸 이동한다. D열은 상대 참조이고 2행과 B열은 고정되어 있다."
+    "explanation": "열은 두 칸, 행은 세 칸 이동한다. D열은 상대 참조이고 2행과 B열은 고정되어 있다.",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.mixed-reference.full-assessment-07-2",
+        "note": "상대 참조는 복사 위치 변화만큼 이동한다."
+      },
+      {
+        "code": "excel.mixed-reference.full-assessment-07-3",
+        "note": "$가 붙은 행과 열은 고정되어 이동하지 않는다."
+      },
+      {
+        "code": "excel.mixed-reference.full-assessment-07-4",
+        "note": "D열은 상대 참조여서 두 칸 오른쪽으로 이동한다."
+      }
+    ]
   },
   {
     "id": "full-assessment-08",
@@ -121,7 +226,22 @@
       "-2.6과 -3"
     ],
     "answer": 4,
-    "explanation": "ROUND는 이 경우 0에서 멀어지는 방향으로 반올림하고 INT는 입력 이하인 가장 큰 정수를 구한다."
+    "explanation": "ROUND는 이 경우 0에서 멀어지는 방향으로 반올림하고 INT는 입력 이하인 가장 큰 정수를 구한다.",
+    "choice_feedback": [
+      {
+        "code": "excel.rounding.full-assessment-08-1",
+        "note": "ROUND의 중간값 반올림과 INT의 음수 내림을 모두 구분한다."
+      },
+      {
+        "code": "excel.rounding.full-assessment-08-2",
+        "note": "INT(-2.55)는 -2가 아니라 -3이다."
+      },
+      {
+        "code": "excel.rounding.full-assessment-08-3",
+        "note": "-2.55를 소수 첫째 자리로 반올림하면 -2.6이다."
+      },
+      null
+    ]
   },
   {
     "id": "full-assessment-09",
@@ -135,7 +255,22 @@
       "60"
     ],
     "answer": 3,
-    "explanation": "조건을 만족하는 12,16,20을 합하면 48이다. 합계 범위를 생략하면 조건 범위를 합한다."
+    "explanation": "조건을 만족하는 12,16,20을 합하면 48이다. 합계 범위를 생략하면 조건 범위를 합한다.",
+    "choice_feedback": [
+      {
+        "code": "excel.criteria.full-assessment-09-1",
+        "note": "조건 >=12는 12,16,20을 모두 포함한다."
+      },
+      {
+        "code": "excel.criteria.full-assessment-09-2",
+        "note": "36은 16+20으로 경계값 12를 누락했다."
+      },
+      null,
+      {
+        "code": "excel.criteria.full-assessment-09-4",
+        "note": "60은 조건을 적용하지 않은 전체 합계다."
+      }
+    ]
   },
   {
     "id": "full-assessment-10",
@@ -149,7 +284,22 @@
       "24:00"
     ],
     "answer": 3,
-    "explanation": "2.25+0.5=2.75일이다. 소수 부분 0.75일은 18시간을 뜻한다."
+    "explanation": "2.25+0.5=2.75일이다. 소수 부분 0.75일은 18시간을 뜻한다.",
+    "choice_feedback": [
+      {
+        "code": "excel.date-serial.full-assessment-10-1",
+        "note": "06:00은 0.25일에 해당한다."
+      },
+      {
+        "code": "excel.date-serial.full-assessment-10-2",
+        "note": "12:00은 더한 0.5일만 해석한 값이다."
+      },
+      null,
+      {
+        "code": "excel.date-serial.full-assessment-10-4",
+        "note": "결과 소수 부분은 0.75일이지 1일이 아니다."
+      }
+    ]
   },
   {
     "id": "full-assessment-11",
@@ -163,7 +313,22 @@
       "9"
     ],
     "answer": 3,
-    "explanation": "주문이 있는 고객은 일치 건수만큼, 주문이 없는 B는 Null로 채워진 한 행이 남는다. 2+1+3=6이다."
+    "explanation": "주문이 있는 고객은 일치 건수만큼, 주문이 없는 B는 Null로 채워진 한 행이 남는다. 2+1+3=6이다.",
+    "choice_feedback": [
+      {
+        "code": "access.join-types.full-assessment-11-1",
+        "note": "고객 수와 조인 결과 행 수는 다를 수 있다."
+      },
+      {
+        "code": "access.join-types.full-assessment-11-2",
+        "note": "5는 주문 수만 센 결과로 주문 없는 고객의 행이 빠졌다."
+      },
+      null,
+      {
+        "code": "access.join-types.full-assessment-11-4",
+        "note": "왼쪽 조인은 모든 고객과 모든 주문을 무조건 조합하는 교차 조인이 아니다."
+      }
+    ]
   },
   {
     "id": "full-assessment-12",
@@ -177,6 +342,21 @@
       "3,20,5"
     ],
     "answer": 2,
-    "explanation": "COUNT(필드)와 AVG는 Null을 제외하지만 숫자 0은 포함한다. 합계는 20, 개수는 3, 평균은 20/3이다."
+    "explanation": "COUNT(필드)와 AVG는 Null을 제외하지만 숫자 0은 포함한다. 합계는 20, 개수는 3, 평균은 20/3이다.",
+    "choice_feedback": [
+      {
+        "code": "access.null.full-assessment-12-1",
+        "note": "COUNT(Score)와 AVG(Score)는 Null을 제외한다."
+      },
+      null,
+      {
+        "code": "access.null.full-assessment-12-3",
+        "note": "0은 Null이 아니므로 숫자 개수와 평균의 분모에 포함된다."
+      },
+      {
+        "code": "access.null.full-assessment-12-4",
+        "note": "평균의 분모는 전체 행 4가 아니라 Null 아닌 값 3이다."
+      }
+    ]
   }
 ]

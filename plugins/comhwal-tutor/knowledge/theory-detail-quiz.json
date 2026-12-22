@@ -41,8 +41,23 @@
       "CPU 클록 두 배 증가"
     ],
     "answer": 3,
-    "explanation": "작업 시간 대신 페이지 교체 시간이 커질 수 있다.",
-    "difficulty": "reasoning"
+    "explanation": "페이지 교체가 잦으면 실제 작업보다 디스크 입출력에 시간을 쓰게 된다. 이런 과도한 페이징을 스래싱이라 하며 처리량이 떨어질 수 있다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "computer.virtual-memory.detail-01-3-1",
+        "note": "페이지 파일을 사용해도 물리 RAM이 추가되지는 않는다."
+      },
+      {
+        "code": "computer.virtual-memory.detail-01-3-2",
+        "note": "주소 변환과 파일 형식 변환은 관계없다."
+      },
+      null,
+      {
+        "code": "computer.virtual-memory.detail-01-3-4",
+        "note": "페이지 교체는 CPU 클록을 높이지 않는다."
+      }
+    ]
   },
   {
     "id": "detail-02-1",
@@ -86,8 +101,23 @@
       "파일 확장자 오류만"
     ],
     "answer": 2,
-    "explanation": "FAT32 단일 파일 크기는 4 GiB 미만이다.",
-    "difficulty": "reasoning"
+    "explanation": "FAT32의 단일 파일 최대 크기는 4 GiB−1바이트다. 여유 공간이 20 GiB여도 5 GiB 파일은 한 파일로 저장할 수 없다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "computer.storage.detail-02-3-1",
+        "note": "마우스 드라이버는 파일 시스템의 저장 한도를 결정하지 않는다."
+      },
+      null,
+      {
+        "code": "computer.storage.detail-02-3-3",
+        "note": "총 여유 공간과 개별 파일 크기 제한은 서로 다르다."
+      },
+      {
+        "code": "computer.storage.detail-02-3-4",
+        "note": "확장자를 바꾸어도 실제 파일 크기는 그대로다."
+      }
+    ]
   },
   {
     "id": "detail-03-1",
@@ -131,8 +161,23 @@
       "확장자 변경으로 복원된다"
     ],
     "answer": 1,
-    "explanation": "모든 삭제 항목이 휴지통에 들어가는 것은 아니다.",
-    "difficulty": "reasoning"
+    "explanation": "휴지통에 없는 파일은 휴지통 기능 자체로 복원할 수 없다. 별도 백업이나 복구 수단의 가능성은 남아 있으나 보장되지 않는다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      null,
+      {
+        "code": "computer.windows-files.detail-03-3-2",
+        "note": "휴지통에 저장되지 않은 파일을 항상 복원할 수는 없다."
+      },
+      {
+        "code": "computer.windows-files.detail-03-3-3",
+        "note": "바로 가기는 기존 대상에 대한 참조이며 파일 내용을 복구하지 않는다."
+      },
+      {
+        "code": "computer.windows-files.detail-03-3-4",
+        "note": "확장자를 바꾸어도 삭제된 데이터가 되살아나지 않는다."
+      }
+    ]
   },
   {
     "id": "detail-04-1",
@@ -176,8 +221,23 @@
       "네트워크 격리와 담당 보안팀 보고"
     ],
     "answer": 4,
-    "explanation": "확산 방지와 정해진 대응 절차가 중요하다.",
-    "difficulty": "reasoning"
+    "explanation": "감염 의심 PC를 네트워크에서 격리하면 다른 장치로의 확산 위험을 낮출 수 있다. 조직의 보안 담당자에게 즉시 보고하고 대응 절차를 따른다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "computer.malware.detail-04-3-1",
+        "note": "의심 파일 복사는 다른 장치로 감염을 확산시킬 수 있다."
+      },
+      {
+        "code": "computer.malware.detail-04-3-2",
+        "note": "경고를 무시하면 초기 대응 기회를 놓친다."
+      },
+      {
+        "code": "computer.malware.detail-04-3-3",
+        "note": "반복 실행은 피해를 확대할 수 있다."
+      },
+      null
+    ]
   },
   {
     "id": "detail-05-1",
@@ -221,8 +281,23 @@
       "악성코드가 없다는 보장이다"
     ],
     "answer": 3,
-    "explanation": "서명 검증과 내용의 안전성 및 진실성은 별개다.",
-    "difficulty": "reasoning"
+    "explanation": "신뢰한 공개키로 서명과 데이터 무결성을 확인할 수 있다. 서명 검증은 문서 내용의 사실성, 기밀성 또는 악성코드 부재를 보장하지 않는다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "computer.crypto.detail-05-3-1",
+        "note": "서명 검증은 문서에 적힌 사실 자체를 검증하지 않는다."
+      },
+      {
+        "code": "computer.crypto.detail-05-3-2",
+        "note": "전자서명은 문서를 암호화해 읽을 수 없게 만드는 기능과 다르다."
+      },
+      null,
+      {
+        "code": "computer.crypto.detail-05-3-4",
+        "note": "유효한 서명이 있어도 파일이 안전하다는 보장은 없다."
+      }
+    ]
   },
   {
     "id": "detail-06-1",
@@ -266,8 +341,23 @@
       "둘 모두 192.168.0.0"
     ],
     "answer": 2,
-    "explanation": "앞 24비트를 유지하고 호스트 비트를 0으로 둔다.",
-    "difficulty": "reasoning"
+    "explanation": "/24에서는 앞 24비트가 네트워크 부분이다. 두 주소 모두 192.168.10까지 동일하고 마지막 옥텟을 0으로 하면 192.168.10.0이다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "computer.ip-addressing.detail-06-3-1",
+        "note": "마지막 옥텟이 모두 1인 .255는 이 /24의 브로드캐스트 주소다."
+      },
+      null,
+      {
+        "code": "computer.ip-addressing.detail-06-3-3",
+        "note": "호스트 주소와 네트워크 주소를 구분한다."
+      },
+      {
+        "code": "computer.ip-addressing.detail-06-3-4",
+        "note": "세 번째 옥텟 10은 /24의 네트워크 부분에 포함된다."
+      }
+    ]
   },
   {
     "id": "detail-07-1",
@@ -311,8 +401,23 @@
       "1"
     ],
     "answer": 1,
-    "explanation": "동점도 각각의 값으로 포함한다.",
-    "difficulty": "reasoning"
+    "explanation": "LARGE는 중복을 제거하지 않고 큰 값부터 순서대로 센다. 9,9,7,3,1에서 두 번째 값도 9다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.rank-stat.detail-07-3-2",
+        "note": "7은 두 번째로 큰 서로 다른 값이지만 전체 값 순서에서는 세 번째다."
+      },
+      {
+        "code": "excel.rank-stat.detail-07-3-3",
+        "note": "3은 내림차순 네 번째 값이다."
+      },
+      {
+        "code": "excel.rank-stat.detail-07-3-4",
+        "note": "1은 최솟값이다."
+      }
+    ]
   },
   {
     "id": "detail-08-1",
@@ -356,8 +461,23 @@
       "30"
     ],
     "answer": 4,
-    "explanation": "MATCH가 반환한 2번째 위치의 B열 값이다.",
-    "difficulty": "reasoning"
+    "explanation": "MATCH의 정확 일치는 Y의 상대 위치 2를 반환한다. INDEX는 B1:B3의 두 번째 값인 30을 반환한다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "excel.lookup-modes.detail-08-3-1",
+        "note": "2는 MATCH의 중간 결과이지 INDEX의 최종 결과가 아니다."
+      },
+      {
+        "code": "excel.lookup-modes.detail-08-3-2",
+        "note": "Y는 조회 키이지 B열에서 반환할 값이 아니다."
+      },
+      {
+        "code": "excel.lookup-modes.detail-08-3-3",
+        "note": "50은 B열 세 번째 값이다."
+      },
+      null
+    ]
   },
   {
     "id": "detail-09-1",
@@ -401,8 +521,23 @@
       "4"
     ],
     "answer": 3,
-    "explanation": "SEARCH는 대소문자를 구분하지 않아 첫 B의 위치를 반환한다.",
-    "difficulty": "reasoning"
+    "explanation": "SEARCH는 대소문자를 구분하지 않으며 위치를 1부터 센다. ABcB의 두 번째 문자 B가 첫 일치이므로 2다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "excel.text-search.detail-09-3-1",
+        "note": "첫 문자는 A이므로 일치하지 않는다."
+      },
+      {
+        "code": "excel.text-search.detail-09-3-2",
+        "note": "대문자 B도 SEARCH에서 소문자 b와 일치한다."
+      },
+      null,
+      {
+        "code": "excel.text-search.detail-09-3-4",
+        "note": "네 번째 B도 일치하지만 SEARCH는 첫 일치 위치를 반환한다."
+      }
+    ]
   },
   {
     "id": "detail-10-1",
@@ -446,8 +581,23 @@
       "05:00"
     ],
     "answer": 2,
-    "explanation": "하루의 절반은 12시간이다.",
-    "difficulty": "reasoning"
+    "explanation": "Excel 시간의 숫자 값은 하루의 비율이다. 0.5×24시간=12시간이므로 12:00이다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "excel.date-serial.detail-10-3-1",
+        "note": "0.5를 5분으로 해석하면 안 된다."
+      },
+      null,
+      {
+        "code": "excel.date-serial.detail-10-3-3",
+        "note": "0.5시간이 아니라 0.5일이다."
+      },
+      {
+        "code": "excel.date-serial.detail-10-3-4",
+        "note": "소수점 아래 숫자를 시각의 시 부분으로 직접 옮기지 않는다."
+      }
+    ]
   },
   {
     "id": "detail-11-1",
@@ -491,8 +641,23 @@
       "0"
     ],
     "answer": 1,
-    "explanation": "0과 80은 숫자다.",
-    "difficulty": "reasoning"
+    "explanation": "DCOUNT는 조건에 맞는 레코드 중 지정 필드의 숫자 값만 센다. 숫자 0과 80은 포함하고 빈 셀은 제외해 2개다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      null,
+      {
+        "code": "excel.database-functions.detail-11-3-2",
+        "note": "빈 셀은 숫자 값 개수에 포함되지 않는다."
+      },
+      {
+        "code": "excel.database-functions.detail-11-3-3",
+        "note": "숫자 0도 유효한 숫자다."
+      },
+      {
+        "code": "excel.database-functions.detail-11-3-4",
+        "note": "조건에 맞는 숫자 0과 80이 있다."
+      }
+    ]
   },
   {
     "id": "detail-12-1",
@@ -536,8 +701,23 @@
       "한 변수 데이터 표"
     ],
     "answer": 4,
-    "explanation": "입력 변수의 여러 값에 대한 수식 결과를 표시한다.",
-    "difficulty": "reasoning"
+    "explanation": "한 변수 데이터 표는 하나의 입력 셀에 여러 값을 대입했을 때 수식 결과를 표 형태로 비교한다. 단가가 고정되면 수량이 그 입력 변수다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "excel.what-if.detail-12-3-1",
+        "note": "셀 잠금은 편집 보호와 관련되며 여러 입력 결과를 계산하지 않는다."
+      },
+      {
+        "code": "excel.what-if.detail-12-3-2",
+        "note": "중복 제거는 중복 행을 정리하는 기능이다."
+      },
+      {
+        "code": "excel.what-if.detail-12-3-3",
+        "note": "파일 이름은 수량별 계산 결과와 관계없다."
+      },
+      null
+    ]
   },
   {
     "id": "detail-13-1",
@@ -581,8 +761,23 @@
       "(1,A)"
     ],
     "answer": 3,
-    "explanation": "기본 키 구성 필드는 Null을 허용하지 않으며, 개별 값은 반복되어도 조합 전체는 고유해야 한다.",
-    "difficulty": "reasoning"
+    "explanation": "복합 기본 키는 각 구성 필드가 Null이 아니고 전체 조합이 유일해야 한다. 기존 (1,A)와 다른 (1,B)는 허용된다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "access.indexes.detail-13-3-1",
+        "note": "기본 키의 StudentID에 Null을 넣을 수 없다."
+      },
+      {
+        "code": "access.indexes.detail-13-3-2",
+        "note": "기본 키의 SubjectID에도 Null을 넣을 수 없다."
+      },
+      null,
+      {
+        "code": "access.indexes.detail-13-3-4",
+        "note": "기존 (1,A)와 조합 전체가 중복된다."
+      }
+    ]
   },
   {
     "id": "detail-14-1",
@@ -626,8 +821,23 @@
       "ABC"
     ],
     "answer": 2,
-    "explanation": "A 뒤에 정확히 한 문자가 있어야 한다.",
-    "difficulty": "reasoning"
+    "explanation": "ANSI-89의 ?는 정확히 한 문자와 일치한다. A로 시작하고 뒤에 한 문자가 붙는 AB가 조건에 맞는다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "access.wildcards.detail-14-3-1",
+        "note": "BA는 A로 시작하지 않는다."
+      },
+      null,
+      {
+        "code": "access.wildcards.detail-14-3-3",
+        "note": "A 뒤에 한 문자가 더 필요하다."
+      },
+      {
+        "code": "access.wildcards.detail-14-3-4",
+        "note": "ABC는 A 뒤에 두 문자가 있으므로 ? 한 개와 일치하지 않는다."
+      }
+    ]
   },
   {
     "id": "detail-15-1",
@@ -671,8 +881,23 @@
       "과목·점수·폼 캡션"
     ],
     "answer": 1,
-    "explanation": "반과 과목별 점수를 평균 집계한다.",
-    "difficulty": "reasoning"
+    "explanation": "크로스탭의 행 머리글은 반, 열 머리글은 과목, 값은 점수의 AVG 집계다. 각 반·과목 조합별 평균을 표시한다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      null,
+      {
+        "code": "access.parameters.detail-15-3-2",
+        "note": "점수를 머리글로 사용하면 요청한 반·과목별 집계 구조가 되지 않는다."
+      },
+      {
+        "code": "access.parameters.detail-15-3-3",
+        "note": "삭제는 집계 함수가 아니다."
+      },
+      {
+        "code": "access.parameters.detail-15-3-4",
+        "note": "폼 캡션은 평균 점수를 계산하지 않는다."
+      }
+    ]
   },
   {
     "id": "detail-16-1",
@@ -716,8 +941,23 @@
       "A 30, B 40, 전체 70"
     ],
     "answer": 4,
-    "explanation": "그룹별 합계와 전체 합계의 범위가 다르다.",
-    "difficulty": "reasoning"
+    "explanation": "A반 합계 10+20=30, B반 합계 40, 전체 합계 30+40=70이다. 그룹 바닥글과 보고서 바닥글은 서로 다른 집계 범위를 사용한다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "access.report-groups.detail-16-3-1",
+        "note": "A반 평균 15와 합계 30을 혼동했다."
+      },
+      {
+        "code": "access.report-groups.detail-16-3-2",
+        "note": "2와 1은 레코드 개수이며 점수 합계가 아니다."
+      },
+      {
+        "code": "access.report-groups.detail-16-3-3",
+        "note": "전체 합계를 각 반의 합계로 반복하면 그룹 범위를 잃는다."
+      },
+      null
+    ]
   },
   {
     "id": "detail-17-1",
@@ -761,8 +1001,23 @@
       "2"
     ],
     "answer": 3,
-    "explanation": "5로 대체한 다음 2를 더한다.",
-    "difficulty": "reasoning"
+    "explanation": "Nz([Score],5)는 Score가 Null일 때 숫자 5를 반환한다. 그 결과에 2를 더하면 7이다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "access.expressions.detail-17-3-1",
+        "note": "Nz의 대체값을 지정했으므로 이 식은 Null을 그대로 반환하지 않는다."
+      },
+      {
+        "code": "access.expressions.detail-17-3-2",
+        "note": "5는 Nz의 중간 결과이며 뒤의 덧셈을 해야 한다."
+      },
+      null,
+      {
+        "code": "access.expressions.detail-17-3-4",
+        "note": "대체값은 0이 아니라 지정한 5다."
+      }
+    ]
   },
   {
     "id": "detail-18-1",
@@ -806,7 +1061,22 @@
       "테이블 필드 크기"
     ],
     "answer": 2,
-    "explanation": "버튼 클릭에 동작을 연결한다.",
-    "difficulty": "reasoning"
+    "explanation": "검색 버튼에 연결한 클릭 이벤트는 버튼을 누를 때 동작을 실행하도록 구성할 수 있다. 실제 검색 쿼리의 구현과 이벤트 연결은 별도다.",
+    "difficulty": "reasoning",
+    "choice_feedback": [
+      {
+        "code": "access.events.detail-18-3-1",
+        "note": "글꼴 속성은 표시 모양을 바꾸며 조회 실행 시점을 지정하지 않는다."
+      },
+      null,
+      {
+        "code": "access.events.detail-18-3-3",
+        "note": "보고서 그룹 바닥글은 보고서 표시 구역이다."
+      },
+      {
+        "code": "access.events.detail-18-3-4",
+        "note": "테이블 필드 크기는 저장 가능한 값의 범위와 관련된다."
+      }
+    ]
   }
 ]

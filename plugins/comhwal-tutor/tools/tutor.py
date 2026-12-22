@@ -519,7 +519,17 @@ class Tutor:
         if not bank:
             raise ValueError("No verified sample for topic/concept")
         last = {a["item"]: i for i, a in enumerate(s["attempts"])}
-        q = min(bank, key=lambda q: last.get(q["id"], -1))
+        # On a concept-specific retry, prefer a fresh annotated alternative
+        # over an equally fresh unannotated item. Do not repeat seen material
+        # merely to obtain feedback, or change the requested difficulty.
+        retry=False
+        if concept is not None:
+            concept_items={q["id"] for q in study_questions() if q["concept"]==concept}
+            previous=next((a for a in reversed(s["attempts"])
+                           if a["evidence"]=="original-quiz-key" and a["item"] in concept_items),None)
+            retry=bool(previous and (not previous["passed"] or previous["hints"]>0))
+        q = min(bank, key=lambda q: (last.get(q["id"], -1),
+                       0 if retry and q.get("choice_feedback") else 1))
         ident=uuid.uuid4().hex
         order=list(range(len(q["choices"])))
         random.Random(int(ident,16)).shuffle(order)

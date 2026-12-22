@@ -68,6 +68,8 @@ def create(grade, bank, ident, started, mode="mini"):
             items.append(dict(item=q["id"],topic=topic,concept=q.get("concept"),question=q["question"],
                               choices=[q["choices"][i] for i in order],
                               answer=order.index(q["answer"]-1)+1,explanation=q["explanation"]))
+            if "choice_feedback" in q:
+                items[-1]["choice_feedback"]=[q["choice_feedback"][i] for i in order]
     return dict(id=ident,kind="mock",topic="mock.theory",grade=grade,mode=mode,items=items,answers={},
                 started=started.isoformat(),
                 deadline=(started+timedelta(seconds=len(items)*SECONDS_PER_ITEM)).isoformat())
@@ -116,6 +118,11 @@ def finish(task, at):
             missed.append(dict(number=i+1,topic=q["topic"],question=q["question"],
                                selected=given,correct_choice=q["answer"],choices=q["choices"],
                                explanation=q["explanation"]))
+            # Expose only the selected distractor after the assessment closes.
+            if given is not None and q.get("choice_feedback"):
+                feedback=q["choice_feedback"][given-1]
+                if feedback is not None:
+                    missed[-1]["choice_feedback"]=feedback
     for b in breakdown.values():
         b["percent"]=round(100*b["correct"]/b["total"],2)
     total=len(task["items"])

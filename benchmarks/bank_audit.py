@@ -36,6 +36,7 @@ def run():
     coverage=Counter()
     detail_study=defaultdict(Counter)
     detail_assessment=Counter()
+    feedback_counts=Counter()
     for name in ("quiz.json","assessment.json","pilot-assessment.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","coverage-assessment.json","theory-detail-quiz.json","detail-assessment.json","revision-2027-quiz.json","full-assessment-extra.json"):
         rows=load(name)
         counts[name]=len(rows)
@@ -65,11 +66,18 @@ def run():
                 expanded[q["concept"]][q.get("difficulty")]+=1
             if name=="theory-contrast-quiz.json":
                 contrast[q["concept"]][q.get("difficulty")]+=1
-                feedback=q.get("choice_feedback",[])
-                if q.get("difficulty") not in ("applied","reasoning") or len(feedback)!=4 or feedback[q["answer"]-1] is not None:
-                    raise ValueError("Invalid contrast feedback alignment: "+q["id"])
+                if q.get("difficulty") not in ("applied","reasoning") or "choice_feedback" not in q:
+                    raise ValueError("Missing contrast feedback: "+q["id"])
+            required=(name=="theory-detail-quiz.json" and q.get("difficulty")=="reasoning") or name=="full-assessment-extra.json"
+            if required and "choice_feedback" not in q:
+                raise ValueError("Missing selected distractor feedback: "+q["id"])
+            if "choice_feedback" in q:
+                feedback=q["choice_feedback"]
+                if not isinstance(feedback,list) or len(feedback)!=4 or feedback[q["answer"]-1] is not None:
+                    raise ValueError("Invalid feedback alignment: "+q["id"])
+                feedback_counts[name]+=1
                 wrong=[v for i,v in enumerate(feedback,1) if i!=q["answer"]]
-                if any(not isinstance(v,dict) or set(v)!={"code","note"} or not v["code"].startswith(q["concept"]+".") or not v["note"].strip() for v in wrong) or len({v["code"] for v in wrong})!=3:
+                if any(not isinstance(v,dict) or set(v)!={"code","note"} or not isinstance(v["code"],str) or not v["code"].startswith(q["concept"]+".") or not isinstance(v["note"],str) or not v["note"].strip() for v in wrong) or len({v["code"] for v in wrong})!=3:
                     raise ValueError("Invalid contrast distractor: "+q["id"])
             if name=="theory-detail-quiz.json":
                 detail_study[q["concept"]][q.get("difficulty")]+=1
@@ -158,7 +166,7 @@ def run():
         mapped[topic].update(row["grades"])
     if dict(mapped)!=topics:
         raise ValueError("Missing curriculum topic/grade coverage")
-    return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
+    return dict(bank_counts=counts,feedback_counts=dict(feedback_counts),total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
                 calculated_answer_checks=calculated,diagnostic_scope=diagnostic_scope,revision_2027_skills=len(expected),internal_matrix_rows=len(matrix_ids),
                 internal_matrix_topics=len(mapped),
                 structural_checks_passed=True,concept_hint_count=sum(len(v) for v in hints.values()),semantic_certification=False,
