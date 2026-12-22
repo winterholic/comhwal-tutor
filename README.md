@@ -1,82 +1,76 @@
 # comhwal-tutor
-Claude Code 기반 컴퓨터활용능력 1·2급 적응형 개인 과외 플러그인. 한국어, Windows Office 우선, 학생은 질문에 답하고 직접 실습한다.
 
-**현재 상태: 0.1.0 개발용 프로토타입.** 필기 원본 문제 60개, 로컬 학습 기록, 교육 Skills, Excel 8개 주제의 구조 기반 실습 24종 및 별도 시연 파일, 읽기 전용 환경 점검 제공. 공식 전 범위 매핑, 실제 Office/Access 및 Computer Use 연동, 실기 종합 채점은 미완료. 합격을 보장하지 않는다.
+Claude Code에서 공부하는 한국어 컴퓨터활용능력 1·2급 적응형 개인 과외 플러그인. 학생이 직접 문제를 풀고 Excel/Access를 실습하며, 튜터는 답을 대신 입력하지 않고 설명·힌트·피드백·복습을 제공한다.
 
-## 개발 환경에서 시작
-Python 3.10 이상, Claude Code 설치 및 로그인 필요. 실습은 Microsoft Excel이 있는 Windows 권장.
-```sh
+**0.1.0 개발 프리뷰 · 정식 배포 보류.** 실제 Claude Code 및 데스크톱 Office 검증, 공식 출제기준 전체 대조, 학습 효과 검증이 끝나지 않았다. 합격 보장 또는 공식 시험 채점 도구가 아니다.
+
+## 무엇을 할 수 있나
+
+- 급수·필기/실기·시험일과 학습 가능 시간에 맞춘 학습 경로, 핵심 집중/표준 학습 및 간격 반복 복습.
+- 필기 개념 설명, 난이도별 원본 문제, 오답 교정, 단계별 힌트, 샘플 모의평가.
+- Excel 시연 파일과 별도 실습 파일 생성, 제한된 수식·값·워크북 구조 검사, 시간 제한 진단.
+- 1급 Access 공통 SQL 결과 검사 및 테이블·폼·보고서 등 직접 수행 가이드. 실제 ACCDB 자동 채점은 지원하지 않는다.
+- 학습 기록 로컬 저장, 진행 재개, 명시적인 상태 백업/복구, 평가 결과와 자기보고 증거 구분.
+
+## 개발 프리뷰 시작 (Windows)
+
+준비물: 신뢰할 수 있는 Git checkout, Windows PowerShell, Python 3.11 x64, 설치 및 로그인된 Claude Code, 실기용 데스크톱 Excel(1급은 Access도 필요). Claude 사용량과 Office 라이선스는 별도다. 초기에는 개발자 도움을 권장한다.
+
+```powershell
 git clone https://github.com/winterholic/comhwal-tutor.git
 cd comhwal-tutor
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-claude --plugin-dir ./plugins/comhwal-tutor
+.\scripts\student-windows.ps1 -Action Check
+.\scripts\student-windows.ps1 -Action Setup
+.\scripts\student-windows.ps1 -Action Start
 ```
-Claude Code에서 `/comhwal-tutor:start` 실행. 마켓플레이스 설치(개발 중, 실제 설치 검증 전): `/plugin marketplace add winterholic/comhwal-tutor`, `/plugin install comhwal-tutor@winterholic-education`.
 
-학습 폴더는 학생이 선택하며 플러그인 캐시와 분리한다. 개인 파일을 대상으로 조작하지 않는다. 실습은 복제된 파일에서 수행한다. Python CLI는 프로젝트 외부에서도 명시적 작업 폴더를 지정해 실행할 수 있다.
+Claude Code에서 `/comhwal-tutor:start`를 한 번 실행하고 대화로 학습을 시작한다. Check는 읽기 전용이고 Setup은 Claude를 호출하지 않는다. Start만 모델을 실행한다. 기본 학습 폴더는 홈 디렉터리 아래 `comhwal-learning`이며, 다른 위치를 쓸 경우 세 명령에 동일한 `-Workspace`를 지정한다. 업데이트 후에는 Setup을 다시 실행할 수 있다. 개인 Office 문서는 사용하지 않는다.
 
-## 설계
-- [제품/아키텍처](docs/architecture.md)
-- [작업 계획 및 검증 상태](docs/roadmap.md)
-- [출처 및 오픈소스 후보](docs/sources.md)
-- [교육 정책](plugins/comhwal-tutor/knowledge/pedagogy.md)
-- [커리큘럼](plugins/comhwal-tutor/knowledge/curriculum.json)
+- [학생용 시작 안내](docs/student-start.md) · [설치 상세](docs/windows-setup.md) · [오프라인 설치](docs/offline-install.md)
+- [실제 Windows 검증 체크리스트](docs/windows-acceptance.md) · [검증 결과 기록 양식](docs/acceptance-evidence.md)
 
-MIT. 공식 기출문제나 유료 교육 콘텐츠를 복제하지 않는다. 예제는 자체 제작한다.
+마켓플레이스 설치는 개발 중이며 실제 설치 성공은 검증되지 않았다. 전역 설정 변경이나 보안 정책 해제를 요구하지 않는다.
 
-## Research and benchmarks
-- [Upstream review](docs/upstream-review.md)
-- [Official exam source register](docs/exam-scope.md)
-- [Offline knowledge benchmark](benchmarks/README.md)
+## 콘텐츠와 검증 현황
 
-Office 환경 힌트: `python plugins/comhwal-tutor/tools/office_probe.py`. 실제 Office를 실행하지 않으며, Excel 구조 검사는 계산 결과·공식 시험 점수를 검증하지 않습니다.
+다음 수치는 2026-12-22 KST, [기준 커밋 1b7eaf1](https://github.com/winterholic/comhwal-tutor/commit/1b7eaf127cdd8650cf9c29ca3ff796370de285ce)의 [Windows/Linux CI](https://github.com/winterholic/comhwal-tutor/actions/runs/50926283757)에서 기록된 스냅샷이다. 최신 수치는 CI preflight-report.json을 확인한다.
 
-학습 추천: `next` 명령은 대기 중인 실습, 복습 예정일, 선수 학습, 신규 학습, 자동 채점 미지원 주제를 고려합니다. 샘플 숙련도를 시험 합격 가능성과 동일시하지 않습니다.
+| 항목 | 기준 스냅샷 |
+|---|---:|
+| 자체 필기 문항 (학습·평가 포함) | 540 |
+| 필기 개념 | 70 |
+| Excel 생성 실습 변형 | 98 |
+| 공통 SQL 실습 변형 | 9 |
+| 수동 Office 실습 가이드 | 21 |
+| 단계별 필기/실기 힌트 및 가이드 코칭 | 210 / 321 / 90 |
+| 자동화 테스트 | OS별 228 통과 |
 
-추가 오프라인 기능: `mock-start` / `mock-answer` / `mock-finish` (급수별 미니 필기 진단, 공식 점수 아님). `access-practice` / `submit-access-sql` (1급 CSV 가져오기 + 공통 SQL 결과 검사, 실제 ACCDB 검사 아님).
+2024–26년 외부 후보 자료의 함수 목록 기준으로 구조 검사형 실습에서 1급 133/137, 2급 82/82개 함수가 관찰됐다. 1급 나머지 네 배열 함수는 가이드로만 제공한다. 이는 공식 출제 범위, 실제 재계산 검증, 학생 숙련도 또는 합격률이 아니다. 2027–29 개편 관련 일부 보강은 잠정 범위로 분리된다.
 
-필기 개념 카드 14개, 개념별 오답 관찰 및 선택 훈련: `concepts`, `lesson --concept ID`, `quiz --topic TOPIC --concept ID`. `mock-start --mode extended`는 학습 문제은행을 공유하는 40/60문제 진단이며 독립 모의고사는 아닙니다.
+| 검증 | 상태 |
+|---|---|
+| Windows/Linux Python·MCP 자동화 | 기준 CI 통과 |
+| Windows 오프라인 Setup/Check | 기준 CI 통과 |
+| 실제 Claude 설치·모델 교육 평가 | 미실행 |
+| 실제 Excel/Access 네이티브 동작 | 미실행 |
+| 공식 출제기준 전체 대조 | 미완료 |
+| 실제 학생 파일럿 | 미실행 |
 
-## Windows 개발용 실행 준비
-[설치·실행 안내](docs/windows-setup.md) — 전용 Python 환경, 테스트 및 고정 작업 폴더를 사용하는 로컬 MCP 실행기. Claude 로그인 및 실제 Office 설치는 별도. [교육 품질 다중 턴 평가](benchmarks/tutor-eval.md)도 모델 실행 전 준비했습니다.
+## 개발자
 
-네이티브 Office 개발 검증: [Windows synthetic smoke](docs/native-office-gate.md). Excel 재계산·피벗 및 Access DAO 실험을 합성 자료로 수행하는 별도 스크립트이며 학생 답안 검사는 아닙니다.
+Python 3.11 환경과 고정 의존성 설치 방법은 [dependency lock](docs/dependency-lock.md)을 따른다. 실환경 확인 전에는 합성 자료와 portable 테스트를 사용한다.
 
-분리 평가 문제 30개: `mock-start --mode independent` (2급 20문제, 1급 30문제). 공개된 자체 제작 평가은행이며 반복 응시·유사 개념으로 인한 제한이 있습니다.
+```sh
+python -m unittest discover -s tests -v
+python scripts/preflight_report.py
+```
 
-Excel 실기 종합 진단: `practical-start` / `practical-submit --id ID --number N` / `practical-finish --id ID` (2급 5과제 25분, 1급 6과제 30분). 제출 시 구조 검사 결과를 고정하고 종료 후 공개. Access 및 공식 실기 배점은 미지원.
+- [아키텍처](docs/architecture.md) · [로드맵](docs/roadmap.md) · [커리큘럼](plugins/comhwal-tutor/knowledge/curriculum.json) · [학습 전략](docs/curriculum-strategy.md)
+- [공식 시험 범위 및 출처](docs/exam-scope.md) · [실기 범위](docs/practical-scope-gaps.md) · [출처/외부 후보](docs/sources.md)
+- [교육 정책](plugins/comhwal-tutor/knowledge/pedagogy.md) · [모델 비교 평가](benchmarks/tutor-eval.md) · [학생 파일럿](docs/student-pilot.md)
+- [자동 채점 감사](docs/grading-audit.md) · [데이터 안전](docs/data-safety.md) · [Office 검증](docs/native-office-gate.md) · [Claude 실행 전 감사](docs/pre-claude-audit.md)
+- [배포·검증 증거 기록](docs/acceptance-evidence.md) · [벤치마크](benchmarks/README.md)
 
-장기 학습 계획: `configure-study --minutes 45 --weekdays 1 3 5` / `study-plan`. Access SQL 6종 및 테이블·폼·보고서 수동 실습 가이드 3종 제공(실제 ACCDB 채점 아님).
+## 라이선스와 한계
 
-피벗·매크로·VBA 수동 실습 3종: `excel-guide --topic excel.pivot` 등. 매크로 실행이나 보안 설정 변경은 하지 않습니다. 복습 일정은 1/3/7/14/30일 간격으로 조정되며 공식 숙련도를 뜻하지 않습니다.
-
-수동 실습 자기보고: `report-guide --id ID --outcome needs-help --checks 1`. `learning-report`는 자동 채점, 공통 SQL, 자기보고, 최근 평가를 분리 집계합니다. 실제 Office 숙련도나 합격 가능성을 의미하지 않습니다.
-
-[학습 데이터 보호 및 복구](docs/data-safety.md): 로컬 작업 단위 잠금, 명시적 상태 백업·복구(CLI 전용). 실습 파일은 별도 전체 폴더 백업 필요.
-
-학생용 Windows 진입점: [시작 안내](docs/student-start.md). Check → Setup → Start로 분리하며 Start 전에는 Claude를 호출하지 않습니다.
-
-[자동 채점기 감사](docs/grading-audit.md): 수식·원본 값·외부 연결·SQL 경계 데이터 반례 검사 강화.
-
-교육 범위 보강: 자체 학습 문제 84개, 개념 카드 22종, 별도 평가 문제 30개. 2027년 AI 기초·윤리 항목은 공식 첨부파일 확인 전 잠정 보강으로 분리했습니다.
-
-MCP 컨텍스트 경량화: 최근 평가 3건씩과 집계만 전달하고, 완료한 평가의 오답·결과는 assessment_review로 필요한 만큼 조회합니다. 기존 로컬 기록 및 CLI 전체 결과는 유지합니다.
-
-[학생 파일럿 평가](docs/student-pilot.md): 별도 사전·사후 문제 44개, 동일 개념별 다른 문항, 급수·연도 필터와 기술적 점수 변화 비교. 총 자체 필기 문제 158개(학습 84, 일반 평가 30, 파일럿 44).
-
-[교육 품질 비교 평가](benchmarks/tutor-eval.md): 24개 시나리오, 기본 Claude/플러그인 비교용 자료 및 실제 관측 근거 기반 채점 도구. 모델 실행은 별도.
-
-[Claude 실행 전 감사 및 남은 검증 기준](docs/pre-claude-audit.md). 수동 실습 재개, Access 단계 추천, 개념 복습 추천 개선 및 오프라인 저장소·의존성 측정 추가.
-
-문항 점검: 158개 자체 문제의 구조 검증 및 정답·해설 검토, 일반 문제 선택지 셔플, 사전·사후 22개 세부 기술 쌍(v2). 공식 출제 범위와 난이도 동등성은 별도 검증 대상입니다.
-
-실기 및 MCP 경계 감사: 제한된 XLSX 스냅숏 검사, XML 복잡도 제한, SQL 실행 제한과 정렬 반례, 입력 타입 엄격 검사. 실제 Office 검증은 별도.
-
-[설치 재현성 및 의존성 잠금](docs/dependency-lock.md): Python 3.11 x64 고정 버전 환경, 설치 검증 표시, 시작 전 소스·의존성 확인. 패키지 파일 해시 및 라이선스 최종 심사는 별도.
-
-[난이도별 학습](docs/difficulty-progression.md): 기초 84문제, 응용·추론 44문제, 일반 평가 30문제, 사전·사후 44문제(총 202개). 기존 평가은행 유지, 난이도별 추천 및 선택 지원.
-
-[종합 실기](docs/integrated-practice.md): Excel 보고서형 4종 및 Access 복합 SQL 3종 추가, 급수별 선수 학습 추천. 기존 모의평가 구조는 유지합니다.
-
-[오프라인 설치 및 무결성 검사](docs/offline-install.md): 플랫폼별 wheel SHA-256 검증, 해시 기반 설치 및 라이선스 검토 증거 수집. 배포 승인과 별개.
+MIT. 예제는 자체 제작하며 공식 기출문제·유료 강의·실제 학습자 기록을 저장소에 복제하지 않는다. 외부 Office 도구는 자동 설치·등록하지 않는다. 실습 파일 구조 검사와 실제 Office 동작·공식 실기 배점은 구별한다. 플러그인 권한을 무제한으로 부여하지 않으며 학습 데이터는 명시적으로 선택한 로컬 작업공간에서 관리한다.
