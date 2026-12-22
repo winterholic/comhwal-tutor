@@ -5,8 +5,9 @@ from practical_skills import evidence as practical_evidence
 from practical_review import outstanding,paused_topics
 from theory_practice import outstanding as theory_transfer
 from access_lab import variant_evidence
+from context_view import session_summary
 
-def build_report(state,topics,day):
+def build_report(state,topics,day,concept_rows=()):
     rows=[]
     attempts=defaultdict(list)
     guides=defaultdict(list)
@@ -62,7 +63,18 @@ def build_report(state,topics,day):
             totals[k]+=row[k]
     review=outstanding(state,{t["id"] for t in topics})
     transfer=theory_transfer(state,{t["id"] for t in topics})
+    concepts=list(concept_rows)
+    theory_summary=dict(total=len(concepts),
+        ordinary_observed=sum(r["ordinary_distinct_seen"]>0 for r in concepts),
+        independent_basic=sum(r["difficulty_evidence"].get("basic")=="independent-pass" for r in concepts),
+        independent_applied=sum(r["difficulty_evidence"].get("applied")=="independent-pass" for r in concepts),
+        independent_reasoning=sum(r["difficulty_evidence"].get("reasoning")=="independent-pass" for r in concepts),
+        weak=sum(bool(r["needs_review"]) for r in concepts),
+        due=sum(bool(r.get("review_due") and r["review_due"]<=day) for r in concepts),
+        overdue=sum(bool(r.get("review_due") and r["review_due"]<day) for r in concepts))
     return dict(as_of=day,profile=state["profile"],topics=rows,totals=dict(totals),
+                study_activity=session_summary(state,day,{t["id"] for t in topics}),
+                theory_concepts=theory_summary,
                 practical_review=dict(total=len(review),items=review[:10],native_verified=False,
                                       paused_topics=paused_topics(state,day,{t["id"] for t in topics})),
                 theory_practice_review=dict(total=len(transfer),ready=sum(r["ready"] for r in transfer),
@@ -73,6 +85,7 @@ def build_report(state,topics,day):
                 practical_assessments=[{k:m[k] for k in ("id","kind","counts","total","finished","mode","planned_minutes","sections","portable_counts","manual_summary") if k in m} for m in state.get("practical_history",[])[-5:]],
                 pilot_comparison=compare(state),
                 latest_coverage=next(({k:m[k] for k in ("id","kind","correct","total","coverage_summary","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="coverage-v1"),None),
+                latest_independent_full=next(({k:m[k] for k in ("id","kind","correct","total","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="independent-full-v1"),None),
                 latest_detail_coverage=next(({k:m[k] for k in ("id","kind","correct","total","coverage_summary","assessment_bank","finished") if k in m} for m in reversed(state.get("mock_history",[])) if m.get("assessment_bank")=="detail-v1"),None),
                 official_readiness=False,native_office_verified=False,
                 note="자동 샘플 검사, 공통 SQL 검사, 학생 자기보고를 별도 집계. 공식 합격 가능성 또는 실제 Office 숙련도를 뜻하지 않음.")

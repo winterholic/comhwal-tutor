@@ -187,6 +187,7 @@ class Tutor:
                     result["next_theory_practice"]=active[0]
         if compact:
             result.update(cv.recent_history(s))
+            result["study_activity"]=cv.session_summary(s,today().isoformat(),allowed)
         else:
             result.update(mock_history=[{k:v for k,v in m.items() if k!="missed"} for m in s.get("mock_history",[])],
                           practical_history=[{k:v for k,v in m.items() if k!="items"} for m in s.get("practical_history",[])],
@@ -316,7 +317,9 @@ class Tutor:
     @locked
     def learning_report(self):
         s=self.read()
-        return build_report(s,eligible(s),today().isoformat())
+        if s["pending"] and s["pending"]["kind"] in ("mock","practical-mock"):
+            raise ValueError("Finish current assessment before reviewing learning history")
+        return build_report(s,eligible(s),today().isoformat(),self._concept_view(s) if s["profile"]["phase"]!="practical" else [])
 
     @locked
     def backup_state(self):

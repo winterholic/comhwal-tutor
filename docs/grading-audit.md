@@ -15,3 +15,5 @@ Use one bounded byte snapshot for archive validation and openpyxl parsing, rejec
 
 ## Null aggregate and formula feedback follow-up
 Variant 7 now tests both a stored SQL NULL score and a missing score record in a group. COUNT(score) and COUNT(score-row key) no longer pass the same seven fixtures. Other SQL tasks and fixture counts unchanged. Workbook grading distinguishes unverified formula structure from a literal/text/missing formula with localized guidance, no private expected formula disclosed. Expanded narrow structural equivalence only; native Excel/Access verification remains false.
+
+SQLite COUNT(rowid alias) follow-up: regression exposed an authorizer callback (READ, Scores, empty column, db=None, source=None) after legitimate main-schema reads. Allow only this columnless callback for an allowlisted table already read in the same statement; actual table access and columns still restricted, no external schema or functions. Preserve fixture discrimination and regression; CI pending.

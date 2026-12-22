@@ -1,4 +1,6 @@
 """Bounded model-facing views. Full history remains in local state and CLI."""
+from datetime import date,timedelta
+
 RECENT=3
 MAX_PAGE=10
 THEORY_FIELDS=("id","grade","kind","correct","total","percent","subjects","answered","expired","finished","official_score","note","coverage_summary","assessment_bank")
@@ -23,6 +25,52 @@ def unreported_guides(state):
                 recent[g["topic"]]["confirmed_count"]=len(g["checkpoint_checks"])
                 recent[g["topic"]]["check_count"]=g["check_count"]
     return list(recent.values())
+
+def session_summary(state,day,eligible_topics):
+    """Small, read-only study activity snapshot; no time or mastery inference."""
+    current=date.fromisoformat(day)
+    start=current-timedelta(days=6)
+    allowed=set(eligible_topics)
+    counts=dict(theory=0,excel=0,portable_sql=0,guided_reports=0)
+    kinds={"original-quiz-key":"theory","limited-workbook-structure":"excel",
+           "portable-common-sql":"portable_sql"}
+    days=set()
+    last=None
+    def observed(value):
+        nonlocal last
+        try:
+            d=date.fromisoformat(value)
+        except (TypeError,ValueError):
+            return None
+        if d.isoformat()!=value or d>current:
+            return None
+        if last is None or d>last:
+            last=d
+        if d>=start:
+            days.add(d)
+        return d
+    for a in state["attempts"]:
+        kind=kinds.get(a.get("evidence"))
+        if a.get("topic") not in allowed or kind is None:
+            continue
+        d=observed(a.get("day"))
+        if d is not None and d>=start:
+            counts[kind]+=1
+    for g in state.get("guides",{}).values():
+        if g.get("topic") not in allowed or "outcome" not in g:
+            continue
+        d=observed(g.get("day"))
+        if d is not None and d>=start:
+            counts["guided_reports"]+=1
+    pending=state.get("pending")
+    # Metadata only: no answer, path, private rubric, or assessment notes.
+    continuation=({"action":"resume-pending","kind":pending["kind"],"topic":pending["topic"]}
+                  if pending else {"action":"next-activity"})
+    return dict(last_recorded_study_day=last.isoformat() if last else None,
+                days_since_recorded_study=(current-last).days if last else None,
+                recent_7_days=dict(from_day=start.isoformat(),to_day=day,active_days=len(days),**counts),
+                continuation=continuation,actual_minutes_measured=False)
+
 
 def recent_history(state):
     theory=state.get("mock_history",[])

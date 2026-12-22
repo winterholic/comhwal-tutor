@@ -212,9 +212,15 @@ def evaluate_one(sql,data,variant):
         def auth(action,a,b,db,source):
             if action==sqlite3.SQLITE_SELECT:
                 return sqlite3.SQLITE_OK
-            if action==sqlite3.SQLITE_READ and db=="main" and (a or "").lower() in allowed:
-                if (b or "").lower() in allowed[a.lower()] or b=="":
-                    read_tables.add(a.lower())
+            if action==sqlite3.SQLITE_READ and (a or "").lower() in allowed:
+                table=a.lower()
+                if db=="main" and ((b or "").lower() in allowed[table] or b==""):
+                    read_tables.add(table)
+                    return sqlite3.SQLITE_OK
+                # SQLite may emit an additional columnless READ with db=None
+                # for COUNT on a rowid alias. Permit only a known table already
+                # authorized through a real main-schema read in this statement.
+                if db is None and b=="" and source is None and table in read_tables:
                     return sqlite3.SQLITE_OK
             if action==sqlite3.SQLITE_FUNCTION and (b or "").lower() in {"sum","count","avg","min","max"}:
                 return sqlite3.SQLITE_OK
