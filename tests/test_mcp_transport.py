@@ -105,7 +105,8 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(r["mastery_updated"])
                 exam=await call(c,"mock_start",mode="mini")
                 for name,args in (("hint",{"task_id":exam["id"],"level":1}),
-                                  ("guide_coach",{"guide_id":g["guide_id"]})):
+                                  ("guide_coach",{"guide_id":g["guide_id"]}),
+                                  ("learning_report",{})):
                     self.assertTrue((await c.call_tool(name,args)).is_error)
                 r=await call(c,"mock_finish",task_id=exam["id"])
                 self.assertFalse(r["official_score"])
@@ -117,6 +118,10 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(report["totals"]["independent_correct"],1)
                 self.assertEqual(report["totals"]["portable_attempts"],1)
                 self.assertEqual(report["totals"]["guided_completed"],1)
+                self.assertEqual(report["study_activity"]["recent_7_days"]["theory"],1)
+                self.assertEqual(report["study_activity"]["recent_7_days"]["excel"],1)
+                self.assertEqual(report["study_activity"]["recent_7_days"]["portable_sql"],1)
+                self.assertEqual(report["study_activity"]["recent_7_days"]["guided_reports"],1)
                 self.assertFalse(report["native_office_verified"])
                 self.assertFalse(report["official_readiness"])
 

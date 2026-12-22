@@ -17,6 +17,6 @@ For the simplified student entry point see [student-start.md](student-start.md).
 
 See [dependency lock](dependency-lock.md). Start requires a current successful Setup marker and exact dependency versions.
 
-Optional hash-checked offline Setup: see [offline installation](offline-install.md). CI exercises the Setup and Check scripts without launching Claude or Office.
+Optional hash-checked offline Setup: see [offline installation](offline-install.md). CI exercises Setup and Check, plus a stubbed launcher contract (arguments, working directory, MCP config cleanup, missing readiness marker, state preservation). No real Claude or Office is launched.
 
 Before the first real-machine trial, use [Windows acceptance checklist](windows-acceptance.md). The CI preflight inventory summarizes static coverage and instruction sizes, not actual model/native execution.

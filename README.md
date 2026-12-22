@@ -7,10 +7,10 @@ Claude Code에서 공부하는 한국어 컴퓨터활용능력 1·2급 적응형
 ## 무엇을 할 수 있나
 
 - 급수·필기/실기·시험일과 학습 가능 시간에 맞춘 학습 경로, 핵심 집중/표준 학습 및 간격 반복 복습.
-- 필기 개념 설명, 난이도별 원본 문제, 오답 교정, 단계별 힌트, 샘플 모의평가.
+- 필기 개념 설명, 난이도별 원본 문제, 선택지별 오답 교정, 단계별 힌트, 학습용 및 별도 문제은행 기반 종합평가.
 - Excel 시연 파일과 별도 실습 파일 생성, 제한된 수식·값·워크북 구조 검사, 시간 제한 진단.
 - 1급 Access 공통 SQL 결과 검사 및 테이블·폼·보고서 등 직접 수행 가이드. 실제 ACCDB 자동 채점은 지원하지 않는다.
-- 학습 기록 로컬 저장, 진행 재개, 명시적인 상태 백업/복구, 평가 결과와 자기보고 증거 구분.
+- 학습 기록 로컬 저장, 진행 재개, 최근 7일 학습 활동 및 개념별 증거 리포트, 명시적인 상태 백업/복구.
 
 ## 개발 프리뷰 시작 (Windows)
 
@@ -33,24 +33,25 @@ Claude Code에서 `/comhwal-tutor:start`를 한 번 실행하고 대화로 학�
 
 ## 콘텐츠와 검증 현황
 
-다음 수치는 2026-12-22 KST, [기준 커밋 1b7eaf1](https://github.com/winterholic/comhwal-tutor/commit/1b7eaf127cdd8650cf9c29ca3ff796370de285ce)의 [Windows/Linux CI](https://github.com/winterholic/comhwal-tutor/actions/runs/50926283757)에서 기록된 스냅샷이다. 최신 수치는 CI preflight-report.json을 확인한다.
+다음 수치는 2026-12-22 KST, [기준 커밋 105e462](https://github.com/winterholic/comhwal-tutor/commit/105e4627a4b238d952b7c74ca71469ce220472e9)의 [CI](https://github.com/winterholic/comhwal-tutor/actions/runs/50939048644)에서 Linux 통과가 확인된 시점의 스냅샷이다. Windows 결과와 최신 커밋의 테스트·preflight-report.json은 CI에서 확인한다.
 
 | 항목 | 기준 스냅샷 |
 |---|---:|
-| 자체 필기 문항 (학습·평가 포함) | 540 |
+| 자체 필기 문항 (학습·평가 포함) | 552 |
+| 독립 계산·논리 정답 검증 | 127 |
 | 필기 개념 | 70 |
 | Excel 생성 실습 변형 | 98 |
 | 공통 SQL 실습 변형 | 9 |
 | 수동 Office 실습 가이드 | 21 |
 | 단계별 필기/실기 힌트 및 가이드 코칭 | 210 / 321 / 90 |
-| 자동화 테스트 | OS별 228 통과 |
+| 자동화 테스트 | Linux 251 통과 (기준 CI) |
 
 2024–26년 외부 후보 자료의 함수 목록 기준으로 구조 검사형 실습에서 1급 133/137, 2급 82/82개 함수가 관찰됐다. 1급 나머지 네 배열 함수는 가이드로만 제공한다. 이는 공식 출제 범위, 실제 재계산 검증, 학생 숙련도 또는 합격률이 아니다. 2027–29 개편 관련 일부 보강은 잠정 범위로 분리된다.
 
 | 검증 | 상태 |
 |---|---|
-| Windows/Linux Python·MCP 자동화 | 기준 CI 통과 |
-| Windows 오프라인 Setup/Check | 기준 CI 통과 |
+| Linux Python·MCP 자동화 | 기준 CI 통과 |
+| Windows Python·MCP 및 오프라인 Setup/Check | 최신 CI 결과 확인 필요; 이전 성공 기록 있음 |
 | 실제 Claude 설치·모델 교육 평가 | 미실행 |
 | 실제 Excel/Access 네이티브 동작 | 미실행 |
 | 공식 출제기준 전체 대조 | 미완료 |
