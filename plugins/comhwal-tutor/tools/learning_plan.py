@@ -41,6 +41,22 @@ PREREQUISITES = {
     "access.integrated": ("access.query","access.form","access.report"),
 }
 
+def final_review_window(profile,day):
+    """Last two configured study days before exam; no review-date mutation."""
+    prefs=profile.get("study_preferences") or {}
+    weekdays=prefs.get("weekdays",[])
+    exam=profile.get("exam_date")
+    if not weekdays or not exam:
+        return False
+    current=date.fromisoformat(day)
+    remaining=(date.fromisoformat(exam)-current).days
+    if not 0<remaining<=14 or current.isoweekday() not in weekdays:
+        return False
+    study_days=sum((current+timedelta(days=i)).isoweekday() in weekdays
+                   for i in range(remaining))
+    return 0<study_days<=2
+
+
 def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=()):
     topics=status["topics"]
     progress={t["id"]:t.get("progress",{}) for t in topics}
@@ -75,8 +91,17 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
     scheduled_topics={r["topic"] for r in concept_rows+paused if "review_due" in r}
     concept_due=[r for r in concept_rows if r["topic"] in status["available_quiz"]
                  and r.get("review_due") and r["review_due"]<=day and unlocked(r["topic"])]
+    final_window=final_review_window(status.get("profile",{}),day)
+    core=[r for r in concept_rows+paused if r.get("study_priority","core")=="core"]
+    # A review-heavy split must not crowd out first-pass core checks.
+    core_applied=bool(core) and all(r.get("difficulty_evidence",{}).get("applied")=="independent-pass"
+                                  for r in core)
     def concept_review():
-        row=min(concept_due,key=lambda r:(r["review_due"],not r.get("needs_review",False),r["id"]))
+        if final_window:
+            row=min(concept_due,key=lambda r:(not r.get("needs_review",False),
+                    r.get("study_priority","core")!="core",r["review_due"],r["id"]))
+        else:
+            row=min(concept_due,key=lambda r:(r["review_due"],not r.get("needs_review",False),r["id"]))
         tier=row["suggested_difficulty"]
         evidence=row.get("difficulty_evidence",{})
         # A due check can simultaneously cover an unfinished tier. Only use
@@ -89,8 +114,13 @@ def recommend(status, day, concept_rows=(), practical_rows=(), portable_rows=())
     # With a configured study plan, alternate due checks with available
     # first-pass work. Never drop due dates or pretend the backlog is cleared.
     balance=bool(status.get("profile",{}).get("study_preferences"))
-    review_share_reached=(balance and activity["due_attempts"]>0
-                          and 2*activity["due_attempts"]>=activity["attempts"]+1)
+    # Once every retained core concept has an applied pass, spend up to
+    # two of three slots on due reviews in the final study window. This is
+    # a soft scheduling heuristic, not a measured time/retention target.
+    review_share_reached=(balance and activity["due_attempts"]>0 and
+        (3*activity["due_attempts"]>=2*(activity["attempts"]+1)
+         if final_window and core_applied else
+         2*activity["due_attempts"]>=activity["attempts"]+1))
     if concept_due and not review_share_reached:
         return concept_review()
     due=[t for t in status["due"] if t in supported and t not in scheduled_topics and unlocked(t) and can_auto(t)]

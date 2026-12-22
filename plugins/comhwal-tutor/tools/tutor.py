@@ -143,6 +143,9 @@ class Tutor:
             result["due"]=[t for t in result["due"] if t not in result["available_quiz"]]
             result["due"]=sorted(set(result["due"])|{r["topic"] for r in due_concepts})
             result["concept_review"]=dict(scheduled=len(dated),due=len(due_concepts),
+                overdue=sum(r["review_due"]<current for r in due_concepts),
+                due_today=sum(r["review_due"]==current for r in due_concepts),
+                weak_due=sum(bool(r.get("needs_review")) for r in due_concepts),
                 next_due=min((r["review_due"] for r in dated),default=None),
                 today=daily_review_activity(concepts,current))
             if s["profile"].get("study_preferences"):

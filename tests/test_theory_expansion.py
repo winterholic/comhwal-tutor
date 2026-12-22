@@ -59,14 +59,19 @@ class TheoryExpansionTests(unittest.TestCase):
             self.assertIn("computer.multimedia",{r["id"] for r in focus_rows(t.concept_status(),{"mode":"focused"})})
             self.assertEqual(len(focus_rows(rows,{"mode":"standard"})),len(rows))
 
-    def test_baseline_assessments_unchanged(self):
+    def test_separate_assessments_unchanged_and_shared_expanded(self):
         with tempfile.TemporaryDirectory() as tmp:
             t=Tutor(tmp)
             t.init(1,"theory","2027-01-01")
             for mode,n in (("extended",60),("independent",30),("pilot-pre",22),("pilot-post",22)):
                 q=t.mock_start(mode)
                 self.assertEqual(q["total"],n)
-                self.assertFalse(any(x["item"].startswith("expansion-") for x in t.read()["pending"]["items"]))
+                items=t.read()["pending"]["items"]
+                if mode=="extended":
+                    self.assertTrue(any(x["item"].startswith(("expansion-","contrast-","transfer-","detail-")) for x in items))
+                else:
+                    prefix="assessment-" if mode=="independent" else mode+"-"
+                    self.assertTrue(all(x["item"].startswith(prefix) for x in items))
                 t.mock_finish(q["id"])
 
 
