@@ -98,18 +98,9 @@ def build_guided_object(path,card):
                                   encoding="utf-8-sig")
 
 
-def build(path,variant,seed):
+def question_for(variant):
     if variant not in VARIANTS:
         raise ValueError("Unknown SQL task")
-    path=Path(path)
-    path.mkdir(parents=True,exist_ok=False)
-    data=fixture(seed)
-    for table,headers in (("Students",("StudentID","StudentName","ClassCode")),
-                          ("Scores",("StudentID","Score"))):
-        with (path/(table+".csv")).open("w",encoding="utf-8-sig",newline="") as f:
-            w=csv.writer(f)
-            w.writerow(headers)
-            w.writerows(data[table])
     if variant==1:
         question=("Students와 Scores를 StudentID로 내부 조인하고 Score가 70 이상인 학생의 "
                   "StudentID, StudentName, Score를 이 순서로 조회하세요. StudentID 오름차순으로 정렬하세요.")
@@ -130,6 +121,22 @@ def build(path,variant,seed):
         question="두 테이블 내부 조인 후 점수 60 이상인 행만 대상으로 반별 인원수와 평균을 계산하세요. 평균 75 이상인 반의 ClassCode, 인원수, 평균 순서로 반환하고 평균 내림차순, ClassCode 오름차순 정렬."
     else:
         question="두 테이블 내부 조인 후 점수가 있는 학생이 2명 이상인 반의 ClassCode, 최저 점수, 최고 점수, 점수 합계를 반환하세요. 합계 내림차순, ClassCode 오름차순 정렬."
+    return question
+
+
+def build(path,variant,seed):
+    if variant not in VARIANTS:
+        raise ValueError("Unknown SQL task")
+    path=Path(path)
+    path.mkdir(parents=True,exist_ok=False)
+    data=fixture(seed)
+    for table,headers in (("Students",("StudentID","StudentName","ClassCode")),
+                          ("Scores",("StudentID","Score"))):
+        with (path/(table+".csv")).open("w",encoding="utf-8-sig",newline="") as f:
+            w=csv.writer(f)
+            w.writerow(headers)
+            w.writerows(data[table])
+    question=question_for(variant)
     (path/"README.txt").write_text(
         "Access 새 빈 데이터베이스를 만든 뒤 두 CSV를 각각 Students, Scores 테이블로 가져오세요.\n"
         "첫 행은 필드명입니다. StudentID와 Score는 정수, StudentName과 ClassCode는 짧은 텍스트로 지정하세요.\n"

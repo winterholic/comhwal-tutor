@@ -1,5 +1,6 @@
 """Timed Excel-only practice assessment. Structural evidence, not official exam scoring."""
 import random
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 import excel_practice as xp
@@ -24,8 +25,8 @@ FULL_BLUEPRINT={
     1:(("basic","excel.basic-layout",(1,2,3,4)),
        ("basic","excel.presentation-advanced",(1,2)),
        ("calculation","excel.references",(1,2)),
-       ("calculation","excel.advanced",(1,2,3,4,5,6)),
-       ("calculation","excel.function-library",tuple(range(1,13))),
+       ("calculation","excel.advanced",xp.variants("excel.advanced")),
+       ("calculation","excel.function-library",xp.variants("excel.function-library")),
        ("calculation","excel.calculation-toolbox",tuple(range(1,9))),
        ("analysis","excel.data-cleaning",(1,2,3,4)),
        ("analysis","excel.sort",(1,2)),
@@ -38,20 +39,46 @@ ACCESS_LIMITATIONS=("csv-import-required","separate-from-excel","portable-select
                     "manual-objects-self-report-only","no-native-accdb-inspection","no-native-macro-vba")
 
 
-def create_access(grade,ident,inside,now):
+def exposures(history,grade):
+    """Count prior completed-form exposures, not passes or mastery."""
+    counts=Counter()
+    for report in history:
+        if report.get("grade")!=grade:
+            continue
+        for row in report.get("items",[]):
+            variant=row.get("variant")
+            topic=row.get("topic")
+            if type(variant) is int and isinstance(topic,str):
+                counts[topic,variant]+=1
+    return counts
+
+
+def choose_variant(topic,variants,counts,rng,first=None):
+    minimum=min(counts[topic,v] for v in variants)
+    candidates=[v for v in variants if counts[topic,v]==minimum]
+    # Keep initial Access form compatible with earlier sample documentation.
+    selected=first if minimum==0 and first in candidates else rng.choice(candidates)
+    counts[topic,selected]+=1
+    return selected
+
+
+def create_access(grade,ident,inside,now,history=()):
     if grade!=1:
         raise ValueError("Access diagnostic is grade 1 only")
     rng=random.Random(int(ident,16))
     seed=rng.getrandbits(64)
     relative=f"practical-exams/{ident}/access"
     path=inside(relative)
-    first=al.build(path,1,seed)
+    counts=exposures(history,grade)
+    first_variant=choose_variant("access.query",al.TOPIC_VARIANTS["access.query"],counts,rng,first=1)
+    second_variant=choose_variant("access.integrated",al.TOPIC_VARIANTS["access.integrated"],counts,rng,first=7)
+    first=al.build(path,first_variant,seed)
     specs=(
         ("table","access.table","manual",
          "Students 및 Scores CSV를 새 연습용 Access DB로 가져오세요. StudentID와 Score는 정수, 이름과 반은 짧은 텍스트로 지정하고 각 StudentID를 기본 키로 설정하세요. 관계 및 참조 무결성을 설정하세요.",None),
-        ("query","access.query","portable-sql",first["question"],1),
+        ("query","access.query","portable-sql",first["question"],first_variant),
         ("query","access.integrated","portable-sql",
-         "Students 기준 왼쪽 외부 조인으로 반별 전체 학생 수와 점수가 있는 학생 수를 계산하세요. 점수가 없는 학생만 있는 반도 포함하고 ClassCode, 전체 인원, 점수 있는 인원 순서로 반환하세요. ClassCode 오름차순 정렬.",7),
+         al.question_for(second_variant),second_variant),
         ("form","access.form","manual",
          "Students를 원본으로 폼 frmStudents를 만들고 StudentID, StudentName, ClassCode 필드의 연결 컨트롤을 배치하세요. 레코드 탐색으로 현재 레코드의 표시가 달라지는지 확인하세요.",None),
         ("report","access.report","manual",
@@ -74,9 +101,9 @@ def create_access(grade,ident,inside,now):
                 deadline=(started+timedelta(minutes=45)).isoformat())
 
 
-def create(grade,ident,inside,now,mode="sample"):
+def create(grade,ident,inside,now,mode="sample",history=()):
     if mode=="full-access":
-        return create_access(grade,ident,inside,now)
+        return create_access(grade,ident,inside,now,history)
     if mode not in ("sample","full-excel"):
         raise ValueError("Unsupported practical diagnostic mode")
     full=mode=="full-excel"
@@ -85,8 +112,9 @@ def create(grade,ident,inside,now,mode="sample"):
         ("sample",topic,xp.variants(topic)) for topic in BLUEPRINT[grade])
     rng=random.Random(int(ident,16))
     items=[]
+    counts=exposures(history,grade)
     for i,(section,topic,variants) in enumerate(blueprint,1):
-        variant=rng.choice(variants)
+        variant=choose_variant(topic,variants,counts,rng)
         relative=f"practical-exams/{ident}/{i:02d}.xlsx"
         path=inside(relative)
         if path.exists():

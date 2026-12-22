@@ -36,8 +36,11 @@ def outstanding(state,eligible_topics=None):
             evidence,item_id=key
             if item.get("evidence")!=evidence:
                 continue
+            failed_checks=sorted({c["kind"] for c in item.get("checks",[])
+                                  if c.get("status")=="fail" and isinstance(c.get("kind"),str)})
             observations[(topic,evidence,item_id)]=dict(topic=topic,variant=variant,evidence=evidence,
-                assessment_id=report["id"],number=item["number"],marker=marker,failed=item["verdict"]=="fail")
+                assessment_id=report["id"],number=item["number"],marker=marker,failed=item["verdict"]=="fail",
+                failed_check_kinds=failed_checks[:8])
     result=[]
     for key,row in observations.items():
         if row["failed"] and passed.get(key,-1)<row["marker"]:

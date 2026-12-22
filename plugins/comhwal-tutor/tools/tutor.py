@@ -404,6 +404,7 @@ class Tutor:
                 result=dict(action="practice" if r["topic"] in view["available_practice"] else "access-practice",
                             topic=r["topic"],reason="practical-diagnostic-review",
                             suggested_variant=r["variant"],assessment_id=r["assessment_id"],
+                            failed_check_kinds=r.get("failed_check_kinds",[]),
                             manual_topics=result["manual_topics"])
             elif status.get("next_theory_practice") and result.get("reason") not in ("coverage-diagnostic-review","concept-due-review"):
                 r=status["next_theory_practice"]
@@ -765,7 +766,7 @@ class Tutor:
             raise ValueError("Practical diagnostic outside selected phase")
         if s["pending"]:
             raise ValueError("Finish or abandon current task first")
-        task=pe.create(s["profile"]["grade"],uuid.uuid4().hex,self.inside,me.now,mode)
+        task=pe.create(s["profile"]["grade"],uuid.uuid4().hex,self.inside,me.now,mode,history=s.get("practical_history",[]))
         s["pending"]=task
         save_json(self.state_path,s)
         return self.public_task(task)
