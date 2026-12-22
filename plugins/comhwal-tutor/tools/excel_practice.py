@@ -1287,7 +1287,17 @@ def inspect(path, task):
                 status="pass" if chart_matches(ws,check) else "fail"
             else:
                 raise ValueError("Unsupported rubric")
-            results.append(dict(kind=kind,target=cell or check.get("ref") or check.get("prop") or "chart",status=status))
+            result=dict(kind=kind,target=cell or check.get("ref") or check.get("prop") or "chart",status=status)
+            # Explain the verification boundary without revealing the private
+            # accepted formula, required value or hidden fixture.
+            if kind=="formula" and status!="pass":
+                if status=="unverified":
+                    result["reason"]="formula-structure-unverified"
+                    result["guidance"]="수식은 입력되었지만 지원하는 구조와 일치하는지 확인되지 않았습니다. 함수, 참조 범위, 고정 참조와 조건을 확인하세요. 정답 여부는 아직 판정하지 않습니다."
+                else:
+                    result["reason"]="formula-required"
+                    result["guidance"]="해당 셀에는 계산 수식이 필요합니다. 결과값을 직접 입력하거나 수식을 텍스트로 입력하지 않았는지 확인하세요."
+            results.append(result)
         return results
     finally:
         wb.close()

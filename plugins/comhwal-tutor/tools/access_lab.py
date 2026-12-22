@@ -256,6 +256,11 @@ def grade(sql,task):
             {"Students":[(11,"가","B"),(12,"나","B"),(21,"다","A"),(22,"라","A"),(31,"마","C"),(32,"바","C")],
              "Scores":[(11,75),(12,75),(21,60),(22,90),(31,74)]}
         ]
+    if task["variant"]==7:
+        # Distinguish a stored NULL score from a missing score row.
+        # Keep the fixture count stable and leave other variants unchanged.
+        datasets[-1]={"Students":[(11,"가","B"),(12,"나","B"),(21,"다","A"),(22,"라","A"),(31,"마","C"),(32,"바","C")],
+                      "Scores":[(11,75),(12,75),(21,60),(22,90),(31,None)]}
     checks=[evaluate_one(sql,data,task["variant"]) for data in datasets]
     if None in checks:
         return {"passed":None,"evidence":"unsupported-sql","note":"지원하지 않는 문법 또는 안전 제한; 실제 Access에서 확인 필요."}

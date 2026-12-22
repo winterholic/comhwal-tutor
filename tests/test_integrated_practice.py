@@ -75,6 +75,17 @@ class IntegratedPracticeTests(unittest.TestCase):
         for n,sql in wrong.items():
             self.assertFalse(al.grade(sql,{"variant":n,"seed":42})["passed"])
 
+    def test_null_score_not_same_as_missing_score_record(self):
+        correct=SQL[7]
+        wrong=correct.replace("COUNT(Scores.Score)","COUNT(Scores.StudentID)")
+        for seed in (42,99):
+            task={"variant":7,"seed":seed}
+            self.assertTrue(al.grade(correct,task)["passed"])
+            result=al.grade(wrong,task)
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["fixtures_total"],7)
+            self.assertEqual(result["fixtures_passed"],6)
+
     def test_portable_integrated_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             t=Tutor(tmp)

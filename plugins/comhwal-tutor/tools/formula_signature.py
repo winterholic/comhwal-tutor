@@ -26,7 +26,7 @@ FUNCTIONS = {
     "SUM": None, "AVERAGE": None, "MAX": None, "COUNTIF": (2,),
     "SUMIF": (2,3), "IF": (3,), "VLOOKUP": (4,), "INDEX": (2,),
     "MATCH": (3,), "LEFT": (2,), "DATE": (3,), "IFERROR": (2,),
-    "COUNTIFS": (4,), "SUMIFS": (5,), "RANK.EQ": (3,), "_XLFN.RANK.EQ": (3,),
+    "COUNTIFS": (4,), "SUMIFS": (5,), "RANK.EQ": (2,3), "_XLFN.RANK.EQ": (2,3),
     "ROUND": (2,), "ROUNDUP": (2,), "ROUNDDOWN": (2,), "INT": (1,), "MOD": (2,),
     "RIGHT": (2,), "MID": (3,), "LEN": (1,), "AND": (2,), "OR": (2,),
     "COUNT": None, "COUNTA": None, "MIN": None, "LARGE": (2,), "SMALL": (2,),
@@ -35,7 +35,7 @@ FUNCTIONS = {
     "DSUM": (3,), "DCOUNT": (3,), "SUBSTITUTE": (3,),
     "AVERAGEIFS": (5,), "DAVERAGE": (3,), "DMAX": (3,), "DMIN": (3,), "DCOUNTA": (3,),
     "CHOOSE": (4,), "DAYS": (2,), "_XLFN.DAYS": (2,), "EDATE": (2,), "EOMONTH": (2,),
-    "XLOOKUP": (4,5), "_XLFN.XLOOKUP": (4,5), "XMATCH": (2,3), "_XLFN.XMATCH": (2,3),
+    "XLOOKUP": (4,5,6), "_XLFN.XLOOKUP": (4,5,6), "XMATCH": (2,3,4), "_XLFN.XMATCH": (2,3,4),
     "ISNUMBER": (1,), "PMT": (3,4,5),
     "MEDIAN": (1,), "MODE.SNGL": (1,), "STDEV.S": (1,), "VAR.S": (1,),
     "_XLFN.MODE.SNGL": (1,), "_XLFN.STDEV.S": (1,), "_XLFN.VAR.S": (1,),
@@ -81,8 +81,23 @@ def tokenize(formula):
     return tokens
 
 
+def column_number(col):
+    result=0
+    for ch in col:
+        result=result*26+ord(ch)-ord("A")+1
+    return result
+
+
+def column_name(n):
+    result=""
+    while n:
+        n,digit=divmod(n-1,26)
+        result=chr(ord("A")+digit)+result
+    return result
+
+
 def expand_refs(args):
-    """Preserve order, multiplicity and anchor style, only vertical ranges."""
+    """Preserve order, multiplicity and anchors for one-dimensional ranges."""
     result=[]
     for arg in args:
         if arg[0]=="ref":
@@ -90,13 +105,22 @@ def expand_refs(args):
         elif arg[0]=="range":
             start,end=arg[1].split(":")
             a,b=REF_PARTS.fullmatch(start),REF_PARTS.fullmatch(end)
-            if not a or not b or a.groups()[:3]!=b.groups()[:3]:
+            if not a or not b or a[1]!=b[1] or a[3]!=b[3]:
                 return None
-            first,last=int(a[4]),int(b[4])
-            if last<first or last-first+1>MAX_EXPANDED_REFS-len(result):
+            if a[2]==b[2]:
+                first,last=int(a[4]),int(b[4])
+                if last<first or last-first+1>MAX_EXPANDED_REFS-len(result):
+                    return None
+                prefix="".join(a.groups()[:3])
+                result.extend(("ref",prefix+str(row)) for row in range(first,last+1))
+            elif a[4]==b[4]:
+                first,last=column_number(a[2]),column_number(b[2])
+                if last>16384 or last<first or last-first+1>MAX_EXPANDED_REFS-len(result):
+                    return None
+                suffix=a[3]+a[4]
+                result.extend(("ref",a[1]+column_name(col)+suffix) for col in range(first,last+1))
+            else:
                 return None
-            prefix="".join(a.groups()[:3])
-            result.extend(("ref",prefix+str(row)) for row in range(first,last+1))
         else:
             return None
         if len(result)>MAX_EXPANDED_REFS:
@@ -105,18 +129,29 @@ def expand_refs(args):
 
 
 def call_signature(name,args):
+    if name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS",
+                "_XLFN.MODE.SNGL","_XLFN.STDEV.S","_XLFN.VAR.S","_XLFN.CONCAT",
+                "_XLFN.IFS","_XLFN.SWITCH","_XLFN.PERCENTILE.INC"):
+        name=name.removeprefix("_XLFN.")
     if name in ("SUM","AVERAGE","MAX"):
         refs=expand_refs(args)
         if refs is not None:
             args=refs
-    elif name in ("VLOOKUP","HLOOKUP") and args[3]==("bool","FALSE"):
+    elif name in ("VLOOKUP","HLOOKUP") and args[3] in (("bool","FALSE"),("call","FALSE",())):
         args=(*args[:3],("number","0"))
     elif name=="SUMIF" and len(args)==3 and args[0]==args[2] and args[0][0] in ("ref","range"):
         args=args[:2]
-    elif name in ("_XLFN.RANK.EQ","_XLFN.XLOOKUP","_XLFN.XMATCH","_XLFN.DAYS",
-                    "_XLFN.MODE.SNGL","_XLFN.STDEV.S","_XLFN.VAR.S","_XLFN.CONCAT",
-                    "_XLFN.IFS","_XLFN.SWITCH","_XLFN.PERCENTILE.INC"):
-        name=name.removeprefix("_XLFN.")
+    elif name=="RANK.EQ" and len(args)==2:
+        # Default descending order is identical to explicit order 0.
+        args=(*args,("number","0"))
+    elif name in ("XLOOKUP","XMATCH"):
+        # Exact match and first-to-last search are documented defaults.
+        # Preserve the explicit not-found argument of XLOOKUP.
+        match_arity=5 if name=="XLOOKUP" else 3
+        if len(args)==match_arity-1:
+            args=(*args,("number","0"))
+        if len(args)==match_arity:
+            args=(*args,("number","1"))
     return ("call",name,args)
 
 

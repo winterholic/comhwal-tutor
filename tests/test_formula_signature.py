@@ -28,6 +28,30 @@ class FormulaSignatureTests(unittest.TestCase):
             with self.subTest(actual=actual):
                 self.assertTrue(equivalent(actual,[expected]))
 
+    def test_horizontal_range_and_explicit_defaults(self):
+        pairs=[
+            ("=SUM(Y2,Z2,AA2:AB2)","=SUM(Y2:AB2)"),
+            ("=AVERAGE($B$2,$C$2:$D$2)","=AVERAGE($B$2:$D$2)"),
+            ("=MAX(B2,C2)","=MAX(B2:C2)"),
+            ("=RANK.EQ(B2,$B$2:$B$6)","=RANK.EQ(B2,$B$2:$B$6,0)"),
+            ("=_xlfn.XMATCH(E3,$A$2:$A$5,0,1)","=XMATCH(E3,$A$2:$A$5)"),
+            ('=XLOOKUP(E3,A2:A5,C2:C5,"없음",0,1)','=XLOOKUP(E3,A2:A5,C2:C5,"없음")'),
+            ("=HLOOKUP(B4,B1:E2,2,FALSE())","=HLOOKUP(B4,B1:E2,2,0)"),
+        ]
+        for actual,expected in pairs:
+            with self.subTest(actual=actual):
+                self.assertTrue(equivalent(actual,[expected]))
+        for actual,expected in [
+            ("=SUM(B2,$C2,D2)","=SUM(B2:D2)"),
+            ("=SUM(D2,C2,B2)","=SUM(B2:D2)"),
+            ("=SUM(B2:C3)","=SUM(B2,C2,B3,C3)"),
+            ("=RANK.EQ(B2,$B$2:$B$6,1)","=RANK.EQ(B2,$B$2:$B$6)"),
+            ("=XMATCH(E3,A2:A5,0,-1)","=XMATCH(E3,A2:A5)"),
+            ('=XLOOKUP(E3,A2:A5,C2:C5,"다름",0,1)','=XLOOKUP(E3,A2:A5,C2:C5,"없음")'),
+            ("=HLOOKUP(B4,B1:E2,2,TRUE())","=HLOOKUP(B4,B1:E2,2,0)"),
+        ]:
+            self.assertFalse(equivalent(actual,[expected]),actual)
+
     def test_non_equivalence_guards(self):
         cases=[
             ("=SUM(B2 B3)","=SUM(B2,B3)"),
