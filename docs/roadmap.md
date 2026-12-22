@@ -180,3 +180,5 @@ No public release or claimed production readiness before gates pass.
 - [ ] Obtain official PDF rows and map by edition/grade/phase; independently audit content gaps.
 - [ ] Run actual paired model evaluation (development then holdout), learner pilot and release artifact/license/security review. Keep unsupported native grading off.
 These are the current priorities, not additional speculative feature work. Earlier entries are historical. No public release approval.
+
+- [x] Recovered third-party 2027 detailed criteria as HTML transcription (not PDF bytes); separate attachment mirror listing discovered. Added 12 grouped candidate coverage leads mapped to local topics and explicit gaps, source status recorded. No official mapping or runtime changes. Actual Windows/Claude/Office not accessible in current environment; real-machine handoff remains next gate.

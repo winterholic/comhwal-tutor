@@ -22,6 +22,14 @@
     {
       "url": "https://www.nugunapass.com/community/computer-skills-exam-criteria",
       "status": "secondary-comparison-grade-2-not-primary-pdf"
+    },
+    {
+      "url": "https://www.scribd.com/document/1099359518/%EC%BB%B4%ED%93%A8%ED%84%B0%ED%99%9C%EC%9A%A9%EB%8A%A5%EB%A0%A5-%EC%B6%9C%EC%A0%9C%EA%B8%B0%EC%A4%80-2027-2029-pdf",
+      "status": "third-party-html-transcription-inspected-not-official-pdf"
+    },
+    {
+      "url": "https://www.comcbt.com/xe/anne/10215444",
+      "status": "third-party-attachment-list-download-not-verified"
     }
   ],
   "candidate_areas": [
@@ -187,6 +195,26 @@
         "official_pdf_page": null
       }
     ],
-    "remaining": "Verify the three official attachments, including ICT term list and Office/scoring; no full scope or frequency claim."
+    "remaining": "Verify the three official attachments, including ICT term list and Office/scoring; no full scope or frequency claim.",
+    "candidate_detail_review": {
+      "status": "partial-candidate-text-comparison",
+      "source_url": "https://www.scribd.com/document/1099359518/%EC%BB%B4%ED%93%A8%ED%84%B0%ED%99%9C%EC%9A%A9%EB%8A%A5%EB%A0%A5-%EC%B6%9C%EC%A0%9C%EA%B8%B0%EC%A4%80-2027-2029-pdf",
+      "official_bytes_verified": false,
+      "candidate_page_labels": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17
+      ],
+      "mapping": "docs/scope-2027-candidate-review.md",
+      "official_pdf_page": null
+    }
   }
 }
