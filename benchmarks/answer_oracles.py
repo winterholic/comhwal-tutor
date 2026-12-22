@@ -14,10 +14,37 @@ def round_decimal(value,places,mode):
     return str(Decimal(value).quantize(Decimal(1).scaleb(-places),rounding=mode))
 
 
+def shift_ref(col,row,dx,dy,fixed_col=False,fixed_row=False):
+    # The transcribed exercises here stay within single-letter columns.
+    return "="+("$" if fixed_col else "")+chr(ord(col)+(0 if fixed_col else dx))+("$" if fixed_row else "")+str(row+(0 if fixed_row else dy))
+
+
 def expected_answers():
     # Each expression represents the independently transcribed question data.
     # Strings denote the exact expected public choice, not its position.
     return {
+        "computer-20":str(int("1010",2)),
+        "excel-09":shift_ref("A",2,0,1),
+        "excel-10":shift_ref("A",3,1,1,fixed_col=True),
+        "excel-16":str(0),  # IFERROR(1/0,0): zero divisor returns fallback
+        "assessment-09":str(2**16),
+        "assessment-11":shift_ref("B",2,1,1,fixed_row=True),
+        "assessment-12":shift_ref("B",2,1,1,fixed_col=True),
+        "assessment-13":str(sum([3,7,2])),
+        "assessment-14":str(False or True).upper(),
+        "assessment-15":str(len([2,5,9])),
+        "pilot-pre-05":str(32//8),
+        "pilot-post-05":str(48//8),
+        "pilot-pre-09":shift_ref("A",1,1,1,fixed_row=True),
+        "pilot-post-09":shift_ref("C",2,2,1,fixed_row=True),
+        "pilot-pre-10":str(10 if 4>5 else 20),
+        "pilot-post-10":str(30 if 7>=7 else 40),
+        "pilot-pre-12":f"{Decimal('0.375')*100:.1f}%",
+        "pilot-post-12":f"{Decimal('0.248')*100:.1f}%",
+        "pilot-pre-14":chr(ord("B")+2-1)+"열",
+        "pilot-post-14":chr(ord("D")+3-1)+"열",
+        "pilot-pre-15":"KOR2027"[-4:],
+        "pilot-post-15":"ITEM-042"[-3:],
         "excel-04":"합격" if 8>=10 else "재시험",
         "excel-11":str(sum([2,4,6])//3),
         "excel-12":str(max(3,9,5)),

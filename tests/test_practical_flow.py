@@ -17,6 +17,7 @@ class PracticalFlowTests(unittest.TestCase):
                             "unfinished_guides","missing_theory_targets","paused_topics"):
                     self.assertEqual(r[key],[],r)
                 self.assertEqual(r["family_independent"],r["family_total"],r)
+                self.assertEqual(r["family_total"],68 if r["grade"]==1 else 46,r)
                 self.assertFalse(r["official_readiness"])
                 self.assertFalse(r["native_office_verified"])
                 self.assertEqual(r["practical_topics"],41 if r["grade"]==1 else 24)

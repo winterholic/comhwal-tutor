@@ -10,6 +10,30 @@ SECONDS_PER_ITEM=60
 def now():
     return datetime.now(timezone.utc)
 
+def diverse_sample(candidates,count,rng):
+    """Sample concepts without repetition until all available concepts appear.
+
+    Within each concept, randomly choose a distinct item. Repeat only when
+    the requested subject length exceeds its available concept count.
+    """
+    groups={}
+    for q in candidates:
+        groups.setdefault(q.get("concept") or q["id"],[]).append(q)
+    for group in groups.values():
+        rng.shuffle(group)
+    selected=[]
+    while len(selected)<count:
+        active=[group for group in groups.values() if group]
+        if not active:
+            raise ValueError("Insufficient distinct questions")
+        rng.shuffle(active)
+        for group in active:
+            selected.append(group.pop())
+            if len(selected)==count:
+                break
+    return selected
+
+
 def create(grade, bank, ident, started, mode="mini"):
     if mode not in ("mini","extended","independent","pilot-pre","pilot-post","coverage","coverage-core","coverage-detail"):
         raise ValueError("Unsupported diagnostic mode")
@@ -35,7 +59,9 @@ def create(grade, bank, ident, started, mode="mini"):
             count=per_subject
         if len({q["id"] for q in candidates})<count:
             raise ValueError("Insufficient distinct questions")
-        for q in rng.sample(candidates,count):
+        selected=(diverse_sample(candidates,count,rng) if mode in ("mini","extended")
+                  else rng.sample(candidates,count))
+        for q in selected:
             # Freeze selected items so later bank updates cannot alter a running exam.
             order=list(range(len(q["choices"])))
             rng.shuffle(order)

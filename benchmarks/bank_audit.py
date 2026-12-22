@@ -115,6 +115,28 @@ def run():
         raise ValueError("2027 supplemental scope mismatch")
     from answer_oracles import verify_answers
     calculated=verify_answers(items)
+    # Compare the actual bank pools, not just question counts. Independent and
+    # pilot banks are intentionally fixed historical samples, not full coverage.
+    study_names=["quiz.json","application-quiz.json","theory-expansion-quiz.json","theory-contrast-quiz.json","theory-detail-quiz.json","revision-2027-quiz.json"]
+    study=[q for name in study_names for q in load(name)]
+    independent=load("assessment.json")
+    diagnostic_scope={}
+    topic_grades={t["id"]:set(t["grades"]) for t in curriculum["topics"]}
+    for edition in sorted(editions):
+        for grade in (1,2):
+            eligible={cid for cid,c in cards.items() if grade in topic_grades[c["topic"]]
+                      and edition in c.get("editions",editions)}
+            def available(bank):
+                return {q["concept"] for q in bank if q["concept"] in eligible
+                        and edition in q.get("editions",editions)}
+            sampled=available(study)
+            if sampled!=eligible:
+                raise ValueError("Incomplete shared diagnostic pool")
+            separate=available(independent)
+            diagnostic_scope[f"{edition}/grade-{grade}"]=dict(
+                eligible_concepts=len(eligible),shared_pool_concepts=len(sampled),
+                independent_bank_concepts=len(separate),
+                independent_bank_missing=sorted(eligible-separate))
     # Validate internal curriculum coverage, never claim official mapping.
     matrix=load("coverage-matrix.json")
     topics={t["id"]:set(t["grades"]) for t in curriculum["topics"]}
@@ -133,7 +155,7 @@ def run():
     if dict(mapped)!=topics:
         raise ValueError("Missing curriculum topic/grade coverage")
     return dict(bank_counts=counts,total=len(ids),pilot_pairs=len(pairs),concepts=len(cards),
-                calculated_answer_checks=calculated,revision_2027_skills=len(expected),internal_matrix_rows=len(matrix_ids),
+                calculated_answer_checks=calculated,diagnostic_scope=diagnostic_scope,revision_2027_skills=len(expected),internal_matrix_rows=len(matrix_ids),
                 internal_matrix_topics=len(mapped),
                 structural_checks_passed=True,concept_hint_count=sum(len(v) for v in hints.values()),semantic_certification=False,
                 difficulty_calibrated=False,official_scope_verified=False,model_calls=0)

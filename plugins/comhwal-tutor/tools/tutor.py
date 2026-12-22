@@ -708,7 +708,8 @@ class Tutor:
             bank_file="detail-assessment.json"
         else:
             bank_file="assessment.json" if mode=="independent" else "quiz.json"
-        task=me.create(s["profile"]["grade"],edition_items(load_json(ROOT/"knowledge"/bank_file),s),uuid.uuid4().hex,me.now(),mode=mode)
+        bank=study_questions() if mode in ("mini","extended") else load_json(ROOT/"knowledge"/bank_file)
+        task=me.create(s["profile"]["grade"],edition_items(bank,s),uuid.uuid4().hex,me.now(),mode=mode)
         if mode in ("coverage","coverage-core","coverage-detail"):
             task["attempts_at_start"]=len(s["attempts"])
         if mode in ("pilot-pre","pilot-post"):

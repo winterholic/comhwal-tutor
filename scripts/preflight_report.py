@@ -70,6 +70,7 @@ def report():
                     theory_hints=sum(map(len,concept_hints().values())),
                     practical_hints=sum(len(levels) for v in practical.values() for levels in v.values()),
                     guide_coaching=sum(map(len,guide_map.values()))),
+                diagnostic_scope=bank["diagnostic_scope"],
                 prompt_bytes=prompt,static_inventory_passed=True,
                 candidate_function_inventory=dict(source=functions["source"],official_pdf_byte_match=False,
                     edition_2027_verified=False,grades=function_summary),
