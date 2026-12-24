@@ -182,3 +182,5 @@ No public release or claimed production readiness before gates pass.
 These are the current priorities, not additional speculative feature work. Earlier entries are historical. No public release approval.
 
 - [x] Recovered third-party 2027 detailed criteria as HTML transcription (not PDF bytes); separate attachment mirror listing discovered. Added 12 grouped candidate coverage leads mapped to local topics and explicit gaps, source status recorded. No official mapping or runtime changes. Actual Windows/Claude/Office not accessible in current environment; real-machine handoff remains next gate.
+
+- 2026-12-24 portable scope check: rotate the existing two validation and two print-layout variants into the full-Excel basic slots on repeat forms, retaining original first form, sample mode, form lengths/time limits, private frozen rubrics and no mastery update. Preflight reports the separate alternative pools; no native Office/Claude run or official scoring/mapping claim. Portable regression evidence recorded separately.
