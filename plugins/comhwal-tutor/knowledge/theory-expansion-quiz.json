@@ -1489,7 +1489,7 @@
     "topic": "access.theory",
     "concept": "access.null",
     "difficulty": "reasoning",
-    "question": "같은 세 행에서 AVG(Score)와 COUNT(*)는?",
+    "question": "점수(Score)가 0, Null, 80인 세 행에서 AVG(Score)와 COUNT(*)는?",
     "choices": [
       "40과 2",
       "40과 3",
