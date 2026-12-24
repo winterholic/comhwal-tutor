@@ -32,6 +32,13 @@ FULL_BLUEPRINT={
        ("analysis","excel.sort",(1,2)),
        ("chart","excel.presentation-advanced",(3,4))),
 }
+# Both grade levels already have original structural validation and print
+# exercises. Rotate them through the existing two basic slots on repeat
+# full forms instead of adding time/tasks or treating the criteria as scored.
+FULL_SLOT_ALTERNATIVES={
+    ("basic","excel.basic-layout"): (("excel.validation",xp.variants("excel.validation")),),
+    ("basic","excel.presentation-advanced"): (("excel.print-layout",xp.variants("excel.print-layout")),),
+}
 FULL_LIMITATIONS=("separate-workbooks","no-native-recalculation","no-native-menu-verification",
                   "no-native-macro-vba","no-native-pivot-what-if-array","no-access-assessment")
 
@@ -60,6 +67,17 @@ def choose_variant(topic,variants,counts,rng,first=None):
     selected=first if minimum==0 and first in candidates else rng.choice(candidates)
     counts[topic,selected]+=1
     return selected
+
+
+def choose_full_slot(section,topic,variants,counts,rng):
+    """Rotate least-exposed basic topic, then least-exposed variant.
+
+    Counts are completed-form exposures, including unsubmitted forms, not
+    mastery. Stable tie preference retains the original first form.
+    """
+    options=((topic,variants),)+FULL_SLOT_ALTERNATIVES.get((section,topic),())
+    chosen,pool=min(options,key=lambda option:sum(counts[option[0],v] for v in option[1]))
+    return chosen,choose_variant(chosen,pool,counts,rng)
 
 
 def create_access(grade,ident,inside,now,history=()):
@@ -114,7 +132,10 @@ def create(grade,ident,inside,now,mode="sample",history=()):
     items=[]
     counts=exposures(history,grade)
     for i,(section,topic,variants) in enumerate(blueprint,1):
-        variant=choose_variant(topic,variants,counts,rng)
+        if full:
+            topic,variant=choose_full_slot(section,topic,variants,counts,rng)
+        else:
+            variant=choose_variant(topic,variants,counts,rng)
         relative=f"practical-exams/{ident}/{i:02d}.xlsx"
         path=inside(relative)
         if path.exists():

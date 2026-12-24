@@ -14,7 +14,7 @@ from bank_audit import run as audit_bank
 from function_scope_audit import run as audit_functions
 from teaching_support import concept_hints,practical_hints
 from guide_coaching import registry as coaching
-from practical_exam import FULL_BLUEPRINT
+from practical_exam import FULL_BLUEPRINT,FULL_SLOT_ALTERNATIVES
 import excel_practice as xp
 import access_lab as al
 
@@ -75,6 +75,10 @@ def report():
                 feedback_annotated_questions=bank["feedback_counts"],
                 practical_full_excel_pools={str(g):{f"{section}/{topic}":len(variants)
                     for section,topic,variants in blueprint} for g,blueprint in FULL_BLUEPRINT.items()},
+                practical_full_excel_alternate_pools={str(g):{
+                    f"{section}/{topic}":{candidate:len(variants) for candidate,variants in FULL_SLOT_ALTERNATIVES[(section,topic)]}
+                    for section,topic,_ in blueprint if (section,topic) in FULL_SLOT_ALTERNATIVES}
+                    for g,blueprint in FULL_BLUEPRINT.items()},
                 prompt_bytes=prompt,static_inventory_passed=True,
                 candidate_function_inventory=dict(source=functions["source"],official_pdf_byte_match=False,
                     edition_2027_verified=False,grades=function_summary),
