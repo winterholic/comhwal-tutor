@@ -8,6 +8,8 @@ from decimal import Decimal, ROUND_HALF_UP, ROUND_UP, ROUND_DOWN
 from math import floor
 from datetime import date
 from ipaddress import ip_interface
+import sqlite3
+from contextlib import closing
 
 
 def round_decimal(value,places,mode):
@@ -19,10 +21,44 @@ def shift_ref(col,row,dx,dy,fixed_col=False,fixed_row=False):
     return "="+("$" if fixed_col else "")+chr(ord(col)+(0 if fixed_col else dx))+("$" if fixed_row else "")+str(row+(0 if fixed_row else dy))
 
 
+def division_or_fallback(numerator, denominator, fallback):
+    try:
+        return str(numerator/denominator)
+    except ZeroDivisionError:
+        return fallback
+
+
+def portable_sql_answers():
+    # Independent transcribed fixtures, limited to common SQL semantics.
+    # SQLite is not a substitute for native Microsoft Access verification.
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE scores(group_name TEXT, score INTEGER)")
+        db.executemany("INSERT INTO scores VALUES (?,?)",[("A",60),("A",80),("B",50),("B",60)])
+        groups=db.execute("SELECT group_name FROM scores GROUP BY group_name HAVING AVG(score)>=70 ORDER BY group_name").fetchall()
+        db.execute("DELETE FROM scores")
+        db.executemany("INSERT INTO scores VALUES (?,?)",[("A",0),("A",None),("A",80)])
+        avg,count=db.execute("SELECT AVG(score),COUNT(*) FROM scores").fetchone()
+        db.execute("DELETE FROM scores")
+        db.executemany("INSERT INTO scores VALUES (?,?)",[("A",59),("A",60),("A",75),("A",90)])
+        values=db.execute("SELECT score FROM scores WHERE score>=60 AND score<90 ORDER BY score").fetchall()
+    return {
+        "reasoning-18": ",".join(row[0]+"반" for row in groups)+"만",
+        "expansion-25-4": f"{avg:g}과 {count}",
+        "coverage-45": ",".join(str(row[0]) for row in values),
+    }
+
+
 def expected_answers():
     # Each expression represents the independently transcribed question data.
     # Strings denote the exact expected public choice, not its position.
     return {
+        **portable_sql_answers(),
+        "computer-18":str((256).bit_length()-1),
+        "applied-05":str(int("11001010",2)),
+        "applied-11":division_or_fallback(12,0,"확인"),
+        "contrast-11":shift_ref("B",2,2,2,fixed_row=True)+"+"+shift_ref("C",4,2,2,fixed_col=True)[1:],
+        "transfer-06":shift_ref("A",4,2,3)+"*$B$2",
+        "detail-10-2":str(date(2027,1,4).isoweekday()),
         "full-assessment-05":format(int("1110",2)&int("0011",2),"04b"),
         "full-assessment-06":f"{12*8//24}초",
         "full-assessment-07":"=F$2+$B7",
