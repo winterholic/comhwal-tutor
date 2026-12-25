@@ -48,10 +48,186 @@ def portable_sql_answers():
     }
 
 
+def portable_reference_answers():
+    # Exact A1-reference copy semantics, via the already-pinned openpyxl
+    # translator. This is not formula evaluation or native Excel execution.
+    from openpyxl.formula.translate import Translator
+    from openpyxl.utils.cell import range_boundaries, get_column_letter
+
+    def translated(formula, origin, destination):
+        return Translator(formula, origin=origin).translate_formula(destination)
+
+    def row_reference(scope, column, suffix=""):
+        # A row-based conditional rule keeps the tested column fixed and
+        # advances the row independently of every cell in the applied range.
+        # Check the complete rectangle, not just the anchor formula.
+        min_col, min_row, max_col, max_row = range_boundaries(scope)
+        formula = f"=${column}{min_row}{suffix}"
+        origin = f"{get_column_letter(min_col)}{min_row}"
+        for row in range(min_row, max_row + 1):
+            for col in range(min_col, max_col + 1):
+                if translated(formula, origin, f"{get_column_letter(col)}{row}") != f"=${column}{row}{suffix}":
+                    raise ValueError("Conditional formula did not track its intended row")
+        return formula
+
+    row_rule = row_reference("A2:C6", "B", ">=70")
+    target_row = 3
+    target_value = 70
+    if translated(row_rule, "A2", f"C{target_row}") != f"=$B{target_row}>=70" or not target_value >= 70:
+        raise ValueError("Conditional boundary example failed")
+    fixed_checks = {translated("=$B$2>=70", "A2", f"{col}{row}")
+                    for row in range(2, 7) for col in "ABC"}
+    if fixed_checks != {"=$B$2>=70"}:
+        raise ValueError("Absolute conditional reference changed")
+    return {
+        "applied-09": translated("=B4*$F$2", "D4", "F6"),
+        "reasoning-09": translated("=$A3*B$2", "C3", "E6"),
+        "coverage-06": translated("=$B$3+C5", "E5", "F7"),
+        "coverage-33": translated("=A$2+$C3", "B3", "C5"),
+        "transfer-33": translated("=$B3*C$2", "C3", "E6"),
+        "expansion-11-3": translated("=A$1", "B2", "D5"),
+        "expansion-11-4": translated("=$A3*B$2", "C3", "D4"),
+        "expansion-17-2": row_reference("A2:C6", "B")[1:],
+        "expansion-17-3": f"{target_row}행의 적용 범위가 조건을 만족",
+        "expansion-17-4": "모든 셀이 B2만 검사한다",
+        "contrast-17": row_reference("A2:D8", "D", ">=100"),
+        "coverage-39": row_reference("B2:E6", "E", "=0"),
+        "transfer-39": row_reference("C3:E9", "B", ">$F$1"),
+    }
+
+
+def portable_relational_answers():
+    # SQLite exercises common relational/SQL semantics on fresh, transcribed
+    # fixtures. PK components are explicitly NOT NULL to match the question
+    # premise; SQLite's default composite PK has different NULL behavior.
+    # No claims about actual Access UI, functions, or query dialect.
+    from fnmatch import fnmatchcase
+
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        if db.execute("PRAGMA foreign_keys").fetchone() != (1,):
+            raise ValueError("Foreign-key checks unavailable")
+        db.execute("CREATE TABLE customers(id INTEGER PRIMARY KEY)")
+        db.execute("CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id))")
+        db.execute("INSERT INTO customers VALUES (7)")
+        db.executemany("INSERT INTO orders VALUES (?,7)", [(1,), (2,), (3,)])
+        repeated = db.execute("SELECT COUNT(*) FROM orders WHERE customer_id=7").fetchone()[0]
+        if repeated != 3:
+            raise ValueError("Repeated foreign-key fixture failed")
+
+        def accepted(statement, parameters):
+            try:
+                db.execute(statement, parameters)
+                return True
+            except sqlite3.IntegrityError:
+                return False
+
+        if accepted("INSERT INTO orders VALUES (?,?)", (4, 9)):
+            raise ValueError("Missing parent was accepted")
+        if db.execute("SELECT COUNT(*) FROM orders").fetchone() != (3,):
+            raise ValueError("FK rejection changed rows")
+        db.execute("CREATE TABLE products(id INTEGER PRIMARY KEY)")
+        db.execute("INSERT INTO products VALUES (1)")
+        if accepted("INSERT INTO products VALUES (?)", (1,)):
+            raise ValueError("Duplicate primary key was accepted")
+        db.execute("CREATE TABLE results(student INTEGER NOT NULL, subject TEXT NOT NULL, PRIMARY KEY(student,subject))")
+        db.execute("INSERT INTO results VALUES (1,'A')")
+        allowed_keys = [(student, subject) for student, subject in [(None, "B"), (1, None), (1, "B"), (1, "A")]
+                        if accepted("INSERT INTO results VALUES (?,?)", (student, subject))]
+        if len(allowed_keys) != 1:
+            raise ValueError("Composite-key options did not have one valid result")
+        db.execute("CREATE TABLE grades(score INTEGER NOT NULL DEFAULT 0 CHECK(score BETWEEN 0 AND 100))")
+        allowed_grades = [value for value in (100, 101, -1, None)
+                          if accepted("INSERT INTO grades VALUES (?)", (value,))]
+        if len(allowed_grades) != 1:
+            raise ValueError("Score-boundary options did not have one valid result")
+
+        db.execute("CREATE TABLE students(id INTEGER PRIMARY KEY)")
+        db.execute("CREATE TABLE scores(student_id INTEGER, score INTEGER)")
+        db.executemany("INSERT INTO students VALUES (?)", [(1,), (2,), (3,), (4,)])
+        # The question specifies which pupils have scores, not their score
+        # numbers. Chosen observed values distinguish absent rows from zero.
+        db.executemany("INSERT INTO scores VALUES (?,?)", [(1, 80), (3, 0)])
+        joined = db.execute("SELECT students.id, scores.score FROM students LEFT JOIN scores ON students.id=scores.student_id ORDER BY students.id").fetchall()
+        if [row[0] for row in joined if row[1] is None] != [2, 4] or len(joined) != 4:
+            raise ValueError("LEFT JOIN did not preserve unmatched pupils as NULL")
+        filtered = db.execute("SELECT students.id FROM students LEFT JOIN scores ON students.id=scores.student_id WHERE scores.score>=70 ORDER BY students.id").fetchall()
+        if filtered != [(1,)]:
+            raise ValueError("WHERE comparison did not exclude NULL and zero")
+        db.execute("CREATE TABLE classes(class_code TEXT, score INTEGER)")
+
+        def select(values, condition):
+            db.execute("DELETE FROM classes")
+            db.executemany("INSERT INTO classes VALUES (?,?)", values)
+            return db.execute("SELECT class_code,score FROM classes WHERE " + condition + " ORDER BY class_code,score").fetchall()
+
+        or_and = select([("A",80),("B",79),("C",90)], "(class_code='A' OR class_code='B') AND score>=80")
+        not_c = select([("A",80),("B",70),("C",90)], "score>=80 AND class_code<>'C'")
+        boundary = select([("A",69),("A",70),("B",90)], "class_code='A' AND score>=70")
+        # The four choices explicitly supply these candidate records; AND
+        # within each criterion row, OR across the two rows.
+        advanced = select([("A",75),("A",85),("B",85),("B",95)], "(class_code='A' AND score>=80) OR (class_code='B' AND score>=90)")
+        seoul = select([("서울",69),("서울",70),("수원",95)], "class_code='서울' AND score>=70")
+
+    def once(values, formatter):
+        if len(values) != 1:
+            raise ValueError("Expected one result from transcribed fixture")
+        return formatter(*values[0])
+
+    # For these simple, explicitly ANSI-89 wildcard patterns, ? and * match
+    # the same single-character and arbitrary-string patterns in fnmatch.
+    # No claim about full Access LIKE dialect or collation behavior.
+    wildcard_one = [v for v in ("BA", "AB", "A", "ABC") if fnmatchcase(v, "A?")]
+    wildcard_prefix = [v for v in ("서울강남", "경기서울", "부산", "서 울") if fnmatchcase(v, "서울*")]
+    if len(wildcard_one) != 1 or len(wildcard_prefix) != 1:
+        raise ValueError("Wildcard fixtures do not identify one answer")
+    return {
+        "applied-17": "같은 값이 세 주문에 반복될 수 있다",
+        "reasoning-17": "유효한 부모 키가 없어 입력이 거부된다",
+        "transfer-11": "고유성 위반으로 제한된다",
+        "detail-13-3": once(allowed_keys, lambda student, subject: f"({student},{subject})"),
+        "expansion-26-4": str(allowed_grades[0]),
+        "contrast-22": "Null",
+        "expansion-22-4": "제외된다",
+        "contrast-23": once(or_and, lambda group, score: f"{group}반 {score}점"),
+        "transfer-45": once(not_c, lambda group, score: f"{group}반 {score}"),
+        "expansion-23-3": once(boundary, lambda group, score: f"{group}반 {score}"),
+        "transfer-40": "과 ".join(f"{group} {score}점" for group, score in advanced),
+        "expansion-18-3": once(seoul, lambda region, score: f"{region} {score}"),
+        "detail-14-3": wildcard_one[0],
+        "detail-14-4": wildcard_prefix[0],
+    }
+
+
+def portable_numeric_answers():
+    from ipaddress import ip_address
+    if ip_interface("192.168.1.5/24").network == ip_interface("192.168.2.8/24").network:
+        raise ValueError("Distinct network fixture unexpectedly matched")
+    return {
+        "reasoning-05": f"{(Decimal(800)-Decimal(200))/Decimal(800)*100:.0f}%",
+        "coverage-31": f"{200*100*24//8}바이트",
+        "transfer-05": f"{8000//8}바이트",
+        "transfer-31": f"{400*200*32//8}바이트",
+        "expansion-09-3": f"{1000*1000*24//8:,}바이트",
+        "detail-06-4": "다른 서브넷으로 전달할 라우팅 경로",
+        "computer-06": f"{ip_address('192.0.2.1').max_prefixlen}비트",
+        "computer-15": f"{ip_address('2001:db8::1').max_prefixlen}비트",
+        "excel-13": str(all((True, False))).upper(),
+    }
+
+
+def additional_expected_answers():
+    parts = (portable_reference_answers(), portable_relational_answers(), portable_numeric_answers())
+    result = {key: value for part in parts for key, value in part.items()}
+    if len(result) != sum(map(len, parts)):
+        raise ValueError("Duplicate additional oracle ID")
+    return result
+
+
 def expected_answers():
     # Each expression represents the independently transcribed question data.
     # Strings denote the exact expected public choice, not its position.
-    return {
+    existing = {
         **portable_sql_answers(),
         "computer-18":str((256).bit_length()-1),
         "applied-05":str(int("11001010",2)),
@@ -187,6 +363,10 @@ def expected_answers():
         "detail-17-3":str((5 if None is None else 0)+2),
         "detail-17-4":"통과" if 70>=70 else "재검",
     }
+    additional = additional_expected_answers()
+    if existing.keys() & additional.keys():
+        raise ValueError("Additional oracle duplicates the original coverage")
+    return {**existing, **additional}
 
 
 def verify_answers(items):
