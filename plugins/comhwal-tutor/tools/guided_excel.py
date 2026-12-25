@@ -44,6 +44,12 @@ def build(path,topic,seed,card):
                 for i,name in enumerate(order,2):
                     ws.cell(i,start,name)
                     ws.cell(i,start+1,rng.randint(10,99)*10)
+            # A 3-cycle of labels only distinguishes position-based sums
+            # from label-based sums if the second table is not uniform.
+            # Keep all nondegenerate seeded workbooks and the draw sequence.
+            if ws["E2"].value==ws["E3"].value==ws["E4"].value:
+                amount=ws["E2"].value
+                ws["E2"]=amount+10 if amount<990 else amount-10
         elif topic=="excel.data-table":
             for row in (("항목","값"),("단가",rng.randint(5,20)*100),("수량",3),("매출","=B2*B3")):
                 ws.append(row)
