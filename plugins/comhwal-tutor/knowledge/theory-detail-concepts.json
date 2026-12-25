@@ -163,9 +163,9 @@
     "id": "access.expressions",
     "topic": "access.theory",
     "title": "Access 계산식·IIf·Nz",
-    "principle": "IIf는 조건에 따른 결과를 반환하고 Nz는 Null의 대체값을 지정한다. 조회 계산식에는 별칭을 사용할 수 있다.",
-    "check": "Nz([Score],0)은 Null을 0으로 대체한다.",
-    "misconception": "계산식이 원본 필드를 자동 갱신하지 않는다.",
+    "principle": "IIf는 조건에 따라 결과 하나를 반환하지만 참과 거짓 쪽 식을 모두 평가한다. Nz는 Null을 지정한 값으로 대체하고 Null이 아닌 값은 유지한다. 조회 계산식에는 별칭을 사용할 수 있다.",
+    "check": "Nz([Score],0)은 Null을 0으로 대체한다. 조회 쿼리에서 대체값을 생략한 Nz는 Null을 길이가 0인 문자열로 반환하므로 숫자 계산에는 대체값을 명시한다.",
+    "misconception": "IIf의 선택되지 않는 쪽에도 0으로 나누는 식이 있으면 오류가 생길 수 있다. 조회 계산식 자체가 원본 필드를 자동 갱신하지 않는다.",
     "study_priority": "core",
     "scope_status": "supplementary-unverified"
   },

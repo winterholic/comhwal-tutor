@@ -118,7 +118,7 @@
     "topic": "computer.general",
     "concept": "computer.windows",
     "difficulty": "basic",
-    "question": "Windows 11 설정에서 무선 마우스 연결 상태를 확인할 때 관련된 설정 범주는?",
+    "question": "Windows 11 설정에서 Bluetooth로 페어링한 마우스의 연결 상태를 확인할 때 관련된 설정 범주는?",
     "choices": [
       "시간 및 언어",
       "접근성",
@@ -126,7 +126,7 @@
       "개인 설정"
     ],
     "answer": 3,
-    "explanation": "Bluetooth 연결과 장치 관리에는 Bluetooth 및 장치 범주가 관련된다.",
+    "explanation": "Bluetooth 연결 상태는 설정의 Bluetooth 및 장치 범주에서 확인한다. 전용 USB 수신기를 쓰는 무선 마우스의 경우 Bluetooth 연결이라고 단정하지 않는다.",
     "editions": [
       "2027-2029"
     ],
