@@ -31,7 +31,7 @@ SQL={
     6:"SELECT "+COLUMNS+JOIN+" ORDER BY Score DESC,Students.StudentID",
     7:"SELECT ClassCode,COUNT(*),COUNT(Scores.Score)"+LEFT+" GROUP BY ClassCode ORDER BY ClassCode",
     8:"SELECT ClassCode,COUNT(*),AVG(Score)"+JOIN+" WHERE Score>=60 GROUP BY ClassCode HAVING AVG(Score)>=75 ORDER BY AVG(Score) DESC,ClassCode",
-    9:"SELECT ClassCode,MIN(Score),MAX(Score),SUM(Score)"+JOIN+" GROUP BY ClassCode HAVING COUNT(*)>=2 ORDER BY SUM(Score) DESC,ClassCode",
+    9:"SELECT ClassCode,MIN(Score),MAX(Score),SUM(Score)"+JOIN+" GROUP BY ClassCode HAVING COUNT(Score)>=2 ORDER BY SUM(Score) DESC,ClassCode",
 }
 SCENARIOS={
     "grade2-practical":(2,"practical",None),

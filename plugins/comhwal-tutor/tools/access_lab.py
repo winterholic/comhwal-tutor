@@ -120,7 +120,7 @@ def question_for(variant):
     elif variant==8:
         question="두 테이블 내부 조인 후 점수 60 이상인 행만 대상으로 반별 인원수와 평균을 계산하세요. 평균 75 이상인 반의 ClassCode, 인원수, 평균 순서로 반환하고 평균 내림차순, ClassCode 오름차순 정렬."
     else:
-        question="두 테이블 내부 조인 후 점수가 있는 학생이 2명 이상인 반의 ClassCode, 최저 점수, 최고 점수, 점수 합계를 반환하세요. 합계 내림차순, ClassCode 오름차순 정렬."
+        question="두 테이블 내부 조인 후 점수가 있는 학생이 2명 이상인 반의 ClassCode, 최저 점수, 최고 점수, 점수 합계를 반환하세요. Null 점수는 값 없음으로 제외하고 0점은 실제 점수로 포함하세요. 합계 내림차순, ClassCode 오름차순 정렬."
     return question
 
 
@@ -176,6 +176,9 @@ def expected(data,variant):
         return sorted((cls,n,m) for cls,(n,m) in groups.items())
     groups={}
     for i,v in data["Scores"]:
+        if variant==9 and v is None:
+            # Stored NULL score rows are not students with a score.
+            continue
         if variant in (5,8) and v<60:
             continue
         groups.setdefault(students[i][2],[]).append(v)
@@ -274,6 +277,17 @@ def grade(sql,task):
         # Keep the fixture count stable and leave other variants unchanged.
         datasets[-1]={"Students":[(11,"가","B"),(12,"나","B"),(21,"다","A"),(22,"라","A"),(31,"마","C"),(32,"바","C")],
                       "Scores":[(11,75),(12,75),(21,60),(22,90),(31,None)]}
+    if task["variant"]==9:
+        # COUNT(*) is not COUNT(Score). Include a zero score, one valid
+        # score plus a stored NULL, an all-NULL group, a missing score row,
+        # and a tie in aggregate SUM order. Keep earlier challenges intact.
+        datasets.append({
+            "Students":[(1,"가","A"),(2,"나","A"),(3,"다","A"),
+                        (4,"라","B"),(5,"마","B"),(6,"바","C"),(7,"사","C"),
+                        (8,"아","D"),(9,"자","D"),(10,"차","E"),(11,"카","E")],
+            "Scores":[(1,0),(2,90),(3,None),(4,75),(5,None),(6,None),
+                      (7,None),(8,80),(10,45),(11,45)]
+        })
     checks=[evaluate_one(sql,data,task["variant"]) for data in datasets]
     if None in checks:
         return {"passed":None,"evidence":"unsupported-sql","note":"지원하지 않는 문법 또는 안전 제한; 실제 Access에서 확인 필요."}

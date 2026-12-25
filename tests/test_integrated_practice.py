@@ -12,7 +12,7 @@ JOIN=" FROM Students INNER JOIN Scores ON Students.StudentID=Scores.StudentID "
 SQL={
     7:"SELECT ClassCode,COUNT(*),COUNT(Scores.Score) FROM Students LEFT JOIN Scores ON Students.StudentID=Scores.StudentID GROUP BY ClassCode ORDER BY ClassCode",
     8:"SELECT ClassCode,COUNT(*),AVG(Score)"+JOIN+"WHERE Score>=60 GROUP BY ClassCode HAVING AVG(Score)>=75 ORDER BY AVG(Score) DESC,ClassCode",
-    9:"SELECT ClassCode,MIN(Score),MAX(Score),SUM(Score)"+JOIN+"GROUP BY ClassCode HAVING COUNT(*)>=2 ORDER BY SUM(Score) DESC,ClassCode"
+    9:"SELECT ClassCode,MIN(Score),MAX(Score),SUM(Score)"+JOIN+"GROUP BY ClassCode HAVING COUNT(Score)>=2 ORDER BY SUM(Score) DESC,ClassCode"
 }
 
 class IntegratedPracticeTests(unittest.TestCase):
@@ -65,12 +65,12 @@ class IntegratedPracticeTests(unittest.TestCase):
                 task=al.build(Path(tmp)/"sql",n,42)
                 r=al.grade(sql,task)
                 self.assertTrue(r["passed"])
-                self.assertEqual(r["fixtures_total"],7)
+                self.assertEqual(r["fixtures_total"],8 if n==9 else 7)
                 self.assertFalse(r["native_access_verified"])
         wrong={
             7:SQL[7].replace("LEFT JOIN","INNER JOIN"),
             8:SQL[8].replace("AVG(Score)>=75","AVG(Score)>75"),
-            9:SQL[9].replace("COUNT(*)>=2","COUNT(*)>2")
+            9:SQL[9].replace("COUNT(Score)>=2","COUNT(Score)>2")
         }
         for n,sql in wrong.items():
             self.assertFalse(al.grade(sql,{"variant":n,"seed":42})["passed"])
