@@ -1129,6 +1129,9 @@ def chart_matches(ws,c):
     if local_ref(val)!=c["values"] or local_ref(cat_ref)!=c["categories"]:
         return False
     if "title" in c:
+        # OOXML c:delete removes the axis even if its title metadata survives.
+        if getattr(chart.x_axis,"delete",None) is True or getattr(chart.y_axis,"delete",None) is True:
+            return False
         if (literal_chart_title(chart.title)!=c["title"]
                 or literal_chart_title(getattr(chart.x_axis,"title",None))!=c["x_title"]
                 or literal_chart_title(getattr(chart.y_axis,"title",None))!=c["y_title"]):
@@ -1193,13 +1196,29 @@ def conditional_expression_matches(ws,c):
                for color in (fill.fgColor,fill.bgColor))
 
 
+def validation_scope_matches(scope, ref):
+    from openpyxl.worksheet.cell_range import CellRange
+    expected = CellRange(ref)
+    covered = set()
+    # A single validation rule may serialize one selection as several ranges.
+    # Bound ranges by the issued rubric before enumerating the learner scope.
+    for part in scope.ranges:
+        if not part.issubset(expected):
+            return False
+        cells = set(part.cells)
+        if covered.intersection(cells):
+            return False
+        covered.update(cells)
+    return covered == set(expected.cells)
+
+
 def validation_matches(ws, check):
     rules=list(ws.data_validations.dataValidation)
     if len(rules)!=1:
         return False
     rule=rules[0]
     # showDropDown=True suppresses the Excel arrow; missing errorStyle means Stop.
-    return (str(rule.sqref)==check["ref"] and rule.type==check["validation_type"]
+    return (validation_scope_matches(rule.sqref,check["ref"]) and rule.type==check["validation_type"]
             and (rule.type=="list" or rule.operator==check["operator"])
             and rule.formula1==check["formula1"] and rule.formula2==check["formula2"]
             and rule.allowBlank is True and rule.showErrorMessage is True
