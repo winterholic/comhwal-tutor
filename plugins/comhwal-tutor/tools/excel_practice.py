@@ -139,9 +139,11 @@ def build(topic, variant, seed, path, solved=False):
                 formula(f"B{i}",f"={name}(A{i},0)",f"={name}($A{i},0)")
         elif variant==4:
             ws.append(["수량","묶음 수","남는 수량"])
-            ws["E1"],ws["E2"]="묶음 크기",4
+            # Append the five input rows before writing the row-2 helper;
+            # otherwise append starts at row 3 and the last input is ungraded.
             for i in range(5):
                 ws.append([rng.randint(5,40)])
+            ws["E1"],ws["E2"]="묶음 크기",4
             question="B2:B6에 INT로 완성 묶음 수, C2:C6에 MOD로 남는 수량을 구하세요. 묶음 크기 E2는 절대참조로 고정하세요."
             for i in range(2,7):
                 formula(f"B{i}",f"=INT(A{i}/$E$2)")
@@ -159,9 +161,9 @@ def build(topic, variant, seed, path, solved=False):
                 formula(f"B{i}",f"={name}(A{i}{args})",f"={name}($A{i}{args})")
         else:
             ws.append(["필기","실기","둘 다 통과","하나라도 통과"])
-            ws["F1"],ws["F2"]="기준",70
             for row in ((70,69),(69,70),(70,70),(60,60),(90,85)):
                 ws.append(row)
+            ws["F1"],ws["F2"]="기준",70
             question='C2:C6에 IF와 AND로 두 점수가 기준 이상이면 "통과", 아니면 "미통과", D2:D6에 IF와 OR로 하나라도 기준 이상이면 "통과", 아니면 "미통과"를 표시하세요. F2는 절대참조로 고정하세요.'
             for i in range(2,7):
                 for col,fn in (("C","AND"),("D","OR")):
@@ -448,8 +450,10 @@ def build(topic, variant, seed, path, solved=False):
             result_grid("H1:J7",rows+[[None]*3 for _ in range(7-len(rows))])
         elif variant==2:
             ws.append(["ID","지역","매출"])
+            # Keep a non-Seoul row on the inclusive threshold, otherwise
+            # an incorrect >90 condition yields the same OR output.
             records=[["P1","서울",70],["P2","수원",95],["P3","서울",69],
-                     ["P4","서울",rng.randint(71,99)],["P5","수원",60],["P6","서울",rng.randint(40,68)]]
+                     ["P4","서울",rng.randint(71,99)],["P5","수원",60],["P6","수원",90]]
             for row in records:
                 ws.append(row)
             ws["E1"],ws["F1"],ws["E2"],ws["F3"]="지역","매출","서울",">=90"
