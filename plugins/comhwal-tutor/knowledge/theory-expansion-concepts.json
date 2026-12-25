@@ -273,9 +273,9 @@
     "id": "access.combo-source",
     "topic": "access.theory",
     "title": "콤보 상자의 행·컨트롤 원본",
-    "principle": "Row Source는 목록 데이터, Control Source는 연결 필드, Bound Column은 선택 시 저장할 열을 정한다.",
-    "check": "코드 A를 저장하며 화면에는 기초반을 표시할 수 있다.",
-    "misconception": "첫 번째 열을 숨겨도 바운드 열이 자동 변경되지 않는다.",
+    "principle": "Row Source는 목록 데이터, Control Source는 연결 필드, Bound Column은 선택값으로 쓸 열을 정한다. 연결된 콤보 상자는 선택값을 연결 필드에 저장한다. Bound Column=0이면 열 값 대신 행의 ListIndex(첫 행 0)를 사용한다.",
+    "check": "Bound Column=1과 첫 열 너비 0을 지정하면 코드 A를 저장하며 화면에는 기초반을 표시할 수 있다.",
+    "misconception": "첫 열을 숨겨도 바운드 열은 자동 변경되지 않는다. Bound Column=0(행 번호)과 Column(0)(첫 열 값)은 서로 다르다.",
     "study_priority": "core",
     "scope_status": "supplementary-unverified"
   },

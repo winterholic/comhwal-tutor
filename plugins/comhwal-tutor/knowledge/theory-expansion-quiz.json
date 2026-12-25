@@ -1647,7 +1647,7 @@
       "Record Count"
     ],
     "answer": 1,
-    "explanation": "바운드 열이 선택 값으로 사용된다."
+    "explanation": "Bound Column이 선택값으로 쓸 열을 지정하며 연결된 콤보 상자에서는 그 값을 저장한다. 예외로 Bound Column=0은 열 값이 아니라 행의 ListIndex(첫 행 0)를 사용한다."
   },
   {
     "id": "expansion-28-3",
@@ -1677,7 +1677,7 @@
       "Bound Column=0만"
     ],
     "answer": 3,
-    "explanation": "열 너비로 표시를 제어하고 목록 제한 속성으로 입력을 제한한다."
+    "explanation": "첫 열 너비를 0으로 지정하면 해당 열이 숨겨지고 Limit To List=Yes는 목록에 없는 텍스트 입력을 제한한다. 빈 값(Null)도 금지하려면 연결 필드의 필수 입력 설정을 별도로 확인한다."
   },
   {
     "id": "expansion-29-1",
