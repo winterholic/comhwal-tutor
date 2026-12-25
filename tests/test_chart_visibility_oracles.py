@@ -58,15 +58,25 @@ def populate(path, variant, deleted=None, explicit_visible=False):
         wb.close()
 
 
-def rewrite_omitted_delete_value(path):
+def rewrite_omitted_delete_value(path, deleted_axis):
     """Use the ISO boolean default when the attribute is absent."""
     copy = path.with_name("omitted.xlsx")
     with ZipFile(path) as src, ZipFile(copy, "w") as dst:
         for info in src.infolist():
             data = src.read(info.filename)
             if info.filename == "xl/charts/chart1.xml":
-                assert data.count(b'<delete val="1"/>') == 1
-                data = data.replace(b'<delete val="1"/>', b'<delete/>')
+                xml = ET.fromstring(data)
+                kind = {"x_axis": "catAx", "y_axis": "valAx"}[deleted_axis]
+                axes = xml.findall(".//c:" + kind, CHART_NS)
+                assert len(axes) == 1
+                markers = axes[0].findall("c:delete", CHART_NS)
+                assert len(markers) == 1
+                marker = markers[0]
+                true_markers = [node for node in xml.findall(".//c:delete", CHART_NS)
+                                if node.get("val") in ("1", "true")]
+                assert len(true_markers) == 1 and true_markers[0] is marker
+                del marker.attrib["val"]
+                data = ET.tostring(xml, encoding="utf-8")
             dst.writestr(info, data)
     copy.replace(path)
 
@@ -97,7 +107,7 @@ class ChartAxisVisibilityTests(unittest.TestCase):
                         populate(p, variant, deleted if deleted.endswith("_axis") else None,
                                  explicit_visible=(mode == "explicit-visible"))
                         if mode.startswith("implicit"):
-                            rewrite_omitted_delete_value(p)
+                            rewrite_omitted_delete_value(p, deleted)
                         expected_default = "0" if mode == "explicit-visible" else None
                         expected = {"catAx": ("월", expected_default), "valAx": ("매출", expected_default)}
                         if deleted.endswith("_axis"):
