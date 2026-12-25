@@ -44,16 +44,18 @@ def outstanding(state,eligible_topics):
                 recovered[cid]=pos
         elif a.get("passed") is True and a.get("hints")==0:
             practical_pass[(a.get("topic"),a.get("evidence"),a.get("item"))]=pos
-    # Only separately versioned completed coverage diagnostics have chronology.
+    # Only separately versioned completed coverage/full diagnostics have chronology.
     # Unanswered and unverified results do not create errors.
     for m in state.get("mock_history",[]):
         marker=m.get("attempts_at_start")
-        if m.get("assessment_bank") not in ("coverage-v1","detail-v1") or type(marker) is not int or not 0<=marker<=len(attempts):
+        bank_name=m.get("assessment_bank")
+        if bank_name not in ("coverage-v1","detail-v1","independent-full-v1") or type(marker) is not int or not 0<=marker<=len(attempts):
             continue
         for row in m.get("concept_evidence",[]):
             cid=row.get("concept")
             if cid in registry and row.get("unanswered") is False and row.get("passed") is False and marker>=wrong.get(cid,(-1,None))[0]:
-                wrong[cid]=(marker,"coverage-diagnostic")
+                source="independent-full-diagnostic" if bank_name=="independent-full-v1" else "coverage-diagnostic"
+                wrong[cid]=(marker,source)
     # A later verified practical diagnostic pass is also sufficient for this
     # sample link. At equal attempt counts, chronology is ambiguous, so only
     # use an assessment marker strictly greater than the error marker.
